@@ -2,9 +2,12 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { standingsRosterOk, waitForJson } from "./lib/smoke-json.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const base = (process.env.SMOKE_BASE_URL || process.argv[2] || "https://hoopsintel.net").replace(/\/+$/, "");
+const jsonRetryMs = Number(process.env.SMOKE_JSON_RETRY_MS || 120_000);
+const jsonRetryIntervalMs = Number(process.env.SMOKE_JSON_RETRY_INTERVAL_MS || 5_000);
 
 function playoffSeriesPaths() {
   try {
@@ -44,53 +47,68 @@ const checks = [
   { path: "/assets/__missing-chunk-test__.js", type: "asset404" },
 ];
 
+async function fetchOnce(url) {
+  const res = await fetch(url, {
+    headers: { "User-Agent": "HoopsIntelSmoke/1.0", "Cache-Control": "no-cache" },
+  });
+  const text = await res.text();
+  return { res, text };
+}
+
 async function check({ path, type, optional }) {
   const url = `${base}${path}`;
   const start = Date.now();
-  let res;
+  const jsonWait = type === "standings" ? jsonRetryMs : 0;
   try {
-    res = await fetch(url, { headers: { "User-Agent": "HoopsIntelSmoke/1.0" } });
+    if (type === "standings") {
+      const parsed = await waitForJson(() => fetchOnce(url).then((hit) => hit.text), {
+        retryMs: jsonWait,
+        intervalMs: jsonRetryIntervalMs,
+        isReady: standingsRosterOk,
+      });
+      const durationMs = Date.now() - start;
+      if (!parsed.ok) {
+        return {
+          ok: false,
+          path,
+          error: parsed.spaShell ? "invalid JSON body (SPA shell; deploy not live)" : "invalid JSON body",
+          durationMs,
+        };
+      }
+      if (parsed.notReady) {
+        const east = Array.isArray(parsed.body?.east) ? parsed.body.east.length : 0;
+        const west = Array.isArray(parsed.body?.west) ? parsed.body.west.length : 0;
+        return { ok: false, path, error: `expected 30 teams, got ${east}+${west}`, durationMs };
+      }
+      return { ok: true, path, durationMs };
+    }
+    const { res, text } = await fetchOnce(url);
+    const durationMs = Date.now() - start;
+    if (type === "asset404") {
+      if (res.ok) return { ok: false, path, error: "expected missing asset to 404", durationMs };
+      if (res.status !== 404) return { ok: false, path, error: `expected 404 got HTTP ${res.status}`, durationMs };
+      if (/text\/html/i.test(res.headers.get("content-type") || "")) {
+        return { ok: false, path, error: "missing asset returned HTML shell", durationMs };
+      }
+      return { ok: true, path, durationMs };
+    }
+    if (!res.ok && !optional) return { ok: false, path, error: `HTTP ${res.status}`, durationMs };
+    if (!res.ok && optional) return { ok: true, optional, path, note: `optional HTTP ${res.status}`, durationMs };
+    if (type === "html" && !/<div id="root">/.test(text)) return { ok: false, path, error: "missing app root", durationMs };
+    if (type === "xml" && !/^<\?xml|<rss|<urlset/.test(text.trim())) return { ok: false, path, error: "unexpected XML body", durationMs };
+    if (type === "json") {
+      try {
+        JSON.parse(text);
+      } catch {
+        if (optional) return { ok: true, optional, path, note: "invalid JSON body", durationMs };
+        return { ok: false, path, error: "invalid JSON body", durationMs };
+      }
+    }
+    return { ok: true, path, durationMs };
   } catch (err) {
     if (optional) return { ok: true, optional, path, note: `optional fetch failed: ${err.message}` };
     return { ok: false, path, error: `fetch failed: ${err.message}` };
   }
-  const text = await res.text();
-  const durationMs = Date.now() - start;
-  if (type === "asset404") {
-    if (res.ok) return { ok: false, path, error: "expected missing asset to 404", durationMs };
-    if (res.status !== 404) return { ok: false, path, error: `expected 404 got HTTP ${res.status}`, durationMs };
-    if (/text\/html/i.test(res.headers.get("content-type") || "")) {
-      return { ok: false, path, error: "missing asset returned HTML shell", durationMs };
-    }
-    return { ok: true, path, durationMs };
-  }
-  if (type === "standings") {
-    let body;
-    try {
-      body = JSON.parse(text);
-    } catch {
-      return { ok: false, path, error: "invalid JSON body", durationMs };
-    }
-    const east = Array.isArray(body?.east) ? body.east.length : 0;
-    const west = Array.isArray(body?.west) ? body.west.length : 0;
-    if (east !== 15 || west !== 15) {
-      return { ok: false, path, error: `HTTP ${res.status}, expected 30 teams, got ${east}+${west}`, durationMs };
-    }
-    return { ok: true, path, durationMs, note: res.ok ? undefined : `stale HTTP ${res.status}` };
-  }
-  if (!res.ok && !optional) return { ok: false, path, error: `HTTP ${res.status}`, durationMs };
-  if (!res.ok && optional) return { ok: true, optional, path, note: `optional HTTP ${res.status}`, durationMs };
-  if (type === "html" && !/<div id="root">/.test(text)) return { ok: false, path, error: "missing app root", durationMs };
-  if (type === "xml" && !/^<\?xml|<rss|<urlset/.test(text.trim())) return { ok: false, path, error: "unexpected XML body", durationMs };
-  if (type === "json") {
-    try {
-      JSON.parse(text);
-    } catch {
-      if (optional) return { ok: true, optional, path, note: "invalid JSON body", durationMs };
-      return { ok: false, path, error: "invalid JSON body", durationMs };
-    }
-  }
-  return { ok: true, path, durationMs };
 }
 
 const results = await Promise.all(checks.map(check));
