@@ -6,7 +6,12 @@
   "redirects": [
     {
       "source": "/:path(.*)",
-      "has": [{ "type": "host", "value": "www.hoopsintel.net" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.hoopsintel.net"
+        }
+      ],
       "destination": "https://hoopsintel.net/:path",
       "permanent": true
     },
@@ -22,7 +27,227 @@
       "destination": "/rss.xml"
     },
     {
-      "source": "/((?:game|player|team|embed|card)/[^/]+|playoffs/series/[^/]+|archive|pulse-history|playoffs|scores|pulse|pick-em|trade-value|injuries|standings|tonight|players|trivia|82-0|performance|momentum|lineups|trade-simulator|clutch|draft|sentiment|tactics|projections|badges|community-pulse|watch-guide|widgets/analytics|widgets|embed-stats|podcast-companion|history|refs|ask|my-pulse|pro|account|tools|more|unsubscribe|compare-players|betting-intel|print-edition|guest-pulse|pulse-methodology|rivals|creator-queue|about|methodology|privacy|terms|contact)/?",
+      "source": "/game/:gameId",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/player/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/team/:abbr",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/embed/:id",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/card/:player",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/playoffs/series/:seriesId",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/archive",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/pulse-history",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/playoffs",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/scores",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/pulse",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/pick-em",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/trade-value",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/injuries",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/standings",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tonight",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/players",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/trivia",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/82-0",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/performance",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/momentum",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/lineups",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/trade-simulator",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/clutch",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/draft",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/sentiment",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tactics",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/projections",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/badges",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/community-pulse",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/watch-guide",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/widgets",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/widgets/analytics",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/embed-stats",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/podcast-companion",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/history",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/refs",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ask",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/my-pulse",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/pro",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/account",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/more",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/unsubscribe",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/compare-players",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/betting-intel",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/print-edition",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guest-pulse",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/pulse-methodology",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/rivals",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/creator-queue",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/methodology",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/contact",
       "destination": "/index.html"
     }
   ],
@@ -30,29 +255,53 @@
     {
       "source": "/sitemap.xml",
       "headers": [
-        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
       ]
     },
     {
       "source": "/feed.xml",
       "headers": [
-        { "key": "Content-Type", "value": "application/rss+xml; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
+        {
+          "key": "Content-Type",
+          "value": "application/rss+xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
       ]
     },
     {
       "source": "/rss.xml",
       "headers": [
-        { "key": "Content-Type", "value": "application/rss+xml; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
+        {
+          "key": "Content-Type",
+          "value": "application/rss+xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
       ]
     },
     {
       "source": "/rss",
       "headers": [
-        { "key": "Content-Type", "value": "application/rss+xml; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
+        {
+          "key": "Content-Type",
+          "value": "application/rss+xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
       ]
     },
     {
@@ -67,58 +316,608 @@
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/",
       "headers": [
-        { "key": "Cache-Control", "value": "no-cache" }
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
       ]
     },
     {
       "source": "/index.html",
       "headers": [
-        { "key": "Cache-Control", "value": "no-cache" }
-      ]
-    },
-    {
-      "source": "/((?:game|player|team|embed|card)/[^/]+|playoffs/series/[^/]+|archive|pulse-history|playoffs|scores|pulse|pick-em|trade-value|injuries|standings|tonight|players|trivia|82-0|performance|momentum|lineups|trade-simulator|clutch|draft|sentiment|tactics|projections|badges|community-pulse|watch-guide|widgets/analytics|widgets|embed-stats|podcast-companion|history|refs|ask|my-pulse|pro|account|tools|more|unsubscribe|compare-players|betting-intel|print-edition|guest-pulse|pulse-methodology|rivals|creator-queue|about|methodology|privacy|terms|contact)/?",
-      "headers": [
-        { "key": "Cache-Control", "value": "no-cache" }
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
       ]
     },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
         }
       ]
+    },
+    {
+      "source": "/game/:gameId",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/player/:slug",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/team/:abbr",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/embed/:id",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/card/:player",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/playoffs/series/:seriesId",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/archive",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/pulse-history",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/playoffs",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/scores",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/pulse",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/pick-em",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/trade-value",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/injuries",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/standings",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/tonight",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/players",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/trivia",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/82-0",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/performance",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/momentum",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/lineups",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/trade-simulator",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/clutch",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/draft",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/sentiment",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/tactics",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/projections",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/badges",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/community-pulse",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/watch-guide",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/widgets",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/widgets/analytics",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/embed-stats",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/podcast-companion",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/history",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/refs",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/ask",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/my-pulse",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/pro",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/account",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/tools",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/more",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/unsubscribe",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/compare-players",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/betting-intel",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/print-edition",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/guest-pulse",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/pulse-methodology",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/rivals",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/creator-queue",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/about",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/methodology",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/privacy",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/terms",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/contact",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
     }
   ],
   "functions": {
-    "api/ask.ts": { "maxDuration": 60 },
-    "api/contact-intake.ts": { "maxDuration": 30 },
-    "api/create-checkout.ts": { "maxDuration": 30 },
-    "api/create-portal-session.ts": { "maxDuration": 30 },
-    "api/game-center.ts": { "maxDuration": 10 },
-    "api/embed-analytics-timeseries.ts": { "maxDuration": 30 },
-    "api/embed-analytics-summary.ts": { "maxDuration": 30 },
-    "api/embed-analytics.ts": { "maxDuration": 30 },
-    "api/guest-pulse-published.ts": { "maxDuration": 10 },
-    "api/guest-pulse-queue.ts": { "maxDuration": 30 },
-    "api/ops-readiness.ts": { "maxDuration": 10 },
-    "api/og.ts": { "maxDuration": 30 },
-    "api/player-intel.ts": { "maxDuration": 10 },
-    "api/team-intel.ts": { "maxDuration": 10 },
-    "api/push-notify.ts": { "maxDuration": 60 },
-    "api/standings.ts": { "maxDuration": 15 },
-    "api/push-alert-history.ts": { "maxDuration": 10 },
-    "api/stripe-webhook.ts": { "maxDuration": 60 },
-    "api/subscribe-digest.ts": { "maxDuration": 30 },
-    "api/unsubscribe-digest.ts": { "maxDuration": 30 }
+    "api/ask.ts": {
+      "maxDuration": 60
+    },
+    "api/contact-intake.ts": {
+      "maxDuration": 30
+    },
+    "api/create-checkout.ts": {
+      "maxDuration": 30
+    },
+    "api/create-portal-session.ts": {
+      "maxDuration": 30
+    },
+    "api/game-center.ts": {
+      "maxDuration": 10
+    },
+    "api/embed-analytics-timeseries.ts": {
+      "maxDuration": 30
+    },
+    "api/embed-analytics-summary.ts": {
+      "maxDuration": 30
+    },
+    "api/embed-analytics.ts": {
+      "maxDuration": 30
+    },
+    "api/guest-pulse-published.ts": {
+      "maxDuration": 10
+    },
+    "api/guest-pulse-queue.ts": {
+      "maxDuration": 30
+    },
+    "api/ops-readiness.ts": {
+      "maxDuration": 10
+    },
+    "api/og.ts": {
+      "maxDuration": 30
+    },
+    "api/player-intel.ts": {
+      "maxDuration": 10
+    },
+    "api/team-intel.ts": {
+      "maxDuration": 10
+    },
+    "api/push-notify.ts": {
+      "maxDuration": 60
+    },
+    "api/standings.ts": {
+      "maxDuration": 15
+    },
+    "api/push-alert-history.ts": {
+      "maxDuration": 10
+    },
+    "api/stripe-webhook.ts": {
+      "maxDuration": 60
+    },
+    "api/subscribe-digest.ts": {
+      "maxDuration": 30
+    },
+    "api/unsubscribe-digest.ts": {
+      "maxDuration": 30
+    }
   }
 }

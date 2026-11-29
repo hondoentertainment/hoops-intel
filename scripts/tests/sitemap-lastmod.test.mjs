@@ -1010,7 +1010,7 @@ test("known routes rewrite to the SPA and unknown routes do not", () => {
   const vercel = JSON.parse(readFileSync(join(ROOT, "vercel.json"), "utf8"));
   const patterns = (vercel.rewrites || [])
     .filter((rule) => rule.destination === "/index.html")
-    .map((rule) => new RegExp(`^${rule.source}$`));
+    .map((rule) => new RegExp(`^${rule.source.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/:([A-Za-z0-9_]+)/g, "[^/]+")}$`));
   const isSpa = (pathname) => patterns.some((pattern) => pattern.test(pathname));
   for (const path of [
     "/archive",
