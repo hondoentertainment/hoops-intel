@@ -142,7 +142,7 @@ export default function GameCenter() {
         title="No Game Center match for this ID"
         description="That game is not on today’s edition or the cached slate."
         showRelated={false}
-        breadcrumbs={[{ label: "Today's desk", href: "/" }, { label: "Scores", href: "/#scores" }, { label: "Not found" }]}
+        breadcrumbs={[{ label: "Today's desk", href: "/" }, { label: "Scores", href: "/tonight" }, { label: "Not found" }]}
       >
         <EmptyState
           kicker="Game not found"
@@ -152,7 +152,7 @@ export default function GameCenter() {
           pillTone="accent"
         />
         <div className="flex justify-center">
-          <EnhancedButton href="/#scores">Back to scores</EnhancedButton>
+          <EnhancedButton href="/tonight">Back to scores</EnhancedButton>
         </div>
       </ToolPageLayout>
     );
@@ -177,7 +177,7 @@ export default function GameCenter() {
       showRelated={false}
       breadcrumbs={[
         { label: "Today's desk", href: "/" },
-        { label: "Scores", href: "/#scores" },
+        { label: "Scores", href: "/tonight" },
         { label: `${game.away.abbr} at ${game.home.abbr}` },
       ]}
     >
@@ -185,7 +185,7 @@ export default function GameCenter() {
           <div className="mb-4">
             <ErrorBlock
               message="Live Game Center API unavailable. Showing cached edition data."
-              fallbackHref="/#scores"
+              fallbackHref="/tonight"
               fallbackLabel="Back to scores"
             />
           </div>

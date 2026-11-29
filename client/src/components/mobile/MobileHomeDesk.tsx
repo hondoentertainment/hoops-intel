@@ -174,7 +174,7 @@ export default function MobileHomeDesk({
           <a
             href="#mobile-edition"
             className={`inline-flex items-center justify-center h-12 px-5 rounded-full text-[15px] font-semibold whitespace-nowrap ${focusRing}`}
-            style={{ background: "var(--hi-text,#141414)", color: "#fff" }}
+            style={{ background: "var(--hi-cta,#14120B)", color: "var(--hi-cta-ink,#ffffff)" }}
           >
             Read the brief
           </a>
