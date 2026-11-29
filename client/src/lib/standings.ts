@@ -36,6 +36,8 @@ export interface NbaStandings {
   east: StandingRow[];
   west: StandingRow[];
   fetchedAt: number;
+  /** Set when this table is a previous complete fetch, not a live one. */
+  stale?: boolean;
 }
 
 export const STANDINGS_SOURCE_URL = "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings";

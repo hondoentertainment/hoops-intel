@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import StandingsBoard from "../components/StandingsBoard";
 import {
@@ -11,6 +11,8 @@ import {
   type StandingRow,
 } from "../lib/standings";
 import { TEAM_NAMES } from "../lib/identity";
+import { STANDINGS_SESSION_KEY, writeStoredStandings } from "../lib/standingsFeed";
+import { useStandings } from "../lib/useStandings";
 
 const EAST = ["BOS", "PHI", "DET", "ATL", "MIA", "NY", "CLE", "TOR", "ORL", "IND", "CHA", "WSH", "BKN", "CHI", "MIL"];
 const WEST = ["SA", "LAL", "HOU", "POR", "MIN", "MEM", "GS", "OKC", "DEN", "DAL", "PHX", "NO", "LAC", "SAC", "UTAH"];
@@ -166,31 +168,98 @@ describe("StandingsBoard", () => {
   });
 });
 
+function Harness() {
+  const { data, loading, error, refresh } = useStandings();
+  return <StandingsBoard data={data} loading={loading} error={error} onRetry={() => void refresh()} />;
+}
+
 describe("fetchStandings", () => {
-  it("requests the v2 standings feed and parses it", async () => {
+  beforeEach(() => {
+    sessionStorage.removeItem(STANDINGS_SESSION_KEY);
+  });
+
+  it("requests the same-origin standings route and parses a full table", async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
+      status: 200,
       json: () => Promise.resolve(payload()),
     });
     vi.stubGlobal("fetch", fetchMock);
-    const { fetchStandings } = await import("../lib/espnApi");
-    const result = await fetchStandings();
-    expect(fetchMock).toHaveBeenCalledWith("https://site.api.espn.com/apis/v2/sports/basketball/nba/standings");
-    expect(result.east).toHaveLength(15);
-    expect(result.west).toHaveLength(15);
-    vi.unstubAllGlobals();
+    try {
+      const { fetchStandings } = await import("../lib/espnApi");
+      const result = await fetchStandings();
+      expect(fetchMock.mock.calls[0][0]).toBe("/api/standings");
+      expect(result.east).toHaveLength(15);
+      expect(result.west).toHaveLength(15);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
-  it("does not turn a failed response into records", async () => {
+  it("does not turn a failed response into records when nothing complete is stored", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue({
         ok: false,
         status: 503,
+        json: () => Promise.resolve({ error: "standings_unavailable" }),
       }),
     );
-    const { fetchStandings } = await import("../lib/espnApi");
-    await expect(fetchStandings()).rejects.toThrow("ESPN standings error: 503");
-    vi.unstubAllGlobals();
+    try {
+      const { fetchStandings } = await import("../lib/espnApi");
+      await expect(fetchStandings({ attempts: 1, sleep: async () => {}, storage: null })).rejects.toThrow(
+        "Standings unavailable: 503",
+      );
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});
+
+describe("useStandings fallback", () => {
+  beforeEach(() => {
+    sessionStorage.removeItem(STANDINGS_SESSION_KEY);
+  });
+
+  it("shows the table after a failed attempt recovers", async () => {
+    let calls = 0;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        calls += 1;
+        if (calls === 1) {
+          return { ok: false, status: 503, json: () => Promise.resolve({ error: "standings_unavailable" }) };
+        }
+        return { ok: true, status: 200, json: () => Promise.resolve(payload()) };
+      }),
+    );
+    try {
+      render(<Harness />);
+      await waitFor(() => expect(screen.getAllByTestId("standings-row")).toHaveLength(30));
+      expect(screen.queryByRole("alert")).toBeNull();
+      expect(calls).toBeGreaterThanOrEqual(2);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("shows the last complete table instead of the unavailable state", async () => {
+    writeStoredStandings(sessionStorage, parseEspnStandings(payload(), Date.now()), Date.now());
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        status: 503,
+        json: () => Promise.resolve({ error: "standings_unavailable" }),
+      })),
+    );
+    try {
+      render(<Harness />);
+      await waitFor(() => expect(screen.getAllByTestId("standings-row")).toHaveLength(30));
+      expect(screen.queryByRole("alert")).toBeNull();
+      expect(screen.queryByText(/unavailable/i)).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

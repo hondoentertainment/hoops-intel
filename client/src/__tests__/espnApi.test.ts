@@ -219,17 +219,21 @@ describe("espnApi", () => {
     expect(result.games).toEqual([]);
   });
 
-  it("fetchStandings throws on non-ok response", async () => {
+  it("fetchStandings throws on non-ok response when no complete table is stored", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue({
         ok: false,
         status: 503,
+        json: () => Promise.resolve({ error: "standings_unavailable" }),
       })
     );
 
     const { fetchStandings } = await import("../lib/espnApi");
-    await expect(fetchStandings()).rejects.toThrow("ESPN standings error: 503");
+    await expect(fetchStandings({ attempts: 1, sleep: async () => {}, storage: null })).rejects.toThrow(
+      "Standings unavailable: 503",
+    );
+    vi.unstubAllGlobals();
   });
 
   it("handles multiple games in a single scoreboard", async () => {

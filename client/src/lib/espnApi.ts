@@ -1,5 +1,3 @@
-import { parseEspnStandings, STANDINGS_SOURCE_URL, type NbaStandings } from "./standings";
-
 // ESPN public API integration for live NBA data.
 // Scoreboard stays on site v2. Standings use apis/v2 — the site v2 path 404s.
 
@@ -123,9 +121,4 @@ export async function fetchScoreboard(date?: string): Promise<ESPNScoreboard> {
   };
 }
 
-export async function fetchStandings(): Promise<NbaStandings> {
-  const res = await fetch(STANDINGS_SOURCE_URL);
-  if (!res.ok) throw new Error(`ESPN standings error: ${res.status}`);
-  const payload: unknown = await res.json();
-  return parseEspnStandings(payload);
-}
+export { fetchStandingsResilient as fetchStandings } from "./standingsFeed";

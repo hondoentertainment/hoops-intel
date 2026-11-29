@@ -9,33 +9,36 @@ export function useStandings() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const fetchedAt = useRef(0);
+  const mounted = useRef(true);
 
   const refresh = useCallback(async () => {
     try {
       const next = await fetchStandings();
-      fetchedAt.current = next.fetchedAt;
+      if (!mounted.current) return;
+      // Cadence follows the local clock. A stale table's fetchedAt is hours
+      // old and would otherwise refetch on every tab focus during an outage.
+      fetchedAt.current = Date.now();
       setData(next);
       setError(null);
     } catch (err: unknown) {
+      if (!mounted.current) return;
       const message = err instanceof Error ? err.message : "Live standings are unavailable";
       setError(message);
     } finally {
-      setLoading(false);
+      if (mounted.current) setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    let cancelled = false;
-    void (async () => {
-      if (!cancelled) await refresh();
-    })();
+    mounted.current = true;
+    void refresh();
     const onVisible = () => {
-      if (cancelled || document.visibilityState === "hidden") return;
+      if (!mounted.current || document.visibilityState === "hidden") return;
       if (Date.now() - fetchedAt.current >= REFRESH_MS) void refresh();
     };
     document.addEventListener("visibilitychange", onVisible);
     return () => {
-      cancelled = true;
+      mounted.current = false;
       document.removeEventListener("visibilitychange", onVisible);
     };
   }, [refresh]);
