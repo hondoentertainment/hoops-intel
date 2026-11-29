@@ -64,6 +64,7 @@ import { lineMovementForMatchup, spreadMoved } from "../lib/lineMovement";
 import { formatLineMovementBadge } from "../lib/spreadMovement";
 import EnhancedDesk, { EnhancedTicker } from "../components/enhanced/EnhancedDesk";
 import MobileHomeDesk from "../components/mobile/MobileHomeDesk";
+import { useNarrowViewport } from "../hooks/useNarrowViewport";
 
 function shortenPulsePreview(text: string, max = 110) {
   const t = text.trim();
@@ -1453,6 +1454,7 @@ function StandingsSection() {
 // ═══════════════════════════════════════════════════════════
 
 export default function Home() {
+  const narrow = useNarrowViewport();
   const { toast } = useToast();
   const [favoriteTeams, setFavoriteTeams] = useState<string[]>([]);
   const [showMyPulse, setShowMyPulse] = useState(false);
@@ -1479,31 +1481,32 @@ export default function Home() {
   return (
     <div className="min-h-screen has-mobile-tabbar" style={{ background: "var(--hi-bg-page, #f7f7f5)" }}>
       <SiteHeader editionBadge={pulseEdition.date} />
-      <div className="hidden md:block">
-        <RivalTonightBanner />
-        {isCampDesk() && !hasTonightSlate() ? null : <EnhancedTicker />}
-      </div>
+      {narrow ? null : (
+        <>
+          <RivalTonightBanner />
+          {isCampDesk() && !hasTonightSlate() ? null : <EnhancedTicker />}
+        </>
+      )}
       <main id="main-content" tabIndex={-1}>
-        <div className="md:hidden">
+        {narrow ? (
           <MobileHomeDesk onSetMyPulse={() => setShowPrefsSetup(true)} showMyPulse={showMyPulse} />
-        </div>
-        <div className="hidden md:block">
-          <ScoreRail />
-          <EnhancedDesk showMyPulse={showMyPulse} />
-          {isPlayoffsActive() ? <PlayoffSection /> : null}
-          {!(isOffseasonDesk() && gameResults.length === 0) ? <ScoresSection favoriteTeams={favoriteTeams} /> : null}
-          {!isOffseasonDesk() || gamePreviews.length > 0 ? <PickEmHomeBanner /> : null}
-          <CollapsibleEditionExtras
-            narrative={<NarrativeSection />}
-            media={<MediaReactionsSection />}
-            rookieFantasy={<RookieAndFantasySection />}
-          />
-          <StandingsSection />
-        </div>
+        ) : (
+          <>
+            <ScoreRail />
+            <EnhancedDesk showMyPulse={showMyPulse} />
+            {isPlayoffsActive() ? <PlayoffSection /> : null}
+            {!(isOffseasonDesk() && gameResults.length === 0) ? <ScoresSection favoriteTeams={favoriteTeams} /> : null}
+            {!isOffseasonDesk() || gamePreviews.length > 0 ? <PickEmHomeBanner /> : null}
+            <CollapsibleEditionExtras
+              narrative={<NarrativeSection />}
+              media={<MediaReactionsSection />}
+              rookieFantasy={<RookieAndFantasySection />}
+            />
+            <StandingsSection />
+          </>
+        )}
       </main>
-      <div className="hidden md:block">
-        <SiteFooter />
-      </div>
+      {narrow ? null : <SiteFooter />}
       {showPrefsSetup && (
         <PreferencesSetup
           onClose={() => setShowPrefsSetup(false)}
