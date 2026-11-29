@@ -1,7 +1,7 @@
 import { readFileSync } from "fs";
 import { describe, expect, it } from "vitest";
 import { collectEditionBoxErrors, playerLinesFromSummary, promptPlayerLine } from "./lib/edition-box-guard.mjs";
-import { correctEditionProse, proseIssues } from "./lib/edition-prose-guard.mjs";
+import { correctEditionProse, correctProseText, proseIssues } from "./lib/edition-prose-guard.mjs";
 import { extractExportLiteral } from "./lib/pulse-export-parse.mjs";
 
 function espnStats({ min = "32", pts, fg = "5-12", tp, ft = "2-2", reb, ast, stl = 1, blk = 0, pm = "0" }) {
@@ -286,6 +286,56 @@ export const gameResults = [
     const fixed = correctEditionProse(source, [game]);
     expect(fixed.changes).toEqual([]);
     expect(fixed.source).toBe(source);
+  });
+
+  it("does not let one counting claim rewrite the number of the next", () => {
+    const game = {
+      awayTeam: "CHA",
+      homeTeam: "PHX",
+      awayScore: 96,
+      homeScore: 101,
+      playerLines: [{ player: "Devin Booker", team: "PHX", pts: 30, reb: 4, ast: 5, tpm: 2, tpa: 7 }],
+    };
+    for (const text of [
+      "Devin Booker had 30 points and five assists.",
+      "Devin Booker scored 30 points and five assists.",
+    ]) {
+      expect(correctProseText(text, game).text).toBe(text);
+    }
+  });
+
+  it("leaves a quarter total alone instead of substituting the full-game line", () => {
+    const game = {
+      playerLines: [{ player: "Devin Booker", team: "PHX", pts: 30, reb: 4, ast: 5, tpm: 2, tpa: 7 }],
+    };
+    const text = "Devin Booker scored 12 points in the fourth quarter.";
+    expect(correctProseText(text, game)).toEqual({ text, changes: [] });
+  });
+
+  it("drops a sentence when an unknown player sits between a known player and a stat", () => {
+    const game = {
+      playerLines: [{ player: "Devin Booker", team: "PHX", pts: 30, reb: 4, ast: 5, tpm: 2, tpa: 7 }],
+    };
+    const fixed = correctProseText("Devin Booker scored 30 points while Joe Unknown scored 40 points.", game);
+    expect(fixed.text).toBe("");
+    expect(fixed.changes).toContainEqual(expect.objectContaining({
+      action: "drop-sentence",
+      detail: expect.stringMatching(/Joe Unknown/),
+    }));
+  });
+
+  it("keeps decimals and initials, and still checks the stat after Jr.", () => {
+    const game = {
+      playerLines: [
+        { player: "P.J. Washington", team: "DAL", pts: 18, reb: 6, ast: 2, tpm: 2, tpa: 6 },
+        { player: "Gary Trent Jr.", team: "MIL", pts: 22, reb: 3, ast: 2, tpm: 4, tpa: 9 },
+      ],
+    };
+    const fixed = correctProseText(
+      "P.J. Washington shot 42.9 percent and scored 18 points. Gary Trent Jr. scored 30 points.",
+      game,
+    );
+    expect(fixed.text).toBe("P.J. Washington shot 42.9 percent and scored 18 points. Gary Trent Jr. scored 22 points.");
   });
 
   it("generate-edition corrects prose before the aborting box guard and logs the change", () => {

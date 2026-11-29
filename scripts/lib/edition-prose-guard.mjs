@@ -166,8 +166,8 @@ function playerSpans(text, lines) {
   return kept;
 }
 
-function execAll(pattern, text) {
-  const re = new RegExp(pattern, "gid");
+function execAll(pattern, text, flags = "gd") {
+  const re = new RegExp(pattern, flags);
   const out = [];
   let match;
   while ((match = re.exec(text))) {
@@ -181,7 +181,18 @@ function execAll(pattern, text) {
 }
 
 function splitSentences(text) {
-  return String(text ?? "").match(/[^.!?]+(?:[.!?]+|$)/g) ?? [];
+  const masked = String(text ?? "")
+    .replace(/(\d)\.(\d)/g, "$1\u0000$2")
+    .replace(/\b([A-Z])\./g, "$1\u0000")
+    .replace(/\b(Jr|Sr|Dr|Mr|Mrs|Ms|St|vs)\./g, "$1\u0000");
+  const parts = masked.match(/[^.!?]+(?:[.!?]+|$)/g) ?? [];
+  return parts.map((part) => part.replace(/\u0000/g, "."));
+}
+
+const PERIOD_SCOPE = /\b(?:first|second|third|fourth|1st|2nd|3rd|4th)\s+quarter\b|\b(?:first|second)\s+half\b|\bovertime\b|\bin\s+OT\b/i;
+
+function isPeriodScoped(sentence) {
+  return PERIOD_SCOPE.test(sentence);
 }
 
 function isHistorical(sentence) {
@@ -232,6 +243,26 @@ function gapBlocksPlayer(sentence, span, claimStart) {
   return TEAM_GAP.test(gap);
 }
 
+function unknownBetween(sentence, from, to, spans) {
+  const gap = sentence.slice(from, to);
+  const re = /\b([A-Z][\w'’.-]+\s+[A-Z][\w'’.-]+(?:\s+[A-Z][\w'’.-]+)*)\b/g;
+  let match;
+  while ((match = re.exec(gap))) {
+    const start = from + match.index;
+    const end = start + match[1].length;
+    const known = spans.some((span) => span.start < end && span.end > start);
+    if (!known && !isTeamPhrase(match[1])) return { name: match[1], start, end };
+  }
+  return null;
+}
+
+function unknownAheadOfClaim(sentence, spans, claimStart) {
+  const before = spans.filter((span) => span.end <= claimStart && claimStart - span.end <= 80);
+  if (!before.length) return null;
+  const nearest = before.sort((a, b) => b.end - a.end)[0];
+  return unknownBetween(sentence, nearest.end, claimStart, spans);
+}
+
 function playerForClaim(sentence, spans, start, end) {
   const overlapping = spans.filter((span) => span.start < end && span.end > start);
   if (overlapping.length) {
@@ -242,6 +273,7 @@ function playerForClaim(sentence, spans, start, end) {
   const nearest = before.sort((a, b) => b.end - a.end)[0];
   if (spans.some((span) => span !== nearest && span.start >= nearest.end && span.end <= start)) return null;
   if (gapBlocksPlayer(sentence, nearest, start)) return null;
+  if (unknownBetween(sentence, nearest.end, start, spans)) return null;
   return nearest;
 }
 
@@ -253,7 +285,8 @@ function withinStatRange(stat, value) {
 function leaderIssue(sentence, game) {
   const lines = game.playerLines ?? [];
   const spans = playerSpans(sentence, lines);
-  for (const match of execAll(`\\bled\\b([\\s\\S]{0,48}?)\\bwith\\s+(${NUM_SRC})\\b(?:\\s+(points|point|pts|rebounds|rebound|boards|assists|assist|threes|three-pointers|three-pointer))?`, sentence)) {
+  const leaderPattern = `\\bled\\b([\\s\\S]{0,48}?)\\bwith\\s+(${NUM_SRC})\\b(?:\\s+(points|point|pts|rebounds|rebound|boards|assists|assist|threes|three-pointers|three-pointer))?`;
+  for (const match of execAll(leaderPattern, sentence, "gid")) {
     const claimed = parseNum(match[2]);
     if (claimed == null) continue;
     if (!/^\d+$/.test(match[2]) && sentence[match.indices[2][1]] === "-") continue;
@@ -306,10 +339,14 @@ function shootingIssue(sentence, game) {
   const lines = game.playerLines ?? [];
   const spans = playerSpans(sentence, lines);
   const pattern = `\\b(${NUM_SRC})\\s*(?:[-–—]\\s*)?(?:for|of)\\s*(?:[-–—]\\s*)?(${NUM_SRC})\\s+from\\s+(?:deep|three|beyond(?:\\s+the\\s+arc)?|downtown|3\\b)`;
-  for (const match of execAll(pattern, sentence)) {
+  for (const match of execAll(pattern, sentence, "gid")) {
     const made = parseNum(match[1]);
     const att = parseNum(match[2]);
     if (made == null || att == null) continue;
+    const blocked = unknownAheadOfClaim(sentence, spans, match.index);
+    if (blocked) {
+      return { action: "drop", detail: `dropped shooting claim for ${blocked.name}; player is not in the ESPN box` };
+    }
     const span = playerForClaim(sentence, spans, match.index, match.index + match[0].length);
     if (!span) {
       const unknown = unknownNameBefore(sentence, match.index);
@@ -343,15 +380,19 @@ function shootingIssue(sentence, game) {
 function countingIssue(sentence, game) {
   const lines = game.playerLines ?? [];
   const spans = playerSpans(sentence, lines);
-  const statSrc = "points|point|pts|rebounds|rebound|boards|board|reb|assists|assist|dimes|dime|ast|threes|three-pointers|three-pointer|triples|triple|3pm|3pa|3s";
+  const ci = (word) => word.replace(/[A-Za-z]/g, (ch) => `[${ch.toUpperCase()}${ch.toLowerCase()}]`);
+  const numAlt = `${Object.keys(WORD_NUM).map(ci).join("|")}|\\d+`;
+  const statAlt = Object.keys(STAT_WORD).map(ci).join("|");
+  // The name gap stays case-sensitive. An `i` flag would let "points" count as a name and bind 30 to "assists".
+  const nameGap = `(?:\\s+(?!(?:${numAlt})\\b|(?:${statAlt})\\b)[A-Z][\\w'’.-]+){0,3}`;
   const patterns = [
-    { source: `\\bscored\\s+(${NUM_SRC})\\b`, stat: "pts", group: 1 },
-    { source: `\\bgrabbed\\s+(${NUM_SRC})\\b`, stat: "reb", group: 1 },
-    { source: `\\bdish(?:ed)?\\s+(${NUM_SRC})\\b`, stat: "ast", group: 1 },
-    { source: `\\b(${NUM_SRC})\\b(?:\\s+[A-Z][\\w'’.-]+){0,3}\\s+(${statSrc})\\b`, stat: null, group: 1 },
+    { source: `\\bscored\\s+(${NUM_SRC})\\b`, stat: "pts", group: 1, flags: "gid" },
+    { source: `\\bgrabbed\\s+(${NUM_SRC})\\b`, stat: "reb", group: 1, flags: "gid" },
+    { source: `\\bdish(?:ed)?\\s+(${NUM_SRC})\\b`, stat: "ast", group: 1, flags: "gid" },
+    { source: `\\b(${numAlt})\\b${nameGap}\\s+(${statAlt})\\b`, stat: null, group: 1, flags: "gd" },
   ];
   for (const pattern of patterns) {
-    for (const match of execAll(pattern.source, sentence)) {
+    for (const match of execAll(pattern.source, sentence, pattern.flags)) {
       const token = match[pattern.group];
       const claimed = parseNum(token);
       if (claimed == null) continue;
@@ -360,6 +401,10 @@ function countingIssue(sentence, game) {
       if (!stat || !withinStatRange(stat, claimed)) continue;
       const numStart = match.indices[pattern.group][0];
       const numEnd = match.indices[pattern.group][1];
+      const blocked = unknownAheadOfClaim(sentence, spans, numStart);
+      if (blocked) {
+        return { action: "drop", detail: `dropped ${STAT_LABEL[stat]} claim for ${blocked.name}; player is not in the ESPN box` };
+      }
       const span = playerForClaim(sentence, spans, numStart, match.index + match[0].length);
       if (!span) {
         const unknown = unknownNameBefore(sentence, numStart) ?? unknownNameBefore(sentence, match.index);
@@ -416,6 +461,8 @@ function scoreIssue(sentence, game) {
 
 function firstIssue(sentence, game) {
   if (!sentence || isHistorical(sentence)) return null;
+  // Quarter and half totals are not the full-game box line. Leave them in place.
+  if (isPeriodScoped(sentence)) return scoreIssue(sentence, game);
   return leaderIssue(sentence, game) ?? shootingIssue(sentence, game) ?? countingIssue(sentence, game) ?? scoreIssue(sentence, game);
 }
 
