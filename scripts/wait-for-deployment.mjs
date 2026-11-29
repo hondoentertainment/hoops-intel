@@ -13,6 +13,7 @@ import { readFileSync, existsSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 import { fetchWithRetry } from "./lib/retry.mjs";
+import { standingsRosterOk, waitForJson } from "./lib/smoke-json.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
@@ -24,6 +25,10 @@ const base = (process.env.SMOKE_BASE_URL || process.argv.find((a) => a.startsWit
 const maxWaitMs = Number(process.env.DEPLOY_MAX_WAIT_MS || 600_000);
 const intervalMs = Number(process.env.DEPLOY_POLL_MS || 15_000);
 const skipWait = process.argv.includes("--skip-wait");
+const readyJsonPaths = (process.env.DEPLOY_READY_JSON_PATHS ?? "/api/standings")
+  .split(",")
+  .map((path) => path.trim())
+  .filter(Boolean);
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -107,6 +112,20 @@ async function main() {
       if (remoteMatches(fingerprint.kind, remoteXml, fingerprint.value)) {
         const elapsed = Math.round((Date.now() - start) / 1000);
         console.log(`[deploy-wait] ✓ production matches local fingerprint (${elapsed}s)`);
+        const remainingMs = Math.max(1_000, maxWaitMs - (Date.now() - start));
+        for (const jsonPath of readyJsonPaths) {
+          console.log(`[deploy-wait] waiting for ${base}${jsonPath} JSON`);
+          const parsed = await waitForJson(() => fetchRemote(jsonPath), {
+            retryMs: remainingMs,
+            intervalMs,
+            isReady: jsonPath.replace(/\?.*$/, "") === "/api/standings" ? standingsRosterOk : undefined,
+          });
+          if (!parsed.ok || parsed.notReady) {
+            console.error(`[deploy-wait] timed out waiting for ${jsonPath} JSON`);
+            process.exit(1);
+          }
+          console.log(`[deploy-wait] ✓ ${jsonPath} JSON live`);
+        }
         return;
       }
       const preview =
