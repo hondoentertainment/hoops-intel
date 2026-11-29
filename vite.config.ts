@@ -62,7 +62,7 @@ export default defineConfig({
   plugins: [
     react(),
     {
-      name: "dev-routes",
+      name: "rss-alias",
       configureServer(server) {
         server.middlewares.use(rewriteRssPath());
         server.middlewares.use(standingsDevApi());
