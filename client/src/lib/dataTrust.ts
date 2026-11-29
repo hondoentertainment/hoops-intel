@@ -1,5 +1,5 @@
 import { editionPublishLabel, PACIFIC_TZ } from "./pacificTime";
-import { pulseEdition } from "./pulseData";
+import { pulseEdition } from "virtual:pulse-edition-meta";
 
 /** Morning edition publish window (13:00 UTC cron, labeled in America/Los_Angeles). */
 export const EDITION_PUBLISH_LABEL = editionPublishLabel();

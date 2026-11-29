@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import EditorialShell from "../components/EditorialShell";
-import { CampDeskEmpty, EmptyState, InjuryChip, PageHero } from "../components/enhanced/EnhancedUi";
+import { CampDeskEmpty } from "../components/enhanced/CampDeskUi";
+import { EmptyState, InjuryChip, PageHero } from "../components/enhanced/EnhancedUi";
 import { matchesPlayerQuery, readQueryParam } from "../lib/playerToolLinks";
 import { editionContextDeskLabel, isOffseasonDesk, liveWireMonthGateClosed } from "../lib/deskMode";
 import { deskStaleNote, lastUpdatedStamp } from "../lib/dataTrust";

@@ -443,7 +443,7 @@ function extractLatestArchiveIso(archiveFile) {
  * day. Everyone else keeps the latest archive edition that actually lists them.
  * A global edition stamp would tell Google every profile changed this morning.
  */
-export function playerContentLastmods({ archiveFile = "", pulseFile = "", editionIso = null } = {}) {
+export function playerContentLastmods({ archiveFile = "", pulseFile = "", editionIso = null, tradeValueFile = "" } = {}) {
   const map = new Map();
   const chunks = String(archiveFile).split(/\n\s*\{/).slice(1);
   for (const chunk of chunks) {
@@ -463,6 +463,15 @@ export function playerContentLastmods({ archiveFile = "", pulseFile = "", editio
       for (const m of body.matchAll(/\bplayer:\s*"([^"]+)"/g)) {
         bumpIso(map, canonicalPlayerName(m[1]), editionIso);
       }
+    }
+  }
+  const tradeIso = parseDisplayDate(
+    String(tradeValueFile).match(/\bgeneratedDate:\s*"([^"]+)"/)?.[1] ?? "",
+  );
+  if (tradeIso) {
+    const players = exportArrayBody(tradeValueFile, "players") ?? String(tradeValueFile);
+    for (const m of players.matchAll(/\bplayer:\s*"([^"]+)"/g)) {
+      bumpIso(map, canonicalPlayerName(m[1]), tradeIso);
     }
   }
   return map;
@@ -608,10 +617,13 @@ export function lastmodForLoc(loc, ctx) {
   return contentDate ?? sourceDate ?? ctx.buildDay;
 }
 
-export function generate({ write = true, pulseSource = null } = {}) {
+export function generate({ write = true, pulseSource = null, playoffSource = null } = {}) {
   const archiveFile = readFileSync(join(ROOT, "client/src/lib/archiveData.ts"), "utf8");
   const pulseFile = pulseSource ?? readFileSync(join(ROOT, "client/src/lib/pulseData.ts"), "utf8");
-  const playoffFile = readFileSync(join(ROOT, "client/src/lib/playoffData.ts"), "utf8");
+  const playoffFile = playoffSource ?? readFileSync(join(ROOT, "client/src/lib/playoffData.ts"), "utf8");
+  const tradeValueFile = existsSync(join(ROOT, "client/src/lib/tradeValueData.ts"))
+    ? readFileSync(join(ROOT, "client/src/lib/tradeValueData.ts"), "utf8")
+    : "";
 
   const mentionCounts = new Map();
   const teams = new Set();
@@ -659,12 +671,15 @@ export function generate({ write = true, pulseSource = null } = {}) {
     ? readFileSync(join(ROOT, "client/src/lib/lineupData.ts"), "utf8")
     : "";
   const teamLastmods = teamContentLastmods({ archiveFile, pulseFile, lineupFile, editionIso });
-  const playerLastmods = playerLastmodsBySlug(playerContentLastmods({ archiveFile, pulseFile, editionIso }));
+  const playerLastmods = playerLastmodsBySlug(playerContentLastmods({ archiveFile, pulseFile, editionIso, tradeValueFile }));
   const gameLastmods = gameContentLastmods({ pulseFile, editionIso, playoffFile });
   const lastmodCtx = { buildDay, editionIso, latestArchiveIso, playoffContentIso, teamLastmods, playerLastmods, gameLastmods };
 
+  const seriesSyncBlock = playoffFile.match(/BEGIN_PLAYOFF_SERIES_SYNC([\s\S]*?)END_PLAYOFF_SERIES_SYNC/)?.[1] ?? "";
+  const seriesIds = new Set([...seriesSyncBlock.matchAll(/seriesId:\s*"([^"]+)"/g)].map((m) => m[1]));
+  const playoffsListed = seriesIds.size > 0;
   const playoffsActive =
-    /status:\s*"active"/.test(playoffFile) || /eliminationGame:\s*true/.test(playoffFile);
+    playoffsListed && (/status:\s*"active"/.test(seriesSyncBlock) || /eliminationGame:\s*true/.test(seriesSyncBlock));
   const playoffsHubMeta = playoffsActive
     ? SITEMAP_PLAYOFFS_HUB_META
     : SITEMAP_PLAYOFFS_HUB_OFFSEASON_META;
@@ -684,13 +699,14 @@ export function generate({ write = true, pulseSource = null } = {}) {
     { loc: "/", priority: "1.0", changefreq: "daily" },
     { loc: "/archive", priority: "0.8", changefreq: "daily" },
     { loc: "/pulse-history", priority: "0.7", changefreq: "daily" },
-    { loc: "/playoffs", ...playoffsHubMeta },
+    ...(playoffsListed ? [{ loc: "/playoffs", ...playoffsHubMeta }] : []),
     ...staticToolPaths.map(({ loc, priority, changefreq }) => ({ loc, priority, changefreq })),
   ];
 
-  const seriesIds = new Set([...playoffFile.matchAll(/seriesId:\s*"([^"]+)"/g)].map((m) => m[1]));
-  for (const id of seriesIds) {
-    urls.push({ loc: `/playoffs/series/${id}`, ...seriesMeta });
+  if (playoffsListed) {
+    for (const id of seriesIds) {
+      urls.push({ loc: `/playoffs/series/${id}`, ...seriesMeta });
+    }
   }
 
   const rosterLists = loadRosterLists();

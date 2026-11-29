@@ -1,10 +1,12 @@
+import { parseEditionDisplayDate as parseChromeDate } from "./editionChrome";
+import { injuryChipTone, injuryStatusKey, injuryStatusLabel } from "./injuryTone";
 import { gamePreviews, injuryUpdates, narrative, pulseEdition, pulseIndex, tickerItems, westStandings } from "./pulseData";
 import { contextualAskChips } from "./askShortcuts";
 import { activeEditionContext, editionContextDeskLabel, liveWireMonthGateClosed, type EditionContext } from "./deskMode";
 import { canonicalizeTeamCode, isCanonicalTeamCode } from "./identity";
 import { editionPublishLabel } from "./pacificTime";
 
-export const ENHANCED_ACCENT = "#C8102E";
+export { ENHANCED_ACCENT } from "./editionChrome";
 export const ENHANCED_ACCENT_TEXT = "#1D4E89";
 export const ENHANCED_CHIP = "#7C2D12";
 export const ENHANCED_INK = "#14120B";
@@ -34,8 +36,7 @@ const WORD_DAYS: Record<string, number> = {
 };
 
 export function parseEditionDisplayDate(display = pulseEdition.date): Date | null {
-  const parsed = new Date(`${display} 12:00:00`);
-  return Number.isNaN(parsed.getTime()) ? null : parsed;
+  return parseChromeDate(display);
 }
 
 export function daysUntilIso(targetIso: string, from = parseEditionDisplayDate()): number {
@@ -69,25 +70,7 @@ export function pulseTrendMark(trend: string): { mark: string; color: string } {
   return { mark: "●", color: "#686359" };
 }
 
-export function injuryStatusKey(status: string): string {
-  return status.toLowerCase();
-}
-
-export function injuryChipTone(status: string): "danger" | "success" | "warn" {
-  const key = injuryStatusKey(status);
-  if (key === "out") return "danger";
-  if (key === "probable") return "success";
-  return "warn";
-}
-
-export function injuryStatusLabel(status: string): string {
-  if (injuryStatusKey(status) === "day-to-day") return "Day-to-Day";
-  if (!status) return status;
-  return status
-    .split(/[-_\s]+/)
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
-    .join("-");
-}
+export { injuryChipTone, injuryStatusKey, injuryStatusLabel };
 
 export function lastNameOf(name: string): string {
   return name.split(" ").slice(-1)[0] ?? name;

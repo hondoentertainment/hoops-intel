@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { EnhancedButton } from "./enhanced/EnhancedUi";
 import { FOOTER_QUICK_LINKS, TRUST_FOOTER_LINKS, type MainNavLink } from "../lib/siteNav";
-import { pulseEdition } from "../lib/pulseData";
+import { pulseEdition } from "virtual:pulse-edition-meta";
 import { subscribeDigestEmail, readDigestSignupHint } from "../lib/subscribeDigest";
 import { editionHourLabel } from "../lib/pacificTime";
 import { bettingDisclaimer } from "../lib/bettingLineStory";
@@ -9,7 +9,7 @@ import { useToast } from "../contexts/ToastContext";
 
 const FOOTER_GROUPS: { title: string; hrefs: string[] }[] = [
   { title: "Daily", hrefs: ["/", "/tonight", "/archive", "/ask", "/feed.xml"] },
-  { title: "Data", hrefs: ["/#pulse-index", "/standings", "/players", "/injuries", "/my-pulse", "/pulse-methodology"] },
+  { title: "Data", hrefs: ["/pulse", "/standings", "/players", "/injuries", "/my-pulse", "/pulse-methodology"] },
   { title: "Play", hrefs: ["/pick-em", "/badges", "/82-0", "/trade-simulator", "/clutch"] },
   { title: "About", hrefs: ["/tools", "/watch-guide", "/pro"] },
 ];

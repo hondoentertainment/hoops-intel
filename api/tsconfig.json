@@ -9,6 +9,6 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["./**/*.ts"],
+  "include": ["./**/*.ts", "../client/src/virtual-modules.d.ts"],
   "exclude": ["**/*.test.ts"]
 }

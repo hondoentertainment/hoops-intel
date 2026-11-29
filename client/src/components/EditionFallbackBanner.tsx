@@ -1,5 +1,5 @@
 import { editionFallbackState, type EditionGeneration } from "../lib/editionFallback";
-import { pulseEdition } from "../lib/pulseData";
+import { pulseEdition } from "virtual:pulse-edition-meta";
 
 /** Small status line when the desk is still on the last finished edition. */
 export default function EditionFallbackBanner({

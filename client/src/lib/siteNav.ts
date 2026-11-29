@@ -18,8 +18,8 @@ export interface MainNavLink {
 export function headerNavLinks(_date = new Date()): MainNavLink[] {
   return [
     { label: "Today", href: "/" },
-    { label: "Scores", href: "/tonight" },
-    { label: "Pulse Index", href: "/pulse-history" },
+    { label: "Scores", href: "/scores" },
+    { label: "Pulse Index", href: "/pulse" },
     { label: "Teams", href: "/standings" },
     { label: "Players", href: "/players" },
     { label: "Betting Intel", href: "/betting-intel" },
@@ -34,10 +34,12 @@ export function headerNavLinks(_date = new Date()): MainNavLink[] {
 export function navItemActive(href: string, pathname: string): boolean {
   const path = (pathname.split("?")[0] ?? "/").split("#")[0] || "/";
   if (href === "/") return path === "/";
-  if (href === "/tonight") return path === "/tonight" || path.startsWith("/game/");
+  if (href === "/scores" || href === "/tonight") return path === "/scores" || path === "/tonight" || path.startsWith("/game/");
   if (href === "/players") return path === "/players" || path.startsWith("/player/");
   if (href === "/standings" || href === "/#standings") return path === "/standings" || path.startsWith("/team/");
-  if (href === "/pulse-history") return path === "/pulse-history" || path.startsWith("/pulse-");
+  if (href === "/pulse" || href === "/pulse-history") {
+    return path === "/pulse" || path === "/pulse-history" || path.startsWith("/pulse-");
+  }
   const base = href.split("#")[0] || "/";
   if (!base || base === "/") return false;
   return path === base || path.startsWith(`${base}/`);
@@ -47,7 +49,7 @@ export function navItemActive(href: string, pathname: string): boolean {
 export function mainNavLinks(date = new Date()): MainNavLink[] {
   const primary = headerNavLinks(date);
   const extra = [
-    { label: "Pulse", href: "/#pulse-index" },
+    { label: "Pulse", href: "/pulse" },
     { label: playoffsNavLabel(), href: PLAYOFFS_NAV_HREF },
     { label: "Watch guide", href: "/watch-guide" },
     { label: "Players", href: "/players" },
@@ -79,7 +81,7 @@ export const TRUST_FOOTER_LINKS: MainNavLink[] = [
 
 export const FOOTER_QUICK_LINKS: MainNavLink[] = [
   { label: "Desk", href: "/" },
-  { label: "Pulse", href: "/#pulse-index" },
+  { label: "Pulse", href: "/pulse" },
   { label: "Injuries", href: "/injuries" },
   { label: "Standings", href: "/standings" },
   { label: "Tonight", href: "/tonight" },
@@ -121,8 +123,8 @@ export function deskSectionLinks(date = new Date()): MainNavLink[] {
 export function mobileBottomNavLinks(_date = new Date()): MainNavLink[] {
   return [
     { label: "Today", href: "/" },
-    { label: "Scores", href: "/tonight" },
-    { label: "Pulse", href: "/pulse-history" },
+    { label: "Scores", href: "/scores" },
+    { label: "Pulse", href: "/pulse" },
     { label: "Pick 'Em", href: "/pick-em" },
     { label: "More", href: "/more" },
   ];

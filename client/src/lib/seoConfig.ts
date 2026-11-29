@@ -1,10 +1,10 @@
-import { narrative, pulseEdition } from "./pulseData";
+import { narrative, pulseEdition } from "virtual:pulse-edition-meta";
 import { isoToDisplayDate } from "./dataTrust";
 import { isFinalsActive, isPlayoffsActive, playoffSeries, type PlayoffRound } from "./playoffData";
 
 export const SITE_ORIGIN = "https://hoopsintel.net";
 export const SITE_NAME = "Hoops Intel";
-export const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/og/desk.svg`;
+export const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/og/desk.png`;
 export const TWITTER_SITE = "@hoopsintel";
 
 export interface PageSeo {
@@ -95,6 +95,16 @@ const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
     title: "Tonight's NBA Slate | Hoops Intel",
     description: "Tonight's ESPN slate. When the league is dark, an honest empty board that points to camp intel on the desk.",
     canonicalPath: "/tonight",
+  },
+  "/scores": {
+    title: "NBA Scores | Hoops Intel",
+    description: "Tonight's ESPN slate and the desk's scoreboard. When the league is dark, an honest empty board.",
+    canonicalPath: "/scores",
+  },
+  "/pulse": {
+    title: "Pulse Index | Hoops Intel",
+    description: "Today's Pulse Index™ rankings and the history of daily movers across the NBA season.",
+    canonicalPath: "/pulse",
   },
   "/players": {
     title: "NBA Player Index | Hoops Intel",
@@ -335,8 +345,6 @@ export const STATIC_SITEMAP_PATHS: string[] = [
   "/podcast-companion",
   "/print-edition",
   "/widgets",
-  "/widgets/analytics",
-  "/embed-stats",
   "/pro",
   "/betting-intel",
   "/guest-pulse",

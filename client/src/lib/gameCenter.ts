@@ -3,7 +3,8 @@ import { playoffSeries, type PlayoffSeries, type PlayoffSeriesGame } from "./pla
 import { gamePreviews, gameResults, injuryUpdates, mediaReactions, narrative, pulseEdition, statLeaders, tickerItems } from "./pulseData.js";
 import { refData } from "./refData.js";
 import { watchGuideData } from "./watchGuideData.js";
-import { canonicalizeTeamCode } from "./identity.js";
+import { isoToDisplayDate } from "./dataTrust.js";
+import { canonicalizeTeamCode, teamName } from "./identity.js";
 import { summarizeLineMovementEducation } from "./bettingLineStory.js";
 import { lineMovementForMatchup, spreadMoved } from "./lineMovement.js";
 import { formatLineMovementBadge } from "./spreadMovement.js";
@@ -110,6 +111,115 @@ export function gameDateStamp(raw: string): string {
     return `${year}${slash[1].padStart(2, "0")}${slash[2].padStart(2, "0")}`;
   }
   return "";
+}
+
+/** Calendar day encoded in `AWAY-HOME-YYYYMMDD`. No Date parse, so UTC cannot shift the slate day. */
+export function calendarFromGameId(gameId: string): { iso: string; display: string } | null {
+  const stamp = String(gameId).toUpperCase().match(/(\d{4})(\d{2})(\d{2})$/);
+  if (!stamp) return null;
+  const iso = `${stamp[1]}-${stamp[2]}-${stamp[3]}`;
+  const probe = new Date(`${iso}T12:00:00Z`);
+  if (Number.isNaN(probe.getTime()) || probe.toISOString().slice(0, 10) !== iso) return null;
+  const display = isoToDisplayDate(iso);
+  return display ? { iso, display } : null;
+}
+
+/** Prefer the game id's slate day over the morning edition date. */
+export function gameSlateDisplayDate(gameId: string, explicit?: string): string {
+  return calendarFromGameId(gameId)?.display || explicit || "";
+}
+
+function easternOffsetMinutes(instant: number): number {
+  const dtf = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    hourCycle: "h23",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  });
+  const parts = Object.fromEntries(dtf.formatToParts(new Date(instant)).map((part) => [part.type, part.value]));
+  const asUtc = Date.UTC(
+    Number(parts.year),
+    Number(parts.month) - 1,
+    Number(parts.day),
+    Number(parts.hour),
+    Number(parts.minute),
+    Number(parts.second),
+  );
+  return (asUtc - instant) / 60000;
+}
+
+/** Wall-clock time in America/New_York as ISO 8601 with a numeric offset. */
+export function easternIsoDateTime(isoDate: string, hours: number, minutes: number): string | null {
+  const cal = calendarFromGameId(`X-Y-${isoDate.replace(/-/g, "")}`);
+  if (!cal || hours < 0 || hours > 23 || minutes < 0 || minutes > 59) return null;
+  const [year, month, day] = cal.iso.split("-").map(Number) as [number, number, number];
+  let utc = Date.UTC(year, month - 1, day, hours, minutes, 0);
+  let offset = easternOffsetMinutes(utc);
+  utc = Date.UTC(year, month - 1, day, hours, minutes, 0) - offset * 60000;
+  offset = easternOffsetMinutes(utc);
+  const sign = offset >= 0 ? "+" : "-";
+  const abs = Math.abs(offset);
+  const hh = String(Math.floor(abs / 60)).padStart(2, "0");
+  const mm = String(abs % 60).padStart(2, "0");
+  return `${cal.iso}T${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:00${sign}${hh}:${mm}`;
+}
+
+/** "4:00 PM ET" → 16:00. Missing or ambiguous clocks stay unset. */
+export function parseTipClock(time?: string): { hours: number; minutes: number } | null {
+  const match = String(time ?? "").match(/(\d{1,2}):(\d{2})\s*(a\.?m\.?|p\.?m\.?)/i);
+  if (!match) return null;
+  let hours = Number(match[1]);
+  const minutes = Number(match[2]);
+  if (hours < 1 || hours > 12 || minutes > 59) return null;
+  const pm = match[3]!.toLowerCase().startsWith("p");
+  if (pm && hours < 12) hours += 12;
+  if (!pm && hours === 12) hours = 0;
+  return { hours, minutes };
+}
+
+/**
+ * SportsEvent startDate. A real tip clock is combined with the game-id slate
+ * day in America/New_York. With no clock, the value is that slate day at
+ * 00:00 Eastern — the calendar date the id encodes, not a guessed tip.
+ */
+export function sportsEventStartDate(gameId: string, time?: string): string | null {
+  const cal = calendarFromGameId(gameId);
+  if (!cal) return null;
+  const tip = parseTipClock(time);
+  return easternIsoDateTime(cal.iso, tip?.hours ?? 0, tip?.minutes ?? 0);
+}
+
+export function sportsEventJsonLd(game: Pick<GameCenterResponse, "gameId" | "title" | "status" | "date" | "time" | "venue" | "whyItMatters" | "home" | "away">): Record<string, unknown> | null {
+  const startDate = sportsEventStartDate(game.gameId, game.time);
+  if (!startDate) return null;
+  const team = (side: GameCenterResponse["home"], role: "home" | "away") => {
+    const name = side.fullName || teamName(side.abbr);
+    const node: Record<string, unknown> = { "@type": "SportsTeam", name };
+    if (game.status === "final" && typeof side.score === "number") node.score = String(side.score);
+    if (role) node.sport = "Basketball";
+    return node;
+  };
+  const location = game.venue?.trim();
+  return {
+    "@context": "https://schema.org",
+    "@type": "SportsEvent",
+    name: game.title,
+    startDate,
+    eventStatus: game.status === "final"
+      ? "https://schema.org/EventCompleted"
+      : game.status === "live"
+        ? "https://schema.org/EventInProgress"
+        : "https://schema.org/EventScheduled",
+    homeTeam: team(game.home, "home"),
+    awayTeam: team(game.away, "away"),
+    ...(location ? { location: { "@type": "Place", name: location } } : {}),
+    ...(game.whyItMatters ? { description: game.whyItMatters } : {}),
+    url: `https://hoopsintel.net/game/${game.gameId}`,
+  };
 }
 
 export function makeGameId(awayTeam: string, homeTeam: string, date?: string) {
@@ -267,11 +377,11 @@ function playoffResponse(series: PlayoffSeries, game: PlayoffSeriesGame): GameCe
     gameId: makeGameId(game.awayTeam, game.homeTeam, game.date),
     source: "playoff-sync",
     status: game.status,
-    date: game.date,
+    date: gameSlateDisplayDate(makeGameId(game.awayTeam, game.homeTeam, game.date), game.date),
     time: game.time,
     tv: game.tv,
-    home: { abbr: game.homeTeam, score: game.homeScore, seed: highSeed },
-    away: { abbr: game.awayTeam, score: game.awayScore, seed: awaySeed },
+    home: { abbr: game.homeTeam, fullName: teamName(game.homeTeam), score: game.homeScore, seed: highSeed },
+    away: { abbr: game.awayTeam, fullName: teamName(game.awayTeam), score: game.awayScore, seed: awaySeed },
     title: titleFor(game.awayTeam, game.homeTeam, game.status),
     subtitle: series.summary,
     whyItMatters: series.eliminationGame
@@ -314,9 +424,9 @@ function pulseResultResponse(g: any): GameCenterResponse {
     gameId: g.gameId || makeGameId(g.awayTeam, g.homeTeam, pulseEdition.date),
     source: "pulse-result",
     status: "final",
-    date: pulseEdition.date,
-    home: { abbr: g.homeTeam, score: g.homeScore },
-    away: { abbr: g.awayTeam, score: g.awayScore },
+    date: gameSlateDisplayDate(g.gameId || makeGameId(g.awayTeam, g.homeTeam, pulseEdition.date)),
+    home: { abbr: g.homeTeam, fullName: teamName(g.homeTeam), score: g.homeScore },
+    away: { abbr: g.awayTeam, fullName: teamName(g.awayTeam), score: g.awayScore },
     title: titleFor(g.awayTeam, g.homeTeam, "final"),
     subtitle: g.topPerformer ? `${g.topPerformer}: ${g.topLine}` : "Final score",
     whyItMatters: g.recap || narrative.subhead || narrative.headline,
@@ -355,12 +465,12 @@ function previewResponse(g: any): GameCenterResponse {
     gameId: g.gameId || makeGameId(g.awayTeam, g.homeTeam, pulseEdition.date),
     source: "preview",
     status: "preview",
-    date: pulseEdition.date,
+    date: gameSlateDisplayDate(g.gameId || makeGameId(g.awayTeam, g.homeTeam, pulseEdition.date)),
     time: g.time,
     tv: g.tv,
     venue: watch?.venue,
-    home: { abbr: g.homeTeam, record: g.homeRecord, score: null },
-    away: { abbr: g.awayTeam, record: g.awayRecord, score: null },
+    home: { abbr: g.homeTeam, fullName: teamName(g.homeTeam), record: g.homeRecord, score: null },
+    away: { abbr: g.awayTeam, fullName: teamName(g.awayTeam), record: g.awayRecord, score: null },
     title: titleFor(g.awayTeam, g.homeTeam, "preview"),
     subtitle: g.keyMatchup || g.storyline,
     whyItMatters: g.storyline || g.prediction || narrative.subhead,

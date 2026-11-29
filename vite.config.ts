@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
 import { defineConfig } from "vite";
+import { pulseEditionMetaPlugin } from "./scripts/pulse-edition-meta-plugin.mjs";
 import react from "@vitejs/plugin-react";
 import path from "path";
 
@@ -60,6 +61,7 @@ function standingsDevApi() {
 
 export default defineConfig({
   plugins: [
+    pulseEditionMetaPlugin(__dirname),
     react(),
     {
       name: "rss-alias",

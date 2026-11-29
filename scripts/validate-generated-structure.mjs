@@ -201,9 +201,22 @@ export function validateWorldClassRoutes() {
         ruleFailure(hit ?? banned, "historical-noindex", "remove this hall-of-fame comparison URL from the sitemap"),
       );
     }
+    for (const banned of ["/embed-stats", "/widgets/analytics", "/account"]) {
+      const hit = locs.find((loc) => loc.endsWith(banned) && loc.endsWith(banned));
+      assertCond(
+        !locs.some((loc) => loc === `https://hoopsintel.net${banned}`),
+        ruleFailure(hit ?? banned, "noindex-sitemap", "remove this noindex URL from the sitemap"),
+      );
+    }
+    const playoffSource = readFileSync(join(ROOT, "client/src/lib/playoffData.ts"), "utf8");
+    const seriesSync = playoffSource.match(/BEGIN_PLAYOFF_SERIES_SYNC([\s\S]*?)END_PLAYOFF_SERIES_SYNC/)?.[1] ?? "";
+    if (!/seriesId:\s*"/.test(seriesSync)) {
+      assertCond(
+        !locs.some((loc) => loc === "https://hoopsintel.net/playoffs" || loc.includes("/playoffs/series/")),
+        "keep /playoffs out of the sitemap until series data exists",
+      );
+    }
     for (const required of [
-      "/embed-stats",
-      "/widgets/analytics",
       "/my-pulse",
       "/trivia",
       "/momentum",

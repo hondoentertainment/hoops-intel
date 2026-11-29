@@ -3,7 +3,8 @@
 
 import { useState } from "react";
 import ToolPageLayout from "../components/ToolPageLayout";
-import { CampDeskEmpty, CompanionCadence, DeskLoopLinks } from "../components/enhanced/EnhancedUi";
+import { CampDeskEmpty, CompanionCadence } from "../components/enhanced/CampDeskUi";
+import { DeskLoopLinks } from "../components/enhanced/EnhancedUi";
 import { liveWireMonthGateClosed } from "../lib/deskMode";
 import { assessContentFreshness, displayDateToIso, freshnessHeroMeta } from "../lib/dataTrust";
 import { pulseEdition } from "../lib/pulseData";

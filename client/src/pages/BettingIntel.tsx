@@ -1,5 +1,5 @@
 import ToolPageLayout from "../components/ToolPageLayout";
-import { CampDeskEmpty } from "../components/enhanced/EnhancedUi";
+import { CampDeskEmpty } from "../components/enhanced/CampDeskUi";
 import { BookConsensusPanel, BooksPendingNote } from "../components/BookConsensusPanel";
 import { gamePreviews, pulseEdition } from "../lib/pulseData";
 import { lineMovementForMatchup, spreadMoved } from "../lib/lineMovement";

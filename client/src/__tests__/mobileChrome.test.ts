@@ -25,7 +25,8 @@ describe("mobile chrome", () => {
     expect(header).not.toContain("Open navigation menu");
     const gameCenter = readFileSync(join(srcDir, "pages/GameCenter.tsx"), "utf8");
     expect(gameCenter).not.toContain('href: "/#scores"');
-    expect(gameCenter).toContain('href: "/tonight"');
+    expect(gameCenter).toContain('href: "/scores"');
+    expect(gameCenter).toContain('href="/tonight"');
     const home = readFileSync(join(srcDir, "components/mobile/MobileHomeDesk.tsx"), "utf8");
     expect(home).toContain("var(--hi-cta,#14120B)");
     expect(home).toContain("var(--hi-cta-ink,#ffffff)");
