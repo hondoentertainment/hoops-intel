@@ -62,25 +62,26 @@ jobs:
         run: node scripts/run-midday-refresh.mjs
         timeout-minutes: 20
 
-      # Invalid sections are reverted before this step. Stage whatever survived
-      # so a truncated Momentum file does not discard a valid Sentiment write
-      # (#465). The job still fails when the refresh step fails.
+      # #537: do not publish a half-updated tree. On 2026-11-25 the refresh
+      # step failed watch-guide validation, reverted that file, and this
+      # job still committed sentiment, momentum, and line movement. Stage
+      # and commit only when every generator in the refresh step succeeded.
       - name: Stage midday refresh files
-        if: ${{ !cancelled() }}
+        if: ${{ success() }}
         run: node scripts/stage-midday-refresh.mjs
 
       - name: Check for changes
-        if: ${{ !cancelled() }}
+        if: ${{ success() }}
         id: changes
         run: |
           git diff --staged --quiet && echo "changed=false" >> $GITHUB_OUTPUT || echo "changed=true" >> $GITHUB_OUTPUT
 
       - name: Pre-push CI gate (schema + build)
-        if: ${{ !cancelled() && steps.changes.outputs.changed == 'true' }}
+        if: ${{ success() && steps.changes.outputs.changed == 'true' }}
         run: npm run test:pre-push
 
       - name: Commit and push refresh
-        if: ${{ !cancelled() && steps.changes.outputs.changed == 'true' }}
+        if: ${{ success() && steps.changes.outputs.changed == 'true' }}
         run: |
           git config user.name "hoops-intel-bot"
           git config user.email "bot@hoopsintel.net"
@@ -93,7 +94,7 @@ jobs:
           exit 1
 
       - name: No changes detected
-        if: ${{ !cancelled() && steps.changes.outputs.changed == 'false' }}
+        if: ${{ success() && steps.changes.outputs.changed == 'false' }}
         run: echo "No data changes — skipping commit."
 
       - name: Close resolved midday-failure issues

@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // stage-midday-refresh.mjs — Validate and stage midday refresh outputs before bot commit.
+// A file that fails syntax validation is not staged, and neither are its siblings.
 
 import { execSync } from "child_process";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
+import { validateOutput } from "./lib/validate-output.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -17,10 +19,34 @@ const MIDDAY_PATHS = [
   "public/sitemap.xml",
 ];
 
-execSync("node scripts/validate-generated-structure.mjs", { cwd: ROOT, stdio: "inherit" });
-execSync("node scripts/generate-sitemap.mjs", { cwd: ROOT, stdio: "inherit" });
+// lineMovementData.ts is written by the odds sync and closes with `];`, which
+// the truncation heuristic does not treat as a finished module. Gate staging
+// on the model outputs whose syntax the refresh runner already checks.
+const MODEL_OUTPUTS = [
+  "client/src/lib/sentimentData.ts",
+  "client/src/lib/momentumData.ts",
+  "client/src/lib/watchGuideData.ts",
+];
 
-execSync(`git add ${MIDDAY_PATHS.map((p) => `"${p}"`).join(" ")}`, {
-  cwd: ROOT,
-  stdio: "inherit",
+async function main() {
+  for (const rel of MODEL_OUTPUTS) {
+    const check = await validateOutput(join(ROOT, rel));
+    if (!check.ok) {
+      console.error(`❌ ${rel} failed validation (${check.reason}) — refusing to stage midday files`);
+      process.exit(1);
+    }
+  }
+
+  execSync("node scripts/validate-generated-structure.mjs", { cwd: ROOT, stdio: "inherit" });
+  execSync("node scripts/generate-sitemap.mjs", { cwd: ROOT, stdio: "inherit" });
+
+  execSync(`git add ${MIDDAY_PATHS.map((p) => `"${p}"`).join(" ")}`, {
+    cwd: ROOT,
+    stdio: "inherit",
+  });
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
 });
