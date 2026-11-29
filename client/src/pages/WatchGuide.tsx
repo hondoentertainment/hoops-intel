@@ -15,6 +15,13 @@ function guideDay(generatedDate: string, displayDate: string): string | null {
   return displayDateToIso(displayDate);
 }
 
+/** True when the generated ranking is the same night as the morning desk. */
+export function watchGuideIsCurrentSlate(generatedDate: string, displayDate: string, deskDisplayDate: string): boolean {
+  const guide = guideDay(generatedDate, displayDate);
+  const desk = displayDateToIso(deskDisplayDate);
+  return Boolean(guide && desk && guide === desk);
+}
+
 // ═══════════════════════════════════════════════════════════
 // FACTOR BAR
 // ═══════════════════════════════════════════════════════════
@@ -301,7 +308,7 @@ export default function WatchGuide() {
   const skipGame = data.games[data.skipIt.gameIndex];
   const slateOpen = data.games.length > 0 && Boolean(topGame);
   const guideLabel = data.displayDate || data.date;
-  const sameNight = guideDay(data.generatedDate, guideLabel) === displayDateToIso(pulseEdition.date);
+  const sameNight = watchGuideIsCurrentSlate(data.generatedDate, guideLabel, pulseEdition.date);
 
   return (
     <ToolPageLayout

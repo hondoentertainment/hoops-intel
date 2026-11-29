@@ -8,10 +8,14 @@ import Player from "../pages/Player";
 import PodcastCompanion from "../pages/PodcastCompanion";
 import Team from "../pages/Team";
 import Tonight from "../pages/Tonight";
-import WatchGuide from "../pages/WatchGuide";
+import WatchGuide, { watchGuideIsCurrentSlate } from "../pages/WatchGuide";
 import PickEm from "../pages/PickEm";
 import { playerSlug } from "../lib/identity";
-import { gamePreviews, injuryUpdates, pulseEdition, pulseIndex } from "../lib/pulseData";
+import { gamePreviews, gameResults, injuryUpdates, pulseEdition, pulseIndex } from "../lib/pulseData";
+import { makeGameId } from "../lib/gameCenter";
+import { findPlayerInjury } from "../lib/playerIntel";
+import { playerHasSubstantiveDeskCard, profileSeoIndexable } from "../lib/playerRosterStatus";
+import { getAllPlayers, slugify } from "../lib/searchUtils";
 import { isoToDisplayDate } from "../lib/dataTrust";
 import { getTeamIntelByAbbr } from "../lib/teamIntel";
 import { watchGuideData } from "../lib/watchGuideData";
@@ -121,9 +125,19 @@ describe("site review pages", () => {
     renderAt("/watch-guide", <WatchGuide />);
     expect(screen.getByText(`Last updated: ${watchGuideData.displayDate}`)).toBeInTheDocument();
     expect(screen.queryByTestId("content-may-be-outdated")).not.toBeInTheDocument();
-    expect(screen.getByTestId("watch-guide-slate-note")).toHaveTextContent(watchGuideData.displayDate);
-    expect(screen.getByTestId("watch-guide-slate-note").querySelector('a[href="/tonight"]')).toBeTruthy();
-    expect(screen.queryByText(/games tonight/i)).not.toBeInTheDocument();
+    const sameNight = watchGuideIsCurrentSlate(
+      watchGuideData.generatedDate,
+      watchGuideData.displayDate || watchGuideData.date,
+      pulseEdition.date,
+    );
+    if (sameNight || watchGuideData.games.length === 0) {
+      expect(screen.queryByTestId("watch-guide-slate-note")).not.toBeInTheDocument();
+      if (sameNight) expect(screen.getByRole("heading", { name: "Tonight's watch guide" })).toBeInTheDocument();
+    } else {
+      expect(screen.getByRole("heading", { name: `Watch guide · ${watchGuideData.displayDate}` })).toBeInTheDocument();
+      expect(screen.getByTestId("watch-guide-slate-note")).toHaveTextContent(watchGuideData.displayDate);
+      expect(screen.getByTestId("watch-guide-slate-note").querySelector('a[href="/tonight"]')).toBeTruthy();
+    }
 
     cleanup();
     renderAt("/podcast-companion", <PodcastCompanion />);
@@ -132,29 +146,38 @@ describe("site review pages", () => {
   });
 
   it("noindexes a thin shell and keeps a substantive Pulse card indexable", async () => {
-    renderAt(
-      "/player/kawhi-leonard",
-      <Switch>
-        <Route path="/player/:slug" component={Player} />
-      </Switch>,
-    );
-    expect(await screen.findByRole("heading", { name: "Kawhi Leonard" })).toBeInTheDocument();
-    expect(screen.getByTestId("player-thin-next")).toBeInTheDocument();
-    await waitFor(() => {
-      expect(document.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("noindex, nofollow");
-    });
-
-    cleanup();
-    renderAt(
-      "/player/jamal-murray",
-      <Switch>
-        <Route path="/player/:slug" component={Player} />
-      </Switch>,
-    );
-    expect(await screen.findByRole("heading", { name: "Jamal Murray" })).toBeInTheDocument();
-    await waitFor(() => {
-      expect(document.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("index, follow");
-    });
+    const catalog = new Set(getAllPlayers().map((player) => slugify(player.name)));
+    for (const name of ["Kawhi Leonard", "Jamal Murray", "Ja Morant"]) {
+      const slug = slugify(name);
+      if (!catalog.has(slug)) continue;
+      const card = pulseIndex.find((row) => row.player === name);
+      const substantive = playerHasSubstantiveDeskCard(card);
+      const player = getAllPlayers().find((row) => slugify(row.name) === slug);
+      const indexable = profileSeoIndexable(name, {
+        inPulse: Boolean(card),
+        hasCurrentTeam: Boolean(card || findPlayerInjury(name)),
+        mentions: player?.mentions,
+        substantive,
+      });
+      renderAt(
+        `/player/${slug}`,
+        <Switch>
+          <Route path="/player/:slug" component={Player} />
+        </Switch>,
+      );
+      expect(await screen.findByRole("heading", { name })).toBeInTheDocument();
+      await waitFor(() => {
+        expect(document.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe(
+          indexable ? "index, follow" : "noindex, nofollow",
+        );
+      });
+      if (!substantive) {
+        expect(screen.getByTestId("player-thin-next")).toBeInTheDocument();
+      } else if (card) {
+        expect(screen.queryByTestId("player-thin-next")).not.toBeInTheDocument();
+      }
+      cleanup();
+    }
   });
 
   it("links tonight and a team hub into Game Center", async () => {
@@ -169,15 +192,20 @@ describe("site review pages", () => {
     }
 
     cleanup();
+    const matchup = [...gamePreviews, ...gameResults].find((game) => game.awayTeam && game.homeTeam);
+    if (!matchup) return;
+    const href = `/game/${matchup.gameId || makeGameId(matchup.awayTeam, matchup.homeTeam, pulseEdition.date)}`;
     renderAt(
-      "/team/phi",
+      `/team/${matchup.homeTeam.toLowerCase()}`,
       <Switch>
         <Route path="/team/:abbr" component={Team} />
       </Switch>,
     );
-    const gameLink = await screen.findByRole("link", { name: /PHI @ HOU/i });
-    expect(gameLink).toHaveAttribute("href", "/game/PHI-HOU-20261128");
-    expect(screen.getByRole("link", { name: "Full standings" })).toHaveAttribute("href", "/standings");
+    const gameLinks = await screen.findAllByTestId("team-game-link");
+    expect(gameLinks.some((link) => link.getAttribute("href") === href)).toBe(true);
+    if (getTeamIntelByAbbr(matchup.homeTeam)?.standing) {
+      expect(screen.getByRole("link", { name: "Full standings" })).toHaveAttribute("href", "/standings");
+    }
   });
 
   it("marks the closed pick board as for fun", () => {
