@@ -13,6 +13,7 @@ import { collectPulsePublicationErrors, stampPreviewGameIds } from "./lib/editio
 import { collectParseErrors, extractExportLiteral, repairPulseSource } from "./lib/pulse-export-parse.mjs";
 import { canonicalNbaAbbrev, dropNonNbaMatchupObjects, isNbaFranchiseAbbrev, stampCanonicalTeamAbbrevs } from "./lib/content-quality-constants.mjs";
 import { attachOfficialBoxLines, collectEditionBoxErrors, promptPlayerLine, slateStatLeaders, stampStatLeadersSource } from "./lib/edition-box-guard.mjs";
+import { correctEditionProse } from "./lib/edition-prose-guard.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -227,7 +228,7 @@ async function main() {
 - **pulseEdition.editionContext** MUST be exactly: "${editionContext}" (one of "regular" | "playoffs" | "finals" | "draft" | "free-agency" | "summer-league" | "preseason" | "dead-period"). Copy the value verbatim — it is derived from the season calendar and drives the site's desk labelling.
 
 ## Yesterday's Game Results (${yesterdayESPN}) — ESPN API
-Each final includes playerLines copied from the ESPN box score (name, team, PTS, REB, AST, STL, BLK, 3PM, +/-). Those counting stats are the only lines you may publish.
+Each final includes playerLines copied from the ESPN box score (name, team, PTS, REB, AST, STL, BLK, 3PM-3PA, +/-). Those counting stats are the only lines you may publish.
 ${JSON.stringify(promptFinals, null, 2)}
 ${officialLeaders.length ? `
 ## Official slate leaders — copy these into statLeaders
@@ -251,7 +252,7 @@ ${currentPulse}
 ${playoffInstructions}${seasonWindowInstructions}
 ## Instructions
 1. Pick the night's best narrative — lead with the most dramatic/important game
-2. gameResults MUST include every final game in Yesterday's Game Results, one object per final, most significant first. Do not publish a short list. topPerformer must be a player in that game's playerLines, and every PTS/REB/AST/STL/BLK/3PM number in topLine must equal that player's box line. Do not invent a counting stat, and do not name a scorer who is absent from playerLines.
+2. gameResults MUST include every final game in Yesterday's Game Results, one object per final, most significant first. Do not publish a short list. topPerformer must be a player in that game's playerLines, and every PTS/REB/AST/STL/BLK/3PM number in topLine must equal that player's box line. Do not invent a counting stat, and do not name a scorer who is absent from playerLines. In recap and ticker text, points, rebounds, assists, threes made and attempted, who led the team or the game, and the final score must match that game's playerLines and ESPN score. Do not invent a made-attempt pair.
 3. Write crisp, sharp copy — not a box score recitation; actual insights
 4. Pulse Index: rank the top 10 performers editorially, not just by points. Players must be unique — never repeat a name to fill a rank. keyStats must be that player's own playerLines row. The note and rationale must be about that player, not a different one. For each player, add a \`rationale\` field: a single sentence explaining specifically why this player deserves their exact rank position relative to the players ranked just above and below them. statLeaders must be the slate high in playerLines for that category; a tie may name either player, and the value must equal the box.
 5. Estimate spreads/O-U for tonight's games if not in the ESPN data (reasonable estimates). For each gamePreviews row include **openingSpread** (morning opener, e.g. "NYK -4.5") and **spread** (current/closing board number). When movement is expected, opener and spread should differ by roughly 0.5–1.5 points — never omit openingSpread on playoff or featured slates. Add **marketThesis** (1–2 sentences: sharp/public read on why the line moved or held).
@@ -325,7 +326,23 @@ Output ONLY the complete TypeScript file. Start with the comment header. No mark
         scope.statLeaders = extractExportLiteral(newPulseContent, "statLeaders", scope);
         console.log("✓ stamped statLeaders from ESPN boxes");
       }
-      parseErrors = collectEditionBoxErrors(scope, finalGames);
+      // A wrong recap or ticker line is rewritten from the box or the sentence
+      // is dropped. It must not join parseErrors — one bad sentence used to abort the edition.
+      const proseFix = correctEditionProse(newPulseContent, finalGames);
+      if (proseFix.source !== newPulseContent) {
+        newPulseContent = proseFix.source;
+        try {
+          scope.gameResults = extractExportLiteral(newPulseContent, "gameResults", scope);
+          scope.tickerItems = extractExportLiteral(newPulseContent, "tickerItems", scope);
+        } catch (err) {
+          parseErrors = [`prose correction broke the edition parse: ${err.message}`];
+        }
+      }
+      for (const change of proseFix.changes) {
+        const where = change.gameId ? `${change.surface} ${change.gameId}` : change.surface;
+        console.log(`✓ prose ${change.action} [${where}]: ${change.detail}`);
+      }
+      if (parseErrors.length === 0) parseErrors = collectEditionBoxErrors(scope, finalGames);
     }
     if (parseErrors.length === 0) break;
     console.error("❌ pulseData.ts failed parse validation:");
