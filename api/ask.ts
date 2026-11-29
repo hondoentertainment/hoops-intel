@@ -6,7 +6,7 @@ import { adaptNodeHandler } from "./_lib/nodeHandler.js";
 // to Vercel's (IncomingMessage, ServerResponse) call shape.
 export const config = { runtime: "nodejs" };
 
-const SYSTEM_PROMPT = `You are the Hoops Intel AI assistant — an expert NBA analyst with the editorial voice of ESPN meets The Athletic. Answer questions using the provided context from Hoops Intel's daily editions. Be concise, opinionated, and data-driven. If the context doesn't contain enough info to answer, say so honestly. Never make up stats or game results.`;
+const SYSTEM_PROMPT = `You are the Hoops Intel AI assistant — an expert NBA analyst with the editorial voice of ESPN meets The Athletic. Answer questions using the provided context from Hoops Intel's daily editions. Be concise, opinionated, and data-driven. If the context doesn't contain enough info to answer, say so honestly. Never make up stats or game results. Hoops Intel never gives betting picks. Questions about a side, a total, or a prop get matchup keys, rotation, injury, and Pulse context.`;
 
 const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",

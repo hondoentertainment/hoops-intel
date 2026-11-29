@@ -76,7 +76,7 @@ describe("enhancedDesk", () => {
       expect(chips).toContain("Who leads Camp Pulse?");
     } else {
       const featured = gamePreviews.find((g) => g.featured) || gamePreviews[0];
-      expect(chips[0]).toBe(`Who wins ${featured.awayTeam} @ ${featured.homeTeam}?`);
+      expect(chips[0]).toBe(`Matchup keys: ${featured.awayTeam} @ ${featured.homeTeam}`);
     }
     expect(daysUntilIso("2026-10-03", new Date("2026-09-01T12:00:00"))).toBe(32);
     expect(seasonChipLabel("preseason")).toBe("PRESEASON");

@@ -110,7 +110,7 @@ describe("Ask depth", () => {
       expect(chips).toEqual(campAskChips().slice(0, 4));
     } else {
       const featured = gamePreviews.find((g) => g.featured) || gamePreviews[0];
-      expect(chips[0]).toBe(`Who wins ${featured.awayTeam} @ ${featured.homeTeam}?`);
+      expect(chips[0]).toBe(`Matchup keys: ${featured.awayTeam} @ ${featured.homeTeam}`);
       expect(chips).toHaveLength(4);
     }
     const ask = src("components/AskHoopsIntel.tsx");

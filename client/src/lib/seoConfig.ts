@@ -102,8 +102,9 @@ const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
     canonicalPath: "/players",
   },
   "/pick-em": {
-    title: "NBA Playoff Pick 'Em | Hoops Intel",
-    description: "Bracket-style playoff picks and series predictions on Hoops Intel.",
+    title: "NBA Pick 'Em | Hoops Intel",
+    description:
+      "Regular-season Pick 'Em: choose a straight-up winner for each game on tonight's slate, then track your season record on the Hoops Intel leaderboard.",
     canonicalPath: "/pick-em",
   },
   "/trade-value": {
