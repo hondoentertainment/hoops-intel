@@ -38,6 +38,12 @@ test("waitForJson retries SPA HTML then accepts a 30-team table", async () => {
   assert.equal(standingsRosterOk(parsed.body), true);
 });
 
+test("a complete stale 503 standings body is ready", () => {
+  const parsed = parseJsonBody(JSON.stringify({ ...table, stale: true }));
+  assert.equal(parsed.ok, true);
+  assert.equal(standingsRosterOk(parsed.body), true);
+});
+
 test("waitForJson does not retry a truncated non-HTML body", async () => {
   const parsed = await waitForJson(() => "{not-json", { retryMs: 1_000, intervalMs: 1 });
   assert.equal(parsed.ok, false);

@@ -69,6 +69,15 @@ async function fetchRemote(path) {
   return res.text();
 }
 
+/** Cached standings are 503 with a full 30-team body. Do not throw before reading it. */
+async function fetchJsonCandidate(path) {
+  const res = await fetch(`${base}${path}`, {
+    headers: { "User-Agent": "HoopsIntelDeployWait/1.0", "Cache-Control": "no-cache" },
+    signal: AbortSignal.timeout(15_000),
+  });
+  return res.text();
+}
+
 function parseHttpDate(value) {
   const t = Date.parse(value);
   return Number.isNaN(t) ? null : t;
@@ -115,7 +124,7 @@ async function main() {
         const remainingMs = Math.max(1_000, maxWaitMs - (Date.now() - start));
         for (const jsonPath of readyJsonPaths) {
           console.log(`[deploy-wait] waiting for ${base}${jsonPath} JSON`);
-          const parsed = await waitForJson(() => fetchRemote(jsonPath), {
+          const parsed = await waitForJson(() => fetchJsonCandidate(jsonPath), {
             retryMs: remainingMs,
             intervalMs,
             isReady: jsonPath.replace(/\?.*$/, "") === "/api/standings" ? standingsRosterOk : undefined,
