@@ -1,4 +1,4 @@
-import { narrative, pulseEdition } from "virtual:pulse-edition-meta";
+import { narrative, pulseEdition } from "./pulseEditionMeta";
 import { isoToDisplayDate } from "./dataTrust";
 import { isFinalsActive, isPlayoffsActive, playoffSeries, type PlayoffRound } from "./playoffData";
 

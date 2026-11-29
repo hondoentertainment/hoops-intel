@@ -1,10 +1,7 @@
 // Tiny edition stamp for the app shell. Importing pulseData.ts pulls the
 // whole morning edition into every page that shares the shell.
-import { readFileSync } from "fs";
+import { readFileSync, writeFileSync } from "fs";
 import { resolve } from "path";
-
-const VIRTUAL_ID = "virtual:pulse-edition-meta";
-const RESOLVED_ID = "\0virtual:pulse-edition-meta";
 
 function extractConstObject(source, name) {
   const marker = `export const ${name} = `;
@@ -66,16 +63,13 @@ export function readPulseEditionMeta(root = process.cwd()) {
   };
 }
 
-export function pulseEditionMetaPlugin(root = process.cwd()) {
-  return {
-    name: "pulse-edition-meta",
-    resolveId(id) {
-      if (id === VIRTUAL_ID) return RESOLVED_ID;
-    },
-    load(id) {
-      if (id !== RESOLVED_ID) return null;
-      const meta = readPulseEditionMeta(root);
-      return `export const pulseEdition = ${JSON.stringify(meta.pulseEdition)};\nexport const narrative = ${JSON.stringify(meta.narrative)};\n`;
-    },
-  };
+export function writePulseEditionMeta(root = process.cwd()) {
+  const meta = readPulseEditionMeta(root);
+  const body = `// Generated from pulseData.ts by scripts/generate-sitemap.mjs.
+// The shell imports this stamp so the morning edition is not in the entry bundle.
+export const pulseEdition = ${JSON.stringify(meta.pulseEdition, null, 2)} as const;
+
+export const narrative = ${JSON.stringify(meta.narrative, null, 2)} as const;
+`;
+  writeFileSync(resolve(root, "client/src/lib/pulseEditionMeta.ts"), body);
 }

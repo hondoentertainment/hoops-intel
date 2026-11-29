@@ -17,6 +17,7 @@ import {
 import { pacificIsoDate } from "./lib/daily-dates.mjs";
 import { describePulseSlate } from "./lib/edition-date-alignment.mjs";
 import { isThinPlayerShellName } from "./lib/thin-player-shells.mjs";
+import { writePulseEditionMeta } from "./pulse-edition-meta-plugin.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -805,6 +806,7 @@ export function generate({ write = true, pulseSource = null, playoffSource = nul
     }
   }
   if (write) {
+    if (!pulseSource) writePulseEditionMeta(ROOT);
     writeFileSync(join(ROOT, "public", "sitemap.xml"), xml, "utf8");
     const distinctLastmods = new Set(written.map((u) => u.lastmod).filter(Boolean));
     console.log(`✓ Sitemap written with ${written.length} URLs (${distinctLastmods.size} distinct lastmod dates)`);

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { EnhancedButton } from "./enhanced/EnhancedUi";
 import { FOOTER_QUICK_LINKS, TRUST_FOOTER_LINKS, type MainNavLink } from "../lib/siteNav";
-import { pulseEdition } from "virtual:pulse-edition-meta";
+import { pulseEdition } from "../lib/pulseEditionMeta";
 import { subscribeDigestEmail, readDigestSignupHint } from "../lib/subscribeDigest";
 import { editionHourLabel } from "../lib/pacificTime";
 import { bettingDisclaimer } from "../lib/bettingLineStory";

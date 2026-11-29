@@ -16,7 +16,7 @@ import {
 } from "../lib/searchHistory";
 import { SeasonChip } from "./enhanced/EnhancedUi";
 import { ENHANCED_ACCENT, headerDateLabel, mobileMastheadKicker, seasonChipLabel } from "../lib/editionChrome";
-import { pulseEdition } from "virtual:pulse-edition-meta";
+import { pulseEdition } from "../lib/pulseEditionMeta";
 import { editionHourLabel } from "../lib/pacificTime";
 
 export type SiteHeaderProps = {

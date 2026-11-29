@@ -1,10 +1,9 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import path from "path";
-import { pulseEditionMetaPlugin } from "./scripts/pulse-edition-meta-plugin.mjs";
 
 export default defineConfig({
-  plugins: [pulseEditionMetaPlugin(__dirname), react()],
+  plugins: [react()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./client/src"),
