@@ -47,6 +47,7 @@ describe("edition box guard", () => {
         stl: 1,
         blk: 0,
         tpm: 4,
+        tpa: 6,
         pm: 29,
       },
     ]);

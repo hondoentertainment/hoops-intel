@@ -109,6 +109,12 @@ export function tickerFinalCoverageErrors(gameResults, tickerItems) {
   return errors;
 }
 
+function splitMadeAttempt(cell) {
+  const match = String(cell ?? "").match(/^(\d+)(?:-(\d+))?$/);
+  if (!match) return { made: 0, att: null };
+  return { made: Number(match[1]), att: match[2] == null ? null : Number(match[2]) };
+}
+
 function countingMismatches(label, text, line) {
   const errors = [];
   const checks = [
@@ -137,6 +143,7 @@ export function playerLinesFromSummary(summary) {
       if (athlete?.didNotPlay) continue;
       const stats = athlete.stats ?? [];
       if (!stats.length || stats[1] == null || stats[1] === "") continue;
+      const three = splitMadeAttempt(stats[3]);
       lines.push({
         player: athlete.athlete?.displayName ?? "",
         team: abbr,
@@ -145,7 +152,9 @@ export function playerLinesFromSummary(summary) {
         ast: Number(stats[6]),
         stl: Number(stats[8]),
         blk: Number(stats[9]),
-        tpm: Number(String(stats[3] ?? "0").split("-")[0]),
+        tpm: three.made,
+        // Attempts stay null when ESPN omits them so prose cannot invent "3-for-9".
+        tpa: three.att,
         pm: Number(stats[13]),
       });
     }
@@ -155,7 +164,8 @@ export function playerLinesFromSummary(summary) {
 
 export function promptPlayerLine(row) {
   const pm = row.pm > 0 ? `+${row.pm}` : String(row.pm);
-  return `${row.player} (${row.team}) ${row.pts} PTS, ${row.reb} REB, ${row.ast} AST, ${row.stl} STL, ${row.blk} BLK, ${row.tpm} 3PM, ${pm}`;
+  const three = row.tpa == null ? `${row.tpm} 3PM` : `${row.tpm}-${row.tpa} 3PT`;
+  return `${row.player} (${row.team}) ${row.pts} PTS, ${row.reb} REB, ${row.ast} AST, ${row.stl} STL, ${row.blk} BLK, ${three}, ${pm}`;
 }
 
 export async function attachOfficialBoxLines(games, fetchImpl = fetch) {
