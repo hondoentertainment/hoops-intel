@@ -91,6 +91,7 @@
     "api/player-intel.ts": { "maxDuration": 10 },
     "api/team-intel.ts": { "maxDuration": 10 },
     "api/push-notify.ts": { "maxDuration": 60 },
+    "api/standings.ts": { "maxDuration": 15 },
     "api/push-alert-history.ts": { "maxDuration": 10 },
     "api/stripe-webhook.ts": { "maxDuration": 60 },
     "api/subscribe-digest.ts": { "maxDuration": 30 },

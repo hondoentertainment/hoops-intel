@@ -34,6 +34,7 @@ const staticChecks = [
   { path: "/api/player-intel", type: "json" },
   { path: "/api/team-intel?abbr=okc", type: "json" },
   { path: "/api/game-center", type: "json" },
+  { path: "/api/standings", type: "standings" },
   { path: "/api/embed-analytics-summary?days=7", type: "json", optional: true },
 ];
 
@@ -62,6 +63,20 @@ async function check({ path, type, optional }) {
       return { ok: false, path, error: "missing asset returned HTML shell", durationMs };
     }
     return { ok: true, path, durationMs };
+  }
+  if (type === "standings") {
+    let body;
+    try {
+      body = JSON.parse(text);
+    } catch {
+      return { ok: false, path, error: "invalid JSON body", durationMs };
+    }
+    const east = Array.isArray(body?.east) ? body.east.length : 0;
+    const west = Array.isArray(body?.west) ? body.west.length : 0;
+    if (east !== 15 || west !== 15) {
+      return { ok: false, path, error: `HTTP ${res.status}, expected 30 teams, got ${east}+${west}`, durationMs };
+    }
+    return { ok: true, path, durationMs, note: res.ok ? undefined : `stale HTTP ${res.status}` };
   }
   if (!res.ok && !optional) return { ok: false, path, error: `HTTP ${res.status}`, durationMs };
   if (!res.ok && optional) return { ok: true, optional, path, note: `optional HTTP ${res.status}`, durationMs };
