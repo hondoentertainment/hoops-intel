@@ -8,6 +8,7 @@ import { readFileSync } from "fs";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
 import { normalizeSentimentSource } from "./lib/normalize-sentiment.mjs";
+import { repairModelModule } from "./lib/pulse-export-parse.mjs";
 import { writeGeneratedFile } from "./lib/write-generated-file.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -57,48 +58,25 @@ ${currentSentiment}
 
 ## Instructions
 
-Generate a complete sentimentData.ts file with these sections:
+Rewrite sentimentData.ts for ${editionDate}. Copy the interfaces and the exported object shape from the current file exactly. The normalizer rejects any other shape.
 
-### Interfaces (copy exactly from the current file)
-- PlayerSentiment, TeamSentiment, SentimentData interfaces
-
-### Data Requirements
-1. **Players**: 15 players with sentiment analysis based on last night's games and season narratives
-   - overallSentiment: -100 to +100 based on how the internet feels about them RIGHT NOW
-   - twitterScore/redditScore: can differ (Reddit tends more analytical, Twitter more reactive)
-   - volume: "viral" for players dominating discourse, "high" for trending, "moderate" for discussed, "low" for under-radar
-   - topTake: the dominant internet opinion (1-2 sentences, written like a tweet/Reddit hot take)
-   - contraryTake: the contrarian position (1-2 sentences)
-   - performanceGap: positive means underrated by public, negative means overrated
-   - buzzTopics: 4-6 hashtag-style topics driving discussion
-
-2. **Teams**: 10 teams with fan mood analysis
-   - fanMood: "ecstatic" | "optimistic" | "neutral" | "frustrated" | "furious"
-   - moodScore: -100 to +100
-   - topGrievance: what fans are complaining about most
-   - brightSpot: the silver lining
-
-3. **Viral Moment**: the single most-shared NBA clip/moment from last night
-   - Include realistic engagement numbers (views, likes, retweets)
-
-4. **Overrated/Underrated**: one player each with detailed explanation of why social media perception doesn't match reality
-
-5. **Narrative**: 3-4 sentence summary of the NBA internet's vibe today — written with editorial flair
+- Interfaces: SentimentTopic, TeamSentiment, PlayerSentiment, SentimentData
+- export const sentimentData with generatedDate, displayDate, overallMood, topics (6-8), teamSentiments (8-10), playerSentiments (8-10), hottestTake, coldestTake
+- PlayerSentiment entries use narrativeArc only. Do not emit narrativeSummary, teamFull, buzzWords, overallSentiment, or twitterScore on a player.
+- TeamSentiment entries use narrativeSummary only. Do not emit narrativeArc on a team.
+- sentiment is "positive" | "negative" | "mixed" | "neutral"
+- String values use double quotes. Escape an inner double quote as \\". Never close a string on a quoted phrase, and never put a stray ", " line between properties.
 
 ### Voice & Tone
 - Hot takes should sound like real Twitter/Reddit posts — opinionated, specific, slightly unhinged
-- Contrary takes should be thoughtful counterpoints
-- Team grievances should capture real fan frustrations
+- sampleTakes are short, punchy, and based on the pulse game results
+- Team narrativeSummary should capture real fan frustrations or the bright spot
 - Write with personality — this is social media analysis, not a box score
 
 ### Format
 - Start with the comment header
-- Export the interfaces exactly as shown
-- Export const sentimentData with all data
-- Single export object, valid TypeScript
-- Match the exact structure of the current file
-- PlayerSentiment entries use narrativeArc only. Do not emit narrativeSummary on a player.
-- TeamSentiment entries use narrativeSummary only. Do not emit narrativeArc on a team.
+- Export the interfaces exactly as shown in the current file
+- One export const sentimentData object, valid TypeScript, closed with \`};\`
 
 Output ONLY the complete TypeScript file. Start with the comment header. No markdown fences, no explanation. The file MUST end with a closing \`};\` for the exported sentimentData object.`;
 
@@ -108,15 +86,16 @@ Output ONLY the complete TypeScript file. Start with the comment header. No mark
       messages: [{ role: "user", content: prompt }],
     });
 
-    const text = msg.content[0].text.trim();
-    try {
-      return normalizeSentimentSource(text);
-    } catch (err) {
-      // writeGeneratedFile retries only when validateOutput rejects the body.
-      // A truncated module spends those retries instead of writing the draft.
-      console.warn(`⚠ sentiment shape rejected: ${err.message}`);
-      return "export const sentimentData = {";
+    if (msg.stop_reason === "max_tokens") {
+      console.warn("⚠ Claude output was truncated (hit max_tokens)");
     }
+    const block = msg.content.find((part) => part.type === "text");
+    const text = block?.text ?? "";
+    if (!text.trim()) throw new Error("sentiment model returned an empty draft");
+    // Repair quote bugs before normalizing. A shape error throws so the
+    // writer retries and, if every attempt fails, restores the previous file
+    // instead of leaving the empty stub that failed run 45710031768.
+    return normalizeSentimentSource(repairModelModule(text));
   }
 
   const result = await writeGeneratedFile(outPath, generateOnce, { retries: 2 });

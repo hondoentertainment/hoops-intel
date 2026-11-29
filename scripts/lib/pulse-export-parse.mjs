@@ -162,3 +162,215 @@ export function collectParseErrors(src, names) {
   }
   return { errors, scope };
 }
+
+function extractFencedModule(src) {
+  const re = /```(?:typescript|ts|javascript|js)?[ \t]*\r?\n([\s\S]*?)```/g;
+  let match;
+  while ((match = re.exec(src))) {
+    if (/export\s/.test(match[1])) return match[1];
+  }
+  return null;
+}
+
+function skipHoriz(src, i) {
+  while (i < src.length && (src[i] === " " || src[i] === "\t")) i++;
+  return i;
+}
+
+function isIdentStart(ch) {
+  return ch != null && /[A-Za-z_$]/.test(ch);
+}
+
+function skipIdent(src, i) {
+  if (!isIdentStart(src[i])) return i;
+  i++;
+  while (i < src.length && /[\w$]/.test(src[i])) i++;
+  return i;
+}
+
+function scanSimpleString(src, i) {
+  const quote = src[i];
+  if (quote !== '"' && quote !== "'") return -1;
+  for (let j = i + 1; j < src.length; j++) {
+    if (src[j] === "\\") {
+      j++;
+      continue;
+    }
+    if (src[j] === "\n") return -1;
+    if (src[j] === quote) return j + 1;
+  }
+  return -1;
+}
+
+// A quote ends a string when the next token is a property boundary. An inner
+// quote ("must-watch", then more prose) is not a boundary.
+function isDoubleQuoteCloser(src, quoteIndex) {
+  let k = skipHoriz(src, quoteIndex + 1);
+  if (k >= src.length) return true;
+  const ch = src[k];
+  // `|` keeps TypeScript string unions ("positive" | "negative") intact.
+  if (
+    ch === "\n" || ch === "\r" || ch === "}" || ch === "]" || ch === ")" ||
+    ch === ";" || ch === ":" || ch === "/" || ch === "|"
+  ) {
+    return true;
+  }
+  if (ch !== ",") return false;
+  k = skipHoriz(src, k + 1);
+  if (k >= src.length) return true;
+  const next = src[k];
+  if (next === "\n" || next === "\r" || next === "}" || next === "]" || next === ")" || next === ";" || next === "/") {
+    return true;
+  }
+  if (next === '"' || next === "'") {
+    const end = scanSimpleString(src, k);
+    if (end < 0) return true;
+    const after = skipHoriz(src, end);
+    if (after >= src.length) return true;
+    return src[after] === ":" || /[\n\r,}\])]/.test(src[after]);
+  }
+  if (isIdentStart(next)) {
+    const afterIdent = skipIdent(src, k);
+    const after = skipHoriz(src, afterIdent);
+    if (after >= src.length) return true;
+    return src[after] === ":" || /[\n\r,}\])]/.test(src[after]);
+  }
+  if (next === "{" || next === "[" || /[0-9-]/.test(next)) return true;
+  return false;
+}
+
+function hasCloserOnLine(src, from) {
+  for (let j = from; j < src.length; j++) {
+    if (src[j] === "\n") return false;
+    if (src[j] === "\\") {
+      j++;
+      continue;
+    }
+    if (src[j] === '"' && isDoubleQuoteCloser(src, j)) return true;
+  }
+  return false;
+}
+
+// Nov 25 midday (#537): an inner quote closed the string early. The sentiment
+// scanner then ran to EOF ("unclosed bracket") and esbuild reported
+// Expected "}" but found "\", \"" — that found-token is a stray ", " line.
+function repairStrayCommaStringLines(src) {
+  const lines = src.split(/\r?\n/);
+  const out = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (!/^[ \t]*",[ \t]*"[ \t]*$/.test(lines[i])) {
+      out.push(lines[i]);
+      continue;
+    }
+    const prevIdx = out.length - 1;
+    const next = lines[i + 1] ?? "";
+    if (prevIdx >= 0 && /"\s*$/.test(out[prevIdx]) && /^[ \t]*"/.test(next)) {
+      const prev = out[prevIdx].replace(/"\s*$/, "");
+      const nextBody = next.replace(/^[ \t]*"/, "");
+      out[prevIdx] = `${prev}, ${nextBody}`;
+      i++;
+      continue;
+    }
+    if (prevIdx >= 0 && out[prevIdx].trim() !== "" && !/[,{[\]\]]\s*$/.test(out[prevIdx])) {
+      out[prevIdx] = out[prevIdx].replace(/\s*$/, ",");
+    }
+  }
+  return out.join("\n");
+}
+
+function repairUnescapedDoubleQuotes(src) {
+  let out = "";
+  let i = 0;
+  while (i < src.length) {
+    const ch = src[i];
+    if (ch === "/" && src[i + 1] === "/") {
+      const nl = src.indexOf("\n", i);
+      const end = nl < 0 ? src.length : nl + 1;
+      out += src.slice(i, end);
+      i = end;
+      continue;
+    }
+    if (ch === "'" || ch === "`") {
+      const quote = ch;
+      out += ch;
+      i++;
+      while (i < src.length) {
+        out += src[i];
+        if (src[i] === "\\") {
+          if (src[i + 1] != null) out += src[i + 1];
+          i += src[i + 1] != null ? 2 : 1;
+          continue;
+        }
+        if (src[i] === quote || src[i] === "\n") {
+          i++;
+          break;
+        }
+        i++;
+      }
+      continue;
+    }
+    if (ch !== '"') {
+      out += ch;
+      i++;
+      continue;
+    }
+    out += '"';
+    i++;
+    while (i < src.length) {
+      if (src[i] === "\\") {
+        out += src[i];
+        if (src[i + 1] != null) out += src[i + 1];
+        i += src[i + 1] != null ? 2 : 1;
+        continue;
+      }
+      if (src[i] === "\n") break;
+      if (src[i] === '"') {
+        if (isDoubleQuoteCloser(src, i)) {
+          out += '"';
+          i++;
+          break;
+        }
+        if (!hasCloserOnLine(src, i + 1)) {
+          const nl = src.indexOf("\n", i);
+          const end = nl < 0 ? src.length : nl + 1;
+          out += src.slice(i, end);
+          i = end;
+          break;
+        }
+        out += '\\"';
+        i++;
+        continue;
+      }
+      out += src[i];
+      i++;
+    }
+  }
+  return out;
+}
+
+function trimTrailingProse(src) {
+  const trimmed = src.trim();
+  if (/[;}]\s*$/.test(trimmed)) return trimmed;
+  const lines = trimmed.split(/\r?\n/);
+  for (let i = lines.length - 1; i >= 0; i--) {
+    const line = lines[i].trim();
+    if (line === "};" || line === "}" || line.endsWith("};")) {
+      return lines.slice(0, i + 1).join("\n");
+    }
+  }
+  return trimmed;
+}
+
+/**
+ * Pull a TypeScript module out of a model reply and repair the quote bugs
+ * that failed the 2026-11-25 midday refresh. Does not invent missing brackets.
+ */
+export function repairModelModule(src) {
+  let next = extractFencedModule(String(src ?? "")) ?? stripMarkdownFences(src);
+  const start = next.search(/^(?:\/\/|export\s)/m);
+  if (start > 0) next = next.slice(start);
+  next = repairStrayCommaStringLines(next);
+  next = repairUnescapedDoubleQuotes(next);
+  next = trimTrailingProse(next);
+  return next.endsWith("\n") ? next : `${next}\n`;
+}

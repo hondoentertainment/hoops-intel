@@ -8,6 +8,8 @@ import { readFileSync, writeFileSync } from "fs";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
 import { toESPNDate, toISODate, toDisplayDate } from "./lib/daily-dates.mjs";
+import { repairModelModule } from "./lib/pulse-export-parse.mjs";
+import { writeGeneratedFile } from "./lib/write-generated-file.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -147,8 +149,6 @@ export const watchGuideData: WatchGuideData = {
   const pulseContext = readPulseContext();
 
   // ── Generate watchGuideData.ts ──────────────────────────
-  console.log("🤖 Calling Claude API to generate watch guide...");
-
   const prompt = `You are the Hoops Intel analyst. Generate tonight's Watch Guide — ranking all scheduled NBA games by entertainment value.
 
 ## Tonight's Schedule (${todayESPN}) — ESPN API
@@ -242,22 +242,30 @@ export const watchGuideData: WatchGuideData = {
 - Rank ALL games from most to least entertaining
 - Be specific about WHY each game matters tonight
 - Consider current narratives, streaks, playoff race, injuries
+- String values use double quotes. Escape an inner double quote as \\". Do not close a string on a quoted phrase, and do not insert a stray ", " line between properties.
 - Output ONLY the complete TypeScript file. No markdown fences, no explanation.`;
 
-  const msg = await claudeGenerate("watch guide", {
-    max_tokens: 8192,
-    messages: [{ role: "user", content: prompt }],
-  });
+  const outPath = join(ROOT, "client/src/lib/watchGuideData.ts");
 
-  let content = msg.content[0].text.trim();
+  async function generateOnce(attempt) {
+    console.log(`🤖 Calling Claude API to generate watch guide (attempt ${attempt}/2)...`);
+    const msg = await claudeGenerate("watch guide", {
+      max_tokens: 8192,
+      messages: [{ role: "user", content: prompt }],
+    });
+    if (msg.stop_reason === "max_tokens") {
+      console.warn("⚠ Claude output was truncated (hit max_tokens)");
+    }
+    const block = msg.content.find((part) => part.type === "text");
+    const text = block?.text ?? "";
+    if (!text.trim()) throw new Error("watch guide model returned an empty draft");
+    return repairModelModule(text);
+  }
 
-  // Strip accidental markdown fences
-  content = content
-    .replace(/^```(?:typescript|ts)?\n?/m, "")
-    .replace(/\n?```$/m, "")
-    .trim();
-
-  writeFileSync(join(ROOT, "client/src/lib/watchGuideData.ts"), content, "utf8");
+  const result = await writeGeneratedFile(outPath, generateOnce, { retries: 2 });
+  if (!result.ok) {
+    throw new Error(`watchGuideData.ts failed validation: ${result.reason}`);
+  }
   console.log("✓ watchGuideData.ts written");
   console.log(`\n✅ Watch Guide complete for ${todayDisplay}`);
 }

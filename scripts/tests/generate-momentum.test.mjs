@@ -43,16 +43,17 @@ test("generate-momentum retries truncated writes at 16K tokens", () => {
   assert.match(src, /isNbaFranchiseAbbrev/);
 });
 
-test("midday workflow stages surviving files after a generator failure", () => {
+test("midday workflow does not commit when refresh validation fails", () => {
   const src = readFileSync(join(ROOT, ".github/workflows/midday-refresh.yml"), "utf8");
   assert.match(
     src,
-    /name:\s*Stage midday refresh files[\s\S]{0,80}if:\s*\$\{\{\s*!cancelled\(\)/,
+    /name:\s*Stage midday refresh files\s*\n\s*if:\s*\$\{\{\s*success\(\)\s*\}\}/,
   );
   assert.match(
     src,
-    /name:\s*Commit and push refresh[\s\S]{0,80}if:\s*\$\{\{\s*!cancelled\(\)/,
+    /name:\s*Commit and push refresh\s*\n\s*if:\s*\$\{\{\s*success\(\)\s*&&/,
   );
+  assert.doesNotMatch(src, /!cancelled\(\)/);
 });
 
 test("weekly workflow stages surviving files after a generator failure", () => {

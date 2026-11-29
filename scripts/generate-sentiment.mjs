@@ -5,7 +5,9 @@
 
 import { claudeGenerate } from "./lib/claude-client.mjs";
 import { normalizeSentimentSource } from "./lib/normalize-sentiment.mjs";
-import { readFileSync, writeFileSync } from "fs";
+import { repairModelModule } from "./lib/pulse-export-parse.mjs";
+import { writeGeneratedFile } from "./lib/write-generated-file.mjs";
+import { readFileSync } from "fs";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
 import { toESPNDate, toISODate, toDisplayDate } from "./lib/daily-dates.mjs";
@@ -129,9 +131,17 @@ Output ONLY the complete TypeScript file. No markdown fences, no explanation.`;
 
   // The model copies narrativeSummary onto players. esbuild allows that excess
   // property; normalize onto PlayerSentiment / TeamSentiment before write.
-  const content = normalizeSentimentSource(msg.content[0].text);
-
-  writeFileSync(join(ROOT, "client/src/lib/sentimentData.ts"), content, "utf8");
+  // repairModelModule fixes the inner-quote drafts that the normalizer reports
+  // as an unclosed bracket. An invalid module restores the previous file.
+  const block = msg.content.find((part) => part.type === "text");
+  const text = block?.text ?? "";
+  if (!text.trim()) throw new Error("sentiment model returned an empty draft");
+  const content = normalizeSentimentSource(repairModelModule(text));
+  const outPath = join(ROOT, "client/src/lib/sentimentData.ts");
+  const result = await writeGeneratedFile(outPath, content, { retries: 1 });
+  if (!result.ok) {
+    throw new Error(`sentimentData.ts failed validation: ${result.reason}`);
+  }
   console.log("✓ sentimentData.ts written");
   console.log(`\n✅ Sentiment Analysis complete for ${todayDisplay}`);
 }

@@ -123,8 +123,12 @@ export const sentimentData = {
   it("wires both sentiment generators through the normalizer before they write", () => {
     const fallback = readFileSync(join(ROOT, "scripts/generate-sentiment.mjs"), "utf8");
     const daily = readFileSync(join(ROOT, "scripts/generate-sentiment-daily.mjs"), "utf8");
-    expect(fallback.indexOf("normalizeSentimentSource")).toBeGreaterThan(-1);
-    expect(fallback.indexOf("normalizeSentimentSource")).toBeLessThan(fallback.indexOf("writeFileSync"));
+    const normalizedAt = fallback.indexOf("normalizeSentimentSource(repairModelModule(");
+    const writtenAt = fallback.indexOf("writeGeneratedFile(outPath");
+    expect(normalizedAt).toBeGreaterThan(-1);
+    expect(writtenAt).toBeGreaterThan(normalizedAt);
     expect(daily).toContain("normalizeSentimentSource");
+    expect(daily).toContain("repairModelModule");
+    expect(daily).not.toContain('return "export const sentimentData = {"');
   });
 });
