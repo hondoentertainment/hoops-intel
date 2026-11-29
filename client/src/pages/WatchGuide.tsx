@@ -5,8 +5,22 @@ import { useState } from "react";
 import ToolPageLayout from "../components/ToolPageLayout";
 import { CampDeskEmpty, CompanionCadence, DeskLoopLinks } from "../components/enhanced/EnhancedUi";
 import { liveWireMonthGateClosed } from "../lib/deskMode";
-import { assessContentFreshness, freshnessHeroMeta } from "../lib/dataTrust";
+import { assessContentFreshness, displayDateToIso, freshnessHeroMeta } from "../lib/dataTrust";
+import { pulseEdition } from "../lib/pulseData";
 import { watchGuideData } from "../lib/watchGuideData";
+
+function guideDay(generatedDate: string, displayDate: string): string | null {
+  const iso = String(generatedDate || "").match(/^(\d{4}-\d{2}-\d{2})/);
+  if (iso) return iso[1]!;
+  return displayDateToIso(displayDate);
+}
+
+/** True when the generated ranking is the same night as the morning desk. */
+export function watchGuideIsCurrentSlate(generatedDate: string, displayDate: string, deskDisplayDate: string): boolean {
+  const guide = guideDay(generatedDate, displayDate);
+  const desk = displayDateToIso(deskDisplayDate);
+  return Boolean(guide && desk && guide === desk);
+}
 
 // ═══════════════════════════════════════════════════════════
 // FACTOR BAR
@@ -293,12 +307,14 @@ export default function WatchGuide() {
   const sleeperGame = data.games[data.sleeper.gameIndex];
   const skipGame = data.games[data.skipIt.gameIndex];
   const slateOpen = data.games.length > 0 && Boolean(topGame);
+  const guideLabel = data.displayDate || data.date;
+  const sameNight = watchGuideIsCurrentSlate(data.generatedDate, guideLabel, pulseEdition.date);
 
   return (
     <ToolPageLayout
       subtitle="WATCH GUIDE"
       sectionLabel="Watch guide"
-      title="Tonight's watch guide"
+      title={sameNight ? "Tonight's watch guide" : `Watch guide · ${guideLabel}`}
       description={freshness.state === "stale" ? "This ranking is past the daily freshness window." : data.date}
       heroMeta={freshnessHeroMeta(data.generatedDate || data.displayDate, data.displayDate) ?? undefined}
       maxWidth="md"
@@ -307,11 +323,24 @@ export default function WatchGuide() {
           className="text-xs whitespace-nowrap"
           style={{ color: "var(--hi-text-secondary,#5c5c58)", fontFamily: "var(--hi-font-body)" }}
         >
-          {data.games.length} games tonight
+          {sameNight ? `${data.games.length} games tonight` : `${data.games.length} games`}
         </span>
       }
     >
         <CompanionCadence asOf={data.displayDate || data.generatedDate || data.date} />
+
+        {!sameNight && slateOpen ? (
+          <p
+            className="text-sm mb-4 leading-relaxed"
+            data-testid="watch-guide-slate-note"
+            style={{ color: "var(--hi-muted,#686359)" }}
+          >
+            This ranking is the {guideLabel} slate, not tonight&apos;s board.{" "}
+            <a href="/tonight" className="underline inline-flex items-center min-h-11">
+              Tonight&apos;s slate
+            </a>
+          </p>
+        ) : null}
 
         {freshness.state === "stale" ? (
           <p

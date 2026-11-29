@@ -136,6 +136,22 @@ describe("soft-launch and desk SEO", () => {
   it("points robots.txt at the sitemap", () => {
     const robots = readFileSync(join(repoRoot, "public/robots.txt"), "utf8");
     expect(robots).toMatch(/Sitemap:\s+https:\/\/hoopsintel\.net\/sitemap\.xml/);
+    expect(robots).toMatch(/Disallow:\s+\/account/);
+  });
+
+  it("noindexes thin shells and private routes in the static shell", () => {
+    const html = readFileSync(join(repoRoot, "client/index.html"), "utf8");
+    expect(html).toContain("thinShellNoindex");
+    expect(html).toContain('"kawhi-leonard"');
+    expect(html).toContain('"vj-edgecombe"');
+    expect(html).toContain('"ja-morant"');
+    expect(html).not.toContain('"jamal-murray"');
+    expect(html).toContain('"/account"');
+    expect(html).toContain('"/widgets/analytics"');
+    expect(html).toContain('"/embed-stats"');
+    expect(html).toContain('rel="canonical"');
+    expect(html).toContain('meta[property="og:url"]');
+    expect(html).toContain("/player/");
   });
 
   it("indexes the draft board (populated weekly, not a stub)", () => {

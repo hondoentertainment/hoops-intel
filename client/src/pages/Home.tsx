@@ -500,7 +500,7 @@ function GameCard({ game }: { game: (typeof gameResults)[0] }) {
                 type="button"
                 role="tab"
                 aria-selected={tab === t}
-                className="desk-section-pill !min-h-[36px]"
+                className="desk-section-pill"
                 data-active={tab === t ? "true" : undefined}
                 onClick={() => setTab(t)}
               >
@@ -805,7 +805,7 @@ function PulseIndexSection() {
       <div className="container">
         <div className="flex items-center justify-between mb-2">
           <div className="section-label">{finalsOn ? "FINALS PULSE" : "DAILY RANKINGS"}</div>
-          <a href="/pulse-history" className="text-xs font-medium hover:underline" style={{ color: "var(--hi-accent-text,#146a8c)" }}>View History &rarr;</a>
+          <a href="/pulse-history" className="text-xs font-medium hover:underline inline-flex items-center min-h-11" style={{ color: "var(--hi-accent-text,#146a8c)" }}>View History &rarr;</a>
         </div>
         <h2 className="display-heading text-white text-2xl mb-2">Pulse Index</h2>
         <p className="text-sm mb-6 max-w-2xl leading-relaxed" style={{ color: "var(--hi-muted,#5c5c58)" }}>
@@ -833,8 +833,8 @@ function PulseIndexSection() {
                 <PlayerAvatar name={player.player} team={player.team} size={40} />
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
-                    <a href={`/player/${slugify(player.player)}`} className="text-sm font-semibold text-white hover:text-[var(--hi-text)] transition-colors">{player.player}</a>
-                    <a href={`/team/${player.team.toLowerCase()}`} className="inline-flex items-center gap-1 text-xs px-1.5 py-0.5 rounded hover:bg-white/10 transition-colors" style={{ background: "var(--hi-surface-2,#f3f3f0)", color: "var(--hi-muted,#5c5c58)" }}><TeamLogo team={player.team} size={14} />{player.team}</a>
+                    <a href={`/player/${slugify(player.player)}`} className="text-sm font-semibold text-white hover:text-[var(--hi-text)] transition-colors inline-flex items-center min-h-11">{player.player}</a>
+                    <a href={`/team/${player.team.toLowerCase()}`} className="inline-flex items-center gap-1 text-xs min-h-11 px-3 rounded hover:bg-white/10 transition-colors" style={{ background: "var(--hi-surface-2,#f3f3f0)", color: "var(--hi-muted,#5c5c58)" }}><TeamLogo team={player.team} size={14} />{player.team}</a>
                     {isFavorite && (
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--hi-accent)" className="flex-shrink-0">
                         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />

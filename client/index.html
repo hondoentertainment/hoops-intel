@@ -25,20 +25,44 @@
     <meta name="author" content="Hoops Intel" />
     <link rel="canonical" href="https://hoopsintel.net" />
     <script>
-      // Player profiles own their canonical before React boots, so the homepage
-      // tag in this shell does not compete with /players or /compare-players.
+      // Canonical and robots run before React so a non-JS crawl does not
+      // inherit the homepage tags. Thin shells stay noindex until a Pulse
+      // card has keyStats, a note, and indexScore. Jamal Murray is not in
+      // this map while today's card meets that bar.
       (function () {
         var path = (location.pathname || "/").replace(/\/+$/, "") || "/";
+        var origin = "https://hoopsintel.net";
+        function setCanonical(url) {
+          var link = document.querySelector('link[rel="canonical"]');
+          if (link) link.setAttribute("href", url);
+          var og = document.querySelector('meta[property="og:url"]');
+          if (og) og.setAttribute("content", url);
+        }
+        function noindex() {
+          var robots = document.querySelector('meta[name="robots"]');
+          if (robots) robots.setAttribute("content", "noindex, nofollow");
+        }
+        var privateExact = {
+          "/account": 1,
+          "/creator-queue": 1,
+          "/unsubscribe": 1,
+          "/widgets/analytics": 1,
+          "/embed-stats": 1
+        };
+        if (privateExact[path] || path.indexOf("/embed/") === 0 || path.indexOf("/card/") === 0) {
+          setCanonical(origin + path);
+          noindex();
+          return;
+        }
         var match = /^\/player\/([^/]+)$/i.exec(path);
         if (!match) return;
         var slug = match[1];
         try { slug = decodeURIComponent(slug); } catch (e) {}
         slug = String(slug || "").toLowerCase();
-        var url = "https://hoopsintel.net/player/" + encodeURIComponent(slug);
-        var link = document.querySelector('link[rel="canonical"]');
-        if (link) link.setAttribute("href", url);
-        var og = document.querySelector('meta[property="og:url"]');
-        if (og) og.setAttribute("content", url);
+        var url = origin + "/player/" + encodeURIComponent(slug);
+        setCanonical(url);
+        var thinShellNoindex = { "kawhi-leonard": 1, "vj-edgecombe": 1, "ja-morant": 1 };
+        if (thinShellNoindex[slug]) noindex();
       })();
     </script>
     <script type="application/ld+json">

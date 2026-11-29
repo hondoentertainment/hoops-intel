@@ -363,7 +363,7 @@ function SearchDialog({
                   <a
                     key={d.href}
                     href={d.href}
-                    className="text-xs px-3 py-2 rounded-lg min-h-[36px] inline-flex items-center"
+                    className="text-xs px-3 py-2 rounded-lg min-h-11 inline-flex items-center"
                     style={{ background: "var(--hi-surface-2,#f3f3f0)", color: "var(--hi-muted,#5c5c58)" }}
                     onClick={onClose}
                   >
@@ -394,7 +394,7 @@ function SearchDialog({
                     <a
                       key={d.href}
                       href={d.href}
-                      className="text-xs px-3 py-2 rounded-lg min-h-[36px] inline-flex items-center"
+                      className="text-xs px-3 py-2 rounded-lg min-h-11 inline-flex items-center"
                       style={{ background: "var(--hi-surface-2,#f3f3f0)", color: "var(--hi-muted,#5c5c58)" }}
                       onClick={() => onClose()}
                     >
@@ -413,7 +413,7 @@ function SearchDialog({
                       <button
                         key={term}
                         type="button"
-                        className="block w-full text-left text-xs px-3 py-2 rounded-lg min-h-[40px] hover:bg-white/5"
+                        className="block w-full text-left text-xs px-3 py-2 rounded-lg min-h-11 hover:bg-white/5"
                         style={{ color: "var(--hi-muted,#5c5c58)" }}
                         onClick={() => openRecent(term)}
                       >

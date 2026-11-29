@@ -109,6 +109,11 @@ export default function Tonight() {
                 </div>
               ))}
             </div>
+            <div className="flex flex-wrap gap-2" data-testid="tonight-desk-links">
+              <EnhancedButton href="/lineups" variant="ghost">Lineups</EnhancedButton>
+              <EnhancedButton href="/watch-guide" variant="ghost">Watch guide</EnhancedButton>
+              <EnhancedButton href="/injuries" variant="ghost">Injury wire</EnhancedButton>
+            </div>
           </>
         ) : (
           <>
