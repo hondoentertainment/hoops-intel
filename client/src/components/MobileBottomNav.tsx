@@ -4,26 +4,27 @@ import { hapticTap } from "../lib/haptic";
 
 function TabIcon({ href, active }: { href: string; active: boolean }) {
   const stroke = active ? "var(--hi-brand,#C8102E)" : "var(--hi-muted,#686359)";
-  const common = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke, strokeWidth: 2, "aria-hidden": true as const };
+  const common = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke, strokeWidth: 1.8, "aria-hidden": true as const };
   if (href === "/") {
     return (
       <svg {...common}>
-        <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z" />
+        <rect x="5" y="3.5" width="14" height="17" rx="1.5" />
+        <path d="M8 8h8M8 12h8M8 16h5" />
       </svg>
     );
   }
   if (href === "/tonight") {
     return (
       <svg {...common}>
-        <circle cx="12" cy="12" r="8" />
-        <path d="M12 8v4l3 2" />
+        <rect x="3.5" y="5" width="17" height="14" rx="2" />
+        <path d="M3.5 10h17M12 10v9" />
       </svg>
     );
   }
   if (href === "/pulse-history") {
     return (
       <svg {...common}>
-        <path d="M4 16l5-5 3 3 8-8" />
+        <path d="M4 16.5 9 11l3 3 8-8" />
         <path d="M14 6h6v6" />
       </svg>
     );
@@ -36,10 +37,10 @@ function TabIcon({ href, active }: { href: string; active: boolean }) {
     );
   }
   return (
-    <svg {...common}>
-      <circle cx="12" cy="12" r="8" />
-      <path d="M9.5 9a2.5 2.5 0 1 1 3.2 2.4c-.8.3-1.2.8-1.2 1.6V14" />
-      <path d="M12 17h.01" />
+    <svg {...common} fill={stroke} stroke="none">
+      <circle cx="6" cy="12" r="1.4" />
+      <circle cx="12" cy="12" r="1.4" />
+      <circle cx="18" cy="12" r="1.4" />
     </svg>
   );
 }
@@ -68,13 +69,20 @@ export default function MobileBottomNav() {
               key={link.href}
               href={link.href}
               aria-current={active ? "page" : undefined}
-              className="mobile-bottom-nav-item relative h-full min-h-12 min-w-11 flex flex-col items-center justify-center gap-1 text-[12px] leading-none active:scale-[0.97] transition-transform"
+              className="mobile-bottom-nav-item relative h-full min-h-12 min-w-11 flex flex-col items-center justify-center gap-0.5 text-[11px] leading-none active:scale-[0.97] transition-transform"
               style={{
                 color: active ? "var(--hi-brand,#C8102E)" : "var(--hi-muted,#686359)",
-                fontWeight: active ? 600 : 500,
+                fontWeight: 600,
               }}
               onClick={() => hapticTap()}
             >
+              {active ? (
+                <span
+                  className="absolute top-0 left-1/2 -translate-x-1/2 h-[3px] w-10 rounded-b-[3px]"
+                  style={{ background: "var(--hi-brand,#C8102E)" }}
+                  aria-hidden
+                />
+              ) : null}
               <TabIcon href={link.href} active={active} />
               {link.label}
             </a>

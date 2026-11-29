@@ -43,6 +43,7 @@ export const NOINDEX_PATHS = new Set([
   "/widgets/analytics",
   "/embed-stats",
   "/embed",
+  "/more",
 ]);
 
 const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
@@ -72,6 +73,12 @@ const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
     description:
       "Explore every Hoops Intel tool — injuries, trade value, lineups, sentiment, refs, watch guide, and more.",
     canonicalPath: "/tools",
+  },
+  "/more": {
+    title: "More | Hoops Intel",
+    description: "Search players, teams, and editions, and open the rest of the Hoops Intel desk.",
+    canonicalPath: "/more",
+    noindex: true,
   },
   "/injuries": {
     title: "NBA Injury Report | Hoops Intel",

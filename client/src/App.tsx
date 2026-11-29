@@ -62,6 +62,7 @@ const Pro = lazy(() => import("./pages/Pro"));
 const Account = lazy(() => import("./pages/Account"));
 const Embed = lazy(() => import("./pages/Embed"));
 const Tools = lazy(() => import("./pages/Tools"));
+const More = lazy(() => import("./pages/More"));
 const Unsubscribe = lazy(() => import("./pages/Unsubscribe"));
 const PlayerCompare = lazy(() => import("./pages/PlayerCompare"));
 const BettingIntel = lazy(() => import("./pages/BettingIntel"));
@@ -223,6 +224,7 @@ export default function App() {
             <Route path="/pro" component={Pro} />
             <Route path="/account" component={Account} />
             <Route path="/tools" component={Tools} />
+            <Route path="/more" component={More} />
             <Route path="/embed/:id" component={Embed} />
             <Route path="/unsubscribe" component={Unsubscribe} />
             <Route path="/compare-players" component={PlayerCompare} />

@@ -17,7 +17,7 @@ import {
 import { SeasonChip } from "./enhanced/EnhancedUi";
 import { ENHANCED_ACCENT, headerDateLabel, seasonChipLabel } from "../lib/enhancedDesk";
 import { pulseEdition } from "../lib/pulseData";
-import { compactEditionDate } from "../lib/enhancedDesk";
+import { mobileMastheadKicker } from "../lib/mobileDesk";
 import { editionHourLabel } from "../lib/pacificTime";
 
 export type SiteHeaderProps = {
@@ -478,16 +478,12 @@ export default function SiteHeader({
   toolbarExtra,
 }: SiteHeaderProps) {
   const [searchOpen, setSearchOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [showAuth, setShowAuth] = useState(false);
   const [sessionUser, setSessionUser] = useState<User | null | undefined>(undefined);
   const { theme, toggleTheme } = useTheme();
   const { toast } = useToast();
   const [locationPath] = useLocation();
   const seasonChip = seasonChipLabel();
-  const mobilePanelRef = useRef<HTMLDivElement>(null);
-  useBodyScrollLock(mobileOpen);
-  useFocusTrap(mobileOpen, mobilePanelRef);
 
   useEffect(() => {
     void getUser().then(setSessionUser);
@@ -495,7 +491,6 @@ export default function SiteHeader({
 
   // Client-side navs don't reload the document, so overlays must close themselves.
   useEffect(() => {
-    setMobileOpen(false);
     document.querySelectorAll<HTMLDetailsElement>("header details[open]").forEach((d) => {
       d.open = false;
     });
@@ -513,9 +508,6 @@ export default function SiteHeader({
         e.preventDefault();
         setSearchOpen(true);
       }
-      if (e.key === "Escape" && mobileOpen) {
-        setMobileOpen(false);
-      }
     };
     const openSearch = () => setSearchOpen(true);
     document.addEventListener("keydown", handler);
@@ -524,7 +516,7 @@ export default function SiteHeader({
       document.removeEventListener("keydown", handler);
       window.removeEventListener("hi-open-search", openSearch);
     };
-  }, [mobileOpen]);
+  }, []);
 
   const navLinkClass = "hi-nav-link";
 
@@ -540,28 +532,61 @@ export default function SiteHeader({
         }}
       >
         <div className="container max-md:px-4">
-          <div className="flex items-center justify-between gap-3 h-14 min-h-[56px] min-w-0">
-            <div className="flex items-center gap-1 min-w-0 flex-1">
+          <div className="flex md:hidden items-center justify-between h-14 min-h-[56px] min-w-0">
+            <a href="/" className="min-w-0 min-h-11 flex flex-col justify-center">
+              <span className="block text-[21px] leading-6 font-bold tracking-[-0.21px]" style={{ fontFamily: "var(--hi-font-display)", color: "var(--hi-text,#141414)" }}>
+                Hoops Intel
+              </span>
+              <span className="block text-[11px] leading-[14px] font-semibold uppercase tracking-[0.08em]" style={{ color: "var(--hi-muted,#686359)", fontFamily: "var(--hi-font-body)" }}>
+                {mobileMastheadKicker(editionBadge ?? pulseEdition.date)}
+              </span>
+            </a>
+            <div className="flex items-center">
               <button
                 type="button"
-                className="md:hidden min-h-11 min-w-11 flex items-center justify-center rounded-full text-[var(--hi-text,#14120B)] hover:bg-black/5"
-                aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-                aria-expanded={mobileOpen}
-                onClick={() => setMobileOpen((v) => !v)}
+                onClick={() => setSearchOpen(true)}
+                className="min-h-11 min-w-11 shrink-0 flex items-center justify-center rounded-full"
+                aria-haspopup="dialog"
+                aria-label="Open search"
               >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                  {mobileOpen ? (
-                    <path d="M18 6L6 18M6 6l12 12" />
-                  ) : (
-                    <>
-                      <line x1="3" y1="6" x2="21" y2="6" />
-                      <line x1="3" y1="12" x2="21" y2="12" />
-                      <line x1="3" y1="18" x2="21" y2="18" />
-                    </>
-                  )}
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                  <circle cx="11" cy="11" r="7" />
+                  <line x1="20" y1="20" x2="16.5" y2="16.5" />
                 </svg>
               </button>
-              <div className="hidden md:flex flex-col min-w-0">
+              {sessionUser ? (
+                <a
+                  href="/account"
+                  data-testid="header-account-control"
+                  className="header-account-control md:hidden min-h-11 min-w-11 shrink-0 inline-flex items-center justify-center rounded-full"
+                  style={{ color: "var(--hi-text,#14120B)" }}
+                  aria-label="Open your account"
+                >
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  data-testid="header-account-control"
+                  className="header-account-control md:hidden min-h-11 min-w-11 shrink-0 inline-flex items-center justify-center rounded-full"
+                  style={{ color: "var(--hi-text,#14120B)" }}
+                  aria-label="Sign in to your account"
+                  onClick={() => setShowAuth(true)}
+                >
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                </button>
+              )}
+            </div>
+          </div>
+          <div className="hidden md:flex items-center justify-between gap-3 h-14 min-h-[56px] min-w-0">
+            <div className="flex items-center gap-1 min-w-0 flex-1">
+              <div className="flex flex-col min-w-0">
                 <span className="enhanced-kicker">Daily NBA Intelligence</span>
                 <span className="text-xs truncate" style={{ color: "var(--hi-muted,#686359)" }}>
                   {pulseEdition.edition} · {headerDateLabel(editionBadge ?? pulseEdition.date)}
@@ -569,11 +594,8 @@ export default function SiteHeader({
               </div>
             </div>
 
-            <a href="/" className="hi-masthead-word shrink-0 text-center text-[1.35rem] md:text-[1.75rem]">
+            <a href="/" className="hi-masthead-word shrink-0 text-center text-[1.75rem]">
               Hoops Intel
-              <span className="md:hidden block mt-1 text-[12px] font-sans font-medium tracking-normal" style={{ color: "var(--hi-muted,#686359)", fontFamily: "var(--hi-font-body)" }}>
-                {compactEditionDate(editionBadge ?? pulseEdition.date)}
-              </span>
             </a>
 
             <div className="flex items-center justify-end gap-1 min-w-0 flex-1">
@@ -583,18 +605,6 @@ export default function SiteHeader({
                 </span>
               ) : null}
               {toolbarExtra ? <span className="hidden sm:contents">{toolbarExtra}</span> : null}
-              <button
-                type="button"
-                onClick={() => setSearchOpen(true)}
-                className="md:hidden min-h-11 min-w-11 shrink-0 flex items-center justify-center rounded-full hover:bg-black/5"
-                aria-haspopup="dialog"
-                aria-label="Open search"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                  <circle cx="11" cy="11" r="8" />
-                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                </svg>
-              </button>
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
@@ -646,34 +656,6 @@ export default function SiteHeader({
                   Sign In
                 </button>
               )}
-              {sessionUser ? (
-                <a
-                  href="/account"
-                  data-testid="header-account-control"
-                  className="header-account-control md:hidden min-h-11 min-w-11 shrink-0 inline-flex items-center justify-center rounded-full"
-                  style={{ border: "1px solid var(--hi-control-border,#827C70)", color: "var(--hi-text,#14120B)" }}
-                  aria-label="Open your account"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                    <circle cx="12" cy="7" r="4" />
-                  </svg>
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  data-testid="header-account-control"
-                  className="header-account-control md:hidden min-h-11 min-w-11 shrink-0 inline-flex items-center justify-center rounded-full"
-                  style={{ border: "1px solid var(--hi-control-border,#827C70)", color: "var(--hi-text,#14120B)" }}
-                  aria-label="Sign in to your account"
-                  onClick={() => setShowAuth(true)}
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                    <circle cx="12" cy="7" r="4" />
-                  </svg>
-                </button>
-              )}
             </div>
           </div>
 
@@ -710,102 +692,6 @@ export default function SiteHeader({
           </nav>
         </div>
       </header>
-
-      {mobileOpen && (
-        <div className="fixed inset-0 z-[90] md:hidden" role="presentation">
-          <button
-            type="button"
-            aria-label="Close menu"
-            className="absolute inset-0 bg-black/60"
-            onClick={() => setMobileOpen(false)}
-          />
-          <div
-            ref={mobilePanelRef}
-            role="navigation"
-            aria-label="Sections"
-            className="absolute top-[calc(3.5rem+env(safe-area-inset-top))] left-0 right-0 max-h-[min(70vh,28rem)] overflow-y-auto pb-[env(safe-area-inset-bottom)] border-t border-white/10 shadow-xl"
-            style={{ background: "var(--hi-mobile-sheet, #081018)" }}
-          >
-            <div className="container py-3 flex flex-col gap-1">
-              <a
-                href="/"
-                className="text-sm font-semibold py-3 px-3 rounded-lg hover:bg-white/5 min-h-12 flex items-center"
-                style={{ color: "var(--hi-text,#0a0a0a)" }}
-                onClick={() => setMobileOpen(false)}
-              >
-                Today’s desk →
-              </a>
-              {mainNavLinks().map(({ label, href }) => {
-                const active = navItemActive(href, locationPath);
-                const navLabel = href === PLAYOFFS_NAV_HREF ? playoffsNavLabel() : label;
-                return (
-                  <a
-                    key={`m-${label}`}
-                    href={href}
-                    className="py-3 px-3 rounded-lg text-sm hover:bg-white/5 min-h-[48px] flex items-center"
-                    style={{ color: active ? "var(--hi-text,#0a0a0a)" : "var(--hi-muted,#5c5c58)" }}
-                    aria-current={active ? "page" : undefined}
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {navLabel}
-                  </a>
-                );
-              })}
-              <div className="mt-2 pt-3 border-t border-white/10 flex flex-col gap-1">
-                <a
-                  href="/pro"
-                  className="py-3 px-3 rounded-lg text-sm hover:bg-white/5 min-h-12 flex items-center"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  Pro
-                </a>
-                <a
-                  href="/account#browser-push"
-                  className="py-3 px-3 rounded-lg text-sm hover:bg-white/5 min-h-12 flex items-center"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  Notifications
-                </a>
-                <button
-                  type="button"
-                  className="w-full text-left py-3 px-3 rounded-lg text-sm hover:bg-white/5 min-h-12"
-                  onClick={() => {
-                    toggleTheme();
-                    setMobileOpen(false);
-                  }}
-                >
-                  {theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-                </button>
-              </div>
-              {sessionUser ? (
-                <a
-                  href="/account"
-                  className="py-3 px-3 rounded-full text-sm hover:bg-black/5 font-medium min-h-12 flex items-center"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  Account
-                </a>
-              ) : (
-                <div className="mt-1 pt-3 border-t border-white/10">
-                  <p className="px-3 pb-2 text-xs" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
-                    Sync favorites, reactions, and push alerts across devices.
-                  </p>
-                  <button
-                    type="button"
-                    className="w-full text-left py-3 px-3 rounded-full text-sm font-semibold hover:bg-black/5 min-h-12"
-                    onClick={() => {
-                      setMobileOpen(false);
-                      setShowAuth(true);
-                    }}
-                  >
-                    Sign in →
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
 
       <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
 

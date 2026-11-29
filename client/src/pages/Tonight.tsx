@@ -1,5 +1,9 @@
 import EditorialShell from "../components/EditorialShell";
+import SiteFooter from "../components/SiteFooter";
+import { AskInFlowCta } from "../components/AskHoopsIntel";
+import MobileScores from "../components/mobile/MobileScores";
 import DataTrustBadge from "../components/DataTrustBadge";
+import { useStandings } from "../lib/useStandings";
 import { CampDeskEmpty, DeskPanel, EnhancedButton, GamePreviewCard, PageHero, StatCard } from "../components/enhanced/EnhancedUi";
 import { campOpenDisplay, daysUntilIso, CAMP_OPEN_ISO, hasTonightSlate } from "../lib/enhancedDesk";
 import { liveWireMonthGateClosed } from "../lib/deskMode";
@@ -34,6 +38,7 @@ function TonightPlayerLinks({ game }: { game: TonightSlateGame }) {
 }
 
 export default function Tonight() {
+  const standings = useStandings();
   const campDays = daysUntilIso(CAMP_OPEN_ISO);
   const wireHeld = liveWireMonthGateClosed();
   const slateOpen = hasTonightSlate();
@@ -44,7 +49,16 @@ export default function Tonight() {
   const stale = deskStaleNote();
 
   return (
-    <EditorialShell header={{ subtitle: "TONIGHT" }}>
+    <EditorialShell header={{ subtitle: "TONIGHT" }} padded={false} footer={false} askInFlow={false}>
+      <div className="md:hidden">
+        <MobileScores
+          standings={standings.data}
+          standingsError={standings.error}
+          onRetry={() => void standings.refresh()}
+        />
+      </div>
+      <div className="hidden md:block">
+      <div className="desk-page-main">
       <div className="desk-page-stack">
         {stale && (
           <p className="text-xs" role="status" data-testid="tonight-stale-note" style={{ color: "#F59E0B" }}>
@@ -160,6 +174,12 @@ export default function Tonight() {
             ) : null}
           </>
         )}
+      </div>
+      <div className="desk-page-ask">
+        <AskInFlowCta />
+      </div>
+      </div>
+      <SiteFooter />
       </div>
     </EditorialShell>
   );

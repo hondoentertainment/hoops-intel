@@ -63,6 +63,7 @@ import { hasTonightSlate } from "../lib/enhancedDesk";
 import { lineMovementForMatchup, spreadMoved } from "../lib/lineMovement";
 import { formatLineMovementBadge } from "../lib/spreadMovement";
 import EnhancedDesk, { EnhancedTicker } from "../components/enhanced/EnhancedDesk";
+import MobileHomeDesk from "../components/mobile/MobileHomeDesk";
 
 function shortenPulsePreview(text: string, max = 110) {
   const t = text.trim();
@@ -1478,22 +1479,31 @@ export default function Home() {
   return (
     <div className="min-h-screen has-mobile-tabbar" style={{ background: "var(--hi-bg-page, #f7f7f5)" }}>
       <SiteHeader editionBadge={pulseEdition.date} />
-      <RivalTonightBanner />
-      {isCampDesk() && !hasTonightSlate() ? null : <EnhancedTicker />}
+      <div className="hidden md:block">
+        <RivalTonightBanner />
+        {isCampDesk() && !hasTonightSlate() ? null : <EnhancedTicker />}
+      </div>
       <main id="main-content" tabIndex={-1}>
-        <ScoreRail />
-        <EnhancedDesk showMyPulse={showMyPulse} />
-        {isPlayoffsActive() ? <PlayoffSection /> : null}
-        {!(isOffseasonDesk() && gameResults.length === 0) ? <ScoresSection favoriteTeams={favoriteTeams} /> : null}
-        {!isOffseasonDesk() || gamePreviews.length > 0 ? <PickEmHomeBanner /> : null}
-        <CollapsibleEditionExtras
-          narrative={<NarrativeSection />}
-          media={<MediaReactionsSection />}
-          rookieFantasy={<RookieAndFantasySection />}
-        />
-        <StandingsSection />
+        <div className="md:hidden">
+          <MobileHomeDesk onSetMyPulse={() => setShowPrefsSetup(true)} showMyPulse={showMyPulse} />
+        </div>
+        <div className="hidden md:block">
+          <ScoreRail />
+          <EnhancedDesk showMyPulse={showMyPulse} />
+          {isPlayoffsActive() ? <PlayoffSection /> : null}
+          {!(isOffseasonDesk() && gameResults.length === 0) ? <ScoresSection favoriteTeams={favoriteTeams} /> : null}
+          {!isOffseasonDesk() || gamePreviews.length > 0 ? <PickEmHomeBanner /> : null}
+          <CollapsibleEditionExtras
+            narrative={<NarrativeSection />}
+            media={<MediaReactionsSection />}
+            rookieFantasy={<RookieAndFantasySection />}
+          />
+          <StandingsSection />
+        </div>
       </main>
-      <SiteFooter />
+      <div className="hidden md:block">
+        <SiteFooter />
+      </div>
       {showPrefsSetup && (
         <PreferencesSetup
           onClose={() => setShowPrefsSetup(false)}

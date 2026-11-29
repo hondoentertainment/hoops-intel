@@ -39,6 +39,7 @@ const STATIC_IMPORTERS: Record<string, Importer> = {
   "/pro": () => import("../pages/Pro"),
   "/account": () => import("../pages/Account"),
   "/tools": () => import("../pages/Tools"),
+  "/more": () => import("../pages/More"),
   "/unsubscribe": () => import("../pages/Unsubscribe"),
   "/compare-players": () => import("../pages/PlayerCompare"),
   "/betting-intel": () => import("../pages/BettingIntel"),
