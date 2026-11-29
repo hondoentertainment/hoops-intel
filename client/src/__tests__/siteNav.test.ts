@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { deskRailTools, deskSectionLinks, headerNavLinks, mobileBottomNavLinks, navItemActive, publicToolsDirectory, TOOLS_DIRECTORY } from "../lib/siteNav";
 
 const ENHANCED_HEADER = ["Today", "Scores", "Pulse Index", "Teams", "Players", "Betting Intel", "Pick 'Em", "Tools", "Archive", "Ask"];
-const ENHANCED_MOBILE = ["Today", "Scores", "Pulse", "Pick 'Em", "Ask"];
+const ENHANCED_MOBILE = ["Today", "Scores", "Pulse", "Pick 'Em", "More"];
 
 describe("siteNav", () => {
   it("uses Enhanced IA in August dead period", () => {
@@ -101,8 +101,9 @@ describe("siteNav", () => {
       "Scores",
       "Pulse",
       "Pick 'Em",
-      "Ask",
+      "More",
     ]);
+    expect(mobileBottomNavLinks().find((link) => link.label === "More")?.href).toBe("/more");
   });
 
   it("lights the matching desk item and leaves Today off on detail routes", () => {
@@ -116,6 +117,8 @@ describe("siteNav", () => {
     expect(navItemActive("/players", "/player/jalen-brunson")).toBe(true);
     expect(navItemActive("/pulse-history", "/pulse-history")).toBe(true);
     expect(navItemActive("/ask", "/ask")).toBe(true);
+    expect(navItemActive("/more", "/more")).toBe(true);
+    expect(navItemActive("/more", "/")).toBe(false);
     expect(navItemActive("/archive", "/archive")).toBe(true);
   });
 });

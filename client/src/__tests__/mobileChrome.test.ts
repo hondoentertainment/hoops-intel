@@ -22,6 +22,15 @@ describe("mobile chrome", () => {
   it("keeps a compact account control visible on the 390px header", () => {
     const header = readFileSync(join(srcDir, "components/SiteHeader.tsx"), "utf8");
     const css = readFileSync(join(srcDir, "styles/index.css"), "utf8");
+    expect(header).not.toContain("Open navigation menu");
+    const gameCenter = readFileSync(join(srcDir, "pages/GameCenter.tsx"), "utf8");
+    expect(gameCenter).not.toContain('href: "/#scores"');
+    expect(gameCenter).toContain('href: "/tonight"');
+    const home = readFileSync(join(srcDir, "components/mobile/MobileHomeDesk.tsx"), "utf8");
+    expect(home).toContain("var(--hi-cta,#14120B)");
+    expect(home).toContain("var(--hi-cta-ink,#ffffff)");
+    expect(home).not.toContain('background: "var(--hi-text,#141414)"');
+    expect(header).toContain("mobileMastheadKicker");
     expect(header).toContain('data-testid="header-account-control"');
     expect(header).toContain("header-account-control md:hidden");
     expect(header).toContain("hidden sm:contents");

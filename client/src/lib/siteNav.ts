@@ -124,7 +124,7 @@ export function mobileBottomNavLinks(_date = new Date()): MainNavLink[] {
     { label: "Scores", href: "/tonight" },
     { label: "Pulse", href: "/pulse-history" },
     { label: "Pick 'Em", href: "/pick-em" },
-    { label: "Ask", href: "/ask" },
+    { label: "More", href: "/more" },
   ];
 }
 
