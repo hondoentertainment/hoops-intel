@@ -386,8 +386,9 @@ export default function Player() {
                       : `${player.mentions} archive mention${player.mentions !== 1 ? "s" : ""}`
                   }
                 />
-                <div className="flex flex-wrap gap-2 justify-center">
+                <div className="flex flex-wrap gap-2 justify-center" data-testid="player-thin-next">
                   <EnhancedButton href="/players">Player index</EnhancedButton>
+                  <EnhancedButton href="/pulse-methodology" variant="ghost">How Pulse cards qualify</EnhancedButton>
                 </div>
               </div>
             )}
@@ -404,6 +405,10 @@ export default function Player() {
                   footnote={currentInjury?.timeline ?? "No Pulse score, counting stats, or context blurb on this page."}
                   compact
                 />
+                <div className="flex flex-wrap gap-2 justify-center" data-testid="player-thin-next">
+                  <EnhancedButton href="/players">Player index</EnhancedButton>
+                  <EnhancedButton href="/pulse-methodology" variant="ghost">How Pulse cards qualify</EnhancedButton>
+                </div>
               </div>
             )}
             {/* Current Stats */}
@@ -416,6 +421,9 @@ export default function Player() {
                 <p className="text-sm" style={{ color: "var(--hi-muted,#5c5c58)" }}>
                   {currentPulse.note}
                 </p>
+                <a href="/pulse-methodology" className="inline-flex items-center min-h-11 text-xs underline-offset-2 hover:underline" style={{ color: "var(--hi-text,#14120B)" }}>
+                  How Pulse works
+                </a>
               </div>
             )}
 

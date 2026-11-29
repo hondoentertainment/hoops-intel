@@ -145,7 +145,7 @@ export default function PreferencesSetup({ onClose, onSave }: Props) {
             type="button"
             onClick={onClose}
             aria-label="Close My Pulse setup"
-            className="w-8 h-8 rounded flex items-center justify-center transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hi-accent)]/60"
+            className="min-h-11 min-w-11 rounded inline-flex items-center justify-center transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hi-accent)]/60"
             style={{ color: "var(--hi-text-secondary,#5c5c58)" }}
           >
             <svg

@@ -121,11 +121,63 @@ describe("site review pages", () => {
     renderAt("/watch-guide", <WatchGuide />);
     expect(screen.getByText(`Last updated: ${watchGuideData.displayDate}`)).toBeInTheDocument();
     expect(screen.queryByTestId("content-may-be-outdated")).not.toBeInTheDocument();
+    expect(screen.getByTestId("watch-guide-slate-note")).toHaveTextContent(watchGuideData.displayDate);
+    expect(screen.getByTestId("watch-guide-slate-note").querySelector('a[href="/tonight"]')).toBeTruthy();
+    expect(screen.queryByText(/games tonight/i)).not.toBeInTheDocument();
 
     cleanup();
     renderAt("/podcast-companion", <PodcastCompanion />);
     expect(screen.getByTestId("content-may-be-outdated")).toHaveTextContent("May be outdated");
     expect(screen.getByTestId("content-may-be-outdated")).toHaveTextContent("2026-08-25");
+  });
+
+  it("noindexes a thin shell and keeps a substantive Pulse card indexable", async () => {
+    renderAt(
+      "/player/kawhi-leonard",
+      <Switch>
+        <Route path="/player/:slug" component={Player} />
+      </Switch>,
+    );
+    expect(await screen.findByRole("heading", { name: "Kawhi Leonard" })).toBeInTheDocument();
+    expect(screen.getByTestId("player-thin-next")).toBeInTheDocument();
+    await waitFor(() => {
+      expect(document.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("noindex, nofollow");
+    });
+
+    cleanup();
+    renderAt(
+      "/player/jamal-murray",
+      <Switch>
+        <Route path="/player/:slug" component={Player} />
+      </Switch>,
+    );
+    expect(await screen.findByRole("heading", { name: "Jamal Murray" })).toBeInTheDocument();
+    await waitFor(() => {
+      expect(document.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("index, follow");
+    });
+  });
+
+  it("links tonight and a team hub into Game Center", async () => {
+    renderAt("/tonight", <Tonight />);
+    if (gamePreviews.length === 0) {
+      expect(screen.queryByTestId("tonight-desk-links")).not.toBeInTheDocument();
+    } else {
+      const desk = screen.getByTestId("tonight-desk-links");
+      expect(desk.querySelector('a[href="/watch-guide"]')).toBeTruthy();
+      expect(desk.querySelector('a[href="/lineups"]')).toBeTruthy();
+      expect(desk.querySelector('a[href="/injuries"]')).toBeTruthy();
+    }
+
+    cleanup();
+    renderAt(
+      "/team/phi",
+      <Switch>
+        <Route path="/team/:abbr" component={Team} />
+      </Switch>,
+    );
+    const gameLink = await screen.findByRole("link", { name: /PHI @ HOU/i });
+    expect(gameLink).toHaveAttribute("href", "/game/PHI-HOU-20261128");
+    expect(screen.getByRole("link", { name: "Full standings" })).toHaveAttribute("href", "/standings");
   });
 
   it("marks the closed pick board as for fun", () => {

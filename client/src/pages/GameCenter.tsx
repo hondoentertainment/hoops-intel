@@ -231,6 +231,12 @@ export default function GameCenter() {
               </span>
             ) : null}
           </div>
+          <nav aria-label="More from the desk" className="mt-4 flex flex-wrap gap-x-4 gap-y-1" data-testid="game-desk-links">
+            <a href="/tonight" className="hi-arrow-link text-sm min-h-11 inline-flex items-center">Tonight&apos;s slate</a>
+            <a href="/lineups" className="hi-arrow-link text-sm min-h-11 inline-flex items-center">Lineups</a>
+            <a href="/injuries" className="hi-arrow-link text-sm min-h-11 inline-flex items-center">Injury wire</a>
+            <a href="/watch-guide" className="hi-arrow-link text-sm min-h-11 inline-flex items-center">Watch guide</a>
+          </nav>
         </section>
 
         {activePlayoffSeries && playoffIntel && (
@@ -385,10 +391,10 @@ export default function GameCenter() {
               <div className="section-label mb-3">RELATED</div>
               <div className="flex flex-wrap gap-2 mb-3">
                 {game.relatedTeams.map((team) => (
-                  <a key={team} href={`/team/${team.toLowerCase()}`} className="text-xs min-h-[36px] inline-flex items-center px-2 py-1 rounded bg-white/[0.06]" style={{ color: getTeamColor(team) }}>{team}</a>
+                  <a key={team} href={`/team/${team.toLowerCase()}`} className="text-xs min-h-11 inline-flex items-center px-3 py-1 rounded bg-white/[0.06]" style={{ color: getTeamColor(team) }}>{team}</a>
                 ))}
                 {game.relatedPlayers.map((player) => (
-                  <a key={player} href={`/player/${slugify(player)}`} className="text-xs min-h-[36px] inline-flex items-center px-2 py-1 rounded bg-white/[0.06] text-[var(--hi-text)]">{player}</a>
+                  <a key={player} href={`/player/${slugify(player)}`} className="text-xs min-h-11 inline-flex items-center px-3 py-1 rounded bg-white/[0.06] text-[var(--hi-text)]">{player}</a>
                 ))}
               </div>
               <div className="space-y-2">

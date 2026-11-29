@@ -198,6 +198,16 @@ describe("companion freshness SLA", () => {
     expect(src("pages/RefReports.tsx")).toContain('data-testid="refs-methodology"');
     expect(src("pages/RefReports.tsx")).toContain('href="/pulse-methodology"');
     expect(src("pages/Player.tsx")).toContain('data-testid="player-thin-state"');
+    expect(src("pages/Player.tsx")).toContain('data-testid="player-thin-next"');
+    expect(src("pages/Player.tsx")).toContain('href="/pulse-methodology"');
+    expect(src("pages/GameCenter.tsx")).toContain('data-testid="game-desk-links"');
+    expect(src("pages/GameCenter.tsx")).toContain('href="/tonight"');
+    expect(src("pages/GameCenter.tsx")).toContain('href="/lineups"');
+    expect(src("pages/GameCenter.tsx")).not.toContain("min-h-[36px]");
+    expect(src("pages/Tonight.tsx")).toContain('data-testid="tonight-desk-links"');
+    expect(src("pages/Tonight.tsx")).toContain('href="/watch-guide"');
+    expect(src("pages/Team.tsx")).toContain('data-testid="team-game-link"');
+    expect(src("pages/Team.tsx")).toContain('href="/standings"');
     expect(src("pages/Player.tsx")).toContain("profileSeoIndexable");
     expect(src("pages/PodcastCompanion.tsx")).not.toContain("toolUpdatedLabel");
     expect(src("pages/WatchGuide.tsx")).not.toContain("toolUpdatedLabel");

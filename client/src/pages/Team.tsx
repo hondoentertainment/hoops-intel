@@ -14,6 +14,13 @@ import ErrorBlock from "../components/ErrorBlock";
 import { TeamPageSkeleton } from "../components/PageSkeletons";
 import { getTeamIntelByAbbr, type TeamIntelResponse } from "../lib/teamIntel";
 import { isoToDisplayDate, lastUpdatedStamp } from "../lib/dataTrust";
+import { makeGameId } from "../lib/gameCenter";
+import { pulseEdition } from "../lib/pulseData";
+
+function gameCenterPath(game: { gameId?: string; awayTeam: string; homeTeam: string }) {
+  const id = game.gameId?.trim() || makeGameId(game.awayTeam, game.homeTeam, pulseEdition.date);
+  return `/game/${id}`;
+}
 
 export default function Team() {
   const params = useParams<{ abbr: string }>();
@@ -211,14 +218,14 @@ export default function Team() {
             <div className="flex flex-wrap gap-x-4 gap-y-2">
               <a
                 href={`/team/${playoffOppAbbr.toLowerCase()}`}
-                className="text-xs font-medium"
+                className="text-xs font-medium inline-flex items-center min-h-11"
                 style={{ color: "var(--hi-muted,#5c5c58)" }}
               >
                 {playoffOppName} team intel →
               </a>
               <a
                 href={`/playoffs#series-card-${playoffRow.seriesId}`}
-                className="text-xs font-medium"
+                className="text-xs font-medium inline-flex items-center min-h-11"
                 style={{ color: "#38BDF8" }}
               >
                 {playoffOppAbbr} series on playoff board →
@@ -250,9 +257,14 @@ export default function Team() {
                         >
                           {won ? "WIN" : "LOSS"}
                         </span>
-                        <span className="text-sm font-semibold text-white">
+                        <a
+                          href={gameCenterPath(g)}
+                          className="text-sm font-semibold text-white inline-flex items-center min-h-11 hover:underline"
+                          data-testid="team-game-link"
+                        >
                           {g.awayTeam} {g.awayScore} @ {g.homeTeam} {g.homeScore}
-                        </span>
+                          <span className="sr-only"> game center</span>
+                        </a>
                       </div>
                       <div className="mono-data text-xs mb-2" style={{ color: "#10B981" }}>
                         {g.topPerformer}: {g.topLine}
@@ -275,9 +287,14 @@ export default function Team() {
                   return (
                   <div key={i} className="enhanced-card p-4 mb-3">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-semibold text-white">
+                      <a
+                        href={gameCenterPath(p)}
+                        className="text-sm font-semibold text-white inline-flex items-center min-h-11 hover:underline"
+                        data-testid="team-game-link"
+                      >
                         {p.awayTeam} @ {p.homeTeam}
-                      </span>
+                        <span className="sr-only"> game center</span>
+                      </a>
                       <span className="text-sm text-white">{p.time}</span>
                     </div>
                     <div className="mono-data text-xs mb-2" style={{ color: "var(--hi-accent-text,#146a8c)" }}>
@@ -336,7 +353,7 @@ export default function Team() {
                     <a
                       key={p.rank}
                       href={`/player/${slugify(p.player)}`}
-                      className="block hover:opacity-80 transition-opacity"
+                      className="block hover:opacity-80 transition-opacity min-h-11"
                     >
                       <div className="flex items-center gap-2">
                         <span className="mono-data text-lg font-bold" style={{ color: "var(--hi-accent-text,#146a8c)" }}>
@@ -358,14 +375,17 @@ export default function Team() {
             {/* Injuries */}
             {teamInjuries.length > 0 && (
               <div className="enhanced-card p-4">
-                <div className="section-label mb-3">INJURY REPORT</div>
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <div className="section-label">INJURY REPORT</div>
+                  <a href="/injuries" className="hi-arrow-link text-xs min-h-11 inline-flex items-center">Full wire</a>
+                </div>
                 <div className="space-y-3">
                   {teamInjuries.map((inj: any, i: number) => (
                     <div key={i}>
                       <div className="flex items-center gap-2 mb-1">
                         <a
                           href={`/player/${slugify(inj.player)}`}
-                          className="text-sm font-semibold text-white hover:text-[var(--hi-text)] transition-colors"
+                          className="text-sm font-semibold text-white hover:text-[var(--hi-text)] transition-colors inline-flex items-center min-h-11"
                         >
                           {inj.player}
                         </a>
@@ -450,6 +470,7 @@ export default function Team() {
                           : "Out"}
                     </span>
                   </div>
+                  <a href="/standings" className="hi-arrow-link text-xs min-h-11 inline-flex items-center">Full standings</a>
                 </div>
               </div>
             )}
