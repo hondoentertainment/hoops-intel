@@ -4,7 +4,6 @@ import { AskInFlowCta } from "../components/AskHoopsIntel";
 import MobileScores from "../components/mobile/MobileScores";
 import DataTrustBadge from "../components/DataTrustBadge";
 import { useStandings } from "../lib/useStandings";
-import { useNarrowViewport } from "../hooks/useNarrowViewport";
 import { CampDeskEmpty } from "../components/enhanced/CampDeskUi";
 import { DeskPanel, EnhancedButton, GamePreviewCard, PageHero, StatCard } from "../components/enhanced/EnhancedUi";
 import { campOpenDisplay, daysUntilIso, CAMP_OPEN_ISO, hasTonightSlate } from "../lib/enhancedDesk";
@@ -40,7 +39,6 @@ function TonightPlayerLinks({ game }: { game: TonightSlateGame }) {
 }
 
 export default function Tonight() {
-  const narrow = useNarrowViewport();
   const standings = useStandings();
   const campDays = daysUntilIso(CAMP_OPEN_ISO);
   const wireHeld = liveWireMonthGateClosed();
@@ -53,14 +51,14 @@ export default function Tonight() {
 
   return (
     <EditorialShell header={{ subtitle: "TONIGHT" }} padded={false} footer={false} askInFlow={false}>
-      {narrow ? (
+      <div className="hi-narrow-only">
         <MobileScores
           standings={standings.data}
           standingsError={standings.error}
           onRetry={() => void standings.refresh()}
         />
-      ) : (
-      <>
+      </div>
+      <div className="hi-wide-only">
       <div className="desk-page-main">
       <div className="desk-page-stack">
         {stale && (
@@ -188,8 +186,7 @@ export default function Tonight() {
       </div>
       </div>
       <SiteFooter />
-      </>
-      )}
+      </div>
     </EditorialShell>
   );
 }

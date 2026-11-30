@@ -48,6 +48,7 @@ interface DailyRecord extends RunRecord {
 
 function loadJson<T>(key: string): T | null {
   try {
+    if (typeof localStorage === "undefined") return null;
     const raw = localStorage.getItem(key);
     if (raw) return JSON.parse(raw) as T;
   } catch {
@@ -66,6 +67,7 @@ function saveJson(key: string, value: unknown) {
 
 function prefersReducedMotion(): boolean {
   try {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   } catch {
     return false;
@@ -97,19 +99,23 @@ function CoverageChip({ ok, okLabel, needLabel }: { ok: boolean; okLabel: string
 export default function EightyTwoZero() {
   const [mode, setMode] = useState<Mode>("free");
   const [slots, setSlots] = useState<LineupSlot[]>([]);
-  const [pool, setPool] = useState<TeamEraPool>(() => randomPool());
+  const [pool, setPool] = useState<TeamEraPool>(() => randomPool(createRng(dailyWheelSeed())));
   const [displayPool, setDisplayPool] = useState<TeamEraPool | null>(null);
   const [spinning, setSpinning] = useState(false);
   const [teamRespinUsed, setTeamRespinUsed] = useState(false);
   const [eraRespinUsed, setEraRespinUsed] = useState(false);
   const [result, setResult] = useState<SeasonResult | null>(null);
   const [revealed, setRevealed] = useState(0);
-  const [best, setBest] = useState<RunRecord | null>(() => loadJson<RunRecord>(BEST_KEY));
-  const [history, setHistory] = useState<RunRecord[]>(() => loadJson<RunRecord[]>(HISTORY_KEY) ?? []);
-  const [daily, setDaily] = useState<DailyRecord | null>(() => {
+  const [best, setBest] = useState<RunRecord | null>(null);
+  const [history, setHistory] = useState<RunRecord[]>([]);
+  const [daily, setDaily] = useState<DailyRecord | null>(null);
+
+  useEffect(() => {
+    setBest(loadJson<RunRecord>(BEST_KEY));
+    setHistory(loadJson<RunRecord[]>(HISTORY_KEY) ?? []);
     const stored = loadJson<DailyRecord>(DAILY_KEY);
-    return stored && stored.seed === dailyWheelSeed() ? stored : null;
-  });
+    setDaily(stored && stored.seed === dailyWheelSeed() ? stored : null);
+  }, []);
 
   const rngRef = useRef<() => number>(Math.random);
   const spinTimers = useRef<number[]>([]);

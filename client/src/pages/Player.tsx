@@ -41,7 +41,7 @@ export default function Player() {
   const requestedSlug = params.slug || "";
   const player = findPlayer(requestedSlug);
   const [intel, setIntel] = useState<PlayerIntelResponse | null>(() => getPlayerIntelBySlug(requestedSlug));
-  const [intelLoading, setIntelLoading] = useState(true);
+  const [intelLoading, setIntelLoading] = useState(false);
   const [intelUnavailable, setIntelUnavailable] = useState(false);
 
   useEffect(() => {
@@ -50,7 +50,6 @@ export default function Player() {
       return;
     }
     let active = true;
-    setIntelLoading(true);
     setIntelUnavailable(false);
     fetch(`/api/player-intel?slug=${encodeURIComponent(requestedSlug)}`)
       .then(async (res) => {

@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import EditorialShell from "../components/EditorialShell";
 import { publicFeatureError } from "../lib/comingSoon";
 import { PageHero } from "../components/enhanced/EnhancedUi";
 
 function loadEmail(): string {
+  if (typeof window === "undefined") return "";
   try {
     const qs = new URLSearchParams(window.location.search);
     return qs.get("email") ?? "";
@@ -13,9 +14,13 @@ function loadEmail(): string {
 }
 
 export default function Unsubscribe() {
-  const [email, setEmail] = useState(() => loadEmail());
+  const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "err">("idle");
   const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    setEmail(loadEmail());
+  }, []);
 
   const submit = async () => {
     const e = email.trim().toLowerCase();

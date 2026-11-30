@@ -81,6 +81,24 @@ const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
     canonicalPath: "/more",
     noindex: true,
   },
+  "/account": {
+    title: "Account | Hoops Intel",
+    description: "Hoops Intel account, favorites, and notification settings.",
+    canonicalPath: "/account",
+    noindex: true,
+  },
+  "/creator-queue": {
+    title: "Creator Queue | Hoops Intel",
+    description: "Guest Pulse submissions waiting for the Hoops Intel desk.",
+    canonicalPath: "/creator-queue",
+    noindex: true,
+  },
+  "/unsubscribe": {
+    title: "Unsubscribe | Hoops Intel",
+    description: "Stop Hoops Intel email updates for this address.",
+    canonicalPath: "/unsubscribe",
+    noindex: true,
+  },
   "/injuries": {
     title: "NBA Injury Report | Hoops Intel",
     description: "Daily injury wire with status updates, return timelines, and impact on tonight's slate.",

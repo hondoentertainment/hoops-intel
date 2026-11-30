@@ -34,7 +34,12 @@ export function editionPublishLabel(now = new Date()): string {
   return formatPacificTime(editionPublishAt(now));
 }
 
-/** e.g. "6 AM PT" during PDT — digest/edition hour without minutes. */
+/** Calendar year in America/Los_Angeles, so UTC New Year's Eve matches a Pacific browser. */
+export function losAngelesYear(now = new Date()): number {
+  return Number(
+    new Intl.DateTimeFormat("en-US", { timeZone: PACIFIC_TZ, year: "numeric" }).format(now),
+  );
+}
 export function editionHourLabel(now = new Date()): string {
   const at = new Date(
     Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), EDITION_CRON_UTC_HOUR, 0, 0),

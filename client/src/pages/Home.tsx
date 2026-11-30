@@ -64,7 +64,6 @@ import { lineMovementForMatchup, spreadMoved } from "../lib/lineMovement";
 import { formatLineMovementBadge } from "../lib/spreadMovement";
 import EnhancedDesk, { EnhancedTicker } from "../components/enhanced/EnhancedDesk";
 import MobileHomeDesk from "../components/mobile/MobileHomeDesk";
-import { useNarrowViewport } from "../hooks/useNarrowViewport";
 
 function shortenPulsePreview(text: string, max = 110) {
   const t = text.trim();
@@ -1454,7 +1453,6 @@ function StandingsSection() {
 // ═══════════════════════════════════════════════════════════
 
 export default function Home() {
-  const narrow = useNarrowViewport();
   const { toast } = useToast();
   const [favoriteTeams, setFavoriteTeams] = useState<string[]>([]);
   const [showMyPulse, setShowMyPulse] = useState(false);
@@ -1481,17 +1479,15 @@ export default function Home() {
   return (
     <div className="min-h-screen has-mobile-tabbar" style={{ background: "var(--hi-bg-page, #f7f7f5)" }}>
       <SiteHeader editionBadge={pulseEdition.date} />
-      {narrow ? null : (
-        <>
-          <RivalTonightBanner />
-          {isCampDesk() && !hasTonightSlate() ? null : <EnhancedTicker />}
-        </>
-      )}
+      <div className="hi-wide-only">
+        <RivalTonightBanner />
+        {isCampDesk() && !hasTonightSlate() ? null : <EnhancedTicker />}
+      </div>
       <main id="main-content" tabIndex={-1}>
-        {narrow ? (
+        <div className="hi-narrow-only">
           <MobileHomeDesk onSetMyPulse={() => setShowPrefsSetup(true)} showMyPulse={showMyPulse} />
-        ) : (
-          <>
+        </div>
+        <div className="hi-wide-only">
             <ScoreRail />
             <EnhancedDesk showMyPulse={showMyPulse} />
             {isPlayoffsActive() ? <PlayoffSection /> : null}
@@ -1503,10 +1499,11 @@ export default function Home() {
               rookieFantasy={<RookieAndFantasySection />}
             />
             <StandingsSection />
-          </>
-        )}
+        </div>
       </main>
-      {narrow ? null : <SiteFooter />}
+      <div className="hi-wide-only">
+        <SiteFooter />
+      </div>
       {showPrefsSetup && (
         <PreferencesSetup
           onClose={() => setShowPrefsSetup(false)}

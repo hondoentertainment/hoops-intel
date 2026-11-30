@@ -1,0 +1,160 @@
+#!/usr/bin/env node
+// Confirms prerendered HTML has a distinct title and canonical, and that an
+// unknown path is a real 404 (static file, else SPA shell, else 404.html).
+
+import { createServer } from "node:http";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const DIST = join(ROOT, "dist");
+const THIN = ["/player/kawhi-leonard", "/player/vj-edgecombe", "/player/ja-morant", "/player/jamal-murray"];
+
+function walk(dir, out = []) {
+  for (const name of readdirSync(dir)) {
+    if (name === "server") continue;
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) walk(full, out);
+    else if (name === "index.html") out.push(full);
+  }
+  return out;
+}
+
+function attr(html, re) {
+  return html.match(re)?.[1] ?? "";
+}
+
+function spaPatterns() {
+  const vercel = JSON.parse(readFileSync(join(ROOT, "vercel.json"), "utf8"));
+  return (vercel.rewrites ?? [])
+    .filter((rule) => rule.destination === "/spa.html")
+    .map((rule) => new RegExp(`^${rule.source.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/:([A-Za-z0-9_]+)/g, "[^/]+")}$`));
+}
+
+function staticFile(pathname) {
+  const clean = pathname.split("?")[0] || "/";
+  if (clean.includes("..")) return null;
+  if (clean === "/") return existsSync(join(DIST, "index.html")) ? "index.html" : null;
+  const rel = clean.replace(/^\//, "");
+  const direct = join(DIST, rel);
+  if (existsSync(direct) && statSync(direct).isFile()) return rel;
+  const index = join(DIST, rel, "index.html");
+  if (existsSync(index)) return join(rel, "index.html");
+  return null;
+}
+
+function startServer(patterns) {
+  const server = createServer((req, res) => {
+    const pathname = (req.url || "/").split("?")[0] || "/";
+    const file = staticFile(pathname);
+    if (file) {
+      const body = readFileSync(join(DIST, file));
+      const type = file.endsWith(".html") ? "text/html; charset=utf-8" : "text/plain; charset=utf-8";
+      res.writeHead(200, { "content-type": type });
+      res.end(body);
+      return;
+    }
+    if (patterns.some((pattern) => pattern.test(pathname))) {
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+      res.end(readFileSync(join(DIST, "spa.html")));
+      return;
+    }
+    res.writeHead(404, { "content-type": "text/html; charset=utf-8" });
+    res.end(readFileSync(join(DIST, "404.html")));
+  });
+  return new Promise((resolveListen) => {
+    server.listen(0, "127.0.0.1", () => resolveListen(server));
+  });
+}
+
+function fail(message) {
+  console.error(`[prerender-check] ${message}`);
+  process.exitCode = 1;
+}
+
+const pages = [];
+for (const file of walk(DIST)) {
+  const html = readFileSync(file, "utf8");
+  if (!html.includes('data-prerendered="1"')) continue;
+  const route = file === join(DIST, "index.html") ? "/" : `/${file.slice(DIST.length + 1).replace(/\/index\.html$/, "")}`;
+  const title = attr(html, /<title>([^<]*)<\/title>/);
+  const canonical = attr(html, /<link rel="canonical" href="([^"]+)"/);
+  const robots = attr(html, /<meta name="robots" content="([^"]+)"/);
+  pages.push({ route, title, canonical, robots, html });
+}
+
+if (pages.length < 10) fail(`expected prerendered pages, found ${pages.length}`);
+
+const titles = new Map();
+const indexableCanonicals = new Map();
+for (const page of pages) {
+  if (!page.title) fail(`${page.route} missing <title>`);
+  if (!page.canonical) fail(`${page.route} missing canonical`);
+  if (titles.has(page.title)) fail(`duplicate title "${page.title}" on ${titles.get(page.title)} and ${page.route}`);
+  else titles.set(page.title, page.route);
+  const indexable = !/noindex/i.test(page.robots);
+  if (indexable) {
+    if (indexableCanonicals.has(page.canonical)) {
+      fail(`duplicate canonical ${page.canonical} on ${indexableCanonicals.get(page.canonical)} and ${page.route}`);
+    } else indexableCanonicals.set(page.canonical, page.route);
+  }
+  if (page.route !== "/" && page.title === pages.find((row) => row.route === "/")?.title) {
+    fail(`${page.route} reused the homepage title`);
+  }
+}
+
+for (const route of THIN) {
+  const page = pages.find((row) => row.route === route);
+  if (!page) fail(`${route} was not prerendered`);
+  else if (!/noindex/i.test(page.robots)) fail(`${route} must stay noindex`);
+}
+
+const sitemap = readFileSync(join(ROOT, "public/sitemap.xml"), "utf8");
+for (const route of THIN) {
+  if (sitemap.includes(`https://hoopsintel.net${route}<` ) || sitemap.includes(`https://hoopsintel.net${route}</loc>`)) {
+    fail(`${route} is on the sitemap`);
+  }
+}
+
+for (const page of pages.filter((row) => row.route.startsWith("/game/"))) {
+  if (!page.html.includes('"@type":"SportsEvent"') && !page.html.includes('"@type": "SportsEvent"')) {
+    fail(`${page.route} missing SportsEvent JSON-LD`);
+  }
+  const start = page.html.match(/"startDate":"([^"]+)"/)?.[1] || page.html.match(/"startDate": "([^"]+)"/)?.[1];
+  if (!start || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/.test(start)) {
+    fail(`${page.route} startDate is not an ISO offset datetime (${start ?? "missing"})`);
+  }
+}
+
+if (!existsSync(join(DIST, "build-sha.txt"))) fail("missing dist/build-sha.txt");
+if (!existsSync(join(DIST, "spa.html"))) fail("missing dist/spa.html");
+if (readFileSync(join(DIST, "spa.html"), "utf8").includes('data-prerendered="1"')) {
+  fail("spa.html must stay an empty shell for routes that were not prerendered");
+}
+
+const patterns = spaPatterns();
+if (!patterns.length) fail("vercel.json has no /spa.html fallback rewrites");
+const server = await startServer(patterns);
+const { port } = server.address();
+try {
+  const nope = await fetch(`http://127.0.0.1:${port}/nope`);
+  const nopeBody = await nope.text();
+  if (nope.status !== 404) fail(`/nope returned ${nope.status}, expected 404`);
+  if (!/not found/i.test(nopeBody)) fail("/nope body is not the desk 404");
+  const standings = await fetch(`http://127.0.0.1:${port}/standings`);
+  const standingsHtml = await standings.text();
+  if (standings.status !== 200) fail(`/standings returned ${standings.status}`);
+  if (!standingsHtml.includes("NBA Standings | Hoops Intel")) fail("/standings title was not prerendered");
+  const home = await fetch(`http://127.0.0.1:${port}/`);
+  const homeHtml = await home.text();
+  if (homeHtml.includes("<title>NBA Standings | Hoops Intel</title>")) fail("home reused the standings title");
+} finally {
+  await new Promise((resolveClose) => server.close(resolveClose));
+}
+
+if (process.exitCode) {
+  console.error("[prerender-check] failed");
+  process.exit(process.exitCode);
+}
+console.log(`[prerender-check] ${pages.length} pages, unique titles, /nope is 404`);

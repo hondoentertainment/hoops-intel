@@ -73,15 +73,16 @@ export function importerForPath(pathname: string): Importer | null {
   return null;
 }
 
+import { preloadPath } from "../routePreload";
+
 const warmed = new Set<string>();
 
 /** Fire-and-forget chunk warm-up; failures are irrelevant (nav still works). */
 export function preloadRoute(pathname: string): void {
   if (warmed.has(pathname)) return;
-  const importer = importerForPath(pathname);
-  if (!importer) return;
+  if (!importerForPath(pathname)) return;
   warmed.add(pathname);
-  importer().catch(() => {
+  preloadPath(pathname).catch(() => {
     warmed.delete(pathname);
   });
 }

@@ -1,24 +1,21 @@
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 const NARROW = "(max-width: 767px)";
 
-function narrowNow() {
-  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
-  return window.matchMedia(NARROW).matches;
+function subscribe(onChange: () => void) {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return () => {};
+  const media = window.matchMedia(NARROW);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
 }
 
-/** True on phone widths. One layout is mounted so a hidden twin is not in the tree. */
+function snapshot() {
+  return typeof window !== "undefined" && typeof window.matchMedia === "function"
+    ? window.matchMedia(NARROW).matches
+    : false;
+}
+
+/** Phone widths. The server snapshot stays false so hydration matches prerender. */
 export function useNarrowViewport() {
-  const [matches, setMatches] = useState(narrowNow);
-
-  useEffect(() => {
-    if (typeof window.matchMedia !== "function") return;
-    const media = window.matchMedia(NARROW);
-    const apply = () => setMatches(media.matches);
-    apply();
-    media.addEventListener("change", apply);
-    return () => media.removeEventListener("change", apply);
-  }, []);
-
-  return matches;
+  return useSyncExternalStore(subscribe, snapshot, () => false);
 }

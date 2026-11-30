@@ -18,6 +18,9 @@ type WidgetSize = "small" | "medium" | "large";
 type WidgetTheme = "dark" | "light";
 
 function useQueryParams() {
+  if (typeof window === "undefined") {
+    return { theme: "dark" as WidgetTheme, size: "medium" as WidgetSize };
+  }
   const params = new URLSearchParams(window.location.search);
   const theme = (params.get("theme") === "light" ? "light" : "dark") as WidgetTheme;
   const rawSize = params.get("size");

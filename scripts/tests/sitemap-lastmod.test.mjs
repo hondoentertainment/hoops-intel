@@ -1025,7 +1025,7 @@ END_PLAYOFF_SERIES_SYNC`;
 test("known routes rewrite to the SPA and unknown routes do not", () => {
   const vercel = JSON.parse(readFileSync(join(ROOT, "vercel.json"), "utf8"));
   const patterns = (vercel.rewrites || [])
-    .filter((rule) => rule.destination === "/index.html")
+    .filter((rule) => rule.destination === "/spa.html")
     .map((rule) => new RegExp(`^${rule.source.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/:([A-Za-z0-9_]+)/g, "[^/]+")}$`));
   const isSpa = (pathname) => patterns.some((pattern) => pattern.test(pathname));
   for (const path of [
@@ -1055,7 +1055,7 @@ test("known routes rewrite to the SPA and unknown routes do not", () => {
     undefined,
     "immutable /assets cache must not be a pre-filesystem header (it sticks to 404s)",
   );
-  for (const source of ["/", "/index.html"]) {
+  for (const source of ["/", "/index.html", "/spa.html"]) {
     const rule = (vercel.headers || []).find((row) => row.source === source);
     assert.equal(rule?.headers?.find((header) => header.key === "Cache-Control")?.value, "no-cache", source);
   }

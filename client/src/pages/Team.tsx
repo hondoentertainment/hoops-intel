@@ -27,7 +27,7 @@ export default function Team() {
   const abbr = canonicalizeTeamCode(params.abbr || "");
   const fullName = TEAM_NAMES[abbr];
   const [teamIntel, setTeamIntel] = useState<TeamIntelResponse | null>(() => getTeamIntelByAbbr(abbr));
-  const [intelLoading, setIntelLoading] = useState(true);
+  const [intelLoading, setIntelLoading] = useState(false);
   const [intelUnavailable, setIntelUnavailable] = useState(false);
 
   useEffect(() => {
@@ -36,7 +36,6 @@ export default function Team() {
       return;
     }
     let active = true;
-    setIntelLoading(true);
     fetch(`/api/team-intel?abbr=${encodeURIComponent(abbr.toLowerCase())}`)
       .then(async (res) => {
         if (!res.ok) throw new Error(`team-intel ${res.status}`);

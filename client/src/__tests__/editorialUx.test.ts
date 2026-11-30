@@ -166,7 +166,8 @@ describe("editorial UX primitives", () => {
     expect(css).not.toMatch(/\.desk-page-main[\s\S]{0,80}--hi-tabbar-clearance/);
 
     const app = readFileSync(join(srcDir, "App.tsx"), "utf8");
-    expect(app).toContain('lazy(() => import("./pages/NotFound"))');
+    const routes = readFileSync(join(srcDir, "routePreload.ts"), "utf8");
+    expect(routes).toContain('notFound: () => import("./pages/NotFound")');
     expect(app).toContain("hi-app-shell--chromeless");
     expect(app).toMatch(/const chromeless = location\.startsWith\("\/embed\/"\)/);
   });

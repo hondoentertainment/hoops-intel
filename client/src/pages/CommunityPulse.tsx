@@ -1,7 +1,7 @@
 // Community Pulse Vote Page — Your Rankings vs. AI
 // Route: /community-pulse
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import ToolPageLayout from "../components/ToolPageLayout";
 import { SeasonChip } from "../components/enhanced/EnhancedUi";
 import { communityPulseData } from "../lib/communityPulseView";
@@ -20,6 +20,7 @@ const VOTE_STORAGE_KEY = "hoops-intel-community-votes";
 
 function loadVotes(): UserVote[] {
   try {
+    if (typeof localStorage === "undefined") return [];
     const raw = localStorage.getItem(VOTE_STORAGE_KEY);
     if (raw) return JSON.parse(raw) as UserVote[];
   } catch { /* ignore */ }
@@ -111,12 +112,17 @@ function ScoreBar({ value, max, color, label }: { value: number; max: number; co
 // ═══════════════════════════════════════════════════════════
 
 function VotingSection({ onSubmit }: { onSubmit: () => void }) {
-  const existing = loadVotes();
-  const initialScores: Record<string, number> = {};
-  for (const v of existing) initialScores[v.player] = v.score;
+  const [scores, setScores] = useState<Record<string, number>>({});
+  const [submitted, setSubmitted] = useState(false);
 
-  const [scores, setScores] = useState<Record<string, number>>(initialScores);
-  const [submitted, setSubmitted] = useState(existing.length > 0);
+  useEffect(() => {
+    const existing = loadVotes();
+    if (!existing.length) return;
+    const initialScores: Record<string, number> = {};
+    for (const v of existing) initialScores[v.player] = v.score;
+    setScores(initialScores);
+    setSubmitted(true);
+  }, []);
 
   const handleScore = useCallback((player: string, score: number) => {
     setScores((prev) => ({ ...prev, [player]: Math.max(1, Math.min(10, score)) }));
