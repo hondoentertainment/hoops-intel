@@ -22,10 +22,13 @@ describe("mobile desk copy", () => {
 
   it("builds last-night chips and a finals pager from the edition slate", () => {
     const chips = finalScoreChips();
+    const first = gameResults[0]!;
+    const expectedWinner =
+      first.awayScore === first.homeScore ? "tie" : first.awayScore > first.homeScore ? "away" : "home";
     expect(chips).toHaveLength(gameResults.length);
-    expect(chips[0]?.href).toBe(`/game/${gameResults[0]?.gameId}`);
-    expect(chips[0]?.winner).toBe("away");
-    expect(finalsPagerLabel()).toMatch(/Nov 27 · 11 finals/);
+    expect(chips[0]?.href).toBe(`/game/${first.gameId}`);
+    expect(chips[0]?.winner).toBe(expectedWinner);
+    expect(finalsPagerLabel()).toMatch(new RegExp(`${gameResults.length} finals`));
     expect(tonightScoreChips().length).toBeGreaterThan(0);
     expect(tonightScoreChips()[0]?.caption).toMatch(/^\d{1,2}:\d{2}$/);
   });
@@ -40,7 +43,7 @@ describe("mobile desk copy", () => {
 
   it("keeps pulse stat lines and standings nicknames short enough for a phone row", () => {
     expect(compactCountingLine("34 PTS · 7 REB · 8 AST · 5 STL · 4 BLK")).toBe("34 PTS · 7 REB · 8 AST");
-    expect(scoreLeaderLine(gameResults[0]!)).toMatch(/Flagg/);
+    expect(scoreLeaderLine(gameResults[0]!)).toContain(gameResults[0]!.topPerformer.split(" ").at(-1));
     expect(teamNickname("SAS")).toBe("Spurs");
     expect(teamNickname("POR")).toBe("Blazers");
     const lines = editionStandingLines();

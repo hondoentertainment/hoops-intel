@@ -35,8 +35,7 @@ export default function PulseMethodology() {
             finalized games bundled with the desk? That is illustrative, not a claim of causal inference.
           </p>
           <p className="text-sm leading-relaxed mt-4" style={{ color: "var(--hi-muted,#5c5c58)" }}>
-            We also benchmark when the nightly spread-side matches the matchup prediction copy. Disagreements are surfaced on purpose—it is how shoppers and
-            scouts stress-test narratives before tip.
+            We also benchmark when the nightly spread matches the desk&apos;s straight-up game read. Disagreements stay on the page so readers can see where the number and the narrative part ways.
           </p>
         </Section>
 

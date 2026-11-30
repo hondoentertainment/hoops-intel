@@ -87,7 +87,7 @@ export const refData: RefData = { generatedDate: "${toISODate(0)}", ... };
 2. Use real NBA referee names (Tony Brothers, Scott Foster, Ed Malloy, Kane Fitzgerald, etc.)
 3. Each assignment needs a 3-person crew with a designated lead ref
 4. Write impact predictions that connect referee tendencies to the specific matchup
-5. Include a betting angle for each game based on the ref's historical patterns
+5. The field stays named bettingAngle so the file shape holds. Write 2–4 sentences of whistle and pace context: how this crew's foul rate and pace tendency relate to the way the game is likely to be played, and what a spread or total is sensitive to (pace, free throws, rest). Name a posted number only to explain how far it moved. Hoops Intel never gives betting picks. Do not recommend a side, total, player prop, cover, over, under, best bet, or lock, and do not call a number mispriced.
 6. Add historical context for how this ref has called games involving these teams
 7. Generate 8-10 referee profiles with realistic tendency data
 8. Fouls per game should range from 38-46 (league avg ~42)

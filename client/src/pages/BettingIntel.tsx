@@ -57,7 +57,7 @@ export default function BettingIntel() {
       subtitle="TOOLS"
       sectionLabel="Market context"
       title="Betting intel"
-      description="Openers freeze at morning edition; closers sync from the edition board; current lines refresh via The Odds API on midday and post-game runs. Cards below show opener → closer → current movement plus how sharps read the number."
+      description="Openers freeze at the morning edition; closers sync from the edition board; current lines refresh via The Odds API on midday and post-game runs. Cards below show opener → closer → current, and what those numbers are responding to."
     >
 
       <p
@@ -96,11 +96,11 @@ export default function BettingIntel() {
           className="text-sm mb-8 max-w-3xl rounded-lg px-4 py-3 leading-relaxed mono-data"
           style={{ border: "1px solid rgba(4,120,87,0.25)", background: "rgba(209,250,229,0.55)", color: "#065f46" }}
         >
-          Slate vs editorial: spread favorite matches Pulse pick copy on{" "}
+          Slate vs editorial: the posted favorite matches the desk&apos;s straight-up game read on{" "}
           <strong style={{ color: "#047857" }}>
             {slate.aligned}/{slate.comparable}
           </strong>{" "}
-          games (<strong>{slate.pct}%</strong>). Markets and the desk diverge deliberately on some nights — audit game cards below for context.
+          games (<strong>{slate.pct}%</strong>). Where they differ, the cards below spell out the injury, rest, and pace context.
         </p>
       ) : null}
 
@@ -156,8 +156,8 @@ export default function BettingIntel() {
           title="No live board"
           body={
             liveWireMonthGateClosed()
-              ? "No games on the desk, so there is no number to shop. Multi-book quotes stay blank until The Odds API returns books[] for a real slate — Hoops Intel does not invent spreads. The scores wire stays held until ~Oct 1."
-              : "No games on the desk, so there is no number to shop. Multi-book quotes stay blank until The Odds API returns books[] — Hoops Intel does not invent spreads."
+              ? "No games on the desk, so there is no line on the board. Multi-book quotes stay blank until The Odds API returns books[] for a real slate — Hoops Intel does not invent spreads. The scores wire stays held until ~Oct 1."
+              : "No games on the desk, so there is no line on the board. Multi-book quotes stay blank until The Odds API returns books[] — Hoops Intel does not invent spreads."
           }
           pill="NO LINES"
         />
@@ -258,7 +258,7 @@ export default function BettingIntel() {
                   className="mb-4 rounded-lg px-4 py-3 text-xs leading-relaxed"
                   style={{ background: "rgba(251,191,36,0.06)", border: "1px solid rgba(251,191,36,0.18)" }}
                 >
-                  <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-400/90 mb-1">Sharp / public read</div>
+                  <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-400/90 mb-1">What moved the number</div>
                   {(g as { marketThesis: string }).marketThesis}
                 </div>
               ) : null}
@@ -270,7 +270,7 @@ export default function BettingIntel() {
                 className="rounded-lg p-4 text-xs leading-relaxed space-y-2"
                 style={{ background: "rgba(142,200,240,0.06)", border: "1px solid rgba(142,200,240,0.12)" }}
               >
-                <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--hi-text)]/95 mb-1">Sharps & books</div>
+                <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--hi-text)]/95 mb-1">How to read the number</div>
                 {edu.map((line, j) => (
                   <p key={j} style={{ color: "rgba(226,239,249,0.85)" }}>
                     {line}
@@ -282,7 +282,7 @@ export default function BettingIntel() {
                   Game Center →
                 </a>
                 <a href="/pick-em" className="text-xs font-semibold text-emerald-300 hover:text-emerald-200 min-h-[44px] inline-flex items-center">
-                  Lock pick →
+                  Pick &apos;Em →
                 </a>
               </div>
             </article>

@@ -298,17 +298,17 @@ export const SAMPLE_LOCKS: SampleLock[] = [
     away: "NYK",
     home: "BOS",
     when: "Oct 3 · 7:00 PM ET",
-    network: "LEAN NYK",
-    lean: "LEAN NYK",
-    note: "Camp-open lean only — Brunson settled, Anunoby probable. Not a Pulse bet.",
+    network: "NYK",
+    lean: "NYK",
+    note: "Sample winner card. Brunson is settled and Anunoby is probable — the shape of a straight-up Pick 'Em selection.",
   },
   {
     away: "SAS",
     home: "HOU",
     when: "Oct 4 · 8:00 PM ET",
-    network: "LEAN SAS",
-    lean: "LEAN SAS",
-    note: "Fox-Sengun. Houston freeze is already priced into camp design, not the spread.",
+    network: "SAS",
+    lean: "SAS",
+    note: "Sample winner card. Fox against Sengun is the matchup this selection is built on.",
   },
 ];
 

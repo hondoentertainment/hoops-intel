@@ -33,7 +33,7 @@ export default function AskAI() {
           <div className="mb-4">
             <PageHero
               kicker="Ask Hoops Intel"
-              title="Shorts into the desk"
+              title="Questions for the desk"
               description="AI-powered NBA analysis from daily editions"
             />
           </div>

@@ -40,20 +40,22 @@ export function summarizeLineMovementEducation(
 
   if (openSpread && closeFav && openFav && openFav !== closeFav) {
     lines.push(
-      `Line flipped: opener leaned ${openFav}; current board favors ${closeFav}. That signals money or news moved the price — worth checking injury reports before first whistle.`,
+      `The favorite flipped: the opener listed ${openFav}, and the current number lists ${closeFav}. A flip usually means injury, rest, or a rotation change repriced the game. Check the injury wire for what changed.`,
     );
   } else if (openSpread && openFav && closeFav && openFav === closeFav) {
     const o = preview.openingSpread!.replace(/\s+/g, " ");
     const c = preview.spread.replace(/\s+/g, " ");
-    lines.push(`Lean held steady (${o} → ${c}). Market and books agree with the directional read; watch for totals drift if rotation news drops.`);
+    lines.push(
+      `The favorite held (${o} → ${c}). The price stayed with the same team. Rotation or minutes news is what would move the total from here.`,
+    );
   } else if (!openSpread) {
     lines.push(
-      `Snapshot shows the closing side only. Automated open-to-close ladders ship when generators emit an opener beside the nightly board — we still annotate injury and rest context inside the matchup note.`,
+      `Snapshot shows the current number only. Open-to-current ladders appear when the morning edition stores an opener beside the nightly board. Injury and rest context still sits in the matchup note.`,
     );
   }
 
   lines.push(
-    `Closing line value (CLV): pros benchmark their number against the closing number. This card is the morning edition snapshot — compare your book’s final print before tip.`,
+    `Closing number: this card is the morning edition snapshot. The distance from opener to the last posted price is the move; injury, rest, and pace notes are what the move is responding to.`,
   );
 
   if (preview.overUnder) {

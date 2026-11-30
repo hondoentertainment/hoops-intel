@@ -136,13 +136,13 @@ function AssignmentCard({ assignment }: { assignment: TonightRefAssignment }) {
           </p>
         </div>
 
-        {/* Betting angle */}
+        {/* Whistle and the number */}
         <div
           className="rounded-lg p-3 mb-3"
           style={{ background: "rgba(245,158,11,0.06)", border: "1px solid rgba(245,158,11,0.12)" }}
         >
           <div className="text-[10px] font-bold uppercase tracking-wider mb-1" style={{ color: "#F59E0B" }}>
-            Betting Angle
+            Whistle and the number
           </div>
           <p className="text-xs leading-relaxed" style={{ color: "var(--hi-muted,#5c5c58)" }}>
             {assignment.bettingAngle}
