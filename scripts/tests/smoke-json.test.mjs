@@ -1,11 +1,17 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import {
   looksLikeSpaShell,
+  missingAssetCheck,
   parseJsonBody,
   standingsRosterOk,
   waitForJson,
 } from "../lib/smoke-json.mjs";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
 
 const spa = `<!DOCTYPE html><html><body><div id="root"></div></body></html>`;
 const table = {
@@ -48,4 +54,13 @@ test("waitForJson does not retry a truncated non-HTML body", async () => {
   const parsed = await waitForJson(() => "{not-json", { retryMs: 1_000, intervalMs: 1 });
   assert.equal(parsed.ok, false);
   assert.equal(parsed.spaShell, false);
+});
+
+test("missing hashed assets may 404 as Vercel 404.html", () => {
+  const page = readFileSync(join(ROOT, "public/404.html"), "utf8");
+  assert.equal(missingAssetCheck(404, page).ok, true);
+  assert.equal(missingAssetCheck(404, "").ok, true);
+  assert.equal(missingAssetCheck(200, spa).ok, false);
+  assert.equal(missingAssetCheck(404, spa).error, "missing asset returned SPA shell");
+  assert.match(missingAssetCheck(500, "").error, /expected 404/);
 });

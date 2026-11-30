@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { standingsRosterOk, waitForJson } from "./lib/smoke-json.mjs";
+import { missingAssetCheck, standingsRosterOk, waitForJson } from "./lib/smoke-json.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const base = (process.env.SMOKE_BASE_URL || process.argv[2] || "https://hoopsintel.net").replace(/\/+$/, "");
@@ -85,11 +85,8 @@ async function check({ path, type, optional }) {
     const { res, text } = await fetchOnce(url);
     const durationMs = Date.now() - start;
     if (type === "asset404") {
-      if (res.ok) return { ok: false, path, error: "expected missing asset to 404", durationMs };
-      if (res.status !== 404) return { ok: false, path, error: `expected 404 got HTTP ${res.status}`, durationMs };
-      if (/text\/html/i.test(res.headers.get("content-type") || "")) {
-        return { ok: false, path, error: "missing asset returned HTML shell", durationMs };
-      }
+      const asset = missingAssetCheck(res.status, text);
+      if (!asset.ok) return { ok: false, path, error: asset.error, durationMs };
       return { ok: true, path, durationMs };
     }
     if (!res.ok && !optional) return { ok: false, path, error: `HTTP ${res.status}`, durationMs };

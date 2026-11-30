@@ -18,6 +18,20 @@ export function standingsRosterOk(body) {
   return east === 15 && west === 15;
 }
 
+/**
+ * Missing hashed assets must 404. Vercel serves public/404.html as text/html
+ * for those misses — that is a real 404 page, not the SPA index rewrite
+ * (HTTP 200 + `#root`) that would be executed as JavaScript.
+ */
+export function missingAssetCheck(status, body) {
+  if (status === 200) return { ok: false, error: "expected missing asset to 404" };
+  if (status !== 404) return { ok: false, error: `expected 404 got HTTP ${status}` };
+  if (/<div id="root">/.test(String(body ?? ""))) {
+    return { ok: false, error: "missing asset returned SPA shell" };
+  }
+  return { ok: true };
+}
+
 export function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
