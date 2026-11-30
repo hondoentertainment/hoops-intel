@@ -127,18 +127,16 @@ test("Vite preview aliases /rss to rss.xml so local preview is not SPA HTML", ()
 
 test("Vercel SPA fallback cannot swallow rss.xml, and /rss rewrites to XML", () => {
   const vercel = JSON.parse(readFileSync(join(ROOT, "vercel.json"), "utf8"));
-  const rewriteSources = (vercel.rewrites || []).map((r) => r.source);
-  const spa = (vercel.rewrites || []).find((r) => r.destination === "/index.html");
-  assert.ok(spa, "SPA rewrite should exist");
-  assert.match(spa.source, /rss\\.xml/);
+  const spaPatterns = (vercel.rewrites || [])
+    .filter((r) => r.destination === "/index.html")
+    .map((r) => new RegExp(`^${r.source.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/:([A-Za-z0-9_]+)/g, "[^/]+")}$`));
+  assert.ok(spaPatterns.length > 0, "SPA rewrite should exist");
+  assert.equal(spaPatterns.some((re) => re.test("/rss.xml")), false);
+  assert.equal(spaPatterns.some((re) => re.test("/feed.xml")), false);
+  assert.equal(spaPatterns.some((re) => re.test("/sitemap.xml")), false);
   assert.ok(
     (vercel.rewrites || []).some((r) => r.source === "/rss" && /rss\.xml|feed\.xml/.test(r.destination)),
     "/rss should rewrite to the RSS file",
-  );
-  assert.ok(
-    !rewriteSources.includes("/rss.xml") ||
-      (vercel.rewrites || []).some((r) => r.source === "/rss.xml" && r.destination !== "/index.html"),
-    "/rss.xml must not be rewritten to the SPA",
   );
   const headerSources = (vercel.headers || []).map((h) => h.source);
   assert.ok(headerSources.includes("/feed.xml"));

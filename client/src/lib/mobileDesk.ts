@@ -1,4 +1,4 @@
-import { parseEditionDisplayDate } from "./enhancedDesk";
+import { editionNumber as chromeEditionNumber, mobileMastheadKicker as chromeMastheadKicker, parseEditionDisplayDate } from "./editionChrome";
 import { teamName } from "./identity";
 import { zoneForSeed, type ConferenceId, type StandingZone } from "./standings";
 import {
@@ -47,18 +47,12 @@ export interface StandingLine {
 }
 
 export function editionNumber(edition = pulseEdition.edition): string {
-  return edition.match(/No\.\s*(\d+)/i)?.[1] ?? "";
+  return chromeEditionNumber(edition);
 }
 
 /** Masthead line under the wordmark: SAT · NOV 28 · NO. 305 */
 export function mobileMastheadKicker(display = pulseEdition.date, edition = pulseEdition.edition): string {
-  const parsed = parseEditionDisplayDate(display);
-  const number = editionNumber(edition);
-  const no = number ? `NO. ${number}` : "";
-  if (!parsed) return [display, no].filter(Boolean).join(" · ");
-  const weekday = parsed.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase();
-  const month = parsed.toLocaleDateString("en-US", { month: "short" }).toUpperCase();
-  return [`${weekday} · ${month} ${parsed.getDate()}`, no].filter(Boolean).join(" · ");
+  return chromeMastheadKicker(display, edition);
 }
 
 export function teamNickname(abbr: string): string {
@@ -129,7 +123,7 @@ export function finalsPagerLabel(games: DeskGame[] = gameResults): string {
   const stamp = games[0]?.gameId?.match(/(\d{4})(\d{2})(\d{2})$/);
   const when = stamp
     ? new Date(Number(stamp[1]), Number(stamp[2]) - 1, Number(stamp[3]), 12)
-    : parseEditionDisplayDate();
+    : parseEditionDisplayDate(pulseEdition.date);
   const count = `${games.length} final${games.length === 1 ? "" : "s"}`;
   if (!when || Number.isNaN(when.getTime())) return count;
   const weekday = when.toLocaleDateString("en-US", { weekday: "short" });
@@ -176,10 +170,13 @@ function standingLine(row: DeskStanding, conf: ConferenceId): StandingLine {
   };
 }
 
-export function editionStandingLines(): StandingLine[] {
+export function editionStandingLines(
+  west: readonly DeskStanding[] = westStandings,
+  east: readonly DeskStanding[] = eastStandings,
+): StandingLine[] {
   return [
-    ...westStandings.map((row) => standingLine(row, "west")),
-    ...eastStandings.map((row) => standingLine(row, "east")),
+    ...west.map((row) => standingLine(row, "west")),
+    ...east.map((row) => standingLine(row, "east")),
   ];
 }
 

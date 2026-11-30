@@ -26,7 +26,8 @@ describe("siteNav", () => {
     expect(header).toContain("Scores");
     expect(mobile).not.toContain("Picks");
     expect(mobile).toContain("Pick 'Em");
-    expect(headerNavLinks(january).find((l) => l.label === "Scores")?.href).toBe("/tonight");
+    expect(headerNavLinks(january).find((l) => l.label === "Scores")?.href).toBe("/scores");
+    expect(headerNavLinks(january).find((l) => l.label === "Pulse Index")?.href).toBe("/pulse");
     expect(headerNavLinks(january).find((l) => l.label === "Teams")?.href).toBe("/standings");
   });
 
@@ -110,12 +111,14 @@ describe("siteNav", () => {
     expect(navItemActive("/", "/")).toBe(true);
     expect(navItemActive("/", "/team/nyk")).toBe(false);
     expect(navItemActive("/", "/pro")).toBe(false);
-    expect(navItemActive("/tonight", "/game/NYK-BOS-20261107")).toBe(true);
+    expect(navItemActive("/scores", "/game/NYK-BOS-20261107")).toBe(true);
+    expect(navItemActive("/scores", "/scores")).toBe(true);
+    expect(navItemActive("/pulse", "/pulse")).toBe(true);
     expect(navItemActive("/standings", "/team/nyk")).toBe(true);
     expect(navItemActive("/standings", "/standings")).toBe(true);
     expect(navItemActive("/#standings", "/team/nyk")).toBe(true);
     expect(navItemActive("/players", "/player/jalen-brunson")).toBe(true);
-    expect(navItemActive("/pulse-history", "/pulse-history")).toBe(true);
+    expect(navItemActive("/pulse", "/pulse-history")).toBe(true);
     expect(navItemActive("/ask", "/ask")).toBe(true);
     expect(navItemActive("/more", "/more")).toBe(true);
     expect(navItemActive("/more", "/")).toBe(false);

@@ -66,7 +66,7 @@ describe("guest honesty", () => {
 
 describe("camp desk empty pattern", () => {
   it("shares CampDeskEmpty on Tonight, Injuries, Watch Guide, and Pick 'Em", () => {
-    expect(src("components/enhanced/EnhancedUi.tsx")).toContain("export function CampDeskEmpty");
+    expect(src("components/enhanced/CampDeskUi.tsx")).toContain("export function CampDeskEmpty");
     expect(src("pages/Tonight.tsx")).toContain("CampDeskEmpty");
     expect(src("pages/InjuryReport.tsx")).toContain("CampDeskEmpty");
     expect(src("pages/WatchGuide.tsx")).toContain("CampDeskEmpty");

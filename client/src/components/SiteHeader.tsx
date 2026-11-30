@@ -2,7 +2,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { useTheme } from "../contexts/ThemeContext";
 import { headerNavLinks, mainNavLinks, navItemActive, PLAYOFFS_NAV_HREF, playoffsNavLabel } from "../lib/siteNav";
-import { globalSearch, type SearchResult } from "../lib/searchUtils";
+import type { SearchResult } from "../lib/searchUtils";
 import AuthModal from "./AuthModal";
 import { getUser, type User } from "../lib/supabaseClient";
 import { useBodyScrollLock } from "../hooks/useBodyScrollLock";
@@ -15,9 +15,8 @@ import {
   POPULAR_SEARCH_DESTINATIONS,
 } from "../lib/searchHistory";
 import { SeasonChip } from "./enhanced/EnhancedUi";
-import { ENHANCED_ACCENT, headerDateLabel, seasonChipLabel } from "../lib/enhancedDesk";
-import { pulseEdition } from "../lib/pulseData";
-import { mobileMastheadKicker } from "../lib/mobileDesk";
+import { ENHANCED_ACCENT, headerDateLabel, mobileMastheadKicker, seasonChipLabel } from "../lib/editionChrome";
+import { pulseEdition } from "../lib/pulseEditionMeta";
 import { editionHourLabel } from "../lib/pacificTime";
 
 export type SiteHeaderProps = {
@@ -238,11 +237,23 @@ function SearchDialog({
   }, [open]);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setResults(globalSearch(query));
+    if (query.trim().length < 2) {
+      setResults([]);
       setSelectedIndex(0);
+      return;
+    }
+    let live = true;
+    const timer = setTimeout(() => {
+      void import("../lib/searchUtils").then((mod) => {
+        if (!live) return;
+        setResults(mod.globalSearch(query));
+        setSelectedIndex(0);
+      });
     }, 150);
-    return () => clearTimeout(timer);
+    return () => {
+      live = false;
+      clearTimeout(timer);
+    };
   }, [query]);
 
   useEffect(() => {
@@ -538,7 +549,7 @@ export default function SiteHeader({
                 Hoops Intel
               </span>
               <span className="block text-[11px] leading-[14px] font-semibold uppercase tracking-[0.08em]" style={{ color: "var(--hi-muted,#686359)", fontFamily: "var(--hi-font-body)" }}>
-                {mobileMastheadKicker(editionBadge ?? pulseEdition.date)}
+                {mobileMastheadKicker(editionBadge ?? pulseEdition.date, pulseEdition.edition)}
               </span>
             </a>
             <div className="flex items-center">

@@ -42,7 +42,7 @@ describe("editorial UX primitives", () => {
     expect(ui).toContain("export function DeskFilterChip");
     expect(ui).toContain("export function DeskLinkCard");
     expect(ui).toContain("export function DeskSearchField");
-    expect(ui).toContain("export function CampDeskEmpty");
+    expect(readFileSync(join(srcDir, "components/enhanced/CampDeskUi.tsx"), "utf8")).toContain("export function CampDeskEmpty");
     expect(ui).toContain("export function DeskRail");
     expect(ui).toContain("subtitle");
   });

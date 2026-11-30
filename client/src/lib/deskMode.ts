@@ -1,4 +1,4 @@
-import { pulseEdition } from "./pulseData";
+import { pulseEdition } from "./pulseEditionMeta";
 
 /** Mirrors scripts/lib/season-mode.mjs — client-safe calendar windows. */
 export type ClientSeasonMode =

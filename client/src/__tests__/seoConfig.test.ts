@@ -100,7 +100,7 @@ describe("soft-launch and desk SEO", () => {
       expect(seo?.description.length).toBeGreaterThan(110);
       const meta = toMetaTags(seo!);
       expect(meta.canonicalUrl).toBe(`https://hoopsintel.net${path}`);
-      expect(meta.ogImage).toBe("https://hoopsintel.net/og/desk.svg");
+      expect(meta.ogImage).toBe("https://hoopsintel.net/og/desk.png");
       expect(meta.ogUrl).toBe(meta.canonicalUrl);
     }
     const titles = ["/about", "/methodology", "/privacy", "/terms", "/contact"].map((path) => resolveRouteSeo(path)?.title);
@@ -113,7 +113,7 @@ describe("soft-launch and desk SEO", () => {
     expect(graph.map((node) => node["@type"])).toEqual(expect.arrayContaining(["Organization", "WebSite", "NewsArticle"]));
     const print = resolveRouteSeo("/print-edition");
     expect(print?.jsonLd?.["@type"]).toBe("NewsArticle");
-    expect(toMetaTags(home!).ogImage).toBe("https://hoopsintel.net/og/desk.svg");
+    expect(toMetaTags(home!).ogImage).toBe("https://hoopsintel.net/og/desk.png");
   });
 
   it("gives games and players unique titles and descriptions", () => {

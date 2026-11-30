@@ -20,7 +20,7 @@ import {
   teamContentLastmods,
   xmlEscape,
 } from "../generate-sitemap.mjs";
-import { SITE_REVIEW_PATHS, SITEMAP_PRIVATE_PATHS, SITEMAP_STATIC_ROUTES } from "../lib/public-routes.mjs";
+import { SITE_REVIEW_PATHS, SITEMAP_NOINDEX_PATHS, SITEMAP_PRIVATE_PATHS, SITEMAP_STATIC_ROUTES } from "../lib/public-routes.mjs";
 import { stampGeneratedDate } from "../lib/stamp-generated-date.mjs";
 import { pacificIsoDate } from "../lib/daily-dates.mjs";
 import {
@@ -245,8 +245,9 @@ test("publisher 200 routes lastmod follow the edition when page sources are olde
 
 test("publisher 200 routes are in the static sitemap list", () => {
   const locs = SITEMAP_STATIC_ROUTES.map((r) => r.loc);
-  assert.ok(locs.includes("/embed-stats"));
-  assert.ok(locs.includes("/widgets/analytics"));
+  assert.equal(locs.includes("/embed-stats"), false);
+  assert.equal(locs.includes("/widgets/analytics"), false);
+  assert.equal(locs.includes("/account"), false);
   assert.ok(locs.includes("/players"));
   assert.ok(locs.includes("/tonight"));
   assert.ok(locs.includes("/my-pulse"));
@@ -487,8 +488,6 @@ test("committed sitemap includes publisher 200 routes and edition-stamped lastmo
     "/sentiment",
     "/watch-guide",
     "/podcast-companion",
-    "/embed-stats",
-    "/widgets/analytics",
     "/lineups",
     "/clutch",
     "/tactics",
@@ -516,6 +515,10 @@ test("committed sitemap includes publisher 200 routes and edition-stamped lastmo
     assert.match(block[1], /^\d{4}-\d{2}-\d{2}$/);
     assert.notEqual(block[1], "2099-01-01");
   }
+  for (const path of ["/embed-stats", "/widgets/analytics", "/account", "/playoffs"]) {
+    assert.equal(xml.includes(`<loc>https://hoopsintel.net${path}</loc>`), false, `${path} stays out of the sitemap`);
+  }
+  assert.equal(xml.includes("<lastmod>2026-05-07</lastmod>"), false);
 });
 
 test("every static sitemap source file exists (no silent build-day lastmod)", () => {
@@ -586,9 +589,16 @@ test("generate writes a well-formed sitemap with complete player profile URLs", 
   assert.ok(urls.length >= 50, `expected a full sitemap, got ${urls.length} URLs`);
   assert.equal(urls.filter((u) => !u.lastmod).length, 0, "every sitemap URL needs a lastmod");
   const locs = new Set(urls.map((u) => u.loc));
+  const playoffFile = readFileSync(join(ROOT, "client/src/lib/playoffData.ts"), "utf8");
+  const seriesSync = playoffFile.match(/BEGIN_PLAYOFF_SERIES_SYNC([\s\S]*?)END_PLAYOFF_SERIES_SYNC/)?.[1] ?? "";
+  const playoffsListed = /seriesId:\s*"/.test(seriesSync);
   for (const path of SITE_REVIEW_PATHS) {
-    if (path === "/sitemap.xml" || SITEMAP_PRIVATE_PATHS.includes(path)) {
+    if (path === "/sitemap.xml" || SITEMAP_PRIVATE_PATHS.includes(path) || SITEMAP_NOINDEX_PATHS.includes(path)) {
       assert.equal(locs.has(path), false, `${path} stays out of the sitemap`);
+      continue;
+    }
+    if (path === "/playoffs") {
+      assert.equal(locs.has(path), playoffsListed, "/playoffs follows synced series data");
       continue;
     }
     assert.equal(locs.has(path), true, `public route missing from sitemap: ${path}`);
@@ -815,9 +825,14 @@ test("generated team and player lastmods follow that page's content date", () =>
   if (paul && !substantive.has("Chris Paul")) {
     assert.match(paul.lastmod, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(paul.lastmod <= editionIso, `Chris Paul lastmod ${paul.lastmod} is after edition ${editionIso}`);
+    assert.notEqual(paul.lastmod, "2026-05-07");
+    assert.ok(paul.lastmod > "2026-05-07", `Chris Paul lastmod ${paul.lastmod} is still the May archive stamp`);
   }
   const playerUrls = urls.filter((u) => u.loc.startsWith("/player/"));
-  const playerDates = playerContentLastmods({ archiveFile, pulseFile, editionIso });
+  const tradeValueFile = existsSync(join(ROOT, "client/src/lib/tradeValueData.ts"))
+    ? readFileSync(join(ROOT, "client/src/lib/tradeValueData.ts"), "utf8")
+    : "";
+  const playerDates = playerContentLastmods({ archiveFile, pulseFile, editionIso, tradeValueFile });
   const playerBySlug = new Map();
   for (const [name, iso] of playerDates) {
     const slug = slugify(name);
@@ -961,4 +976,70 @@ test("committed edition display date matches the archive publication id", () => 
     lineOpenersSource: readFileSync(join(ROOT, "client/src/lib/lineOpenersArchiveData.ts"), "utf8"),
   });
   assert.deepEqual(errors, []);
+});
+
+test("no sitemap URL is noindex", () => {
+  const seo = readFileSync(join(ROOT, "client/src/lib/seoConfig.ts"), "utf8");
+  const block = seo.match(/export const NOINDEX_PATHS = new Set\(\[([\s\S]*?)\]\)/);
+  assert.ok(block, "NOINDEX_PATHS");
+  const fromSeo = [...block[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]).sort();
+  assert.deepEqual(fromSeo, [...SITEMAP_NOINDEX_PATHS].sort());
+  const { urls } = generate({ write: false });
+  const locs = new Set(urls.map((u) => u.loc));
+  for (const path of fromSeo) {
+    assert.equal(locs.has(path), false, `${path} is noindex`);
+  }
+  const xml = readFileSync(join(ROOT, "public/sitemap.xml"), "utf8");
+  for (const path of fromSeo) {
+    assert.equal(xml.includes(`<loc>https://hoopsintel.net${path}</loc>`), false, path);
+  }
+});
+
+test("playoffs hub is listed only after series data exists", () => {
+  const empty = generate({ write: false });
+  assert.equal(empty.urls.some((u) => u.loc === "/playoffs"), false);
+  const playoffSource = `BEGIN_PLAYOFF_SERIES_SYNC
+export const playoffSeries = [{ seriesId: "E1-BOS-NYK", status: "active" }];
+END_PLAYOFF_SERIES_SYNC`;
+  const listed = generate({ write: false, playoffSource });
+  assert.ok(listed.urls.some((u) => u.loc === "/playoffs"));
+  assert.ok(listed.urls.some((u) => u.loc === "/playoffs/series/E1-BOS-NYK"));
+});
+
+test("known routes rewrite to the SPA and unknown routes do not", () => {
+  const vercel = JSON.parse(readFileSync(join(ROOT, "vercel.json"), "utf8"));
+  const patterns = (vercel.rewrites || [])
+    .filter((rule) => rule.destination === "/index.html")
+    .map((rule) => new RegExp(`^${rule.source.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/:([A-Za-z0-9_]+)/g, "[^/]+")}$`));
+  const isSpa = (pathname) => patterns.some((pattern) => pattern.test(pathname));
+  for (const path of [
+    "/archive",
+    "/scores",
+    "/pulse",
+    "/game/OKC-MIL-20261128",
+    "/player/kawhi-leonard",
+    "/team/okc",
+    "/embed/pulse",
+    "/playoffs/series/E1-BOS-NYK",
+  ]) {
+    assert.equal(isSpa(path), true, path);
+  }
+  for (const path of ["/not-a-hoops-page", "/rss.xml", "/sitemap.xml", "/assets/index-abc.js"]) {
+    assert.equal(isSpa(path), false, path);
+  }
+  const xml = readFileSync(join(ROOT, "public/sitemap.xml"), "utf8");
+  const locs = [...xml.matchAll(/<loc>https:\/\/hoopsintel\.net([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
+  assert.ok(locs.includes("/"));
+  for (const path of locs) {
+    assert.equal(path === "/" || isSpa(path), true, `${path} must stay a 200`);
+  }
+  const asset = (vercel.headers || []).find((rule) => rule.source === "/assets/(.*)");
+  assert.equal(
+    asset?.headers?.find((header) => header.key === "Cache-Control")?.value,
+    "public, max-age=31536000, immutable",
+  );
+  for (const source of ["/", "/index.html"]) {
+    const rule = (vercel.headers || []).find((row) => row.source === source);
+    assert.equal(rule?.headers?.find((header) => header.key === "Cache-Control")?.value, "no-cache", source);
+  }
 });

@@ -71,8 +71,6 @@ export const SITEMAP_STATIC_ROUTES = [
   { loc: "/podcast-companion", priority: "0.6", changefreq: "weekly" },
   { loc: "/pick-em", priority: "0.65", changefreq: "daily" },
   { loc: "/widgets", priority: "0.6", changefreq: "daily" },
-  { loc: "/widgets/analytics", priority: "0.5", changefreq: "weekly" },
-  { loc: "/embed-stats", priority: "0.5", changefreq: "weekly" },
   { loc: "/pro", priority: "0.7", changefreq: "weekly" },
   // Analysis / content
   { loc: "/lineups", priority: "0.6", changefreq: "weekly" },
@@ -106,6 +104,17 @@ export const SITEMAP_STATIC_ROUTES = [
 
 /** Monitored routes that must not be submitted to crawlers. */
 export const SITEMAP_PRIVATE_PATHS = ["/account", "/creator-queue", "/unsubscribe"];
+
+/** Routes whose meta robots is noindex. They must not appear in sitemap.xml. */
+export const SITEMAP_NOINDEX_PATHS = [
+  "/account",
+  "/creator-queue",
+  "/unsubscribe",
+  "/widgets/analytics",
+  "/embed-stats",
+  "/embed",
+  "/more",
+];
 
 export const SITEMAP_PLAYER_META = { priority: "0.5", changefreq: "weekly" };
 /** Pulse Index or today's injury wire — existing daily desk signals, not a handmade celebrity list. */

@@ -17,8 +17,7 @@ import SpaNavigator from "./components/SpaNavigator";
 import { incrementVisitCount } from "./lib/visitCount";
 import { syncEngagementBadges } from "./lib/badgeChecks";
 
-// Eager load Home (critical path)
-import Home from "./pages/Home";
+const Home = lazy(() => import("./pages/Home"));
 
 // Lazy load all other pages for code splitting
 const Archive = lazy(() => import("./pages/Archive"));
@@ -99,6 +98,8 @@ function ProductAnalytics() {
 }
 
 function pageLoaderLabel(path: string): string {
+  if (path === "/scores" || path.startsWith("/tonight")) return "Loading scores";
+  if (path === "/pulse" || path.startsWith("/pulse-history")) return "Loading Pulse Index";
   if (path.startsWith("/pick-em") || path === "/picks") return "Loading picks";
   if (path.startsWith("/playoffs")) return "Loading playoffs";
   if (path.startsWith("/ask")) return "Loading Ask Hoops Intel";
@@ -182,6 +183,8 @@ export default function App() {
         <Suspense fallback={<PageLoader />}>
           <Switch>
             <Route path="/" component={Home} />
+            <Route path="/scores" component={Tonight} />
+            <Route path="/pulse" component={PulseHistory} />
             <Route path="/archive" component={Archive} />
             <Route path="/game/:gameId" component={GameCenter} />
             <Route path="/player/:slug" component={Player} />

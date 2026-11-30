@@ -4,7 +4,7 @@ import { EmptyState, EnhancedButton } from "../components/enhanced/EnhancedUi";
 import ToolPageLayout from "../components/ToolPageLayout";
 import ErrorBlock from "../components/ErrorBlock";
 import ShareButton from "../components/ShareButton";
-import { getGameCenterById, gameCenterLineMovement, gameCenterShareMeta, mergeLiveIntoGameCenter, matchLiveScoreboardGame, type GameCenterResponse } from "../lib/gameCenter";
+import { getGameCenterById, gameCenterLineMovement, gameCenterShareMeta, mergeLiveIntoGameCenter, matchLiveScoreboardGame, sportsEventJsonLd, type GameCenterResponse } from "../lib/gameCenter";
 import { playoffSeriesForMatchup, resolveSeriesIntel } from "../lib/playoffData";
 import { nextPendingGame } from "../lib/playoffAnalytics";
 import { getTeamColor } from "../lib/teamColors";
@@ -57,6 +57,11 @@ function useGameCenter(gameId: string) {
   return { game, loading, error };
 }
 
+function gameStatusLine(game: GameCenterResponse): string {
+  const label = game.status === "final" ? "Final" : game.status === "live" ? "Live" : game.status === "preview" ? "Preview" : "Scheduled";
+  return game.date ? `${label} · ${game.date}` : label;
+}
+
 function ScoreBlock({ abbr, score, align }: { abbr: string; score: number | null; align?: "right" }) {
   return (
     <a href={`/team/${abbr.toLowerCase()}`} className={`flex flex-col ${align === "right" ? "items-end" : "items-start"}`}>
@@ -105,19 +110,7 @@ export default function GameCenter() {
     ogImage: share?.ogImage ?? pageMeta.ogImage,
     ogUrl: share?.url ?? pageMeta.canonicalUrl,
     canonicalUrl: share?.url ?? pageMeta.canonicalUrl,
-    jsonLd: game
-      ? {
-          "@context": "https://schema.org",
-          "@type": "SportsEvent",
-          name: game.title,
-          startDate: game.date,
-          eventStatus: game.status === "final" ? "https://schema.org/EventCompleted" : "https://schema.org/EventScheduled",
-          homeTeam: { "@type": "SportsTeam", name: game.home.fullName || game.home.abbr },
-          awayTeam: { "@type": "SportsTeam", name: game.away.fullName || game.away.abbr },
-          description: game.whyItMatters,
-          url: `https://hoopsintel.net/game/${gameId}`,
-        }
-      : undefined,
+    jsonLd: game ? sportsEventJsonLd(game) ?? undefined : undefined,
   });
 
   if (loading && !game) {
@@ -142,7 +135,7 @@ export default function GameCenter() {
         title="No Game Center match for this ID"
         description="That game is not on today’s edition or the cached slate."
         showRelated={false}
-        breadcrumbs={[{ label: "Today's desk", href: "/" }, { label: "Scores", href: "/tonight" }, { label: "Not found" }]}
+        breadcrumbs={[{ label: "Today's desk", href: "/" }, { label: "Scores", href: "/scores" }, { label: "Not found" }]}
       >
         <EmptyState
           kicker="Game not found"
@@ -152,7 +145,7 @@ export default function GameCenter() {
           pillTone="accent"
         />
         <div className="flex justify-center">
-          <EnhancedButton href="/tonight">Back to scores</EnhancedButton>
+          <EnhancedButton href="/scores">Back to scores</EnhancedButton>
         </div>
       </ToolPageLayout>
     );
@@ -177,7 +170,7 @@ export default function GameCenter() {
       showRelated={false}
       breadcrumbs={[
         { label: "Today's desk", href: "/" },
-        { label: "Scores", href: "/tonight" },
+        { label: "Scores", href: "/scores" },
         { label: `${game.away.abbr} at ${game.home.abbr}` },
       ]}
     >
@@ -185,7 +178,7 @@ export default function GameCenter() {
           <div className="mb-4">
             <ErrorBlock
               message="Live Game Center API unavailable. Showing cached edition data."
-              fallbackHref="/tonight"
+              fallbackHref="/scores"
               fallbackLabel="Back to scores"
             />
           </div>
@@ -195,7 +188,7 @@ export default function GameCenter() {
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-2">
-                <div className="section-label">{game.source.replace(/-/g, " ")} · {game.status}</div>
+                <div className="section-label">{gameStatusLine(game)}</div>
                 {isLiveOverlay && (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-emerald-300">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 motion-safe:animate-pulse" aria-hidden />

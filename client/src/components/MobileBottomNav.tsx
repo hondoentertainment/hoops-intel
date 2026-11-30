@@ -13,7 +13,7 @@ function TabIcon({ href, active }: { href: string; active: boolean }) {
       </svg>
     );
   }
-  if (href === "/tonight") {
+  if (href === "/tonight" || href === "/scores") {
     return (
       <svg {...common}>
         <rect x="3.5" y="5" width="17" height="14" rx="2" />
@@ -21,7 +21,7 @@ function TabIcon({ href, active }: { href: string; active: boolean }) {
       </svg>
     );
   }
-  if (href === "/pulse-history") {
+  if (href === "/pulse-history" || href === "/pulse") {
     return (
       <svg {...common}>
         <path d="M4 16.5 9 11l3 3 8-8" />

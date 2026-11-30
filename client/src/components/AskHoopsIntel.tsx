@@ -1,8 +1,6 @@
 import { useState, useRef, useEffect, useCallback, type ReactElement } from "react";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 import { useBodyScrollLock } from "../hooks/useBodyScrollLock";
-import { searchContext } from "../lib/hoopsSearch";
-import { contextualAskChips } from "../lib/askShortcuts";
 import { DeskFilterChip } from "./enhanced/EnhancedUi";
 import { comingSoonCopy, publicFeatureError } from "../lib/comingSoon";
 
@@ -125,6 +123,7 @@ export function useChatEngine() {
 
       try {
         // Build context from search
+        const { searchContext } = await import("../lib/hoopsSearch");
         const context = searchContext(question);
 
         abortRef.current = new AbortController();
@@ -229,8 +228,24 @@ export function AskInFlowCta({ className = "" }: { className?: string }) {
   );
 }
 
+const FALLBACK_ASK_CHIPS = [
+  "Who wins tonight?",
+  "Injury impact on spread?",
+  "Explain tonight's featured game",
+  "Who's rising on the Pulse Index?",
+];
+
 export function AskPromptChips({ onSelect }: { onSelect: (q: string) => void }) {
-  const suggestions = contextualAskChips();
+  const [suggestions, setSuggestions] = useState<string[]>(FALLBACK_ASK_CHIPS);
+  useEffect(() => {
+    let live = true;
+    void import("../lib/askShortcuts").then((mod) => {
+      if (live) setSuggestions(mod.contextualAskChips());
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
 
   return (
     <div className="flex flex-wrap gap-2" role="group" aria-label="Suggested prompts">

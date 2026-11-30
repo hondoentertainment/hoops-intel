@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import ToolPageLayout from "../components/ToolPageLayout";
-import { CompanionCadence, DeskLoopLinks, DeskPanel } from "../components/enhanced/EnhancedUi";
+import { CompanionCadence } from "../components/enhanced/CampDeskUi";
+import { DeskLoopLinks, DeskPanel } from "../components/enhanced/EnhancedUi";
 import { assessContentFreshness, freshnessHeroMeta } from "../lib/dataTrust";
 import { podcastCompanion } from "../lib/podcastData";
 import type { TalkingPoint } from "../lib/podcastData";
