@@ -51,9 +51,15 @@ function statusKey(s: string): StatusKey {
 }
 
 export default function CreatorQueue() {
-  const stored = typeof sessionStorage !== "undefined" ? sessionStorage.getItem(TOKEN_KEY) ?? "" : "";
-  const [token, setToken] = useState(() => (stored.startsWith("Bearer ") ? stored : stored ? `Bearer ${stored}` : ""));
-  const [input, setInput] = useState(stored.replace(/^Bearer\s+/i, ""));
+  const [token, setToken] = useState("");
+  const [input, setInput] = useState("");
+  useEffect(() => {
+    const stored = sessionStorage.getItem(TOKEN_KEY) ?? "";
+    const bearer = stored.startsWith("Bearer ") ? stored : stored ? `Bearer ${stored}` : "";
+    if (bearer) setToken(bearer);
+    const raw = stored.replace(/^Bearer\s+/i, "");
+    if (raw) setInput(raw);
+  }, []);
   const [rows, setRows] = useState<Row[]>([]);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");

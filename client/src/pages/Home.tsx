@@ -791,9 +791,13 @@ function PulseIndexSection() {
     playerSlug: string;
     bullets: string[];
   } | null>(null);
-  const prefs = getPreferences();
-  const favPlayers = prefs.favoritePlayers.map((p) => p.toLowerCase());
-  const favTeams = prefs.favoriteTeams.map((t) => t.toUpperCase());
+  const [favPlayers, setFavPlayers] = useState<string[]>([]);
+  const [favTeams, setFavTeams] = useState<string[]>([]);
+  useEffect(() => {
+    const prefs = getPreferences();
+    setFavPlayers(prefs.favoritePlayers.map((p) => p.toLowerCase()));
+    setFavTeams(prefs.favoriteTeams.map((t) => t.toUpperCase()));
+  }, []);
   const finalsOn = isFinalsActive();
   const finalists = finalistTeams();
   const finalistSet = new Set(finalists.map((t) => t.toUpperCase()));

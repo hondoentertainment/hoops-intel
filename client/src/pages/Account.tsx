@@ -44,13 +44,11 @@ function isStripeConfigError(message: string): boolean {
 function AccountPushAlerts({ userId }: { userId: string }) {
   const [topics, setTopics] = useState(() => new Set<string>(DEFAULT_PUSH_TOPICS));
   const [deviceEndpoint, setDeviceEndpoint] = useState<string | null>(null);
-  const [perm, setPerm] = useState(
-    () => (typeof Notification !== "undefined" ? Notification.permission : "default") as NotificationPermission,
-  );
+  const [perm, setPerm] = useState<NotificationPermission>("default");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   const [err, setErr] = useState("");
-  const [favoriteTeams, setFavoriteTeams] = useState<string[]>(() => getPreferences().favoriteTeams);
+  const [favoriteTeams, setFavoriteTeams] = useState<string[]>([]);
 
   /** All valid /rivals pairings (capped at 2), sorted tuples for server rival_pairs. */
   const rivalPairsForPush = (): [string, string][] => {

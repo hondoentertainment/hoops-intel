@@ -40,15 +40,13 @@ export default function Player() {
   const params = useParams<{ slug: string }>();
   const requestedSlug = params.slug || "";
   const player = findPlayer(requestedSlug);
-  const [intel, setIntel] = useState<PlayerIntelResponse | null>(() => getPlayerIntelBySlug(requestedSlug));
-  const [intelLoading, setIntelLoading] = useState(false);
+  const localIntel = getPlayerIntelBySlug(requestedSlug);
+  const [fetchedIntel, setFetchedIntel] = useState<{ slug: string; data: PlayerIntelResponse } | null>(null);
+  const intel = fetchedIntel?.slug === requestedSlug ? fetchedIntel.data : localIntel;
   const [intelUnavailable, setIntelUnavailable] = useState(false);
 
   useEffect(() => {
-    if (!requestedSlug) {
-      setIntelLoading(false);
-      return;
-    }
+    if (!requestedSlug) return;
     let active = true;
     setIntelUnavailable(false);
     fetch(`/api/player-intel?slug=${encodeURIComponent(requestedSlug)}`)
@@ -57,16 +55,13 @@ export default function Player() {
         return res.json();
       })
       .then((data) => {
-        if (active && !data.error) setIntel(data.data ?? data);
+        if (active && !data.error) setFetchedIntel({ slug: requestedSlug, data: data.data ?? data });
       })
       .catch(() => {
         if (active) {
-          setIntel(getPlayerIntelBySlug(requestedSlug));
+          setFetchedIntel((prev) => (prev?.slug === requestedSlug ? null : prev));
           setIntelUnavailable(true);
         }
-      })
-      .finally(() => {
-        if (active) setIntelLoading(false);
       });
     return () => {
       active = false;
@@ -150,7 +145,7 @@ export default function Player() {
     );
   }
 
-  if (intelLoading) {
+  if (!intel) {
     return (
       <ToolPageLayout
         subtitle="PLAYER"

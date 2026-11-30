@@ -1,10 +1,16 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { REACTION_EMOJIS, REACTION_LABELS, getReactions, toggleReaction, type ReactionType } from "../lib/reactions";
 import { useToast } from "../contexts/ToastContext";
 import { hapticTap } from "../lib/haptic";
 
 export default function ReactionBar({ itemId }: { itemId: string }) {
-  const [state, setState] = useState(() => getReactions(itemId));
+  const [state, setState] = useState(() => ({
+    counts: { fire: 0, cold: 0, goat: 0, cap: 0 },
+    userReaction: null as ReactionType | null,
+  }));
+  useEffect(() => {
+    setState(getReactions(itemId));
+  }, [itemId]);
   const { toast } = useToast();
 
   const handleClick = (reaction: ReactionType) => {

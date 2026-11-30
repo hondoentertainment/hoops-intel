@@ -1,4 +1,4 @@
-import { useState, useMemo, type ReactNode } from "react";
+import { useEffect, useState, useMemo, type ReactNode } from "react";
 import {
   pulseEdition,
   tickerItems,
@@ -38,7 +38,15 @@ function PulseDeskLinks() {
 // ═══════════════════════════════════════════════════════════
 
 export default function MyPulse() {
-  const [prefs, setPrefs] = useState<UserPreferences>(() => getPreferences());
+  const [prefs, setPrefs] = useState<UserPreferences>({
+    favoriteTeams: [],
+    favoritePlayers: [],
+    enablePersonalization: true,
+    rivalPairs: [],
+  });
+  useEffect(() => {
+    setPrefs(getPreferences());
+  }, []);
   const [showSetup, setShowSetup] = useState(false);
 
   const hasPrefs = prefs.favoriteTeams.length > 0 || prefs.favoritePlayers.length > 0;

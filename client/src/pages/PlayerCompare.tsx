@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import ToolPageLayout from "../components/ToolPageLayout";
 import TeamLogo from "../components/TeamLogo";
 import { DeskFilterChip } from "../components/enhanced/EnhancedUi";
@@ -23,14 +23,14 @@ function indexForQuery(query: string) {
 }
 
 export default function PlayerCompare() {
-  const [aIdx, setAIdx] = useState(() => {
-    const fromQuery = indexForQuery(readQueryParam("a") || readQueryParam("player"));
-    return fromQuery >= 0 ? fromQuery : Math.max(0, indexForName("Jalen Brunson"));
-  });
-  const [bIdx, setBIdx] = useState(() => {
-    const fromQuery = indexForQuery(readQueryParam("b"));
-    return fromQuery >= 0 ? fromQuery : Math.max(0, indexForName("Donovan Mitchell"));
-  });
+  const [aIdx, setAIdx] = useState(() => Math.max(0, indexForName("Jalen Brunson")));
+  const [bIdx, setBIdx] = useState(() => Math.max(0, indexForName("Donovan Mitchell")));
+  useEffect(() => {
+    const fromA = indexForQuery(readQueryParam("a") || readQueryParam("player"));
+    const fromB = indexForQuery(readQueryParam("b"));
+    if (fromA >= 0) setAIdx(fromA);
+    if (fromB >= 0) setBIdx(fromB);
+  }, []);
 
   const a = pulseIndex[aIdx];
   const b = pulseIndex[bIdx];
