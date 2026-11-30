@@ -11,7 +11,10 @@ async function settle(page: Page) {
 }
 
 async function scrollDocumentEnd(page: Page) {
-  const end = page.locator("footer, .print-edition-shell article > :last-child, [data-ask-inflow-cta]").last();
+  const end = page
+    .locator("footer, .print-edition-shell article > :last-child, [data-ask-inflow-cta]")
+    .filter({ visible: true })
+    .last();
   await expect(end).toBeAttached({ timeout: 10_000 });
   await end.scrollIntoViewIfNeeded();
   await page.waitForTimeout(150);
@@ -21,8 +24,14 @@ async function chromeMetrics(page: Page) {
   return page.evaluate(() => {
     const nav = document.querySelector(".mobile-bottom-nav");
     const scroller = document.querySelector(".hi-app-scroll");
-    const footer = document.querySelector("footer");
-    const ask = document.querySelector("[data-ask-inflow-cta]");
+    const shown = (el: Element) => {
+      const s = getComputedStyle(el);
+      if (s.display === "none" || s.visibility === "hidden") return false;
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0;
+    };
+    const footer = [...document.querySelectorAll("footer")].find(shown) ?? null;
+    const ask = [...document.querySelectorAll("[data-ask-inflow-cta]")].filter(shown).at(-1) ?? null;
     const lastCard = [...document.querySelectorAll(".enhanced-card")].at(-1) ?? null;
     const packetEnd = document.querySelector(".print-edition-shell article > :last-child");
     const askInput = document.querySelector(".ask-page-composer input, .ask-page-composer textarea, .ask-page-composer button");
