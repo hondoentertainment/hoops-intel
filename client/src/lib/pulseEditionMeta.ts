@@ -1,13 +1,13 @@
 // Generated from pulseData.ts by scripts/generate-sitemap.mjs.
 // The shell imports this stamp so the morning edition is not in the entry bundle.
 export const pulseEdition = {
-  "date": "November 29, 2026",
-  "edition": "Vol. 2026 · No. 306",
-  "subtitle": "Kel'el Ware 30-13 Stuns OKC · Houston Blows Out Philly 131-93 · Brooklyn Edges Charlotte in OT Thriller",
+  "date": "November 30, 2026",
+  "edition": "Vol. 2026 · No. 307",
+  "subtitle": "Wembanyama 40-10-7 BLK Dismantles Boston · Barnes 41 PTS Stuns Denver · Dosunmu +29 Powers MIN Past SAC",
   "editionContext": "regular"
 } as const;
 
 export const narrative = {
-  "headline": "Kel'el Ware Erupts for 30-13 as Milwaukee Shocks OKC 119-111; Houston Dismantles Philadelphia 131-93",
-  "subhead": "The Bucks' young center delivered the most surprising performance on a five-game Saturday slate while the Rockets' balanced attack exposed a Sixers team that looked nothing like the East's best team."
+  "headline": "Wembanyama's 40-Point, 7-Block Masterpiece Crushes Boston 126-105; Scottie Barnes Drops 41 as Toronto Upsets Denver",
+  "subhead": "San Antonio's generational big man authored the night's defining performance while Scottie Barnes reminded the league why he belongs in the MVP conversation — a Sunday slate that produced ten finals and no shortage of fireworks."
 } as const;
