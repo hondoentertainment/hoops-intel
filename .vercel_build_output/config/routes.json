@@ -1,0 +1,38 @@
+[
+  {
+    "handle": "miss"
+  },
+  {
+    "src": "^/assets/.+$",
+    "status": 404,
+    "check": true,
+    "dest": "/asset-not-found.txt",
+    "headers": {
+      "content-type": "text/plain; charset=utf-8",
+      "cache-control": "private, no-store"
+    }
+  },
+  {
+    "handle": "hit"
+  },
+  {
+    "src": "^/assets/.+$",
+    "headers": {
+      "cache-control": "public, max-age=31536000, immutable"
+    },
+    "continue": true
+  },
+  {
+    "handle": "error"
+  },
+  {
+    "src": "^/assets/.+$",
+    "status": 404,
+    "check": true,
+    "dest": "/asset-not-found.txt",
+    "headers": {
+      "content-type": "text/plain; charset=utf-8",
+      "cache-control": "private, no-store"
+    }
+  }
+]

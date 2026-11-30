@@ -1033,10 +1033,11 @@ test("known routes rewrite to the SPA and unknown routes do not", () => {
   for (const path of locs) {
     assert.equal(path === "/" || isSpa(path), true, `${path} must stay a 200`);
   }
-  const asset = (vercel.headers || []).find((rule) => rule.source === "/assets/(.*)");
+  const preFilesystemAsset = (vercel.headers || []).find((rule) => rule.source === "/assets/(.*)");
   assert.equal(
-    asset?.headers?.find((header) => header.key === "Cache-Control")?.value,
-    "public, max-age=31536000, immutable",
+    preFilesystemAsset,
+    undefined,
+    "immutable /assets cache must not be a pre-filesystem header (it sticks to 404s)",
   );
   for (const source of ["/", "/index.html"]) {
     const rule = (vercel.headers || []).find((row) => row.source === source);
