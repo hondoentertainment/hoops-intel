@@ -286,11 +286,20 @@ test("ask lastmod follows the daily edition when the page source is older", () =
 test("tonight and players lastmod follow the daily edition", () => {
   const later = (...dates) => dates.filter(Boolean).sort().at(-1);
   const pulseIso = extractExportedTimestamp(readFileSync(join(ROOT, "client/src/lib/pulseData.ts"), "utf8"));
-  const ctx = { buildDay: "2026-12-01", editionIso: "2026-09-02" };
+  assert.match(pulseIso ?? "", /^\d{4}-\d{2}-\d{2}$/);
+  // Offsets from the pulse stamp. A fixed build day collides once the
+  // committed edition lands on that calendar date.
+  const shiftIso = (iso, days) => {
+    const [year, month, day] = iso.split("-").map(Number);
+    return new Date(Date.UTC(year, month - 1, day + days)).toISOString().slice(0, 10);
+  };
+  const ctx = { buildDay: shiftIso(pulseIso, 1), editionIso: shiftIso(pulseIso, -30) };
   assert.equal(lastmodForLoc("/tonight", ctx), later(pulseIso, ctx.editionIso));
   assert.equal(lastmodForLoc("/players", ctx), later(pulseIso, ctx.editionIso));
   assert.equal(lastmodForLoc("/tonight", ctx), pulseIso);
+  assert.equal(lastmodForLoc("/players", ctx), pulseIso);
   assert.notEqual(lastmodForLoc("/tonight", ctx), ctx.buildDay);
+  assert.notEqual(lastmodForLoc("/players", ctx), ctx.buildDay);
 });
 
 test("stampGeneratedDate upserts ISO generatedDate without rewriting date", () => {
