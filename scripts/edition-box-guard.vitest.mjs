@@ -4,11 +4,14 @@ import {
   collectEditionBoxErrors,
   playerLinesFromSummary,
   pulseIndexConsistencyErrors,
+  playerMentionTokens,
   playerNameTokens,
   slateStatLeaders,
+  stampMissingGameResults,
   stampStatLeadersSource,
   tickerFinalCoverageErrors,
 } from "./lib/edition-box-guard.mjs";
+import { extractExportLiteral } from "./lib/pulse-export-parse.mjs";
 
 describe("edition box guard", () => {
   it("reads a counting line from an ESPN summary box", () => {
@@ -169,6 +172,26 @@ describe("edition box guard", () => {
     expect(errors).toEqual([]);
   });
 
+  it("accepts a Shai Gilgeous-Alexander card that only says SGA", () => {
+    expect(playerMentionTokens("Shai Gilgeous-Alexander")).toEqual([
+      "shai",
+      "gilgeous",
+      "alexander",
+      "sga",
+    ]);
+    expect(playerMentionTokens("Anthony Davis")).toEqual(["anthony", "davis"]);
+    const errors = pulseIndexConsistencyErrors([
+      {
+        rank: 9,
+        player: "Shai Gilgeous-Alexander",
+        keyStats: "31 PTS · 6 AST",
+        note: "SGA dropped 31 in Brooklyn.",
+        rationale: "SGA holds rank 9 on the road win.",
+      },
+    ]);
+    expect(errors).toEqual([]);
+  });
+
   it("rejects a Cam Thomas card whose Haliburton blurb only contains cam as a substring", () => {
     const errors = pulseIndexConsistencyErrors([
       {
@@ -206,6 +229,77 @@ describe("edition box guard", () => {
     );
     expect(errors.filter((error) => /Assists|Harper keyStats|does not match/.test(error))).toEqual([]);
     expect(errors).toContain("missing gameResults for SAS @ CHI");
+  });
+
+  it("stamps missing ESPN finals into gameResults instead of aborting", () => {
+    const finals = [
+      {
+        awayTeam: "OKC",
+        homeTeam: "BRK",
+        awayScore: 119,
+        homeScore: 101,
+        playerLines: [
+          { player: "Shai Gilgeous-Alexander", team: "OKC", pts: 31, reb: 5, ast: 6, stl: 1, blk: 0, tpm: 2, pm: 14 },
+          { player: "Jared McCain", team: "BRK", pts: 20, reb: 4, ast: 3, stl: 0, blk: 0, tpm: 3, pm: -12 },
+        ],
+      },
+      {
+        awayTeam: "BOS",
+        homeTeam: "DAL",
+        awayScore: 108,
+        homeScore: 99,
+        playerLines: [
+          { player: "Jayson Tatum", team: "BOS", pts: 28, reb: 8, ast: 5, stl: 1, blk: 0, tpm: 2, pm: 9 },
+        ],
+      },
+    ];
+    const src = `export const tickerItems = [];
+export const gameResults = [
+  {homeTeam: "DET",homeScore:112,awayTeam: "DEN",awayScore:108,status:"final",topPerformer:"Cade Cunningham",topLine:"24 PTS · 6 REB · 8 AST · 1 STL · 0 BLK · 2 3PM",recap:"Cade Cunningham scored 24 points as DEN fell to DET 108-112.",gameId: "DEN-DET-20261130"}
+];
+export const pulseIndex = [];`;
+    const allFinals = [
+      {
+        awayTeam: "DEN",
+        homeTeam: "DET",
+        awayScore: 108,
+        homeScore: 112,
+        playerLines: [
+          { player: "Cade Cunningham", team: "DET", pts: 24, reb: 6, ast: 8, stl: 1, blk: 0, tpm: 2, pm: 7 },
+        ],
+      },
+      ...finals,
+    ];
+    const before = collectEditionBoxErrors(
+      { pulseIndex: [], tickerItems: [], gameResults: extractExportLiteral(src, "gameResults"), statLeaders: [] },
+      allFinals,
+    );
+    expect(before.filter((error) => error.startsWith("missing gameResults"))).toEqual([
+      "missing gameResults for OKC @ BRK",
+      "missing gameResults for BOS @ DAL",
+    ]);
+
+    const stamped = stampMissingGameResults(src, allFinals, "20261130");
+    expect(stamped).toContain("OKC-BRK-20261130");
+    expect(stamped).toContain("BOS-DAL-20261130");
+    expect(stamped).toContain("DEN-DET-20261130");
+    const after = collectEditionBoxErrors(
+      { pulseIndex: [], tickerItems: [], gameResults: extractExportLiteral(stamped, "gameResults"), statLeaders: [] },
+      allFinals,
+    );
+    expect(after.filter((error) => error.startsWith("missing gameResults"))).toEqual([]);
+
+    const trailing = src.replace(/\}\s*\];/, "},\n];");
+    const stampedTrailing = stampMissingGameResults(trailing, allFinals, "20261130");
+    expect(stampedTrailing).not.toMatch(/,\s*,/);
+    const trailingRows = extractExportLiteral(stampedTrailing, "gameResults");
+    expect(trailingRows.every((row) => row && row.awayTeam && row.homeTeam)).toBe(true);
+    expect(
+      collectEditionBoxErrors(
+        { pulseIndex: [], tickerItems: [], gameResults: trailingRows, statLeaders: [] },
+        allFinals,
+      ).filter((error) => error.startsWith("missing gameResults")),
+    ).toEqual([]);
   });
 
   it("stamps a short rebound leader to the ESPN slate high instead of aborting", () => {
@@ -252,6 +346,7 @@ export const gameResults = [];`;
   it("generate-edition stamps statLeaders from ESPN boxes before the box guard", () => {
     const src = readFileSync("scripts/generate-edition.mjs", "utf8");
     expect(src).toMatch(/stampStatLeadersSource/);
+    expect(src).toMatch(/stampMissingGameResults/);
     expect(src).toMatch(/Official slate leaders/);
     expect(src).toMatch(/stampPreviewGameIds/);
   });

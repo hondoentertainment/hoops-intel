@@ -12,7 +12,7 @@ import { seasonMode, editionContextForMode, stampEditionContext, REGULAR_SEASON_
 import { collectPulsePublicationErrors, stampPreviewGameIds } from "./lib/edition-date-alignment.mjs";
 import { collectParseErrors, extractExportLiteral, repairPulseSource } from "./lib/pulse-export-parse.mjs";
 import { canonicalNbaAbbrev, dropNonNbaMatchupObjects, isNbaFranchiseAbbrev, stampCanonicalTeamAbbrevs } from "./lib/content-quality-constants.mjs";
-import { attachOfficialBoxLines, collectEditionBoxErrors, promptPlayerLine, slateStatLeaders, stampStatLeadersSource } from "./lib/edition-box-guard.mjs";
+import { attachOfficialBoxLines, collectEditionBoxErrors, promptPlayerLine, slateStatLeaders, stampMissingGameResults, stampStatLeadersSource } from "./lib/edition-box-guard.mjs";
 import { correctEditionProse } from "./lib/edition-prose-guard.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -325,6 +325,16 @@ Output ONLY the complete TypeScript file. Start with the comment header. No mark
         newPulseContent = stamped;
         scope.statLeaders = extractExportLiteral(newPulseContent, "statLeaders", scope);
         console.log("✓ stamped statLeaders from ESPN boxes");
+      }
+      const resultStamped = stampMissingGameResults(newPulseContent, finalGames, yesterdayESPN);
+      if (resultStamped !== newPulseContent) {
+        newPulseContent = resultStamped;
+        try {
+          scope.gameResults = extractExportLiteral(newPulseContent, "gameResults", scope);
+        } catch (err) {
+          parseErrors = [`gameResults stamp broke the edition parse: ${err.message}`];
+        }
+        console.log("✓ stamped missing gameResults from ESPN boxes");
       }
       // A wrong recap or ticker line is rewritten from the box or the sentence
       // is dropped. It must not join parseErrors — one bad sentence used to abort the edition.

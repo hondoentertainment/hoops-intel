@@ -35,6 +35,13 @@ export function playerNameTokens(name) {
     .filter((part) => part.length > 2 && !SUFFIX.test(part));
 }
 
+/** Name tokens plus 3+ letter initials (SGA, KAT). Two-letter initials stay out. */
+export function playerMentionTokens(name) {
+  const tokens = playerNameTokens(name);
+  const initials = tokens.map((part) => part[0]).join("");
+  return initials.length >= 3 ? [...tokens, initials] : tokens;
+}
+
 function proseWords(text) {
   return String(text ?? "")
     .normalize("NFD")
@@ -70,8 +77,9 @@ export function pulseIndexConsistencyErrors(index) {
       seen.set(name, row.rank);
     }
     const tokens = playerNameTokens(name);
+    const mentions = playerMentionTokens(name);
     const aboutWords = new Set(proseWords(`${row?.note ?? ""} ${row?.rationale ?? ""}`));
-    if (tokens.length && !tokens.some((token) => aboutWords.has(token))) {
+    if (tokens.length && !mentions.some((token) => aboutWords.has(token))) {
       errors.push(
         `Pulse rank ${row.rank} ${name} note/rationale does not mention ${tokens.join(" or ")}`,
       );
@@ -298,6 +306,64 @@ function existingLeaderContext(block) {
     }
   }
   return kept;
+}
+
+function formatTopLine(line) {
+  return `${line.pts} PTS · ${line.reb} REB · ${line.ast} AST · ${line.stl} STL · ${line.blk} BLK · ${line.tpm} 3PM`;
+}
+
+export function gameResultFromBox(game, dateEspn) {
+  const away = canonicalNbaAbbrev(game.awayTeam);
+  const home = canonicalNbaAbbrev(game.homeTeam);
+  const leader = [...(game.playerLines ?? [])].sort((a, b) => (b.pts - a.pts) || (b.reb - a.reb))[0];
+  const won = Number(game.awayScore) > Number(game.homeScore);
+  const recap = leader
+    ? `${leader.player} scored ${leader.pts} points as ${away} ${won ? "beat" : "fell to"} ${home} ${game.awayScore}-${game.homeScore}.`
+    : `${away} ${game.awayScore}, ${home} ${game.homeScore}.`;
+  return {
+    homeTeam: home,
+    homeScore: game.homeScore,
+    awayTeam: away,
+    awayScore: game.awayScore,
+    status: "final",
+    topPerformer: leader?.player ?? "",
+    topLine: leader ? formatTopLine(leader) : "",
+    recap,
+    gameId: `${away}-${home}-${dateEspn}`,
+  };
+}
+
+function resultLiteral(row) {
+  return `{homeTeam: ${JSON.stringify(row.homeTeam)},homeScore:${row.homeScore},awayTeam: ${JSON.stringify(row.awayTeam)},awayScore:${row.awayScore},status:"final",topPerformer:${JSON.stringify(row.topPerformer)},topLine:${JSON.stringify(row.topLine)},recap:${JSON.stringify(row.recap)},gameId: ${JSON.stringify(row.gameId)}}`;
+}
+
+/**
+ * Claude sometimes publishes a short finals list (OKC/BOS/NOP dropped on
+ * Dec 1 2026). Fill missing ESPN finals from the box instead of aborting.
+ */
+export function stampMissingGameResults(source, finals, dateEspn) {
+  if (!finals?.length || !dateEspn) return source;
+  const match = String(source).match(/export const gameResults\s*=\s*\[[\s\S]*?\];/);
+  if (!match) return source;
+  const listed = new Set();
+  for (const obj of match[0].matchAll(/\{[^{}]*\}/g)) {
+    const away = canonicalNbaAbbrev(obj[0].match(/\bawayTeam:\s*"([A-Z]{3})"/)?.[1] ?? "");
+    const home = canonicalNbaAbbrev(obj[0].match(/\bhomeTeam:\s*"([A-Z]{3})"/)?.[1] ?? "");
+    if (away && home) listed.add(`${away}@${home}`);
+  }
+  const extras = [];
+  for (const game of finals) {
+    const away = canonicalNbaAbbrev(game.awayTeam);
+    const home = canonicalNbaAbbrev(game.homeTeam);
+    if (!away || !home || listed.has(`${away}@${home}`)) continue;
+    extras.push(resultLiteral(gameResultFromBox(game, dateEspn)));
+  }
+  if (!extras.length) return source;
+  const empty = /export const gameResults\s*=\s*\[\s*\]\s*;/.test(match[0]);
+  const next = empty
+    ? `export const gameResults = [\n  ${extras.join(",\n  ")}\n];`
+    : match[0].replace(/,?\s*\]\s*;\s*$/, `,\n  ${extras.join(",\n  ")}\n];`);
+  return source.replace(match[0], next);
 }
 
 /** Rewrite `export const statLeaders` from ESPN slate highs. Keep Claude's context when player+value already match. */
