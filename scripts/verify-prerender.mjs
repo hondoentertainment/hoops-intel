@@ -104,6 +104,15 @@ for (const page of pages) {
   }
 }
 
+const playersPage = pages.find((row) => row.route === "/players");
+if (!playersPage) fail("/players was not prerendered");
+else if (!playersPage.html.includes("A.J. Green") || !playersPage.html.includes(">Active<")) {
+  fail("/players must prerender the Active directory tab");
+}
+if (pages.some((row) => row.route.startsWith("/players/"))) {
+  fail("directory rows must not be separate prerender paths");
+}
+
 for (const route of THIN) {
   const page = pages.find((row) => row.route === route);
   if (!page) fail(`${route} was not prerendered`);
@@ -111,6 +120,10 @@ for (const route of THIN) {
 }
 
 const sitemap = readFileSync(join(ROOT, "public/sitemap.xml"), "utf8");
+const sitemapPlayerUrls = sitemap.match(/<loc>https:\/\/hoopsintel\.net\/player\/[^<]+<\/loc>/g) ?? [];
+if (sitemapPlayerUrls.length > 400) {
+  fail(`sitemap lists ${sitemapPlayerUrls.length} player URLs; directory rows stay off it`);
+}
 for (const route of THIN) {
   if (sitemap.includes(`https://hoopsintel.net${route}<` ) || sitemap.includes(`https://hoopsintel.net${route}</loc>`)) {
     fail(`${route} is on the sitemap`);

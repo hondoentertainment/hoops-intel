@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { gamePreviews, gameResults } from "../lib/pulseData";
 import { dynamicPrerenderPaths, headForRoute } from "../lib/prerenderHead";
 
 describe("prerender head", () => {
@@ -20,10 +21,23 @@ describe("prerender head", () => {
   });
 
   it("emits SportsEvent JSON-LD with an ISO startDate for an edition game", () => {
-    const head = headForRoute("/game/OKC-MIL-20261128");
+    const ids = [...gameResults, ...gamePreviews].map((game) => game.gameId).filter(Boolean);
+    expect(ids.length).toBeGreaterThan(1);
+    const head = headForRoute(`/game/${ids[0]}`);
     expect(head.jsonLd?.["@type"]).toBe("SportsEvent");
     expect(String(head.jsonLd?.startDate)).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/);
-    expect(head.title).not.toBe(headForRoute("/game/BOS-SAS-20261129").title);
+    expect(head.title).not.toBe(headForRoute(`/game/${ids[1]}`).title);
+  });
+
+  it("keeps the player directory on one indexable route", () => {
+    const head = headForRoute("/players");
+    expect(head.title).toContain("NBA Player Directory");
+    expect(head.canonicalUrl).toBe("https://hoopsintel.net/players");
+    expect(head.noindex).toBe(false);
+    expect(head.jsonLd?.["@type"]).toBe("ItemList");
+    const paths = dynamicPrerenderPaths();
+    expect(paths.filter((path) => path === "/players" || path.startsWith("/players/"))).toEqual([]);
+    expect(paths.filter((path) => path.startsWith("/player/")).length).toBeLessThan(80);
   });
 
   it("includes a Lakers team page and the pulse leader", () => {
