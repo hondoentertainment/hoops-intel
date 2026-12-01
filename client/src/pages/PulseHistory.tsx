@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { getPlayerTrends, getBiggestMovers, type PlayerTrend } from "../lib/pulseHistory";
+import { getPlayerTrends, getBiggestMovers, moverDirection, type PlayerTrend } from "../lib/pulseHistory";
 import { slugify } from "../lib/searchUtils";
 import ToolPageLayout from "../components/ToolPageLayout";
 import { DeskFilterChip } from "../components/enhanced/EnhancedUi";
@@ -66,7 +66,9 @@ function TrendChart({ history, width = 200, height = 50 }: {
 // MOVER CARD
 // ═══════════════════════════════════════════════════════════
 
-function MoverCard({ trend, direction }: { trend: PlayerTrend; direction: "up" | "down" }) {
+function MoverCard({ trend }: { trend: PlayerTrend }) {
+  const direction = moverDirection(trend.weeklyChange);
+  if (direction === "flat") return null;
   return (
     <div
       className="glass-card rounded-lg p-4 flex items-center gap-4"
@@ -131,13 +133,13 @@ export default function PulseHistory() {
               <div>
                 <div className="text-xs font-medium mb-2" style={{ color: "#10B981" }}>RISING</div>
                 <div className="space-y-2">
-                  {risers.map((t) => <MoverCard key={t.player} trend={t} direction="up" />)}
+                  {risers.map((t) => <MoverCard key={t.player} trend={t} />)}
                 </div>
               </div>
               <div>
                 <div className="text-xs font-medium mb-2" style={{ color: "#EF4444" }}>FALLING</div>
                 <div className="space-y-2">
-                  {fallers.map((t) => <MoverCard key={t.player} trend={t} direction="down" />)}
+                  {fallers.map((t) => <MoverCard key={t.player} trend={t} />)}
                 </div>
               </div>
             </div>
@@ -156,36 +158,39 @@ export default function PulseHistory() {
 
         {/* Player Table */}
         <div className="space-y-3">
-          {sorted.map((trend) => (
-            <div key={trend.player} className="glass-card rounded-lg p-4">
-              <div className="flex items-center gap-4">
-                <div
-                  className="w-10 h-10 rounded-lg flex items-center justify-center font-bold text-lg"
-                  style={{ background: "rgba(142,200,240,0.1)", color: "var(--hi-accent-text,#146a8c)" }}
-                >
-                  {trend.currentRank}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <a href={`/player/${slugify(trend.player)}`} className="text-sm font-semibold text-white hover:text-[var(--hi-text)] transition-colors">
-                    {trend.player}
-                  </a>
-                  <div className="flex items-center gap-3 mt-0.5">
-                    <a href={`/team/${trend.team}`} className="section-label text-xs hover:text-[var(--hi-text)]">{trend.team}</a>
-                    <span className="mono-data text-xs" style={{ color: "var(--hi-accent-text,#146a8c)" }}>{trend.currentScore.toFixed(1)}</span>
-                    {trend.weeklyChange !== 0 && (
-                      <span
-                        className="mono-data text-xs"
-                        style={{ color: trend.weeklyChange < 0 ? "#10B981" : "#EF4444" }}
-                      >
-                        {trend.weeklyChange < 0 ? "\u2191" : "\u2193"}{Math.abs(trend.weeklyChange)}
-                      </span>
-                    )}
+          {sorted.map((trend) => {
+            const direction = moverDirection(trend.weeklyChange);
+            return (
+              <div key={trend.player} className="glass-card rounded-lg p-4">
+                <div className="flex items-center gap-4">
+                  <div
+                    className="w-10 h-10 rounded-lg flex items-center justify-center font-bold text-lg"
+                    style={{ background: "rgba(142,200,240,0.1)", color: "var(--hi-accent-text,#146a8c)" }}
+                  >
+                    {trend.currentRank}
                   </div>
+                  <div className="flex-1 min-w-0">
+                    <a href={`/player/${slugify(trend.player)}`} className="text-sm font-semibold text-white hover:text-[var(--hi-text)] transition-colors">
+                      {trend.player}
+                    </a>
+                    <div className="flex items-center gap-3 mt-0.5">
+                      <a href={`/team/${trend.team}`} className="section-label text-xs hover:text-[var(--hi-text)]">{trend.team}</a>
+                      <span className="mono-data text-xs" style={{ color: "var(--hi-accent-text,#146a8c)" }}>{trend.currentScore.toFixed(1)}</span>
+                      {direction !== "flat" && (
+                        <span
+                          className="mono-data text-xs"
+                          style={{ color: direction === "up" ? "#10B981" : "#EF4444" }}
+                        >
+                          {direction === "up" ? "\u2191" : "\u2193"}{Math.abs(trend.weeklyChange)}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <TrendChart history={trend.history} />
                 </div>
-                <TrendChart history={trend.history} />
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
     </ToolPageLayout>
   );
