@@ -1,3 +1,4 @@
+import activePlayerItemList from "../data/nba-directory/active-itemlist.json";
 import { narrative, pulseEdition } from "./pulseEditionMeta";
 import { isoToDisplayDate } from "./dataTrust";
 import { isFinalsActive, isPlayoffsActive, playoffSeries, type PlayoffRound } from "./playoffData";
@@ -107,9 +108,11 @@ const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
     canonicalPath: "/pulse",
   },
   "/players": {
-    title: "NBA Player Index | Hoops Intel",
-    description: "Browse and search Hoops Intel player profiles — Pulse Index rankings, archive coverage, and roster status.",
+    title: "NBA Player Directory | Hoops Intel",
+    description:
+      "Every active NBA player on the current ESPN roster and every all-time NBA player Wikidata records back to the league’s 1946-47 continuity. Search, filter, and jump A to Z. Profiles that already exist on Hoops Intel are linked.",
     canonicalPath: "/players",
+    jsonLd: activePlayerItemList as Record<string, unknown>,
   },
   "/pick-em": {
     title: "NBA Pick 'Em | Hoops Intel",

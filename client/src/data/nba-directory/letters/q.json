@@ -1,0 +1,144 @@
+[
+  {
+    "id": "Q3641334",
+    "name": "Bob Quick",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "DET"
+    ],
+    "college": "Xavier University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3644497",
+    "name": "Brian Quinnett",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "DAL",
+      "NYK"
+    ],
+    "college": "Washington State University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q1077691",
+    "name": "Chris Quinn",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BRK",
+      "CLE",
+      "MIA",
+      "SAS"
+    ],
+    "college": "University of Notre Dame",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q16010498",
+    "name": "Dave Quabius",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q124655262",
+    "name": "Derik Queen",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "C",
+    "teams": [
+      "NOP"
+    ],
+    "college": "Maryland",
+    "country": "USA",
+    "height": "6' 9\""
+  },
+  {
+    "id": "Q55433150",
+    "name": "Immanuel Quickley",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "TOR"
+    ],
+    "college": "Kentucky",
+    "country": "USA",
+    "height": "6' 2\""
+  },
+  {
+    "id": "Q125365146",
+    "name": "Jayden Quaintance",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "F",
+    "teams": [
+      "SAS"
+    ],
+    "college": "Kentucky",
+    "country": "USA",
+    "height": "6' 10\""
+  },
+  {
+    "id": "Q19666627",
+    "name": "Jim Quinlan",
+    "status": "retired",
+    "teams": [
+      "SAC"
+    ],
+    "college": "Canisius University",
+    "country": "United States"
+  },
+  {
+    "id": "Q20645584",
+    "name": "Michael Qualls",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "OKC"
+    ],
+    "college": "University of Arkansas",
+    "country": "United States"
+  },
+  {
+    "id": "Q62072476",
+    "name": "Neemias Queta",
+    "status": "active",
+    "pos": "C",
+    "teams": [
+      "BOS"
+    ],
+    "college": "Utah State",
+    "country": "Portugal",
+    "height": "7' 0\""
+  },
+  {
+    "id": "Q26209511",
+    "name": "Tim Quarterman",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Louisiana State University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q9089681",
+    "name": "Zhou Qi",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "college": "Shanghai Jiao Tong University",
+    "country": "People's Republic of China",
+    "height": "218 cm"
+  }
+]

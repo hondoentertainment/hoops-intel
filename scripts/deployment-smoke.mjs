@@ -24,6 +24,7 @@ const staticChecks = [
   { path: "/pick-em", type: "html" },
   { path: "/tonight", type: "html" },
   { path: "/standings", type: "html" },
+  { path: "/players", type: "html" },
   { path: "/betting-intel", type: "html" },
   { path: "/embed-stats", type: "html" },
   { path: "/print-edition", type: "html" },

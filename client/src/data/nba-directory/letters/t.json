@@ -1,0 +1,2744 @@
+[
+  {
+    "id": "Q2824953",
+    "name": "Adonis Thomas",
+    "status": "retired",
+    "fromYear": 2013,
+    "toYear": 2014,
+    "pos": "SF",
+    "teams": [
+      "ORL"
+    ],
+    "college": "University of Memphis",
+    "country": "United States"
+  },
+  {
+    "id": "espn:5060631",
+    "name": "Adou Thiero",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "LAL"
+    ],
+    "college": "Arkansas",
+    "country": "USA",
+    "height": "6' 8\""
+  },
+  {
+    "id": "Q971393",
+    "name": "Al Thornton",
+    "status": "retired",
+    "fromYear": 2006,
+    "toYear": 2011,
+    "pos": "PF/SF",
+    "teams": [
+      "WAS",
+      "GSW"
+    ],
+    "college": "Florida State University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q1463113",
+    "name": "Al Tucker",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "CHI",
+      "SAC",
+      "WAS"
+    ],
+    "college": "Oklahoma Baptist University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q2656341",
+    "name": "Alando Tucker",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "MIN",
+      "PHX"
+    ],
+    "college": "University of Wisconsin–Madison",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q27469949",
+    "name": "Allonzo Trier",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "NYK"
+    ],
+    "college": "University of Arizona",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q114413486",
+    "name": "Amen Thompson",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "HOU"
+    ],
+    "country": "USA",
+    "height": "6' 7\""
+  },
+  {
+    "id": "Q659579",
+    "name": "Andre Turner",
+    "status": "retired",
+    "fromYear": 1986,
+    "toYear": 1992,
+    "pos": "PG",
+    "teams": [
+      "BOS",
+      "HOU",
+      "CHA",
+      "MIL",
+      "PHI",
+      "WAS"
+    ],
+    "college": "University of Memphis",
+    "country": "Spain · United States",
+    "height": "180 cm"
+  },
+  {
+    "id": "Q508026",
+    "name": "Andrew Toney",
+    "status": "retired",
+    "fromYear": 1980,
+    "toYear": 1988,
+    "pos": "SG",
+    "teams": [
+      "PHI"
+    ],
+    "college": "University of Louisiana at Lafayette",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q965969",
+    "name": "Andy Tonkovich",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Marshall University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q657817",
+    "name": "Andy Toolson",
+    "status": "retired",
+    "fromYear": 1990,
+    "toYear": 1996,
+    "pos": "SF/SG",
+    "teams": [
+      "UTA"
+    ],
+    "college": "Brigham Young University · Syracuse University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3618544",
+    "name": "Anthony Taylor",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "MIA"
+    ],
+    "college": "University of Oregon",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q574060",
+    "name": "Anthony Tolliver",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "ATL",
+      "DET",
+      "GSW",
+      "PHX",
+      "POR",
+      "SAS"
+    ],
+    "college": "Creighton University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3618541",
+    "name": "Anthony Tucker",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "WAS"
+    ],
+    "college": "Georgetown University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q114433117",
+    "name": "Ausar Thompson",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "DET"
+    ],
+    "country": "USA",
+    "height": "6' 7\""
+  },
+  {
+    "id": "Q2874765",
+    "name": "Axel Toupane",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "DEN"
+    ],
+    "college": "Emlyon Business School · HEC Paris · SDA Bocconi School of Management",
+    "country": "France",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q1627416",
+    "name": "B. J. Tyler",
+    "status": "retired",
+    "fromYear": 1994,
+    "toYear": 1995,
+    "pos": "PG",
+    "teams": [
+      "PHI"
+    ],
+    "college": "DePaul University · University of Texas at Austin",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q710012",
+    "name": "Bernard Thompson",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "HOU",
+      "PHX",
+      "POR"
+    ],
+    "college": "California State University, Fresno",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3638682",
+    "name": "Bernard Toone",
+    "status": "retired",
+    "fromYear": 1979,
+    "toYear": 1980,
+    "pos": "PF",
+    "teams": [
+      "PHI"
+    ],
+    "college": "Marquette University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3640004",
+    "name": "Bill Thieben",
+    "status": "retired",
+    "fromYear": 1956,
+    "toYear": 1958,
+    "pos": "C/PF",
+    "teams": [
+      "DET"
+    ],
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3640006",
+    "name": "Bill Tosheff",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [],
+    "college": "Indiana University Bloomington",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q3640007",
+    "name": "Bill Turner",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "GSW",
+      "LAL",
+      "POR",
+      "SAC"
+    ],
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q1749533",
+    "name": "Billy Thomas",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "BRK",
+      "WAS"
+    ],
+    "college": "University of Kansas",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q2733826",
+    "name": "Billy Thompson",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "GSW",
+      "LAL",
+      "MIA"
+    ],
+    "college": "University of Louisville",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3641347",
+    "name": "Bob Thornton",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "MIN",
+      "NYK",
+      "PHI",
+      "UTA",
+      "WAS"
+    ],
+    "college": "Saddleback College · University of California, Irvine",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q3641349",
+    "name": "Bob Tough",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q2568299",
+    "name": "Brian Taylor",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BRK",
+      "DEN",
+      "SAC"
+    ],
+    "college": "Princeton University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q104276449",
+    "name": "Brodric Thomas",
+    "status": "retired",
+    "teams": [],
+    "college": "Truman State University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q1627427",
+    "name": "Brooks Thompson",
+    "status": "retired",
+    "fromYear": 1994,
+    "toYear": 1996,
+    "pos": "PG",
+    "teams": [
+      "ORL",
+      "DEN",
+      "NYK",
+      "PHX"
+    ],
+    "college": "Texas A&M University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q123467310",
+    "name": "Bruce Thornton",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "G",
+    "teams": [
+      "HOU"
+    ],
+    "college": "Ohio State",
+    "country": "USA",
+    "height": "6' 0\""
+  },
+  {
+    "id": "Q1617065",
+    "name": "Bumper Tormohlen",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "ATL"
+    ],
+    "college": "University of Tennessee",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q22096387",
+    "name": "Calvin Thompson",
+    "status": "retired",
+    "teams": [
+      "NYK"
+    ],
+    "college": "University of Kansas",
+    "country": "United States"
+  },
+  {
+    "id": "Q96374318",
+    "name": "Cameron Thomas",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "UTA"
+    ],
+    "college": "LSU",
+    "country": "USA",
+    "height": "6' 3\""
+  },
+  {
+    "id": "Q968402",
+    "name": "Carl Thomas",
+    "status": "retired",
+    "fromYear": 1997,
+    "toYear": 1998,
+    "pos": "SG",
+    "teams": [
+      "ORL",
+      "GSW"
+    ],
+    "college": "Eastern Michigan University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3610467",
+    "name": "Carlisle Towery",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "DET"
+    ],
+    "college": "Western Kentucky University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3660140",
+    "name": "Carlos Terry",
+    "status": "retired",
+    "fromYear": 1980,
+    "toYear": 1983,
+    "pos": "SG",
+    "teams": [
+      "LAL"
+    ],
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q1747491",
+    "name": "Cezary Trybański",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "MEM",
+      "NYK",
+      "PHX"
+    ],
+    "country": "Poland",
+    "height": "218 cm"
+  },
+  {
+    "id": "Q3666602",
+    "name": "Charles Thomas",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "DET"
+    ],
+    "college": "Eastern Michigan University",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q3666683",
+    "name": "Charlie Tyra",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "NYK",
+      "WAS"
+    ],
+    "college": "University of Louisville",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q1749388",
+    "name": "Chris Taft",
+    "status": "retired",
+    "fromYear": 2005,
+    "toYear": 2006,
+    "pos": "PF",
+    "teams": [
+      "GSW"
+    ],
+    "college": "University of Pittsburgh",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q3676050",
+    "name": "Chuck Terry",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "BRK",
+      "MIL",
+      "SAS"
+    ],
+    "college": "California State University, Long Beach · Long Beach City College",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3679821",
+    "name": "Claude Terry",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "ATL",
+      "DEN"
+    ],
+    "college": "Stanford University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3683287",
+    "name": "Collis Temple",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "SAS"
+    ],
+    "college": "Louisiana State University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q1077437",
+    "name": "Corny Thompson",
+    "status": "retired",
+    "fromYear": 1982,
+    "toYear": 1983,
+    "pos": "PF",
+    "teams": [
+      "DAL"
+    ],
+    "college": "University of Connecticut",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q106818489",
+    "name": "Dalen Terry",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "University of Arizona",
+    "country": "United States"
+  },
+  {
+    "id": "Q3701390",
+    "name": "Dan Tieman",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Thomas More University",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q994442",
+    "name": "Daniel Theis",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "BOS"
+    ],
+    "country": "Germany",
+    "height": "204 cm"
+  },
+  {
+    "id": "Q3702836",
+    "name": "Darren Tillis",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BOS",
+      "CLE",
+      "GSW"
+    ],
+    "college": "Cleveland State University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q657378",
+    "name": "Dave Twardzik",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "POR"
+    ],
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q2330106",
+    "name": "David Thirdkill",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "BOS",
+      "DET",
+      "MIL",
+      "PHX",
+      "SAS"
+    ],
+    "college": "Bradley University · College of Southern Idaho",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q718669",
+    "name": "David Thompson",
+    "status": "retired",
+    "fromYear": 1975,
+    "toYear": 1982,
+    "pos": "SF/SG",
+    "teams": [
+      "DEN"
+    ],
+    "college": "North Carolina State University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3704269",
+    "name": "Dean Tolson",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "college": "University of Arkansas",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3706972",
+    "name": "Dick Triptow",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [],
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q963977",
+    "name": "Dijon Thompson",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "ATL",
+      "PHX"
+    ],
+    "college": "University of California, Los Angeles",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q1634785",
+    "name": "Donell Taylor",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "WAS"
+    ],
+    "college": "Northwest Florida State College · University of Alabama at Birmingham",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q47073",
+    "name": "Dragan Tarlać",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "CHI"
+    ],
+    "height": "211 cm"
+  },
+  {
+    "id": "espn:4431695",
+    "name": "Drew Timme",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "PHX"
+    ],
+    "college": "Gonzaga",
+    "country": "USA",
+    "height": "6' 10\""
+  },
+  {
+    "id": "Q1627238",
+    "name": "Earl Tatum",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "BOS",
+      "CLE",
+      "DET",
+      "IND",
+      "LAL"
+    ],
+    "college": "Marquette University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3718875",
+    "name": "Ed Tapscott",
+    "status": "retired",
+    "teams": [
+      "WAS"
+    ],
+    "college": "Tufts University",
+    "country": "United States"
+  },
+  {
+    "id": "Q16622999",
+    "name": "Edy Tavares",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "ATL"
+    ],
+    "country": "Cape Verde",
+    "height": "220 cm"
+  },
+  {
+    "id": "Q3723697",
+    "name": "Elston Turner",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "CHI",
+      "DAL",
+      "DEN"
+    ],
+    "college": "University of Mississippi",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q56073240",
+    "name": "Emanuel Terry",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "CLE"
+    ],
+    "college": "Lincoln Memorial University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q1370925",
+    "name": "Etan Thomas",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "ATL",
+      "OKC",
+      "WAS"
+    ],
+    "college": "Syracuse University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q440382",
+    "name": "Evan Turner",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "BOS",
+      "IND",
+      "PHI",
+      "POR"
+    ],
+    "college": "Ohio State University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3746815",
+    "name": "Floyd Theard",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "DEN"
+    ],
+    "college": "Kentucky State University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q3752661",
+    "name": "Fred Taylor",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "PHX",
+      "SAC"
+    ],
+    "college": "University of Texas Rio Grande Valley · University of Texas–Pan American",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q2413455",
+    "name": "Garrett Temple",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "CHA",
+      "HOU",
+      "MIL",
+      "SAC",
+      "SAS",
+      "WAS"
+    ],
+    "college": "Louisiana State University · Louisiana State University Laboratory School",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q1061776",
+    "name": "Gary Trent",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "DAL",
+      "MIN",
+      "POR",
+      "TOR"
+    ],
+    "college": "Ohio University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q29045079",
+    "name": "Gary Trent Jr.",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "POR",
+      "MIL"
+    ],
+    "college": "Duke",
+    "country": "USA",
+    "height": "6' 5\""
+  },
+  {
+    "id": "Q17985025",
+    "name": "Gary Turner",
+    "status": "retired",
+    "teams": [],
+    "college": "Texas Christian University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3760658",
+    "name": "George Thompson",
+    "status": "retired",
+    "fromYear": 1974,
+    "toYear": 1975,
+    "pos": "PG/SG",
+    "teams": [
+      "MIL"
+    ],
+    "college": "Marquette University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q3760661",
+    "name": "George Trapp",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "ATL",
+      "DET"
+    ],
+    "college": "California State University, Long Beach",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3782509",
+    "name": "Hal Tidrick",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "Washington & Jefferson College",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q358093",
+    "name": "Hasheem Thabeet",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "HOU",
+      "MEM",
+      "OKC",
+      "POR"
+    ],
+    "college": "University of Connecticut",
+    "country": "Tanzania",
+    "height": "221 cm"
+  },
+  {
+    "id": "Q2401592",
+    "name": "Henry Turner",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [],
+    "college": "California State University, Fullerton",
+    "country": "Turkey · United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q298981",
+    "name": "Hidayet Türkoğlu",
+    "status": "retired",
+    "fromYear": 2000,
+    "toYear": 2015,
+    "pos": "SF",
+    "teams": [
+      "SAC",
+      "SAS",
+      "ORL",
+      "TOR",
+      "PHX"
+    ],
+    "country": "Turkey",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q5881607",
+    "name": "Hollis Thompson",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "PHI"
+    ],
+    "college": "Georgetown University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3801802",
+    "name": "Ira Terrell",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "PHX",
+      "POR",
+      "UTA"
+    ],
+    "college": "Southern Methodist University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3154585",
+    "name": "Irv Torgoff",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "Long Island University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q3802162",
+    "name": "Irving Thomas",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "LAL"
+    ],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q21063053",
+    "name": "Isaiah Taylor",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "University of Texas at Austin",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q336030",
+    "name": "Isaiah Thomas",
+    "status": "retired",
+    "fromYear": 2011,
+    "toYear": 2018,
+    "pos": "PG",
+    "teams": [
+      "SAC",
+      "PHX",
+      "BOS",
+      "CLE",
+      "DEN",
+      "LAL",
+      "WAS",
+      "NOP"
+    ],
+    "college": "South Kent School",
+    "country": "United States",
+    "height": "175 cm"
+  },
+  {
+    "id": "Q83688276",
+    "name": "Isaiah Todd",
+    "status": "retired",
+    "teams": [],
+    "country": "United States"
+  },
+  {
+    "id": "Q298512",
+    "name": "Isiah Thomas",
+    "status": "retired",
+    "fromYear": 1981,
+    "toYear": 1994,
+    "pos": "PG",
+    "teams": [
+      "DET"
+    ],
+    "college": "Indiana University · Indiana University Bloomington · University of California, Berkeley Graduate School of Education",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q344531",
+    "name": "İzzet Türkyılmaz",
+    "status": "retired",
+    "pos": "C/PF/SF",
+    "teams": [],
+    "country": "Turkey",
+    "height": "216 cm"
+  },
+  {
+    "id": "Q18158796",
+    "name": "Jack Thompson",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "IND"
+    ],
+    "college": "University of South Carolina",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q3805667",
+    "name": "Jack Tingle",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "LAL"
+    ],
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q1707724",
+    "name": "Jack Toomay",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "college": "George Washington University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3805671",
+    "name": "Jack Turner",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "WAS"
+    ],
+    "college": "University of Louisville",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3805672",
+    "name": "Jack Turner",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "NYK"
+    ],
+    "college": "Western Kentucky University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q1433254",
+    "name": "Jack Twyman",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "University of Cincinnati",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q100936155",
+    "name": "Jacob Toppin",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "University of Rhode Island",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q54861489",
+    "name": "Jae'Sean Tate",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "HOU"
+    ],
+    "college": "Ohio State",
+    "country": "USA",
+    "height": "6' 4\""
+  },
+  {
+    "id": "Q463074",
+    "name": "Jake Tsakalidis",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "HOU",
+      "MEM",
+      "PHX"
+    ],
+    "country": "Georgia · Greece · Soviet Union",
+    "height": "218 cm"
+  },
+  {
+    "id": "Q924913",
+    "name": "Jamaal Tinsley",
+    "status": "retired",
+    "fromYear": 2001,
+    "toYear": 2010,
+    "pos": "PG",
+    "teams": [
+      "IND",
+      "MEM",
+      "UTA"
+    ],
+    "college": "Iowa State University",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q3508880",
+    "name": "Jamel Thomas",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "BOS",
+      "BRK",
+      "GSW"
+    ],
+    "college": "Providence College",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q1134048",
+    "name": "James Thomas",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "ATL",
+      "CHI",
+      "PHI",
+      "POR"
+    ],
+    "college": "University of Texas at Austin",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q10831393",
+    "name": "Jānis Timma",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [],
+    "country": "Latvia",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q54861141",
+    "name": "Jared Terrell",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "University of Rhode Island",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q312648",
+    "name": "Jason Terry",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "ATL",
+      "BOS",
+      "BRK",
+      "DAL",
+      "GSW",
+      "HOU"
+    ],
+    "college": "University of Arizona",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q1339658",
+    "name": "Jason Thompson",
+    "status": "retired",
+    "fromYear": 2008,
+    "toYear": 2016,
+    "pos": "C/PF",
+    "teams": [
+      "SAC",
+      "GSW",
+      "TOR"
+    ],
+    "college": "Rider University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q6167252",
+    "name": "Jay Taylor",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "BRK"
+    ],
+    "college": "Eastern Illinois University",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q2454488",
+    "name": "Jay Triano",
+    "status": "retired",
+    "pos": "G/SF",
+    "teams": [
+      "POR",
+      "TOR"
+    ],
+    "college": "Simon Fraser University",
+    "country": "Canada",
+    "height": "193 cm"
+  },
+  {
+    "id": "espn:4683747",
+    "name": "Jaylon Tyson",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "CLE"
+    ],
+    "college": "California",
+    "country": "USA",
+    "height": "6' 6\""
+  },
+  {
+    "id": "Q21623063",
+    "name": "Jayson Tatum",
+    "status": "active",
+    "fromYear": 2017,
+    "toYear": 2026,
+    "pos": "F",
+    "teams": [
+      "BOS"
+    ],
+    "college": "Duke",
+    "country": "USA",
+    "height": "6' 8\""
+  },
+  {
+    "id": "Q3807796",
+    "name": "Jeff Taylor",
+    "status": "retired",
+    "fromYear": 1982,
+    "toYear": 1987,
+    "pos": "PG/SG",
+    "teams": [
+      "HOU",
+      "DET"
+    ],
+    "college": "Texas Tech University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q552935",
+    "name": "Jeff Teague",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "ATL"
+    ],
+    "college": "Wake Forest University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q1627982",
+    "name": "Jeff Trepagnier",
+    "status": "retired",
+    "fromYear": 2001,
+    "toYear": 2004,
+    "pos": "SG",
+    "teams": [
+      "CLE",
+      "DEN"
+    ],
+    "college": "University of Southern California",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q252946",
+    "name": "Jeff Turner",
+    "status": "retired",
+    "fromYear": 1989,
+    "toYear": 1996,
+    "pos": "C/PF",
+    "teams": [
+      "ORL"
+    ],
+    "college": "Vanderbilt University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q48845",
+    "name": "Jeffery Taylor",
+    "status": "retired",
+    "fromYear": 2012,
+    "toYear": 2015,
+    "pos": "PF",
+    "teams": [
+      "CHA"
+    ],
+    "college": "Vanderbilt University",
+    "country": "Sweden · United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q2527681",
+    "name": "Jeremy Tyler",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "ATL",
+      "GSW",
+      "NYK"
+    ],
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q2603419",
+    "name": "Jermaine Taylor",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "HOU",
+      "SAC"
+    ],
+    "college": "University of Central Florida",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3808382",
+    "name": "Jim Thomas",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "IND",
+      "MIN"
+    ],
+    "college": "Indiana University Bloomington",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q2344627",
+    "name": "Jim Tucker",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "college": "Duquesne University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3808713",
+    "name": "Joe Thomas",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "PHX"
+    ],
+    "college": "Marquette University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q2573637",
+    "name": "John Thomas",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "ATL",
+      "BOS",
+      "BRK",
+      "MEM",
+      "MIN",
+      "PHI",
+      "TOR"
+    ],
+    "college": "University of Minnesota",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q1459540",
+    "name": "John Thompson",
+    "status": "retired",
+    "fromYear": 1964,
+    "toYear": 1966,
+    "pos": "C",
+    "teams": [
+      "BOS"
+    ],
+    "college": "Providence College · University of the District of Columbia",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "espn:4593043",
+    "name": "John Tonje",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "POR"
+    ],
+    "college": "Wisconsin",
+    "country": "USA",
+    "height": "6' 5\""
+  },
+  {
+    "id": "Q1617925",
+    "name": "John Trapp",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "DEN",
+      "LAL",
+      "PHI"
+    ],
+    "college": "Pasadena City College",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3809657",
+    "name": "John Tresvant",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "DET",
+      "LAL",
+      "SAC",
+      "WAS"
+    ],
+    "college": "Seattle University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3809659",
+    "name": "John Tschogl",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "PHI"
+    ],
+    "college": "University of California, Santa Barbara",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q1630662",
+    "name": "John Turner",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "HOU"
+    ],
+    "college": "Georgetown University · Phillips University",
+    "country": "United States",
+    "height": "205 cm"
+  },
+  {
+    "id": "Q1621405",
+    "name": "Johnny Taylor",
+    "status": "retired",
+    "fromYear": 1997,
+    "toYear": 1998,
+    "pos": "SF",
+    "teams": [
+      "ORL",
+      "DEN"
+    ],
+    "college": "Knoxville College · University of Tennessee at Chattanooga",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q106804749",
+    "name": "JT Thor",
+    "status": "retired",
+    "teams": [],
+    "college": "Auburn University",
+    "country": "South Sudan · United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q36777259",
+    "name": "Juan Toscano-Anderson",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "Marquette University",
+    "country": "Mexico · United States"
+  },
+  {
+    "id": "Q3811618",
+    "name": "Justus Thigpen",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "DET",
+      "SAC"
+    ],
+    "college": "Mott Community College · Weber State University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q6372315",
+    "name": "Karl-Anthony Towns",
+    "status": "active",
+    "fromYear": 2015,
+    "toYear": 2026,
+    "pos": "C",
+    "teams": [
+      "MIN",
+      "NYK"
+    ],
+    "college": "Kentucky",
+    "country": "USA",
+    "height": "7' 0\""
+  },
+  {
+    "id": "Q3814339",
+    "name": "Keith Tower",
+    "status": "retired",
+    "fromYear": 1993,
+    "toYear": 1995,
+    "pos": "C",
+    "teams": [
+      "ORL",
+      "MIL"
+    ],
+    "college": "University of Notre Dame",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q521943",
+    "name": "Kelly Tripucka",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "CHA",
+      "DET",
+      "NOP",
+      "UTA"
+    ],
+    "college": "University of Notre Dame",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q2335114",
+    "name": "Kenny Thomas",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "HOU",
+      "PHI",
+      "SAC"
+    ],
+    "college": "University of New Mexico",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3814856",
+    "name": "Kevin Thompson",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "POR"
+    ],
+    "college": "North Carolina State University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q51557493",
+    "name": "Khyri Thomas",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "DET"
+    ],
+    "college": "Creighton University",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q23762310",
+    "name": "Killian Tillie",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "Gonzaga University",
+    "country": "France",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q29342",
+    "name": "Klay Thompson",
+    "status": "active",
+    "fromYear": 2011,
+    "toYear": 2026,
+    "pos": "G",
+    "teams": [
+      "GSW",
+      "DAL",
+      "MIA"
+    ],
+    "college": "Washington State",
+    "country": "USA",
+    "height": "6' 5\""
+  },
+  {
+    "id": "Q562764",
+    "name": "Kurt Thomas",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "CHI",
+      "DAL",
+      "MIA",
+      "MIL",
+      "NYK",
+      "PHX",
+      "POR",
+      "SAS"
+    ],
+    "college": "Texas Christian University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q2485594",
+    "name": "Lance Thomas",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "NOP",
+      "NYK",
+      "OKC"
+    ],
+    "college": "Duke University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3820613",
+    "name": "LaSalle Thompson",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "DEN",
+      "IND",
+      "PHI"
+    ],
+    "college": "University of Texas at Austin",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q16196727",
+    "name": "Leonard Taylor",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "GSW"
+    ],
+    "college": "University of California, Berkeley",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q1619317",
+    "name": "Linton Townes",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "MIL",
+      "POR",
+      "SAS"
+    ],
+    "college": "James Madison University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q2736467",
+    "name": "Lou Tsioropoulos",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "BOS"
+    ],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q2778084",
+    "name": "Malcolm Thomas",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "CHI",
+      "GSW",
+      "PHI",
+      "SAS"
+    ],
+    "college": "Pepperdine University · San Diego City College · San Diego State University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q1365204",
+    "name": "Marcus Thornton",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "BOS",
+      "BRK",
+      "HOU",
+      "NOP",
+      "PHX",
+      "SAC"
+    ],
+    "college": "Kilgore College · Louisiana State University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3849644",
+    "name": "Marko Todorović",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [],
+    "country": "Montenegro",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q100933802",
+    "name": "Marlon Taylor",
+    "status": "retired",
+    "teams": [],
+    "college": "Louisiana State University",
+    "country": "United States"
+  },
+  {
+    "id": "Q1518156",
+    "name": "Marquis Teague",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BRK",
+      "CHI"
+    ],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q50938690",
+    "name": "Matisse Thybulle",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "PHI",
+      "LAL"
+    ],
+    "college": "Washington",
+    "country": "USA",
+    "height": "6' 5\""
+  },
+  {
+    "id": "Q22096360",
+    "name": "Matt Thomas",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "Iowa State University",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q596374",
+    "name": "Maurice Taylor",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "HOU",
+      "NYK",
+      "SAC"
+    ],
+    "college": "University of Michigan",
+    "country": "Italy · United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q2157582",
+    "name": "Mel Thurston",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "ATL"
+    ],
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q130550619",
+    "name": "Meleek Thomas",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "G",
+    "teams": [
+      "CLE"
+    ],
+    "college": "Arkansas",
+    "country": "USA",
+    "height": "6' 3\""
+  },
+  {
+    "id": "Q2317040",
+    "name": "Melvin Turpin",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "CLE",
+      "UTA"
+    ],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q1394224",
+    "name": "Mike Taylor",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Iowa State University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q17183885",
+    "name": "Mike Terpstra",
+    "status": "retired",
+    "teams": [],
+    "college": "Northwest Nazarene University · University of the Pacific",
+    "country": "United States"
+  },
+  {
+    "id": "Q26130414",
+    "name": "Mike Tobey",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "college": "University of Virginia",
+    "country": "Slovenia · United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q1648070",
+    "name": "Mike Todorovich",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "ATL"
+    ],
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q314430",
+    "name": "Miloš Teodosić",
+    "status": "retired",
+    "fromYear": 2017,
+    "toYear": 2019,
+    "pos": "PG/SG",
+    "teams": [],
+    "college": "Megatrend University",
+    "country": "Serbia · Serbia and Montenegro",
+    "height": "195 cm"
+  },
+  {
+    "id": "Q384801",
+    "name": "Mirsad Türkcan",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "HOU",
+      "MIL",
+      "NYK",
+      "PHI"
+    ],
+    "country": "Turkey",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q470698",
+    "name": "Mirza Teletović",
+    "status": "retired",
+    "fromYear": 2012,
+    "toYear": 2018,
+    "pos": "PF",
+    "teams": [
+      "BRK",
+      "PHX",
+      "MIL"
+    ],
+    "college": "Gimnazija Meša Selimović",
+    "country": "Bosnia and Herzegovina",
+    "height": "205 cm"
+  },
+  {
+    "id": "Q3862090",
+    "name": "Monte Towe",
+    "status": "retired",
+    "fromYear": 1975,
+    "toYear": 1977,
+    "pos": "PG",
+    "teams": [
+      "DEN"
+    ],
+    "college": "North Carolina State University",
+    "country": "United States",
+    "height": "170 cm"
+  },
+  {
+    "id": "Q2566308",
+    "name": "Mychal Thompson",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "LAL",
+      "POR",
+      "SAS"
+    ],
+    "college": "University of Minnesota",
+    "country": "The Bahamas",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q2062777",
+    "name": "Mychel Thompson",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "CLE"
+    ],
+    "college": "Pepperdine University",
+    "country": "The Bahamas · United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q17403499",
+    "name": "Myles Turner",
+    "status": "active",
+    "pos": "C",
+    "teams": [
+      "IND",
+      "MIL"
+    ],
+    "college": "Texas",
+    "country": "USA",
+    "height": "6' 11\""
+  },
+  {
+    "id": "espn:5106268",
+    "name": "Nae'Qwan Tomlin",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "CLE"
+    ],
+    "college": "Memphis",
+    "country": "USA",
+    "height": "6' 8\""
+  },
+  {
+    "id": "Q961786",
+    "name": "Nate Thurmond",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "CHI",
+      "CLE",
+      "GSW"
+    ],
+    "college": "Bowling Green State University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "espn:5159925",
+    "name": "Nikola Topic",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "OKC"
+    ],
+    "height": "6' 6\""
+  },
+  {
+    "id": "Q960106",
+    "name": "Nikoloz Tskitishvili",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "DEN",
+      "GSW",
+      "PHX"
+    ],
+    "country": "Georgia",
+    "height": "213 cm"
+  },
+  {
+    "id": "espn:5279130",
+    "name": "Nolan Traore",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "BRK"
+    ],
+    "country": "France",
+    "height": "6' 3\""
+  },
+  {
+    "id": "Q75060241",
+    "name": "Obi Toppin",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "NYK",
+      "IND"
+    ],
+    "college": "Dayton",
+    "country": "USA",
+    "height": "6' 9\""
+  },
+  {
+    "id": "Q3881810",
+    "name": "Ollie Taylor",
+    "status": "retired",
+    "fromYear": 1970,
+    "toYear": 1973,
+    "pos": "SF/SG",
+    "teams": [
+      "BRK"
+    ],
+    "college": "University of Houston",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q2274050",
+    "name": "Óscar Torres",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "GSW",
+      "HOU"
+    ],
+    "country": "Venezuela",
+    "height": "198 cm"
+  },
+  {
+    "id": "espn:4432827",
+    "name": "Oscar Tshiebwe",
+    "status": "active",
+    "pos": "C",
+    "teams": [
+      "HOU"
+    ],
+    "college": "Kentucky",
+    "country": "Congo",
+    "height": "6' 8\""
+  },
+  {
+    "id": "Q1392517",
+    "name": "Otis Thorpe",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "CHA",
+      "DET",
+      "HOU",
+      "MIA",
+      "NOP",
+      "POR",
+      "SAC",
+      "WAS"
+    ],
+    "college": "Providence College",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q1890505",
+    "name": "P. J. Tucker",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "PHX",
+      "TOR"
+    ],
+    "college": "University of Texas at Austin",
+    "country": "United States"
+  },
+  {
+    "id": "Q2895454",
+    "name": "Paul Thompson",
+    "status": "retired",
+    "fromYear": 1984,
+    "toYear": 1985,
+    "pos": "SG",
+    "teams": [
+      "MIL",
+      "PHI"
+    ],
+    "college": "Tulane University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q614905",
+    "name": "Peter Thibeaux",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "GSW"
+    ],
+    "college": "Saint Mary's College of California",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3930645",
+    "name": "Ray Tolbert",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "ATL",
+      "DET",
+      "LAL",
+      "NYK"
+    ],
+    "college": "Indiana University Bloomington",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q79288881",
+    "name": "Rayjon Tucker",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "Florida Gulf Coast University · University of Arkansas at Little Rock",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q1622122",
+    "name": "Raymond Townsend",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "GSW",
+      "IND"
+    ],
+    "college": "University of California, Los Angeles",
+    "country": "Philippines · United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q1424495",
+    "name": "Reggie Theus",
+    "status": "retired",
+    "fromYear": 1989,
+    "toYear": 1990,
+    "pos": "SG",
+    "teams": [
+      "ORL",
+      "ATL",
+      "BRK",
+      "CHI",
+      "SAC"
+    ],
+    "college": "University of Nevada, Las Vegas",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q1862004",
+    "name": "Robert Traylor",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "CHA",
+      "CLE",
+      "MIL",
+      "NOP",
+      "PHI"
+    ],
+    "college": "University of Michigan",
+    "country": "United States",
+    "height": "204 cm"
+  },
+  {
+    "id": "Q1353111",
+    "name": "Rod Thorn",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "ATL",
+      "CHI",
+      "DET"
+    ],
+    "college": "West Virginia University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3740253",
+    "name": "Roland Taylor",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "DEN"
+    ],
+    "college": "La Salle University",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q116551",
+    "name": "Ronny Turiaf",
+    "status": "retired",
+    "fromYear": 2006,
+    "toYear": 2014,
+    "pos": "PF",
+    "teams": [
+      "LAL",
+      "GSW",
+      "NYK",
+      "WAS",
+      "MIA",
+      "MIN"
+    ],
+    "college": "Gonzaga University",
+    "country": "France",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q2528518",
+    "name": "Roy Tarpley",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "DAL"
+    ],
+    "college": "University of Michigan",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q557526",
+    "name": "Rudy Tomjanovich",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "HOU",
+      "LAL"
+    ],
+    "college": "University of Michigan",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q547217",
+    "name": "Sebastian Telfair",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BOS",
+      "CLE",
+      "MIN",
+      "OKC",
+      "PHX",
+      "POR",
+      "TOR"
+    ],
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q979041",
+    "name": "Sedale Threatt",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "CHI",
+      "HOU",
+      "LAL",
+      "PHI"
+    ],
+    "college": "West Virginia University Institute of Technology",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q977972",
+    "name": "Sedric Toney",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "ATL",
+      "CLE",
+      "IND",
+      "NYK",
+      "PHX",
+      "SAC"
+    ],
+    "college": "University of Dayton · Western Nebraska Community College",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q3960122",
+    "name": "Sid Tanenbaum",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "NYK"
+    ],
+    "college": "New York University",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q16236541",
+    "name": "Sindarius Thornwell",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "University of South Carolina",
+    "country": "United States"
+  },
+  {
+    "id": "Q3962534",
+    "name": "Skip Thoren",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "college": "University of Illinois Urbana-Champaign",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q782348",
+    "name": "Stephen Thompson",
+    "status": "retired",
+    "fromYear": 1991,
+    "toYear": 1992,
+    "pos": "PG",
+    "teams": [
+      "ORL",
+      "SAC"
+    ],
+    "college": "Syracuse University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3984825",
+    "name": "Terry Teagle",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "DET",
+      "GSW",
+      "HOU",
+      "LAL"
+    ],
+    "college": "Baylor University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3984827",
+    "name": "Terry Thomas",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "DET"
+    ],
+    "college": "University of Detroit Mercy",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q1608041",
+    "name": "Terry Tyler",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "DAL",
+      "DET",
+      "SAC"
+    ],
+    "college": "University of Detroit Mercy",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q984074",
+    "name": "Tim Thomas",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "CHI",
+      "DAL",
+      "MIL",
+      "NYK",
+      "PHI",
+      "PHX"
+    ],
+    "college": "Villanova University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q3441563",
+    "name": "Tiny Ron Taylor",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BRK"
+    ],
+    "college": "University of Southern California",
+    "country": "United States",
+    "height": "216 cm"
+  },
+  {
+    "id": "Q2336889",
+    "name": "Tom Thacker",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "BOS",
+      "IND"
+    ],
+    "college": "University of Cincinnati",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q3992539",
+    "name": "Tom Tolbert",
+    "status": "retired",
+    "fromYear": 1992,
+    "toYear": 1993,
+    "pos": "PF",
+    "teams": [
+      "ORL",
+      "CHA",
+      "GSW"
+    ],
+    "college": "Cerritos College · University of California, Irvine",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q2331939",
+    "name": "Trent Tucker",
+    "status": "retired",
+    "fromYear": 1982,
+    "toYear": 1993,
+    "pos": "SG",
+    "teams": [
+      "NYK",
+      "SAS",
+      "CHI"
+    ],
+    "college": "University of Minnesota",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q2486104",
+    "name": "Trey Thompkins",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "college": "University of Georgia",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q973212",
+    "name": "Tristan Thompson",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "CLE"
+    ],
+    "college": "University of Texas at Austin",
+    "country": "Canada · United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q89844227",
+    "name": "Tyrell Terry",
+    "status": "retired",
+    "pos": "G",
+    "teams": [],
+    "college": "Stanford University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q557878",
+    "name": "Tyrus Thomas",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "CHA",
+      "CHI",
+      "MEM"
+    ],
+    "college": "Louisiana State University",
+    "country": "United States"
+  },
+  {
+    "id": "Q558668",
+    "name": "Tyshawn Taylor",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BRK"
+    ],
+    "college": "University of Kansas",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q4013029",
+    "name": "Vince Taylor",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "NYK"
+    ],
+    "college": "Duke University",
+    "country": "Belgium · United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q968705",
+    "name": "Wayman Tisdale",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "IND",
+      "PHX",
+      "SAC"
+    ],
+    "college": "University of Oklahoma",
+    "country": "United States",
+    "height": "205 cm"
+  },
+  {
+    "id": "Q4018614",
+    "name": "Wayne Turner",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BOS"
+    ],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q62764597",
+    "name": "Xavier Tillman",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "Michigan State University",
+    "country": "United States"
+  },
+  {
+    "id": "Q11457009",
+    "name": "Yuki Togashi",
+    "status": "retired",
+    "fromYear": 2014,
+    "pos": "PG",
+    "teams": [
+      "DAL"
+    ],
+    "college": "Montrose Christian School",
+    "country": "Japan",
+    "height": "167 cm"
+  },
+  {
+    "id": "Q952047",
+    "name": "Yuta Tabuse",
+    "status": "retired",
+    "fromYear": 2004,
+    "toYear": 2005,
+    "pos": "PG",
+    "teams": [
+      "PHX"
+    ],
+    "college": "Brigham Young University–Hawaii",
+    "country": "Japan",
+    "height": "175 cm"
+  },
+  {
+    "id": "Q2011732",
+    "name": "Žan Tabak",
+    "status": "retired",
+    "fromYear": 1994,
+    "toYear": 2001,
+    "pos": "C",
+    "teams": [
+      "HOU",
+      "TOR",
+      "BOS",
+      "IND"
+    ],
+    "country": "Croatia · Yugoslavia",
+    "height": "213 cm"
+  }
+]

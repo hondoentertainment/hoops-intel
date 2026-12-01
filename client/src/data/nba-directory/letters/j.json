@@ -1,0 +1,3437 @@
+[
+  {
+    "id": "Q3603075",
+    "name": "Aaron James",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3603386",
+    "name": "Abdul Jeelani",
+    "status": "retired",
+    "fromYear": 1979,
+    "toYear": 1981,
+    "pos": "SF",
+    "teams": [
+      "POR",
+      "DAL"
+    ],
+    "college": "University of Wisconsin–Parkside",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3605514",
+    "name": "Adonis Jordan",
+    "status": "retired",
+    "fromYear": 1993,
+    "toYear": 1999,
+    "pos": "PG",
+    "teams": [
+      "DEN",
+      "MIL"
+    ],
+    "college": "University of Kansas",
+    "country": "United States",
+    "height": "180 cm"
+  },
+  {
+    "id": "Q126902785",
+    "name": "AJ Johnson",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "MIL",
+      "NOP"
+    ],
+    "country": "USA",
+    "height": "6' 5\""
+  },
+  {
+    "id": "Q15432248",
+    "name": "Al Jackson",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q442623",
+    "name": "Al Jefferson",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "BOS",
+      "CHA",
+      "MIN",
+      "UTA"
+    ],
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q1075984",
+    "name": "Alexander Johnson",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "MEM",
+      "MIA"
+    ],
+    "college": "Florida State University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q29474884",
+    "name": "Alize Johnson",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "IND"
+    ],
+    "college": "Frank Phillips College · Missouri State University",
+    "country": "United States"
+  },
+  {
+    "id": "Q524843",
+    "name": "Alvin Jones",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "PHI"
+    ],
+    "college": "Georgia Tech",
+    "country": "Luxembourg · United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q19879240",
+    "name": "Amile Jefferson",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "college": "Duke University",
+    "country": "United States"
+  },
+  {
+    "id": "Q472044",
+    "name": "Amir Johnson",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "BOS",
+      "DET",
+      "PHI",
+      "TOR"
+    ],
+    "college": "Westchester Enriched Sciences Magnets",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3616547",
+    "name": "Andy Johnson",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "University of Portland",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q352140",
+    "name": "Antawn Jamison",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "CLE",
+      "DAL",
+      "GSW",
+      "LAL",
+      "WAS"
+    ],
+    "college": "University of North Carolina at Chapel Hill",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q2556925",
+    "name": "Anthony Johnson",
+    "status": "retired",
+    "fromYear": 1999,
+    "toYear": 2000,
+    "pos": "PG/SG",
+    "teams": [
+      "ORL",
+      "ATL",
+      "BRK",
+      "CLE",
+      "DAL",
+      "IND",
+      "SAC"
+    ],
+    "college": "College of Charleston",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q3618505",
+    "name": "Anthony Jones",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "CHI",
+      "DAL",
+      "SAS"
+    ],
+    "college": "Georgetown University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q2627265",
+    "name": "Armon Johnson",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BRK",
+      "POR"
+    ],
+    "college": "University of Nevada, Reno",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q1607059",
+    "name": "Arnie Johnson",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "SAC"
+    ],
+    "college": "Bemidji State University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3625160",
+    "name": "Askia Jones",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "MIN"
+    ],
+    "college": "Kansas State University",
+    "country": "United States · Venezuela",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q676481",
+    "name": "Avery Johnson",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BRK",
+      "DAL",
+      "DEN",
+      "GSW",
+      "HOU",
+      "SAS"
+    ],
+    "college": "Cameron University · New Mexico Junior College · Southern University",
+    "country": "United States",
+    "height": "178 cm"
+  },
+  {
+    "id": "Q55604604",
+    "name": "B.J. Johnson",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [],
+    "college": "La Salle University · Syracuse University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q530232",
+    "name": "Bernard James",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "DAL"
+    ],
+    "college": "Florida State University · Tallahassee State College",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q2903260",
+    "name": "Bill Jones",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "University of Iowa",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q18044234",
+    "name": "Billy James",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Marshall University · Tyler Junior College",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q526241",
+    "name": "Bobby Jackson",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "DEN",
+      "HOU",
+      "MEM",
+      "MIN",
+      "NOP",
+      "SAC"
+    ],
+    "college": "University of Minnesota · Western Nebraska Community College",
+    "country": "United States"
+  },
+  {
+    "id": "Q743850",
+    "name": "Bobby Jones",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "DEN",
+      "PHI"
+    ],
+    "college": "University of North Carolina at Chapel Hill",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q888647",
+    "name": "Bobby Jones",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "DEN",
+      "HOU",
+      "MEM",
+      "MIA",
+      "PHI",
+      "SAS"
+    ],
+    "country": "Equatorial Guinea · United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q314409",
+    "name": "Brandon Jennings",
+    "status": "retired",
+    "fromYear": 2015,
+    "toYear": 2016,
+    "pos": "PG",
+    "teams": [
+      "ORL",
+      "DET",
+      "MIL"
+    ],
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q22005666",
+    "name": "Brice Johnson",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "college": "University of North Carolina at Chapel Hill",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q2398167",
+    "name": "Britton Johnsen",
+    "status": "retired",
+    "fromYear": 2003,
+    "toYear": 2004,
+    "pos": "PF/SF",
+    "teams": [
+      "ORL",
+      "IND"
+    ],
+    "college": "University of Utah",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q22302425",
+    "name": "Bronny James",
+    "status": "active",
+    "fromYear": 2024,
+    "toYear": 2026,
+    "pos": "G",
+    "teams": [
+      "LAL"
+    ],
+    "college": "USC",
+    "country": "USA",
+    "height": "6' 2\""
+  },
+  {
+    "id": "Q3646289",
+    "name": "Buck Johnson",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "HOU",
+      "WAS"
+    ],
+    "college": "University of Alabama",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q282290",
+    "name": "Buddy Jeannette",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Washington & Jefferson College",
+    "country": "United States",
+    "height": "180 cm"
+  },
+  {
+    "id": "Q18044307",
+    "name": "Butch Joyner",
+    "status": "retired",
+    "teams": [
+      "IND"
+    ],
+    "college": "Indiana University Bloomington",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q2360324",
+    "name": "Caldwell Jones",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "CHI",
+      "HOU",
+      "PHI",
+      "POR",
+      "SAS"
+    ],
+    "college": "Albany State University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q54860931",
+    "name": "Cameron Johnson",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "PHX",
+      "DEN"
+    ],
+    "college": "North Carolina",
+    "country": "USA",
+    "height": "6' 8\""
+  },
+  {
+    "id": "Q2939051",
+    "name": "Carldell Johnson",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "NOP"
+    ],
+    "college": "Salt Lake Community College · University of Alabama at Birmingham",
+    "country": "United States",
+    "height": "178 cm"
+  },
+  {
+    "id": "Q1047188",
+    "name": "Casey Jacobsen",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "MEM",
+      "NOP",
+      "PHX"
+    ],
+    "college": "Stanford University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3664161",
+    "name": "Cedric Jackson",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "CLE",
+      "SAS",
+      "WAS"
+    ],
+    "college": "St. John's University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "espn:5174655",
+    "name": "Chaney Johnson",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "BRK"
+    ],
+    "college": "Auburn",
+    "country": "USA",
+    "height": "6' 8\""
+  },
+  {
+    "id": "Q2445101",
+    "name": "Charles Jenkins",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "GSW",
+      "PHI"
+    ],
+    "college": "Hofstra University",
+    "country": "Serbia · United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q1619249",
+    "name": "Charles Johnson",
+    "status": "retired",
+    "fromYear": 1972,
+    "toYear": 1978,
+    "pos": "PG",
+    "teams": [
+      "GSW",
+      "WAS"
+    ],
+    "college": "University of California, Berkeley",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q1624895",
+    "name": "Charles Jones",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "CHI",
+      "DET",
+      "HOU",
+      "PHI",
+      "WAS"
+    ],
+    "college": "Albany State University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q2360278",
+    "name": "Charles Jones",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "PHX",
+      "POR",
+      "WAS"
+    ],
+    "college": "University of Louisville",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q2959477",
+    "name": "Charles Jones",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "CHI"
+    ],
+    "college": "Rutgers University–New Brunswick",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q3666422",
+    "name": "Charles Jordan",
+    "status": "retired",
+    "fromYear": 1975,
+    "toYear": 1976,
+    "pos": "PF",
+    "teams": [
+      "IND"
+    ],
+    "college": "Canisius University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q428720",
+    "name": "Chris Jefferies",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "CHI",
+      "TOR"
+    ],
+    "college": "University of Arkansas",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q2331907",
+    "name": "Chris Jent",
+    "status": "retired",
+    "fromYear": 1994,
+    "toYear": 1997,
+    "pos": "SG",
+    "teams": [
+      "HOU",
+      "NYK"
+    ],
+    "college": "Ohio State University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q2455991",
+    "name": "Chris Johnson",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "BOS",
+      "MIN",
+      "NOP",
+      "POR"
+    ],
+    "college": "Laurinburg Institute · Louisiana State University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q3662449",
+    "name": "Chris Johnson",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "BOS",
+      "MEM",
+      "MIL",
+      "PHI"
+    ],
+    "college": "University of Dayton",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q2352855",
+    "name": "Clay Johnson",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "LAL"
+    ],
+    "college": "Metropolitan Community College · University of Missouri",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q1621669",
+    "name": "Clemon Johnson",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "IND",
+      "PHI",
+      "POR"
+    ],
+    "college": "Florida A&M University Developmental Research School",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q17183020",
+    "name": "Cory Jefferson",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "BRK",
+      "PHX"
+    ],
+    "college": "Baylor University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q2407571",
+    "name": "Cory Joseph",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "SAC",
+      "SAS"
+    ],
+    "college": "University of Texas at Austin",
+    "country": "Canada",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q161817",
+    "name": "Dahntay Jones",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "ATL",
+      "DAL",
+      "DEN",
+      "IND",
+      "MEM",
+      "SAC"
+    ],
+    "college": "Duke University · Rutgers University–New Brunswick",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q14329138",
+    "name": "Dakari Johnson",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q22005682",
+    "name": "Damian Jones",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "GSW"
+    ],
+    "college": "Vanderbilt University",
+    "country": "United States",
+    "height": "210 cm"
+  },
+  {
+    "id": "Q2664233",
+    "name": "Damion James",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "BRK",
+      "SAS"
+    ],
+    "college": "University of Texas at Austin",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q628668",
+    "name": "Damon Jones",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "BOS",
+      "DAL",
+      "DET",
+      "GSW",
+      "MIA",
+      "MIL"
+    ],
+    "college": "University of Houston",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "espn:5107199",
+    "name": "Daniss Jenkins",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "DET"
+    ],
+    "college": "St. John's",
+    "country": "USA",
+    "height": "6' 4\""
+  },
+  {
+    "id": "Q70520489",
+    "name": "DaQuan Jeffries",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "SAC"
+    ],
+    "college": "Oral Roberts University · University of Tulsa · Western Texas College",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q48860",
+    "name": "Darius Johnson-Odom",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "LAL",
+      "PHI"
+    ],
+    "college": "Hutchinson Community College · Marquette University",
+    "country": "United States",
+    "height": "187 cm"
+  },
+  {
+    "id": "Q2561861",
+    "name": "Darnell Jackson",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "CLE",
+      "MIL",
+      "SAC"
+    ],
+    "college": "University of Kansas",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3702845",
+    "name": "Darryl Johnson",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Michigan State University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q1606753",
+    "name": "Dave Jamerson",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "BRK",
+      "HOU",
+      "UTA"
+    ],
+    "college": "Ohio University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q1632239",
+    "name": "Dave Johnson",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "CHI",
+      "POR"
+    ],
+    "college": "Syracuse University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q87972470",
+    "name": "David Johnson",
+    "status": "retired",
+    "teams": [],
+    "college": "University of Louisville",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3929789",
+    "name": "David Ralph \"Boag\" Johnson",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Huntington University",
+    "country": "United States",
+    "height": "180 cm"
+  },
+  {
+    "id": "Q60478",
+    "name": "DeAndre Jordan",
+    "status": "active",
+    "pos": "C",
+    "teams": [
+      "DEN",
+      "NYK",
+      "NOP"
+    ],
+    "college": "Texas A&M",
+    "country": "USA",
+    "height": "6' 11\""
+  },
+  {
+    "id": "Q2326029",
+    "name": "DeMarco Johnson",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "NYK"
+    ],
+    "college": "University of North Carolina at Charlotte",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q19880933",
+    "name": "Demetrius Jackson",
+    "status": "retired",
+    "fromYear": 2016,
+    "toYear": 2019,
+    "pos": "PG",
+    "teams": [
+      "BOS",
+      "HOU",
+      "PHI"
+    ],
+    "college": "University of Notre Dame",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q352162",
+    "name": "Dennis Johnson",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "BOS",
+      "PHX"
+    ],
+    "college": "Los Angeles Harbor College · Pepperdine University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q1845944",
+    "name": "DeQuan Jones",
+    "status": "retired",
+    "fromYear": 2012,
+    "toYear": 2013,
+    "pos": "SF/SG",
+    "teams": [
+      "ORL"
+    ],
+    "college": "University of Miami",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q543566",
+    "name": "DerMarr Johnson",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "ATL",
+      "DEN",
+      "NYK",
+      "SAS"
+    ],
+    "college": "Maine Central Institute · University of Cincinnati",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q27048881",
+    "name": "Derrick Jones Jr.",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "POR",
+      "LAC"
+    ],
+    "college": "UNLV",
+    "country": "USA",
+    "height": "6' 6\""
+  },
+  {
+    "id": "Q427428",
+    "name": "Dominique Jones",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "DAL"
+    ],
+    "college": "University of South Florida",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q1634199",
+    "name": "Dontae' Jones",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "BOS"
+    ],
+    "college": "Mississippi State University · Northeast Mississippi Community College",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3714040",
+    "name": "Dontell Jefferson",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "University of Arkansas",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q2396423",
+    "name": "Dwayne Jones",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BOS",
+      "GSW",
+      "PHX"
+    ],
+    "college": "Saint Joseph's University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q2415540",
+    "name": "Dwight Jones",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "ATL",
+      "CHI",
+      "HOU",
+      "LAL"
+    ],
+    "college": "University of Houston",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q1628498",
+    "name": "Earl Jones",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "LAL",
+      "MIL"
+    ],
+    "college": "University of the District of Columbia",
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q2325791",
+    "name": "Eddie Johnson",
+    "status": "retired",
+    "fromYear": 1977,
+    "toYear": 1986,
+    "pos": "SG",
+    "teams": [
+      "ATL",
+      "CLE"
+    ],
+    "college": "Auburn University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q960818",
+    "name": "Eddie Johnson",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "CHA",
+      "HOU",
+      "IND",
+      "NOP",
+      "PHX",
+      "SAC"
+    ],
+    "college": "University of Illinois Urbana-Champaign",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q735730",
+    "name": "Eddie Jones",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "CHA",
+      "DAL",
+      "IND",
+      "LAL",
+      "MEM",
+      "MIA",
+      "NOP"
+    ],
+    "college": "Temple University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q1134403",
+    "name": "Eddie Jordan",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "BRK",
+      "LAL",
+      "POR",
+      "SAC",
+      "WAS"
+    ],
+    "college": "Rutgers University–New Brunswick",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q2343352",
+    "name": "Edgar Jones",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "BRK",
+      "CLE",
+      "DET",
+      "SAS"
+    ],
+    "college": "University of Nevada, Reno",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q1748188",
+    "name": "Eric Johnson",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "UTA"
+    ],
+    "college": "Baylor University",
+    "country": "Spain · United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q1638664",
+    "name": "Ervin Johnson",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "DEN",
+      "MIL",
+      "MIN"
+    ],
+    "college": "LSU New Orleans",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q2720428",
+    "name": "Eugene Jeter",
+    "status": "retired",
+    "fromYear": 2010,
+    "toYear": 2011,
+    "pos": "PG",
+    "teams": [
+      "SAC"
+    ],
+    "college": "University of Portland",
+    "country": "Ukraine · United States",
+    "height": "179 cm"
+  },
+  {
+    "id": "Q21621551",
+    "name": "Frank Jackson",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Duke University",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q2316224",
+    "name": "Frank Johnson",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "HOU",
+      "PHX"
+    ],
+    "college": "Wake Forest University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q3083753",
+    "name": "Fred Jacobs",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "University of Denver",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q1385557",
+    "name": "Fred Jones",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "IND",
+      "NYK",
+      "POR",
+      "TOR"
+    ],
+    "college": "University of Oregon",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q995468",
+    "name": "Garth Joseph",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "DEN"
+    ],
+    "college": "The College of Saint Rose",
+    "country": "Dominica · Dominican Republic",
+    "height": "218 cm"
+  },
+  {
+    "id": "Q3759424",
+    "name": "Gene James",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "NYK"
+    ],
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q373964",
+    "name": "George E. Johnson",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "HOU"
+    ],
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q3760553",
+    "name": "George L. Johnson",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "DEN",
+      "IND",
+      "MIL",
+      "PHI",
+      "WAS"
+    ],
+    "college": "St. John's University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q1607188",
+    "name": "George T. Johnson",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "ATL",
+      "GSW",
+      "SAS"
+    ],
+    "college": "Dillard University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "espn:5105550",
+    "name": "GG Jackson",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "MEM"
+    ],
+    "college": "South Carolina",
+    "country": "USA",
+    "height": "6' 9\""
+  },
+  {
+    "id": "Q13605907",
+    "name": "Grant Jerrett",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "OKC"
+    ],
+    "college": "University of Arizona",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q925856",
+    "name": "Greg Jackson",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "NYK",
+      "PHX"
+    ],
+    "college": "Guilford College",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q1555321",
+    "name": "Gus Johnson",
+    "status": "retired",
+    "pos": "C/PF/SF",
+    "teams": [
+      "IND",
+      "PHX"
+    ],
+    "college": "University of Idaho",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q18044261",
+    "name": "Hal Jeter",
+    "status": "retired",
+    "teams": [],
+    "college": "Drake University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q3783436",
+    "name": "Harold Jamison",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "MIA"
+    ],
+    "college": "Clemson University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3783437",
+    "name": "Harold Johnson",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "college": "Indiana State University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3784955",
+    "name": "Henry James",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "ATL",
+      "CLE",
+      "HOU"
+    ],
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "espn:4277813",
+    "name": "Herbert Jones",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "NOP"
+    ],
+    "college": "Alabama",
+    "country": "USA",
+    "height": "6' 7\""
+  },
+  {
+    "id": "Q977135",
+    "name": "Horace Jenkins",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "DET"
+    ],
+    "college": "William Paterson University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q7001074",
+    "name": "Howie Janotta",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "Columbia University · Seton Hall University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q3787269",
+    "name": "Howie Jolliff",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "LAL"
+    ],
+    "college": "Ohio University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3787733",
+    "name": "Hutch Jones",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "Vanderbilt University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "espn:5107818",
+    "name": "Isaac Jones",
+    "status": "active",
+    "pos": "C",
+    "teams": [
+      "DET"
+    ],
+    "college": "Washington State",
+    "country": "USA",
+    "height": "6' 8\""
+  },
+  {
+    "id": "espn:4432170",
+    "name": "Isaiah Jackson",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "LAC"
+    ],
+    "college": "Kentucky",
+    "country": "USA",
+    "height": "6' 8\""
+  },
+  {
+    "id": "Q74839687",
+    "name": "Isaiah Joe",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "DET"
+    ],
+    "college": "Arkansas",
+    "country": "USA",
+    "height": "6' 4\""
+  },
+  {
+    "id": "Q1999141",
+    "name": "Ivan Johnson",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "ATL"
+    ],
+    "college": "Cisco College · Los Angeles Southwest College · University of Oregon",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q89443831",
+    "name": "Jaime Jaquez Jr.",
+    "status": "active",
+    "fromYear": 2023,
+    "toYear": 2026,
+    "pos": "F",
+    "teams": [
+      "MIA",
+      "MIL"
+    ],
+    "college": "UCLA",
+    "country": "USA",
+    "height": "6' 6\""
+  },
+  {
+    "id": "Q568302",
+    "name": "JaJuan Johnson",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "BOS"
+    ],
+    "college": "Purdue University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q3806284",
+    "name": "Jake Jones",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "PHI"
+    ],
+    "college": "Assumption University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q66187310",
+    "name": "Jalen Johnson",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "ATL"
+    ],
+    "college": "Duke",
+    "country": "USA",
+    "height": "6' 8\""
+  },
+  {
+    "id": "Q26945328",
+    "name": "Jalen Jones",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "DAL"
+    ],
+    "college": "Southern Methodist University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q671294",
+    "name": "James Johnson",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "CHI",
+      "MEM",
+      "MIA",
+      "SAC"
+    ],
+    "college": "Wake Forest University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q440332",
+    "name": "James Jones",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "CLE",
+      "IND",
+      "MIA",
+      "PHX",
+      "POR"
+    ],
+    "college": "University of Miami",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q681243",
+    "name": "Jared Jeffries",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "HOU",
+      "NYK",
+      "POR",
+      "WAS"
+    ],
+    "college": "Indiana University Bloomington",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q2273690",
+    "name": "Jaren Jackson",
+    "status": "retired",
+    "fromYear": 2001,
+    "toYear": 2002,
+    "pos": "PG",
+    "teams": [
+      "ORL",
+      "BRK",
+      "GSW",
+      "HOU",
+      "PHI",
+      "POR",
+      "SAS",
+      "WAS"
+    ],
+    "college": "Georgetown University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q28450897",
+    "name": "Jaren Jackson Jr.",
+    "status": "active",
+    "fromYear": 2018,
+    "toYear": 2026,
+    "pos": "F",
+    "teams": [
+      "MEM",
+      "UTA"
+    ],
+    "college": "Michigan State",
+    "country": "USA",
+    "height": "6' 10\""
+  },
+  {
+    "id": "Q555110",
+    "name": "Jarrett Jack",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BRK",
+      "GSW",
+      "IND",
+      "NOP",
+      "POR",
+      "TOR"
+    ],
+    "college": "Georgia Tech",
+    "country": "United States",
+    "height": "189 cm"
+  },
+  {
+    "id": "Q1622164",
+    "name": "Jeff Judkins",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "BOS",
+      "DET",
+      "POR",
+      "UTA"
+    ],
+    "college": "University of Utah",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q51132238",
+    "name": "Jemerrio Jones",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "Hill College · New Mexico State University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3807984",
+    "name": "Jermaine Jackson",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "ATL",
+      "DET",
+      "MIL",
+      "NYK"
+    ],
+    "college": "University of Detroit Mercy",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q649548",
+    "name": "Jerome James",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "NYK"
+    ],
+    "college": "Florida A&M University",
+    "country": "United States",
+    "height": "216 cm"
+  },
+  {
+    "id": "Q2632351",
+    "name": "Jerome Jordan",
+    "status": "retired",
+    "fromYear": 2011,
+    "toYear": 2015,
+    "pos": "C",
+    "teams": [
+      "NYK",
+      "BRK"
+    ],
+    "college": "University of Tulsa",
+    "country": "Jamaica"
+  },
+  {
+    "id": "Q250343",
+    "name": "Jim Jackson",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "ATL",
+      "BRK",
+      "CLE",
+      "DAL",
+      "GSW",
+      "HOU",
+      "LAL",
+      "MIA",
+      "PHI",
+      "PHX",
+      "POR",
+      "SAC"
+    ],
+    "college": "Ohio State University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3808347",
+    "name": "Jim Johnstone",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "DET",
+      "SAS"
+    ],
+    "college": "Wake Forest University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q663453",
+    "name": "Jimmy Jones",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [],
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q67151972",
+    "name": "Jimmy Joyce",
+    "status": "retired",
+    "teams": [
+      "ATL"
+    ],
+    "college": "Temple University",
+    "country": "United States"
+  },
+  {
+    "id": "Q132208",
+    "name": "Joe Johnson",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "ATL",
+      "BOS",
+      "BRK",
+      "MIA",
+      "PHX"
+    ],
+    "college": "University of Arkansas",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q514558",
+    "name": "John Janisch",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "BOS"
+    ],
+    "college": "Valparaiso University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q1000791",
+    "name": "John Jenkins",
+    "status": "retired",
+    "fromYear": 2012,
+    "pos": "SG",
+    "teams": [
+      "ATL",
+      "DAL",
+      "PHX"
+    ],
+    "college": "Vanderbilt University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q2334585",
+    "name": "John Johnson",
+    "status": "retired",
+    "fromYear": 1973,
+    "toYear": 1977,
+    "pos": "SF",
+    "teams": [
+      "POR",
+      "HOU"
+    ],
+    "college": "University of Iowa",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q933190",
+    "name": "Johnny Jones",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "BOS"
+    ],
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3080666",
+    "name": "Johnny Jorgensen",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q455831",
+    "name": "Jonas Jerebko",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "BOS",
+      "DET",
+      "GSW",
+      "UTA"
+    ],
+    "country": "Sweden · United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q19757619",
+    "name": "Josh Jackson",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "PHX"
+    ],
+    "college": "University of Kansas",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q137757868",
+    "name": "Joshua Jefferson",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "F",
+    "teams": [
+      "BRK"
+    ],
+    "college": "Iowa State",
+    "country": "USA",
+    "height": "6' 8\""
+  },
+  {
+    "id": "Q764756",
+    "name": "Jumaine Jones",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "BOS",
+      "CHA",
+      "CLE",
+      "LAL",
+      "PHI",
+      "PHX"
+    ],
+    "college": "University of Georgia",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q17386097",
+    "name": "Justin Jackson",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "DAL"
+    ],
+    "college": "University of North Carolina at Chapel Hill",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q64822039",
+    "name": "Justin James",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "University of Wyoming",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q719836",
+    "name": "K. C. Jones",
+    "status": "retired",
+    "fromYear": 1971,
+    "toYear": 1988,
+    "pos": "PG",
+    "teams": [
+      "LAL",
+      "WAS",
+      "BOS"
+    ],
+    "college": "University of San Francisco",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q67605606",
+    "name": "Kai Jones",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "college": "University of Texas at Austin",
+    "country": "The Bahamas"
+  },
+  {
+    "id": "espn:4697268",
+    "name": "Kam Jones",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "MIL"
+    ],
+    "college": "Marquette",
+    "country": "USA",
+    "height": "6' 4\""
+  },
+  {
+    "id": "Q3812791",
+    "name": "Kannard Johnson",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [],
+    "college": "Western Kentucky University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "espn:5214640",
+    "name": "Kasparas Jakucionis",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "MIL"
+    ],
+    "college": "Illinois",
+    "country": "Lithuania",
+    "height": "6' 5\""
+  },
+  {
+    "id": "Q940442",
+    "name": "Keith Jennings",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "DEN",
+      "GSW"
+    ],
+    "college": "East Tennessee State University",
+    "country": "United States",
+    "height": "170 cm"
+  },
+  {
+    "id": "Q51120738",
+    "name": "Keldon Johnson",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "SAS"
+    ],
+    "college": "Kentucky",
+    "country": "USA",
+    "height": "6' 6\""
+  },
+  {
+    "id": "Q3814479",
+    "name": "Ken Johnson",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "POR"
+    ],
+    "college": "Michigan State University · University of Southern California",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q732231",
+    "name": "Ken Johnson",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "MIA"
+    ],
+    "college": "Ohio State University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q93383872",
+    "name": "Keon Johnson",
+    "status": "retired",
+    "pos": "G",
+    "teams": [],
+    "college": "University of Tennessee",
+    "country": "United States"
+  },
+  {
+    "id": "espn:4431786",
+    "name": "Keshad Johnson",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "MIA"
+    ],
+    "college": "Arizona",
+    "country": "USA",
+    "height": "6' 6\""
+  },
+  {
+    "id": "Q203286",
+    "name": "Kevin Johnson",
+    "status": "retired",
+    "fromYear": 1988,
+    "toYear": 1998,
+    "pos": "PG",
+    "teams": [
+      "PHX"
+    ],
+    "college": "University of California, Berkeley",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q716637",
+    "name": "Kevin Jones",
+    "status": "retired",
+    "fromYear": 2012,
+    "toYear": 2013,
+    "pos": "PF",
+    "teams": [
+      "CLE"
+    ],
+    "college": "West Virginia University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q2331737",
+    "name": "Kevin Joyce",
+    "status": "retired",
+    "fromYear": 1973,
+    "toYear": 1975,
+    "pos": "PG",
+    "teams": [
+      "IND"
+    ],
+    "college": "University of South Carolina",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q2701571",
+    "name": "Kris Joseph",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "BOS",
+      "BRK"
+    ],
+    "college": "Syracuse University",
+    "country": "Canada · Trinidad and Tobago",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q137893272",
+    "name": "Lajae Jones",
+    "status": "retired",
+    "fromYear": 2025,
+    "teams": [
+      "GSW"
+    ],
+    "college": "Florida State University · St. Bonaventure University · Tarleton State University",
+    "country": "Israel · United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3445677",
+    "name": "Larry Johnson",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q463635",
+    "name": "Larry Johnson",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "CHA",
+      "NYK"
+    ],
+    "college": "University of Nevada, Las Vegas",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q742049",
+    "name": "Larry Jones",
+    "status": "retired",
+    "fromYear": 1964,
+    "toYear": 1970,
+    "pos": "PG",
+    "teams": [
+      "PHI",
+      "DEN"
+    ],
+    "college": "University of Toledo",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q36159",
+    "name": "LeBron James",
+    "status": "active",
+    "fromYear": 2003,
+    "toYear": 2026,
+    "pos": "F",
+    "teams": [
+      "CLE",
+      "MIA",
+      "LAL",
+      "PHI"
+    ],
+    "country": "USA",
+    "height": "6' 9\""
+  },
+  {
+    "id": "Q1631678",
+    "name": "Lee Johnson",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "DET",
+      "HOU"
+    ],
+    "college": "University of Montana",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q3830841",
+    "name": "Les Jepsen",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "GSW",
+      "SAC"
+    ],
+    "college": "University of Iowa",
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q511045",
+    "name": "Linton Johnson",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "BRK",
+      "CHA",
+      "CHI",
+      "NOP",
+      "PHX",
+      "SAS",
+      "TOR"
+    ],
+    "college": "Tulane University",
+    "country": "Italy · United States",
+    "height": "180 cm"
+  },
+  {
+    "id": "Q1115784",
+    "name": "Lucious Jackson",
+    "status": "retired",
+    "fromYear": 1964,
+    "toYear": 1972,
+    "pos": "C/PF",
+    "teams": [
+      "PHI"
+    ],
+    "college": "University of Texas Rio Grande Valley · University of Texas–Pan American",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q2569684",
+    "name": "Luke Jackson",
+    "status": "retired",
+    "fromYear": 2006,
+    "toYear": 2008,
+    "pos": "SF/SG",
+    "teams": [
+      "TOR",
+      "MIA"
+    ],
+    "college": "University of Oregon",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q4401198",
+    "name": "Lynbert \"Cheese\" Johnson",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "GSW"
+    ],
+    "college": "Wichita State University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q134183",
+    "name": "Magic Johnson",
+    "status": "retired",
+    "fromYear": 1979,
+    "toYear": 1996,
+    "pos": "PF/PG",
+    "teams": [
+      "LAL"
+    ],
+    "college": "Michigan State University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3843599",
+    "name": "Major Jones",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "DET",
+      "HOU"
+    ],
+    "college": "Albany State University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q955010",
+    "name": "Marc Jackson",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "BRK",
+      "GSW",
+      "MIN",
+      "NOP",
+      "PHI"
+    ],
+    "college": "Temple University · Virginia Commonwealth University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q1342300",
+    "name": "Mark Jackson",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "DEN",
+      "GSW",
+      "HOU",
+      "IND",
+      "NYK",
+      "TOR",
+      "UTA"
+    ],
+    "college": "St. John's University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q15222722",
+    "name": "Mark Jones",
+    "status": "retired",
+    "fromYear": 1983,
+    "toYear": 1983,
+    "pos": "PG",
+    "teams": [
+      "BRK"
+    ],
+    "college": "St. Bonaventure University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q3294123",
+    "name": "Mark Jones",
+    "status": "retired",
+    "fromYear": 2004,
+    "toYear": 2005,
+    "pos": "SG",
+    "teams": [
+      "ORL"
+    ],
+    "college": "University of Minnesota",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q471576",
+    "name": "Marko Jarić",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "MEM",
+      "MIN"
+    ],
+    "country": "Greece · Serbia",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q1887670",
+    "name": "Marques Johnson",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "GSW",
+      "MIL"
+    ],
+    "college": "University of California, Los Angeles",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q85784177",
+    "name": "Mason Jones",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "HOU"
+    ],
+    "college": "Connors State College · University of Arkansas",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q19879351",
+    "name": "Matt Jones",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "SAC"
+    ],
+    "college": "Duke University",
+    "country": "United States"
+  },
+  {
+    "id": "Q3856193",
+    "name": "Michael Jackson",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "SAC"
+    ],
+    "college": "Georgetown University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q41421",
+    "name": "Michael Jordan",
+    "status": "retired",
+    "fromYear": 1984,
+    "toYear": 2003,
+    "pos": "SF/SG",
+    "teams": [
+      "CHI",
+      "WAS"
+    ],
+    "college": "University of North Carolina at Chapel Hill",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3856917",
+    "name": "Mickey Johnson",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "BRK",
+      "CHI",
+      "GSW",
+      "IND",
+      "MIL"
+    ],
+    "college": "Aurora University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q6847384",
+    "name": "Mike James",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "PHX"
+    ],
+    "college": "Eastern Arizona College · Lamar University",
+    "country": "Guinea-Bissau · United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q948453",
+    "name": "Mike James",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BOS",
+      "CHI",
+      "DAL",
+      "DET",
+      "HOU",
+      "MIA",
+      "MIL",
+      "MIN",
+      "NOP",
+      "TOR",
+      "WAS"
+    ],
+    "college": "Duquesne University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q126956900",
+    "name": "Morez Johnson Jr.",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "F",
+    "teams": [
+      "DAL"
+    ],
+    "college": "Michigan",
+    "country": "USA",
+    "height": "6' 9\""
+  },
+  {
+    "id": "Q9350898",
+    "name": "Myron Jackson",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "DAL"
+    ],
+    "college": "University of Arkansas at Little Rock",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q3870717",
+    "name": "Nate Johnston",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "POR"
+    ],
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q1825983",
+    "name": "Nathan Jawai",
+    "status": "retired",
+    "fromYear": 2008,
+    "toYear": 2010,
+    "pos": "C/PF",
+    "teams": [
+      "TOR",
+      "MIN"
+    ],
+    "college": "Midland College · St Augustine's College",
+    "country": "Australia · Guinea-Bissau",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q3874306",
+    "name": "Neil Johnson",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "NYK",
+      "PHX"
+    ],
+    "college": "Creighton University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q1353620",
+    "name": "Neil Johnston",
+    "status": "retired",
+    "fromYear": 1951,
+    "toYear": 1959,
+    "pos": "C",
+    "teams": [
+      "GSW"
+    ],
+    "college": "Ohio State University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q16227648",
+    "name": "Nick Johnson",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "HOU"
+    ],
+    "college": "University of Arizona",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q3876016",
+    "name": "Nick Jones",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "GSW",
+      "HOU"
+    ],
+    "college": "University of Oregon",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q17281073",
+    "name": "Nikola Jokić",
+    "status": "active",
+    "fromYear": 2015,
+    "toYear": 2026,
+    "pos": "C",
+    "teams": [
+      "DEN"
+    ],
+    "country": "Serbia",
+    "height": "6' 11\""
+  },
+  {
+    "id": "Q106328397",
+    "name": "Nikola Jović",
+    "status": "active",
+    "fromYear": 2022,
+    "toYear": 2026,
+    "pos": "F",
+    "teams": [
+      "MIA"
+    ],
+    "country": "Serbia · United Kingdom",
+    "height": "6' 10\""
+  },
+  {
+    "id": "Q2651798",
+    "name": "Noble Jorgensen",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q18373749",
+    "name": "Ognjen Jaramaz",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [],
+    "country": "Serbia · Serbia and Montenegro",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q678639",
+    "name": "Ollie Johnson",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "ATL",
+      "CHI",
+      "PHI",
+      "POR",
+      "SAC",
+      "UTA"
+    ],
+    "college": "Community College of Philadelphia · Temple University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q20643185",
+    "name": "Omari Johnson",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "Oregon State University",
+    "country": "Jamaica",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q555477",
+    "name": "Orlando Johnson",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "IND",
+      "NOP",
+      "PHX"
+    ],
+    "college": "Loyola Marymount University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q1643597",
+    "name": "Othyus Jeffers",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "MIN",
+      "SAS",
+      "UTA",
+      "WAS"
+    ],
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q665879",
+    "name": "Ozell Jones",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "SAS"
+    ],
+    "college": "Wichita State University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q2084974",
+    "name": "Perry Jones III",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "OKC"
+    ],
+    "college": "Baylor University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q316246",
+    "name": "Phil Jackson",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "BRK",
+      "CHI",
+      "LAL",
+      "NYK"
+    ],
+    "college": "University of North Dakota · University of North Dakota College of Arts and Sciences",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q1622734",
+    "name": "Phil Jordon",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "ATL",
+      "DET",
+      "NYK",
+      "SAC"
+    ],
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q7192274",
+    "name": "Pierre Jackson",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Baylor University · College of Southern Idaho",
+    "country": "United States",
+    "height": "178 cm"
+  },
+  {
+    "id": "Q1458255",
+    "name": "Popeye Jones",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "BOS",
+      "DAL",
+      "DEN",
+      "GSW",
+      "TOR",
+      "WAS"
+    ],
+    "college": "Murray State University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q100818328",
+    "name": "Quenton Jackson",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "IND"
+    ],
+    "college": "Texas A&M",
+    "country": "USA",
+    "height": "6' 4\""
+  },
+  {
+    "id": "Q7287706",
+    "name": "Ralph Jackson",
+    "status": "retired",
+    "fromYear": 1984,
+    "toYear": 1984,
+    "pos": "PG",
+    "teams": [
+      "IND"
+    ],
+    "college": "University of California, Los Angeles",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q3930023",
+    "name": "Randell Jackson",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "DAL"
+    ],
+    "college": "Florida State University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q2640578",
+    "name": "Reggie Jackson",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "DET",
+      "OKC"
+    ],
+    "college": "Boston College",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q1407902",
+    "name": "Reggie Johnson",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "BRK",
+      "CLE",
+      "PHI",
+      "SAC",
+      "SAS"
+    ],
+    "college": "University of Tennessee",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3931725",
+    "name": "Reggie Jordan",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "ATL",
+      "LAL",
+      "MIN",
+      "POR"
+    ],
+    "college": "New Mexico State University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q1626576",
+    "name": "Rich Johnson",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BOS"
+    ],
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3934732",
+    "name": "Rich Jones",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "BRK",
+      "SAS"
+    ],
+    "college": "University of Illinois Urbana-Champaign",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q377693",
+    "name": "Richard Jefferson",
+    "status": "retired",
+    "fromYear": 2001,
+    "toYear": 2018,
+    "pos": "SF",
+    "teams": [
+      "BRK",
+      "MIL",
+      "SAS",
+      "GSW",
+      "UTA",
+      "DAL",
+      "CLE",
+      "DEN"
+    ],
+    "college": "University of Arizona",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q1620000",
+    "name": "Robin Jones",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "HOU",
+      "POR"
+    ],
+    "college": "Saint Louis University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q2651754",
+    "name": "Roger Jorgensen",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "college": "Ohio State University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3940971",
+    "name": "Ron Johnson",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "DET",
+      "LAL"
+    ],
+    "college": "University of Minnesota",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q1618646",
+    "name": "Sam Jacobson",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "GSW",
+      "LAL",
+      "MIN"
+    ],
+    "college": "University of Minnesota",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q440357",
+    "name": "Sam Jones",
+    "status": "retired",
+    "fromYear": 1957,
+    "toYear": 1969,
+    "pos": "SG",
+    "teams": [
+      "BOS"
+    ],
+    "college": "Laurinburg Institute",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q316252",
+    "name": "Šarūnas Jasikevičius",
+    "status": "retired",
+    "fromYear": 2005,
+    "toYear": 2007,
+    "pos": "PG/SG",
+    "teams": [
+      "IND",
+      "GSW"
+    ],
+    "college": "University of Maryland",
+    "country": "Lithuania",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q1439541",
+    "name": "Shelton Jones",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "GSW",
+      "PHI",
+      "SAS"
+    ],
+    "college": "St. John's University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "espn:4602025",
+    "name": "Sion James",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "CHA"
+    ],
+    "college": "Duke",
+    "country": "USA",
+    "height": "6' 5\""
+  },
+  {
+    "id": "Q304473",
+    "name": "Solomon Jones",
+    "status": "retired",
+    "fromYear": 2013,
+    "toYear": 2014,
+    "pos": "C/PF",
+    "teams": [
+      "ORL",
+      "ATL",
+      "IND",
+      "NYK"
+    ],
+    "college": "University of South Florida",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "espn:4592427",
+    "name": "Spencer Jones",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "DEN"
+    ],
+    "college": "Stanford",
+    "country": "USA",
+    "height": "6' 7\""
+  },
+  {
+    "id": "Q1448687",
+    "name": "Stanley Jackson",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "MIN"
+    ],
+    "college": "University of Alabama at Birmingham",
+    "country": "France · United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q16239572",
+    "name": "Stanley Johnson",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "DET"
+    ],
+    "college": "University of Arizona",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3972809",
+    "name": "Steffond Johnson",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "Louisiana State University · San Diego State University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q461825",
+    "name": "Stephen Jackson",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "ATL",
+      "BRK",
+      "CHA",
+      "GSW",
+      "IND",
+      "MIL",
+      "SAS"
+    ],
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q1469682",
+    "name": "Steve Johnson",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "CHI",
+      "GSW",
+      "MIN",
+      "POR",
+      "SAS"
+    ],
+    "college": "Oregon State University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q3973358",
+    "name": "Steve Jones",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "POR"
+    ],
+    "college": "University of Oregon",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q51046895",
+    "name": "Steve Jones Jr.",
+    "status": "retired",
+    "fromYear": 2015,
+    "teams": [
+      "BRK"
+    ],
+    "college": "Arizona State University",
+    "country": "United States"
+  },
+  {
+    "id": "Q3499332",
+    "name": "Stew Johnson",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "SAS"
+    ],
+    "college": "Murray State University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q40657",
+    "name": "Terrence Jones",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "HOU"
+    ],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3990660",
+    "name": "Thomas Jordan",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "PHI"
+    ],
+    "college": "Oklahoma State University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q1111167",
+    "name": "Tim James",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "CHA",
+      "MIA",
+      "NOP",
+      "PHI"
+    ],
+    "college": "University of Miami",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q17285036",
+    "name": "Tony Jackson",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "LAL"
+    ],
+    "college": "Florida State University",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q3993254",
+    "name": "Tony Jackson",
+    "status": "retired",
+    "fromYear": 1967,
+    "toYear": 1968,
+    "pos": "PG/SF/SG",
+    "teams": [
+      "BRK"
+    ],
+    "college": "St. John's University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q1634876",
+    "name": "Tony Jaros",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [],
+    "college": "University of Minnesota",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q3997161",
+    "name": "Tracy Jackson",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "BOS",
+      "CHI",
+      "IND"
+    ],
+    "college": "University of Notre Dame",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q62597403",
+    "name": "Trayce Jackson-Davis",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "GSW",
+      "TOR"
+    ],
+    "college": "Indiana",
+    "country": "USA",
+    "height": "6' 9\""
+  },
+  {
+    "id": "Q118918039",
+    "name": "Tre Johnson",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "G",
+    "teams": [
+      "WAS"
+    ],
+    "college": "Texas",
+    "country": "USA",
+    "height": "6' 5\""
+  },
+  {
+    "id": "espn:4395626",
+    "name": "Tre Jones",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "CHI"
+    ],
+    "college": "Duke",
+    "country": "USA",
+    "height": "6' 1\""
+  },
+  {
+    "id": "Q1638747",
+    "name": "Trey Johnson",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "CLE",
+      "LAL",
+      "NOP",
+      "TOR"
+    ],
+    "college": "Alcorn State University · Northeast Mississippi Community College",
+    "country": "Qatar · United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q61660709",
+    "name": "Ty Jerome",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "PHX",
+      "MEM"
+    ],
+    "college": "Virginia",
+    "country": "USA",
+    "height": "6' 5\""
+  },
+  {
+    "id": "Q17489372",
+    "name": "Tyler Johnson",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "MIA",
+      "PHX"
+    ],
+    "college": "California State University, Fresno · Centenary College of Louisiana",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q16730417",
+    "name": "Tyus Jones",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "MIN",
+      "DEN"
+    ],
+    "college": "Duke",
+    "country": "USA",
+    "height": "6' 0\""
+  },
+  {
+    "id": "Q1338592",
+    "name": "Vinnie Johnson",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "DET",
+      "SAS"
+    ],
+    "college": "Baylor University · McLennan Community College",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q782341",
+    "name": "Wali Jones",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "DET",
+      "MIL",
+      "PHI",
+      "WAS"
+    ],
+    "college": "Villanova University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q2337198",
+    "name": "Wallace Jones",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q4017940",
+    "name": "Walter Jordan",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "CLE"
+    ],
+    "college": "Purdue University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q4018183",
+    "name": "Wardell Jackson",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "Ohio State University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q1608950",
+    "name": "Warren Jabali",
+    "status": "retired",
+    "fromYear": 1970,
+    "toYear": 1974,
+    "pos": "PG",
+    "teams": [
+      "IND",
+      "DEN"
+    ],
+    "college": "Wichita State University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q928064",
+    "name": "Wesley Johnson",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "LAL",
+      "MIN",
+      "PHX"
+    ],
+    "college": "Iowa State University · Syracuse University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q4019746",
+    "name": "Wil Jones",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "IND"
+    ],
+    "college": "Albany State University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q4020207",
+    "name": "Willie Jones",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "DET"
+    ],
+    "college": "Northwestern University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q352064",
+    "name": "Yi Jianlian",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "BRK",
+      "DAL",
+      "MIL",
+      "WAS"
+    ],
+    "college": "Guangdong University of Technology",
+    "country": "People's Republic of China",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q7217967",
+    "name": "Yvon Joseph",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BRK"
+    ],
+    "college": "Georgia Tech",
+    "country": "Haiti",
+    "height": "211 cm"
+  }
+]

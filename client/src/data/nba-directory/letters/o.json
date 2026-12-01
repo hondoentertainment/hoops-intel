@@ -1,0 +1,1292 @@
+[
+  {
+    "id": "espn:5114350",
+    "name": "AK Okereke",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "LAL"
+    ],
+    "college": "Vanderbilt",
+    "country": "USA",
+    "height": "6' 7\""
+  },
+  {
+    "id": "Q3607765",
+    "name": "Alan Ogg",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "MIA",
+      "MIL"
+    ],
+    "college": "University of Alabama at Birmingham",
+    "country": "United States",
+    "height": "218 cm"
+  },
+  {
+    "id": "Q2398280",
+    "name": "Andre Owens",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "IND",
+      "UTA"
+    ],
+    "college": "Indiana University Bloomington",
+    "country": "Bulgaria · United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3616557",
+    "name": "Andy O'Donnell",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Loyola University Maryland",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q4790736",
+    "name": "Arinze Onuaku",
+    "status": "retired",
+    "fromYear": 2016,
+    "toYear": 2017,
+    "pos": "C/PF/SF",
+    "teams": [
+      "ORL",
+      "CLE",
+      "MIN",
+      "NOP"
+    ],
+    "college": "Syracuse University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q1961245",
+    "name": "Barry Orms",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "IND"
+    ],
+    "college": "Saint Louis University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q950035",
+    "name": "Billy Owens",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "DET",
+      "GSW",
+      "MIA",
+      "PHI"
+    ],
+    "college": "Syracuse University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q2664263",
+    "name": "Bo Outlaw",
+    "status": "retired",
+    "fromYear": 1997,
+    "toYear": 2001,
+    "pos": "C/PF",
+    "teams": [
+      "ORL",
+      "MEM",
+      "PHX"
+    ],
+    "college": "University of Houston",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q1584364",
+    "name": "Bob O'Brien",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "GSW"
+    ],
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q513403",
+    "name": "Brian Oliver",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "ATL",
+      "PHI",
+      "WAS"
+    ],
+    "college": "Georgia Tech",
+    "country": "Italy · United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3646336",
+    "name": "Bud Ogden",
+    "status": "retired",
+    "fromYear": 1969,
+    "toYear": 1971,
+    "pos": "SF",
+    "teams": [
+      "PHI"
+    ],
+    "college": "Santa Clara University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3646337",
+    "name": "Bud Olsen",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BOS",
+      "DET",
+      "GSW"
+    ],
+    "college": "University of Louisville",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q1635360",
+    "name": "Buddy O'Grady",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "country": "United States",
+    "height": "180 cm"
+  },
+  {
+    "id": "Q30077055",
+    "name": "Cameron Oliver",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "POR"
+    ],
+    "college": "University of Nevada, Reno",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q13860876",
+    "name": "Cedi Osman",
+    "status": "retired",
+    "pos": "PG/SF/SG",
+    "teams": [
+      "CLE"
+    ],
+    "country": "North Macedonia · Turkey",
+    "height": "204 cm"
+  },
+  {
+    "id": "Q2571330",
+    "name": "Charles O'Bannon",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "DET"
+    ],
+    "college": "University of California, Los Angeles",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q608514",
+    "name": "Charles Oakley",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "CHI",
+      "CLE",
+      "HOU",
+      "NYK",
+      "TOR"
+    ],
+    "college": "Virginia Union University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q24800366",
+    "name": "Chinanu Onuaku",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "HOU",
+      "POR"
+    ],
+    "college": "University of Louisville",
+    "country": "Nigeria · United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q3675545",
+    "name": "Chris Owens",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "MEM"
+    ],
+    "college": "Tulane University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q5768412",
+    "name": "Chuck Osborne",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "PHI"
+    ],
+    "college": "Western Kentucky University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3679814",
+    "name": "Claude Overton",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "GSW"
+    ],
+    "college": "East Central University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q3444981",
+    "name": "Dan O'Sullivan",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "DET",
+      "MIL"
+    ],
+    "college": "Fordham University",
+    "country": "Ireland · United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q23799382",
+    "name": "Daniel Ochefu",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "college": "Villanova University",
+    "country": "Nigeria · United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q2462787",
+    "name": "Daniel Orton",
+    "status": "retired",
+    "fromYear": 2010,
+    "toYear": 2012,
+    "pos": "C",
+    "teams": [
+      "ORL",
+      "OKC",
+      "PHI"
+    ],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q82831682",
+    "name": "Daniel Oturu",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "college": "University of Minnesota",
+    "country": "Nigeria · United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q3704266",
+    "name": "Dean Oliver",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "GSW"
+    ],
+    "college": "University of Iowa",
+    "country": "United States",
+    "height": "180 cm"
+  },
+  {
+    "id": "Q1647863",
+    "name": "Dermie O'Connell",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BOS"
+    ],
+    "college": "College of the Holy Cross",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q3706959",
+    "name": "Dick O'Keefe",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [],
+    "college": "Santa Clara University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q1606866",
+    "name": "Don Ohl",
+    "status": "retired",
+    "fromYear": 1960,
+    "toYear": 1970,
+    "pos": "PG",
+    "teams": [
+      "DET",
+      "WAS",
+      "ATL"
+    ],
+    "college": "University of Illinois Urbana-Champaign",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q3713573",
+    "name": "Don Otten",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "ATL",
+      "DET"
+    ],
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q3714604",
+    "name": "Doug Overton",
+    "status": "retired",
+    "fromYear": 1998,
+    "toYear": 1999,
+    "pos": "PG",
+    "teams": [
+      "ORL",
+      "BOS",
+      "BRK",
+      "CHA",
+      "DEN",
+      "NOP",
+      "PHI",
+      "WAS"
+    ],
+    "college": "La Salle University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q137890940",
+    "name": "Ebuka Okorie",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "G",
+    "teams": [
+      "DET"
+    ],
+    "college": "Stanford",
+    "country": "USA",
+    "height": "6' 2\""
+  },
+  {
+    "id": "Q2600870",
+    "name": "Ed O'Bannon",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "BRK",
+      "DAL"
+    ],
+    "college": "University of California, Los Angeles",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q5817565",
+    "name": "Eddie Owens",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "University of Nevada, Las Vegas",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q28016751",
+    "name": "Élie Okobo",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "PHX"
+    ],
+    "country": "France",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q316258",
+    "name": "Emeka Okafor",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "NOP",
+      "PHI",
+      "WAS"
+    ],
+    "college": "University of Connecticut",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q100894129",
+    "name": "Eugene Omoruyi",
+    "status": "retired",
+    "teams": [],
+    "college": "Rutgers University · Rutgers University–New Brunswick · University of Oregon",
+    "country": "Canada · Nigeria",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q364321",
+    "name": "Fabricio Oberto",
+    "status": "retired",
+    "fromYear": 2005,
+    "toYear": 2010,
+    "pos": "C/PF",
+    "teams": [
+      "SAS",
+      "WAS",
+      "POR"
+    ],
+    "country": "Argentina · Italy",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q126362601",
+    "name": "Felix Okpara",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "F",
+    "teams": [
+      "WAS"
+    ],
+    "college": "Tennessee",
+    "country": "Nigeria",
+    "height": "6' 11\""
+  },
+  {
+    "id": "Q3751897",
+    "name": "Frank Oleynick",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Seattle University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q7000050",
+    "name": "Garland O'Shields",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q3759433",
+    "name": "Gene Ollrich",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Drake University",
+    "country": "United States",
+    "height": "180 cm"
+  },
+  {
+    "id": "Q3774167",
+    "name": "Grady O'Malley",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "ATL"
+    ],
+    "college": "Manhattan University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q313487",
+    "name": "Greg Oden",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "MIA",
+      "POR"
+    ],
+    "college": "Ohio State University",
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q1366501",
+    "name": "Greg Ostertag",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "SAC",
+      "UTA"
+    ],
+    "college": "University of Kansas",
+    "country": "United States",
+    "height": "218 cm"
+  },
+  {
+    "id": "Q273256",
+    "name": "Hakeem Olajuwon",
+    "status": "retired",
+    "fromYear": 1984,
+    "toYear": 2001,
+    "pos": "C",
+    "teams": [
+      "HOU",
+      "TOR"
+    ],
+    "college": "University of Houston",
+    "country": "Nigeria · United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q66309754",
+    "name": "Isaac Okoro",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "CHI"
+    ],
+    "college": "Auburn",
+    "country": "USA",
+    "height": "6' 4\""
+  },
+  {
+    "id": "Q21066229",
+    "name": "J. J. O'Brien",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "San Diego State University · University of Utah",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q6123268",
+    "name": "Jahlil Okafor",
+    "status": "retired",
+    "fromYear": 2015,
+    "toYear": 2025,
+    "pos": "C",
+    "teams": [
+      "PHI",
+      "BRK",
+      "NOP",
+      "DET",
+      "IND"
+    ],
+    "college": "Duke University",
+    "country": "Nigeria · United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q1627394",
+    "name": "Jawann Oldham",
+    "status": "retired",
+    "fromYear": 1989,
+    "toYear": 1990,
+    "pos": "C",
+    "teams": [
+      "ORL",
+      "CHI",
+      "DEN",
+      "HOU",
+      "IND",
+      "LAL",
+      "NYK",
+      "SAC"
+    ],
+    "college": "Seattle University",
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q313499",
+    "name": "Jermaine O'Neal",
+    "status": "retired",
+    "fromYear": 2000,
+    "toYear": 2014,
+    "pos": "C/PF",
+    "teams": [
+      "IND",
+      "BOS",
+      "PHX",
+      "GSW",
+      "MIA",
+      "POR",
+      "TOR"
+    ],
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q3808365",
+    "name": "Jim O'Brien",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "BRK"
+    ],
+    "college": "University of Maryland",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3808368",
+    "name": "Jim Owens",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "PHX"
+    ],
+    "college": "Arizona State University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q2343335",
+    "name": "Jimmy Oliver",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "BOS",
+      "PHX",
+      "TOR",
+      "WAS"
+    ],
+    "college": "Purdue University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q16581950",
+    "name": "John O'Boyle",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Modesto Junior College",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q3809519",
+    "name": "John Oldham",
+    "status": "retired",
+    "fromYear": 1949,
+    "toYear": 1951,
+    "pos": "PG",
+    "teams": [
+      "DET"
+    ],
+    "college": "Western Kentucky University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q3809520",
+    "name": "John Olive",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "Villanova University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q17198659",
+    "name": "Johnny O'Bryant III",
+    "status": "retired",
+    "fromYear": 2014,
+    "toYear": 2018,
+    "pos": "PF",
+    "teams": [
+      "MIL",
+      "CHA",
+      "DEN"
+    ],
+    "college": "Louisiana State University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3809739",
+    "name": "Johnny Orr",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "University of Illinois System",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q966899",
+    "name": "José Ortiz",
+    "status": "retired",
+    "fromYear": 1988,
+    "toYear": 1990,
+    "pos": "C",
+    "teams": [
+      "UTA"
+    ],
+    "college": "Oregon State University",
+    "country": "Spain · United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q51337517",
+    "name": "Josh Okogie",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "MIN",
+      "UTA"
+    ],
+    "college": "Georgia Tech",
+    "country": "Nigeria",
+    "height": "6' 4\""
+  },
+  {
+    "id": "Q3814329",
+    "name": "Keith Owens",
+    "status": "retired",
+    "fromYear": 1991,
+    "toYear": 1992,
+    "pos": "SF",
+    "teams": [
+      "LAL"
+    ],
+    "college": "University of California, Los Angeles",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3194911",
+    "name": "Kelly Olynyk",
+    "status": "retired",
+    "fromYear": 2013,
+    "toYear": 2020,
+    "pos": "C/PF",
+    "teams": [
+      "BOS",
+      "MIA"
+    ],
+    "college": "Gonzaga University",
+    "country": "Canada",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q18619686",
+    "name": "Kelly Oubre Jr.",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "GSW",
+      "IND"
+    ],
+    "college": "Kansas",
+    "country": "USA",
+    "height": "6' 8\""
+  },
+  {
+    "id": "Q2610277",
+    "name": "Kevin O'Shea",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "ATL"
+    ],
+    "college": "University of Notre Dame",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q2779315",
+    "name": "Kevin Ollie",
+    "status": "retired",
+    "fromYear": 1997,
+    "toYear": 1998,
+    "pos": "PG",
+    "teams": [
+      "ORL",
+      "BRK",
+      "CHI",
+      "CLE",
+      "DAL",
+      "IND",
+      "MIL",
+      "MIN",
+      "OKC",
+      "PHI",
+      "SAC"
+    ],
+    "college": "University of Connecticut",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q577502",
+    "name": "Kyle O'Quinn",
+    "status": "retired",
+    "fromYear": 2012,
+    "toYear": 2015,
+    "pos": "PF",
+    "teams": [
+      "ORL",
+      "NYK",
+      "PHI"
+    ],
+    "college": "Norfolk State University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q60736578",
+    "name": "KZ Okpala",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "MIA"
+    ],
+    "college": "Stanford University",
+    "country": "Nigeria · United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q296403",
+    "name": "Lamar Odom",
+    "status": "retired",
+    "fromYear": 2003,
+    "toYear": 2013,
+    "pos": "PF/SF",
+    "teams": [
+      "MIA",
+      "LAL",
+      "DAL"
+    ],
+    "college": "United States Army War College · University of Rhode Island",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q3218088",
+    "name": "Larry Owens",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "BRK",
+      "SAS",
+      "WAS"
+    ],
+    "college": "Oral Roberts University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q924072",
+    "name": "Louis Orr",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "Syracuse University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3206327",
+    "name": "Mac Otten",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "ATL"
+    ],
+    "college": "Bowling Green State University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q2840336",
+    "name": "Mark Olberding",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "CHI",
+      "SAS"
+    ],
+    "college": "University of Minnesota",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q6789156",
+    "name": "Matt Othick",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "SAS"
+    ],
+    "college": "University of Arizona",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q317045",
+    "name": "Mehmet Okur",
+    "status": "retired",
+    "fromYear": 2002,
+    "toYear": 2012,
+    "pos": "PF",
+    "teams": [
+      "DET",
+      "UTA",
+      "BRK"
+    ],
+    "country": "Turkey",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q548735",
+    "name": "Michael Olowokandi",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BOS",
+      "MIN"
+    ],
+    "college": "University of the Pacific",
+    "country": "Nigeria",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q3857437",
+    "name": "Mike O'Koren",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "WAS"
+    ],
+    "college": "University of North Carolina at Chapel Hill",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q16607505",
+    "name": "Mike O'Neill",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "ATL"
+    ],
+    "college": "University of California, Berkeley",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q62127792",
+    "name": "Miye Oni",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "Yale University",
+    "country": "Nigeria · United Kingdom · United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "espn:4702134",
+    "name": "Norchad Omier",
+    "status": "active",
+    "pos": "C",
+    "teams": [
+      "CLE"
+    ],
+    "college": "Baylor",
+    "country": "Nicaragua",
+    "height": "6' 7\""
+  },
+  {
+    "id": "Q1619137",
+    "name": "Olumide Oyedeji",
+    "status": "retired",
+    "fromYear": 2002,
+    "toYear": 2003,
+    "pos": "C",
+    "teams": [
+      "ORL",
+      "ATL"
+    ],
+    "college": "Loyola College, Ibadan",
+    "country": "Nigeria · United Kingdom",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q44858580",
+    "name": "Onyeka Okongwu",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "ATL"
+    ],
+    "college": "USC",
+    "country": "USA",
+    "height": "6' 10\""
+  },
+  {
+    "id": "Q132767177",
+    "name": "Otega Oweh",
+    "status": "retired",
+    "fromYear": 2025,
+    "teams": [
+      "OKC"
+    ],
+    "college": "University of Kentucky · University of Oklahoma",
+    "country": "United States"
+  },
+  {
+    "id": "Q2450971",
+    "name": "Patrick O'Bryant",
+    "status": "retired",
+    "fromYear": 2006,
+    "toYear": 2010,
+    "pos": "C",
+    "teams": [
+      "GSW",
+      "BOS",
+      "TOR"
+    ],
+    "college": "Bradley University",
+    "country": "Central African Republic · United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q3929803",
+    "name": "Ralph O'Brien",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Butler University",
+    "country": "United States",
+    "height": "175 cm"
+  },
+  {
+    "id": "Q443267",
+    "name": "Ralph Ogden",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "GSW"
+    ],
+    "college": "Santa Clara University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q282322",
+    "name": "Ray Owes",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "GSW"
+    ],
+    "college": "University of Arizona",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3931445",
+    "name": "Red Owens",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "Baylor University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q26106945",
+    "name": "Royce O'Neale",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "UTA",
+      "CHA"
+    ],
+    "college": "Baylor",
+    "country": "USA",
+    "height": "6' 6\""
+  },
+  {
+    "id": "Q29281952",
+    "name": "Semi Ojeleye",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "BOS"
+    ],
+    "college": "Duke University · Southern Methodist University",
+    "country": "Nigeria",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q169452",
+    "name": "Shaquille O'Neal",
+    "status": "retired",
+    "fromYear": 1991,
+    "toYear": 2011,
+    "pos": "C",
+    "teams": [
+      "ORL",
+      "LAL",
+      "MIA",
+      "PHX",
+      "CLE",
+      "BOS"
+    ],
+    "country": "United States"
+  },
+  {
+    "id": "Q75573421",
+    "name": "Tariq Owens",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "college": "University of Tennessee",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q70486",
+    "name": "Tim Ohlbrecht",
+    "status": "retired",
+    "fromYear": 2012,
+    "toYear": 2013,
+    "pos": "C/PF",
+    "teams": [
+      "HOU"
+    ],
+    "country": "Germany",
+    "height": "210 cm"
+  },
+  {
+    "id": "Q3992513",
+    "name": "Tom Owens",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "DET",
+      "HOU",
+      "IND",
+      "POR",
+      "SAS"
+    ],
+    "college": "University of South Carolina",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q4252863",
+    "name": "Tommy O'Keefe",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Georgetown University · University of Notre Dame",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q2287018",
+    "name": "Travis Outlaw",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "BRK",
+      "POR",
+      "SAC"
+    ],
+    "country": "United States",
+    "height": "205 cm"
+  },
+  {
+    "id": "Q113383777",
+    "name": "Ugonna Onyenso",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "C",
+    "teams": [
+      "DET"
+    ],
+    "college": "Virginia",
+    "country": "Nigeria",
+    "height": "7' 0\""
+  },
+  {
+    "id": "Q7926203",
+    "name": "Victor Oladipo",
+    "status": "retired",
+    "fromYear": 2013,
+    "toYear": 2021,
+    "pos": "SF/SG",
+    "teams": [
+      "ORL",
+      "OKC",
+      "IND",
+      "HOU"
+    ],
+    "college": "Indiana University Bloomington",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q1616819",
+    "name": "Wally Osterkorn",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [],
+    "college": "University of Illinois Urbana-Champaign",
+    "country": "United States",
+    "height": "196 cm"
+  }
+]

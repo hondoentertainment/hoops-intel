@@ -1,0 +1,1502 @@
+[
+  {
+    "id": "Q3600316",
+    "name": "A. J. English",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q1626604",
+    "name": "Acie Earl",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BOS",
+      "MIL",
+      "TOR"
+    ],
+    "college": "University of Iowa",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q3607493",
+    "name": "Al Eberhard",
+    "status": "retired",
+    "fromYear": 1974,
+    "toYear": 1978,
+    "pos": "SF",
+    "teams": [
+      "DET"
+    ],
+    "college": "University of Missouri",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q739699",
+    "name": "Alex English",
+    "status": "retired",
+    "fromYear": 1980,
+    "toYear": 1990,
+    "pos": "SF",
+    "teams": [
+      "DEN",
+      "DAL",
+      "IND"
+    ],
+    "college": "University of South Carolina",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q2333643",
+    "name": "Andre Emmett",
+    "status": "retired",
+    "fromYear": 2004,
+    "toYear": 2012,
+    "pos": "SG",
+    "teams": [
+      "MEM",
+      "BRK"
+    ],
+    "college": "Texas Tech University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q60951627",
+    "name": "Anthony Edwards",
+    "status": "active",
+    "fromYear": 2020,
+    "toYear": 2026,
+    "pos": "G",
+    "teams": [
+      "MIN"
+    ],
+    "college": "Georgia",
+    "country": "USA",
+    "height": "6' 4\""
+  },
+  {
+    "id": "Q7001338",
+    "name": "Bill Ebben",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "DET"
+    ],
+    "college": "University of Detroit Mercy",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q1445455",
+    "name": "Bill Edwards",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "PHI"
+    ],
+    "college": "Wright State University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q1463696",
+    "name": "Blue Edwards",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "BOS",
+      "MIA",
+      "MIL"
+    ],
+    "college": "East Carolina University · Louisburg College",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3641241",
+    "name": "Bo Ellis",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "DEN"
+    ],
+    "college": "Marquette University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3641240",
+    "name": "Bo Erias",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "LAL"
+    ],
+    "college": "Niagara University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q3641294",
+    "name": "Bob Elliott",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "BRK"
+    ],
+    "college": "University of Arizona",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3641293",
+    "name": "Bob Evans",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Butler University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q3641400",
+    "name": "Bobby Joe Edmonds",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "IND"
+    ],
+    "college": "Tennessee State University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q587512",
+    "name": "Boo Ellis",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [],
+    "college": "Niagara University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q1638149",
+    "name": "Brian Evans",
+    "status": "retired",
+    "fromYear": 1996,
+    "toYear": 1998,
+    "pos": "SF",
+    "teams": [
+      "ORL",
+      "BRK",
+      "MIN"
+    ],
+    "college": "Indiana University Bloomington",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3646793",
+    "name": "Bulbs Ehlers",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "BOS"
+    ],
+    "college": "South Bend Community School Corporation",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q84598789",
+    "name": "C. J. Elleby",
+    "status": "retired",
+    "teams": [],
+    "college": "Washington State University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q32076468",
+    "name": "Carsen Edwards",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BOS"
+    ],
+    "college": "Purdue University",
+    "country": "United States",
+    "height": "180 cm"
+  },
+  {
+    "id": "Q3666386",
+    "name": "Charles Edge",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "IND"
+    ],
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q5084814",
+    "name": "Charlie Epperson",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "University of Wisconsin–Madison",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q628846",
+    "name": "Chip Engelland",
+    "status": "retired",
+    "teams": [
+      "DEN",
+      "DET",
+      "SAS"
+    ],
+    "college": "Duke University",
+    "country": "United States"
+  },
+  {
+    "id": "Q302777",
+    "name": "Chris Engler",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BRK",
+      "CHI",
+      "GSW",
+      "MIL",
+      "POR"
+    ],
+    "college": "University of Minnesota",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q559449",
+    "name": "Christian Eyenga",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "CLE",
+      "LAL"
+    ],
+    "country": "Democratic Republic of the Congo",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3679800",
+    "name": "Claude English",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "POR"
+    ],
+    "college": "United States Army War College · University of Rhode Island",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q16226994",
+    "name": "Cleanthony Early",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "NYK"
+    ],
+    "college": "Sullivan County Community College · Wichita State University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q1620780",
+    "name": "Corsley Edwards",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "NOP"
+    ],
+    "college": "Central Connecticut State University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q2520223",
+    "name": "Craig Ehlo",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "ATL",
+      "CLE",
+      "HOU"
+    ],
+    "college": "Washington State University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q770083",
+    "name": "Dale Ellis",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "CHA",
+      "DAL",
+      "DEN",
+      "MIL",
+      "NOP",
+      "SAS"
+    ],
+    "college": "University of Tennessee",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q2375557",
+    "name": "Daniel Ewing",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [],
+    "college": "Duke University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q14469440",
+    "name": "Dante Exum",
+    "status": "retired",
+    "fromYear": 2014,
+    "toYear": 2021,
+    "pos": "PG",
+    "teams": [
+      "UTA",
+      "CLE"
+    ],
+    "college": "Thomas Carr College · UC Senior Secondary College Lake Ginninderra",
+    "country": "Australia",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3702816",
+    "name": "Darrell Elston",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "IND"
+    ],
+    "college": "Indiana University Bloomington · University of North Carolina at Chapel Hill",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q714213",
+    "name": "Devin Ebanks",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "LAL"
+    ],
+    "college": "West Virginia University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q8561655",
+    "name": "Don Eliason",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "BOS"
+    ],
+    "college": "Hamline University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q1626442",
+    "name": "Doug Edwards",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "ATL"
+    ],
+    "college": "Florida State University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q51337534",
+    "name": "Drew Eubanks",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "SAS"
+    ],
+    "college": "Oregon State University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q1606773",
+    "name": "Dwight Eddleman",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "ATL",
+      "DET"
+    ],
+    "college": "University of Illinois Urbana-Champaign",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q6921450",
+    "name": "Earl Evans",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "DET"
+    ],
+    "college": "University of Nevada, Las Vegas · University of Southern California",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3735165",
+    "name": "Evan Eschmeyer",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BRK",
+      "DAL"
+    ],
+    "college": "Northwestern University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q48842",
+    "name": "Festus Ezeli",
+    "status": "retired",
+    "fromYear": 2011,
+    "toYear": 2016,
+    "pos": "C",
+    "teams": [
+      "GSW",
+      "POR"
+    ],
+    "college": "Vanderbilt University",
+    "country": "Nigeria",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q739832",
+    "name": "Francisco Elson",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "DEN",
+      "MIL",
+      "PHI",
+      "SAS",
+      "UTA"
+    ],
+    "college": "Kilgore College · University of California, Berkeley",
+    "country": "Kingdom of the Netherlands",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q1607201",
+    "name": "Franklin Edwards",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "PHI",
+      "SAC"
+    ],
+    "college": "Cleveland State University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q3759419",
+    "name": "Gene Englund",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BOS"
+    ],
+    "college": "University of Wisconsin–Madison",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3783430",
+    "name": "Harold Ellis",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "DEN"
+    ],
+    "college": "Morehouse College",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q18685899",
+    "name": "Henry Ellenson",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "BRK",
+      "DET",
+      "NYK",
+      "TOR"
+    ],
+    "college": "Marquette University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q724581",
+    "name": "Howard Eisley",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "DAL",
+      "DEN",
+      "NYK",
+      "PHX",
+      "SAS",
+      "UTA"
+    ],
+    "college": "Boston College",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q124691154",
+    "name": "Isaiah Evans",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "F",
+    "teams": [
+      "MIN"
+    ],
+    "college": "Duke",
+    "country": "USA",
+    "height": "6' 6\""
+  },
+  {
+    "id": "Q51683022",
+    "name": "Jacob Evans",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "GSW"
+    ],
+    "college": "University of Cincinnati",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q547977",
+    "name": "James Edwards",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "CHI",
+      "CLE",
+      "DET",
+      "IND",
+      "LAL",
+      "PHX",
+      "POR"
+    ],
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q13605936",
+    "name": "James Ennis",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "MEM",
+      "MIA",
+      "NOP",
+      "PHI"
+    ],
+    "college": "California State University, Long Beach",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q28940965",
+    "name": "Jawun Evans",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Oklahoma State University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q8040740",
+    "name": "Jay Edwards",
+    "status": "retired",
+    "fromYear": 1989,
+    "toYear": 1991,
+    "pos": "SG",
+    "teams": [],
+    "college": "Indiana University Bloomington",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q1363787",
+    "name": "Jeremy Evans",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "DAL",
+      "UTA"
+    ],
+    "college": "Western Kentucky University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3808020",
+    "name": "Jerry Eaves",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "University of Louisville",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q1626562",
+    "name": "Jim Eakins",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BRK",
+      "MIL",
+      "SAC",
+      "SAS"
+    ],
+    "college": "Brigham Young University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q3179402",
+    "name": "Jo Jo English",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "CHI"
+    ],
+    "college": "University of South Carolina",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q647157",
+    "name": "Joe Ellis",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "GSW"
+    ],
+    "college": "University of San Francisco",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q15920046",
+    "name": "Joel Embiid",
+    "status": "active",
+    "fromYear": 2014,
+    "toYear": 2026,
+    "pos": "C",
+    "teams": [
+      "PHI"
+    ],
+    "college": "Kansas",
+    "country": "Cameroon",
+    "height": "7' 0\""
+  },
+  {
+    "id": "Q3809239",
+    "name": "John Edwards",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "ATL",
+      "IND"
+    ],
+    "college": "Kent State University",
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q3559659",
+    "name": "Johnny Egan",
+    "status": "retired",
+    "fromYear": 1961,
+    "toYear": 1972,
+    "pos": "PG",
+    "teams": [
+      "DET",
+      "NYK",
+      "LAL",
+      "HOU",
+      "CLE",
+      "WAS"
+    ],
+    "college": "Providence College",
+    "country": "United States",
+    "height": "180 cm"
+  },
+  {
+    "id": "Q3809718",
+    "name": "Johnny Ezersky",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "ATL",
+      "BOS"
+    ],
+    "college": "United States Army War College",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q209921",
+    "name": "Julius Erving",
+    "status": "retired",
+    "fromYear": 1976,
+    "toYear": 1987,
+    "pos": "SF",
+    "teams": [
+      "PHI",
+      "BRK"
+    ],
+    "college": "University of Massachusetts Amherst",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "espn:4711297",
+    "name": "Justin Edwards",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "PHI"
+    ],
+    "college": "Kentucky",
+    "country": "USA",
+    "height": "6' 7\""
+  },
+  {
+    "id": "Q1621435",
+    "name": "Keith Edmonson",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "ATL",
+      "DEN",
+      "SAS"
+    ],
+    "college": "Purdue University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q2347493",
+    "name": "Keith Erickson",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "CHI",
+      "LAL",
+      "PHX"
+    ],
+    "college": "El Camino College · University of California, Los Angeles",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q6999966",
+    "name": "Kenton Edelin",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "IND"
+    ],
+    "college": "University of Virginia",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "espn:4702177",
+    "name": "Keon Ellis",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "BRK"
+    ],
+    "college": "Alabama",
+    "country": "USA",
+    "height": "6' 4\""
+  },
+  {
+    "id": "Q100785250",
+    "name": "Kessler Edwards",
+    "status": "retired",
+    "teams": [],
+    "college": "Pepperdine University",
+    "country": "United States"
+  },
+  {
+    "id": "Q3195694",
+    "name": "Kevin Eastman",
+    "status": "retired",
+    "teams": [],
+    "college": "University of Richmond",
+    "country": "United States"
+  },
+  {
+    "id": "Q1132672",
+    "name": "Kevin Edwards",
+    "status": "retired",
+    "fromYear": 1997,
+    "toYear": 1998,
+    "pos": "SG",
+    "teams": [
+      "ORL",
+      "BRK",
+      "MIA"
+    ],
+    "college": "DePaul University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q2714829",
+    "name": "Khalid El-Amin",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "CHI"
+    ],
+    "college": "University of Connecticut",
+    "country": "United States",
+    "height": "178 cm"
+  },
+  {
+    "id": "Q576196",
+    "name": "Kim English",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "DET"
+    ],
+    "college": "University of Missouri",
+    "country": "Jamaica · United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q1424134",
+    "name": "LaPhonso Ellis",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "ATL",
+      "DEN",
+      "MIA",
+      "MIN"
+    ],
+    "college": "University of Notre Dame",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3829349",
+    "name": "Ledell Eackles",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "MIA"
+    ],
+    "college": "LSU New Orleans",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3830155",
+    "name": "Len Elmore",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BRK",
+      "IND",
+      "MIL",
+      "NYK",
+      "SAC"
+    ],
+    "college": "University of Maryland",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q1747216",
+    "name": "LeRon Ellis",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "CHA",
+      "MIA",
+      "NOP"
+    ],
+    "college": "Syracuse University · University of Kentucky",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q2336851",
+    "name": "LeRoy Ellis",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "LAL",
+      "PHI",
+      "POR",
+      "WAS"
+    ],
+    "college": "St. John's University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q554582",
+    "name": "Lior Eliyahu",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [],
+    "country": "Israel",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q5978752",
+    "name": "Lonnie Eggleston",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Oklahoma State University",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q5996768",
+    "name": "Marcus Eriksson",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [],
+    "country": "Sweden",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q581976",
+    "name": "Mario Elie",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "GSW",
+      "HOU",
+      "PHI",
+      "PHX",
+      "POR",
+      "SAS"
+    ],
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q357757",
+    "name": "Mark Eaton",
+    "status": "retired",
+    "fromYear": 1982,
+    "toYear": 1993,
+    "pos": "C",
+    "teams": [
+      "UTA"
+    ],
+    "college": "Cypress College · University of California, Los Angeles",
+    "country": "United States",
+    "height": "224 cm"
+  },
+  {
+    "id": "Q2738595",
+    "name": "Maurice Evans",
+    "status": "retired",
+    "fromYear": 2007,
+    "toYear": 2008,
+    "pos": "SF/SG",
+    "teams": [
+      "ORL",
+      "ATL",
+      "DET",
+      "LAL",
+      "MIN",
+      "SAC",
+      "WAS"
+    ],
+    "college": "University of Texas at Austin · Wichita State University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q539560",
+    "name": "Melvin Ely",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "CHA",
+      "DEN",
+      "NOP",
+      "SAS"
+    ],
+    "college": "California State University, Fresno",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q1621683",
+    "name": "Mike Evans",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "CLE",
+      "MIL",
+      "SAS",
+      "TOR"
+    ],
+    "college": "Kansas State University · Laurinburg Institute",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q381746",
+    "name": "Monta Ellis",
+    "status": "retired",
+    "fromYear": 2005,
+    "toYear": 2013,
+    "pos": "PG/SG",
+    "teams": [
+      "GSW",
+      "MIL",
+      "DAL",
+      "IND"
+    ],
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q2664185",
+    "name": "Ndudi Ebi",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "MIN"
+    ],
+    "college": "Westbury Christian School",
+    "country": "Nigeria · United Kingdom",
+    "height": "207 cm"
+  },
+  {
+    "id": "Q2370493",
+    "name": "Ned Endress",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [],
+    "college": "University of Akron",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q558674",
+    "name": "Nick Van Exel",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "ATL",
+      "DAL",
+      "DEN",
+      "GSW",
+      "LAL",
+      "POR",
+      "SAS"
+    ],
+    "college": "Trinity Valley Community College · University of Cincinnati",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "espn:5242496",
+    "name": "Noa Essengue",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "CHI"
+    ],
+    "country": "France",
+    "height": "6' 11\""
+  },
+  {
+    "id": "Q662773",
+    "name": "Obinna Ekezie",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "ATL",
+      "DAL",
+      "WAS"
+    ],
+    "college": "University of Maryland",
+    "country": "Nigeria",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q7146436",
+    "name": "Patrick Eddie",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "NYK"
+    ],
+    "college": "Arkansas State University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q271933",
+    "name": "Patrick Ewing",
+    "status": "retired",
+    "fromYear": 1985,
+    "toYear": 2002,
+    "pos": "C",
+    "teams": [
+      "NYK",
+      "ORL"
+    ],
+    "college": "Georgetown University",
+    "country": "Jamaica · United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q1267622",
+    "name": "Patrick Ewing, Jr.",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "NOP"
+    ],
+    "college": "Indiana University Bloomington",
+    "country": "Jamaica · United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q180860",
+    "name": "Pervis Ellison",
+    "status": "retired",
+    "fromYear": 1990,
+    "toYear": 1994,
+    "pos": "C/PF",
+    "teams": [
+      "WAS",
+      "BOS"
+    ],
+    "college": "University of Louisville",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q7297443",
+    "name": "Ray Ellefson",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "NYK"
+    ],
+    "college": "Oklahoma State University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3930619",
+    "name": "Ray Epps",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "GSW"
+    ],
+    "college": "Norfolk State University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q2561832",
+    "name": "Reggie Evans",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "BRK",
+      "DEN",
+      "PHI",
+      "TOR"
+    ],
+    "college": "Coffeyville Community College · University of Iowa",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q15608095",
+    "name": "Rich Eichhorst",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q100785303",
+    "name": "Rob Edwards",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "Cleveland State University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3952836",
+    "name": "Scott English",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "PHX"
+    ],
+    "college": "University of Texas at El Paso",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q941349",
+    "name": "Sean Elliott",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "DET",
+      "SAS"
+    ],
+    "college": "University of Arizona",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q366772",
+    "name": "Semih Erden",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BOS",
+      "CLE"
+    ],
+    "country": "Turkey",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q3959106",
+    "name": "Shane Edwards",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "University of Arkansas at Little Rock",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q106818128",
+    "name": "Tari Eason",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "HOU"
+    ],
+    "college": "LSU",
+    "country": "USA",
+    "height": "6' 8\""
+  },
+  {
+    "id": "Q16227014",
+    "name": "Tyler Ennis",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "MIL",
+      "PHX"
+    ],
+    "college": "Syracuse University",
+    "country": "Canada",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q363397",
+    "name": "Tyreke Evans",
+    "status": "retired",
+    "pos": "PG/SF/SG",
+    "teams": [
+      "NOP",
+      "SAC"
+    ],
+    "college": "University of Memphis",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q2638257",
+    "name": "Tyus Edney",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BOS",
+      "IND"
+    ],
+    "college": "University of California, Los Angeles",
+    "country": "United States",
+    "height": "178 cm"
+  },
+  {
+    "id": "Q39074241",
+    "name": "Vincent Edwards",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [],
+    "college": "Purdue University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q4013256",
+    "name": "Vincenzo Esposito",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "country": "Italy",
+    "height": "194 cm"
+  },
+  {
+    "id": "espn:5124612",
+    "name": "VJ Edgecombe",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "PHI"
+    ],
+    "college": "Baylor",
+    "country": "Bahamas",
+    "height": "6' 5\""
+  },
+  {
+    "id": "Q573036",
+    "name": "Wayne Ellington",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "BRK",
+      "CLE",
+      "DAL",
+      "DET",
+      "LAL",
+      "MEM",
+      "MIA",
+      "MIN",
+      "NYK"
+    ],
+    "college": "University of North Carolina at Chapel Hill",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q2564695",
+    "name": "Wayne Embry",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BOS",
+      "MIL",
+      "SAC"
+    ],
+    "college": "Miami University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q4018597",
+    "name": "Wayne Englestad",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "DEN"
+    ],
+    "college": "Don Bosco Technical Institute · University of California, Irvine",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q106817973",
+    "name": "Zach Edey",
+    "status": "active",
+    "fromYear": 2024,
+    "toYear": 2026,
+    "pos": "C",
+    "teams": [
+      "MEM"
+    ],
+    "college": "Purdue",
+    "country": "Canada",
+    "height": "7' 3\""
+  },
+  {
+    "id": "Q133280048",
+    "name": "Zuby Ejiofor",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "F",
+    "teams": [
+      "ATL"
+    ],
+    "college": "St. John's",
+    "country": "USA",
+    "height": "6' 8\""
+  }
+]

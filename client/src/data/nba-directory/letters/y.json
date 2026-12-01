@@ -1,0 +1,296 @@
+[
+  {
+    "id": "Q3635259",
+    "name": "Barry Yates",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "PHI"
+    ],
+    "college": "University of Maryland",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3666689",
+    "name": "Charlie Yelverton",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "POR"
+    ],
+    "college": "Fordham University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "espn:4706557",
+    "name": "Chris Youngblood",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "POR"
+    ],
+    "college": "Alabama",
+    "country": "USA",
+    "height": "6' 4\""
+  },
+  {
+    "id": "Q122412819",
+    "name": "Cui Yongxi",
+    "status": "retired",
+    "teams": [
+      "BRK"
+    ],
+    "country": "People's Republic of China",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q975759",
+    "name": "Danny Young",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "DET",
+      "MIL",
+      "POR"
+    ],
+    "college": "Wake Forest University",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q22117381",
+    "name": "Ding Yanyuhang",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "country": "People's Republic of China",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q1508678",
+    "name": "George Yardley",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "DET"
+    ],
+    "college": "Stanford University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q21294876",
+    "name": "Guerschon Yabusele",
+    "status": "retired",
+    "fromYear": 2016,
+    "pos": "PF/SF",
+    "teams": [
+      "BOS",
+      "PHI"
+    ],
+    "country": "Democratic Republic of the Congo · France",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q6145960",
+    "name": "James Young",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "BOS"
+    ],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q19564111",
+    "name": "Joe Young",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "University of Houston",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q3816491",
+    "name": "Korleone Young",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "DET"
+    ],
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q1623168",
+    "name": "Michael Young",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "PHI",
+      "PHX"
+    ],
+    "college": "University of Houston",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q703908",
+    "name": "Nick Young",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "DEN",
+      "LAL",
+      "PHI"
+    ],
+    "college": "University of Southern California",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q18129444",
+    "name": "Ömer Faruk Yurtseven",
+    "status": "retired",
+    "fromYear": 2021,
+    "pos": "C",
+    "teams": [
+      "MIA"
+    ],
+    "college": "North Carolina State University",
+    "country": "Turkey · Uzbekistan",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q7000611",
+    "name": "Perry Young",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "CHI",
+      "POR"
+    ],
+    "college": "Virginia Tech",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3934744",
+    "name": "Rich Yonakor",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "SAS"
+    ],
+    "college": "University of North Carolina at Chapel Hill",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q2407199",
+    "name": "Sam Young",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "IND",
+      "MEM",
+      "PHI"
+    ],
+    "college": "University of Pittsburgh",
+    "country": "Lebanon · United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q514117",
+    "name": "Sun Yue",
+    "status": "retired",
+    "pos": "PG/SF/SG",
+    "teams": [
+      "LAL"
+    ],
+    "country": "People's Republic of China",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q59547",
+    "name": "Thaddeus Young",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "BRK",
+      "IND",
+      "MIN",
+      "PHI"
+    ],
+    "college": "Georgia Tech",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3991386",
+    "name": "Tim Young",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "GSW"
+    ],
+    "college": "Stanford University",
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q29045112",
+    "name": "Trae Young",
+    "status": "active",
+    "fromYear": 2018,
+    "toYear": 2026,
+    "pos": "G",
+    "teams": [
+      "ATL",
+      "WAS"
+    ],
+    "college": "Oklahoma",
+    "country": "USA",
+    "height": "6' 2\""
+  },
+  {
+    "id": "Q717054",
+    "name": "Vincent Yarbrough",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "DEN"
+    ],
+    "college": "University of Tennessee",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q4018618",
+    "name": "Wayne Yates",
+    "status": "retired",
+    "fromYear": 1961,
+    "toYear": 1962,
+    "pos": "C",
+    "teams": [
+      "LAL"
+    ],
+    "college": "University of Memphis",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q664243",
+    "name": "Xue Yuyang",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [],
+    "country": "People's Republic of China",
+    "height": "213 cm"
+  }
+]

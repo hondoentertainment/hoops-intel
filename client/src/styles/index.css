@@ -647,6 +647,10 @@ main:not(.desk-page-main) > .desk-page-ask {
   border: 1px solid var(--hi-control-border, #827C70);
 }
 
+.desk-field.pl-10 {
+  padding-left: 2.75rem;
+}
+
 .desk-field:focus-visible {
   outline: 3px solid var(--hi-focus, #1D4E89);
   outline-offset: 2px;

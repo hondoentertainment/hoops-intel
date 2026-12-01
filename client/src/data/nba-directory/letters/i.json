@@ -1,0 +1,350 @@
+[
+  {
+    "id": "Q190094",
+    "name": "Allen Iverson",
+    "status": "retired",
+    "fromYear": 1996,
+    "toYear": 2010,
+    "pos": "PG/SG",
+    "teams": [
+      "PHI",
+      "DEN",
+      "DET",
+      "MEM"
+    ],
+    "college": "Georgetown University",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q136816",
+    "name": "Andre Iguodala",
+    "status": "retired",
+    "fromYear": 2004,
+    "toYear": 2023,
+    "pos": "SF/SG",
+    "teams": [
+      "PHI",
+      "DEN",
+      "GSW",
+      "MEM",
+      "MIA"
+    ],
+    "college": "University of Arizona",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q2846271",
+    "name": "Andre Ingram",
+    "status": "retired",
+    "fromYear": 2017,
+    "toYear": 2018,
+    "pos": "SG",
+    "teams": [
+      "LAL"
+    ],
+    "college": "American University",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q19880865",
+    "name": "Brandon Ingram",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "TOR",
+      "LAC"
+    ],
+    "college": "Duke",
+    "country": "USA",
+    "height": "6' 8\""
+  },
+  {
+    "id": "Q3647877",
+    "name": "Byron Irvin",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "POR",
+      "WAS"
+    ],
+    "college": "University of Arkansas · University of Missouri",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q16236789",
+    "name": "Damien Inglis",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "MIL"
+    ],
+    "college": "INSEP",
+    "country": "France · Saint Lucia",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q1159084",
+    "name": "Dan Issel",
+    "status": "retired",
+    "fromYear": 1975,
+    "toYear": 1985,
+    "pos": "C/PF",
+    "teams": [
+      "DEN"
+    ],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q2565032",
+    "name": "Darrall Imhoff",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "DET",
+      "LAL",
+      "NYK",
+      "PHI",
+      "POR",
+      "SAC"
+    ],
+    "college": "University of California, Berkeley",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q316336",
+    "name": "Ersan İlyasova",
+    "status": "retired",
+    "fromYear": 2005,
+    "toYear": 2020,
+    "pos": "PF/SF",
+    "teams": [
+      "MIL",
+      "DET",
+      "OKC",
+      "ORL",
+      "PHI",
+      "ATL"
+    ],
+    "country": "Turkey",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3760542",
+    "name": "George Irvine",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "DEN"
+    ],
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "espn:4703396",
+    "name": "Graham Ike",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "GSW"
+    ],
+    "college": "Gonzaga",
+    "country": "USA",
+    "height": "6' 9\""
+  },
+  {
+    "id": "espn:4433618",
+    "name": "Harrison Ingram",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "UTA"
+    ],
+    "college": "North Carolina",
+    "country": "USA",
+    "height": "6' 5\""
+  },
+  {
+    "id": "Q106818050",
+    "name": "Jaden Ivey",
+    "status": "retired",
+    "teams": [],
+    "college": "Purdue University",
+    "country": "United States"
+  },
+  {
+    "id": "Q975474",
+    "name": "Joe Ingles",
+    "status": "retired",
+    "fromYear": 2014,
+    "pos": "SF/SG",
+    "teams": [
+      "UTA"
+    ],
+    "college": "UC Senior Secondary College Lake Ginninderra",
+    "country": "Australia · United Kingdom",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q27922413",
+    "name": "Jonathan Isaac",
+    "status": "active",
+    "fromYear": 2017,
+    "toYear": 2026,
+    "pos": "F",
+    "teams": [
+      "ORL"
+    ],
+    "college": "Florida State",
+    "country": "USA",
+    "height": "6' 10\""
+  },
+  {
+    "id": "Q348618",
+    "name": "Kyrie Irving",
+    "status": "active",
+    "fromYear": 2011,
+    "toYear": 2026,
+    "pos": "G",
+    "teams": [
+      "CLE",
+      "BOS",
+      "DAL"
+    ],
+    "college": "Duke",
+    "country": "Australia",
+    "height": "6' 2\""
+  },
+  {
+    "id": "Q2327855",
+    "name": "Marc Iavaroni",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "MEM",
+      "PHI",
+      "SAS",
+      "UTA"
+    ],
+    "college": "University of Virginia",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3853338",
+    "name": "McCoy Ingram",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "Jackson State University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3857412",
+    "name": "Mike Iuzzolino",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "DAL"
+    ],
+    "college": "Pennsylvania State University · Saint Francis University",
+    "country": "Italy · United States",
+    "height": "178 cm"
+  },
+  {
+    "id": "Q2570452",
+    "name": "Mile Ilić",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BRK"
+    ],
+    "country": "Serbia · Serbia and Montenegro",
+    "height": "216 cm"
+  },
+  {
+    "id": "espn:4601023",
+    "name": "Oso Ighodaro",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "PHX"
+    ],
+    "college": "Marquette",
+    "country": "USA",
+    "height": "6' 11\""
+  },
+  {
+    "id": "Q2561896",
+    "name": "Royal Ivey",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "ATL",
+      "MIL",
+      "OKC",
+      "PHI"
+    ],
+    "college": "University of Texas at Austin",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q313389",
+    "name": "Serge Ibaka",
+    "status": "retired",
+    "fromYear": 2009,
+    "toYear": 2023,
+    "pos": "C",
+    "teams": [
+      "OKC",
+      "ORL",
+      "TOR",
+      "MIL"
+    ],
+    "country": "Republic of the Congo · Spain"
+  },
+  {
+    "id": "Q3992487",
+    "name": "Tom Ingelsby",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "ATL"
+    ],
+    "college": "Villanova University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q136892544",
+    "name": "Vsevolod Ishchenko",
+    "status": "retired",
+    "fromYear": 2025,
+    "teams": [
+      "DAL"
+    ],
+    "country": "Russia"
+  },
+  {
+    "id": "Q72353",
+    "name": "Žydrūnas Ilgauskas",
+    "status": "retired",
+    "fromYear": 1996,
+    "toYear": 2011,
+    "pos": "C",
+    "teams": [
+      "CLE",
+      "MIA"
+    ],
+    "country": "Lithuania · United States",
+    "height": "221 cm"
+  }
+]

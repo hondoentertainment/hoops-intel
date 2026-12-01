@@ -1,0 +1,1970 @@
+[
+  {
+    "id": "Q2567482",
+    "name": "Adonal Foyle",
+    "status": "retired",
+    "fromYear": 2007,
+    "toYear": 2009,
+    "pos": "C",
+    "teams": [
+      "ORL",
+      "GSW",
+      "MEM"
+    ],
+    "college": "Colgate University",
+    "country": "Saint Vincent and the Grenadines · United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q3607495",
+    "name": "Al Ferrari",
+    "status": "retired",
+    "pos": "PG/SF/SG",
+    "teams": [
+      "ATL",
+      "WAS"
+    ],
+    "college": "Michigan State University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3607494",
+    "name": "Al Fleming",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "University of Arizona",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q1266392",
+    "name": "Alphonso Ford",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "PHI"
+    ],
+    "college": "Mississippi Valley State University",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q3613321",
+    "name": "Alton Ford",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "HOU",
+      "PHX"
+    ],
+    "college": "University of Houston",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q582337",
+    "name": "Anthony Frederick",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "CHA",
+      "IND",
+      "NOP",
+      "SAC"
+    ],
+    "college": "Pepperdine University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q471572",
+    "name": "Antonis Fotsis",
+    "status": "retired",
+    "pos": "C/PF/SF",
+    "teams": [
+      "MEM"
+    ],
+    "country": "Greece · Turkey",
+    "height": "209 cm"
+  },
+  {
+    "id": "Q1623270",
+    "name": "Arnie Ferrin",
+    "status": "retired",
+    "fromYear": 1948,
+    "toYear": 1951,
+    "pos": "SF/SG",
+    "teams": [
+      "LAL"
+    ],
+    "college": "University of Utah",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q3637064",
+    "name": "Bayard Forrest",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "PHX"
+    ],
+    "college": "Grand Canyon University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q3638842",
+    "name": "Bernie Fryer",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "POR",
+      "UTA"
+    ],
+    "college": "Brigham Young University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q2371588",
+    "name": "Bob Faught",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "University of Notre Dame",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q887909",
+    "name": "Bob Feerick",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q1458282",
+    "name": "Bob Ferry",
+    "status": "retired",
+    "fromYear": 1960,
+    "toYear": 1968,
+    "pos": "C/PF",
+    "teams": [
+      "DET",
+      "WAS"
+    ],
+    "college": "Saint Louis University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3641298",
+    "name": "Bob Fitzgerald",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "NYK",
+      "SAC"
+    ],
+    "college": "Seton Hall University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3645469",
+    "name": "Bruce Flowers",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "college": "University of Notre Dame",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q22004418",
+    "name": "Bruce Fraser",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Long Beach City College · University of Arizona",
+    "country": "United States"
+  },
+  {
+    "id": "Q19868265",
+    "name": "Bryn Forbes",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "SAS"
+    ],
+    "college": "Cleveland State University · Michigan State University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q3647689",
+    "name": "Butch Feher",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "PHX"
+    ],
+    "college": "Vanderbilt University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q13605965",
+    "name": "Carrick Felix",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "Arizona State University · College of Southern Idaho",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q5066238",
+    "name": "Chad Forcier",
+    "status": "retired",
+    "teams": [],
+    "college": "Seattle Pacific University",
+    "country": "United States"
+  },
+  {
+    "id": "Q520219",
+    "name": "Channing Frye",
+    "status": "retired",
+    "fromYear": 2014,
+    "toYear": 2016,
+    "pos": "C/PF",
+    "teams": [
+      "ORL",
+      "CLE",
+      "NYK",
+      "PHX",
+      "POR"
+    ],
+    "college": "University of Arizona",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q2964717",
+    "name": "Chris Finch",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "HOU"
+    ],
+    "college": "Franklin & Marshall College",
+    "country": "United States",
+    "height": "194 cm"
+  },
+  {
+    "id": "Q516364",
+    "name": "Chris Fleming",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "DEN"
+    ],
+    "college": "University of Connecticut",
+    "country": "Germany · United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q2733760",
+    "name": "Chris Ford",
+    "status": "retired",
+    "fromYear": 1972,
+    "toYear": 1982,
+    "pos": "SF/SG",
+    "teams": [
+      "DET",
+      "BOS"
+    ],
+    "college": "Villanova University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q115492038",
+    "name": "Cooper Flagg",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "F",
+    "teams": [
+      "DAL"
+    ],
+    "college": "Duke",
+    "country": "USA",
+    "height": "6' 9\""
+  },
+  {
+    "id": "Q1033044",
+    "name": "Courtney Fells",
+    "status": "retired",
+    "fromYear": 2013,
+    "toYear": 2013,
+    "pos": "SG",
+    "teams": [
+      "SAS"
+    ],
+    "college": "North Carolina State University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q934398",
+    "name": "Courtney Fortson",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "HOU"
+    ],
+    "college": "University of Arkansas",
+    "country": "United States",
+    "height": "180 cm"
+  },
+  {
+    "id": "Q10261637",
+    "name": "Cristiano Felício",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "CHI"
+    ],
+    "country": "Brazil"
+  },
+  {
+    "id": "Q150327",
+    "name": "Danny Ferry",
+    "status": "retired",
+    "fromYear": 1990,
+    "toYear": 2003,
+    "pos": "PF/SF",
+    "teams": [
+      "CLE",
+      "SAS"
+    ],
+    "college": "Duke University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q3702277",
+    "name": "Danny Finn",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "St. John's University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q1164595",
+    "name": "Danny Fortson",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "BOS",
+      "DAL",
+      "DEN",
+      "GSW"
+    ],
+    "college": "University of Cincinnati",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3703030",
+    "name": "Dave Feitl",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BRK",
+      "GSW",
+      "HOU",
+      "WAS"
+    ],
+    "college": "University of Texas at El Paso",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q5233672",
+    "name": "David Fizdale",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "ATL",
+      "GSW",
+      "MIA"
+    ],
+    "college": "University of San Diego",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "espn:4066259",
+    "name": "De'Aaron Fox",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "SAS"
+    ],
+    "college": "Kentucky",
+    "country": "USA",
+    "height": "6' 3\""
+  },
+  {
+    "id": "Q314621",
+    "name": "Derek Fisher",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "DAL",
+      "GSW",
+      "LAL",
+      "OKC",
+      "UTA"
+    ],
+    "college": "University of Arkansas at Little Rock",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q510816",
+    "name": "Derrick Favors",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "BRK",
+      "NOP",
+      "UTA"
+    ],
+    "college": "Georgia Tech",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q1749405",
+    "name": "Desmon Farmer",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "SAS"
+    ],
+    "college": "University of Southern California",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3705987",
+    "name": "Desmond Ferguson",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "POR"
+    ],
+    "college": "University of Detroit Mercy · University of Missouri",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q1616796",
+    "name": "Dick Farley",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "DET"
+    ],
+    "college": "Indiana University Bloomington",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q1960818",
+    "name": "Dick Fitzgerald",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q19622218",
+    "name": "Dick Furey",
+    "status": "retired",
+    "teams": [],
+    "college": "University of St. Thomas",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q3713516",
+    "name": "Don Ford",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "CLE",
+      "LAL"
+    ],
+    "college": "University of New Mexico",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q1640480",
+    "name": "Donnie Forman",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "LAL"
+    ],
+    "college": "New York University",
+    "country": "United States",
+    "height": "178 cm"
+  },
+  {
+    "id": "Q1608479",
+    "name": "Donnie Freeman",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "IND",
+      "LAL",
+      "SAS"
+    ],
+    "college": "University of Illinois Urbana-Champaign",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q25757154",
+    "name": "Dorian Finney-Smith",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "BRK",
+      "DAL",
+      "ATL"
+    ],
+    "college": "Florida",
+    "country": "USA",
+    "height": "6' 7\""
+  },
+  {
+    "id": "Q3715641",
+    "name": "Duane Ferrell",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "ATL",
+      "GSW",
+      "IND"
+    ],
+    "college": "Georgia Tech",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3718844",
+    "name": "Ed Fleming",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "LAL"
+    ],
+    "college": "Niagara University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q715618",
+    "name": "Enes Kanter Freedom",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BOS",
+      "NYK",
+      "OKC",
+      "POR",
+      "UTA"
+    ],
+    "college": "University of Kentucky",
+    "country": "Turkey · United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q2347822",
+    "name": "Eric Fernsten",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "BOS",
+      "CHI",
+      "NYK"
+    ],
+    "college": "University of San Francisco",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q2504840",
+    "name": "Evan Fournier",
+    "status": "retired",
+    "fromYear": 2014,
+    "toYear": 2021,
+    "pos": "SG",
+    "teams": [
+      "ORL",
+      "DEN"
+    ],
+    "college": "Emlyon Business School · INSEP",
+    "country": "France",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3751813",
+    "name": "Frank Fucarino",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q3752620",
+    "name": "Fred Foster",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "CLE",
+      "DET",
+      "PHI"
+    ],
+    "college": "Miami University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q84553",
+    "name": "Frido Frey",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "NYK"
+    ],
+    "college": "Long Island University",
+    "country": "Germany",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q3098552",
+    "name": "Gary Forbes",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "DEN",
+      "TOR"
+    ],
+    "college": "University of Virginia",
+    "country": "Panama · United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3758488",
+    "name": "Gary Freeman",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "CLE",
+      "MIL"
+    ],
+    "college": "Oregon State University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3729082",
+    "name": "George Feigenbaum",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q276835",
+    "name": "Gerald Fitch",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "MIA"
+    ],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q3776407",
+    "name": "Greg Fillmore",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "NYK"
+    ],
+    "college": "Cheyney University of Pennsylvania",
+    "country": "United States",
+    "height": "216 cm"
+  },
+  {
+    "id": "Q2355201",
+    "name": "Greg Foster",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "ATL",
+      "CHI",
+      "IND",
+      "LAL",
+      "MIL",
+      "MIN",
+      "TOR",
+      "UTA"
+    ],
+    "college": "University of California, Los Angeles",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q2334168",
+    "name": "Hank Finkel",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BOS",
+      "HOU",
+      "LAL"
+    ],
+    "college": "University of Dayton",
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q4356738",
+    "name": "Harold Fox",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Jacksonville University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q1443198",
+    "name": "Herm Fuetsch",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q3136207",
+    "name": "Hiram Fuller",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "ATL"
+    ],
+    "college": "California State University, Fresno",
+    "country": "Libya · United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3802207",
+    "name": "Isaac Fontaine",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "MEM"
+    ],
+    "college": "Washington State University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q4356733",
+    "name": "Jack Foley",
+    "status": "retired",
+    "fromYear": 1962,
+    "toYear": 1963,
+    "pos": "PG",
+    "teams": [
+      "BOS",
+      "NYK"
+    ],
+    "college": "College of the Holy Cross",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q3806280",
+    "name": "Jake Fendley",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "DET"
+    ],
+    "college": "Northwestern University",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q3806279",
+    "name": "Jake Ford",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q6127184",
+    "name": "Jamaal Franklin",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "DEN",
+      "MEM"
+    ],
+    "college": "San Diego State University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3806798",
+    "name": "Jamie Feick",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BRK",
+      "CHA",
+      "MIL",
+      "NOP",
+      "SAS"
+    ],
+    "college": "Michigan State University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q2436964",
+    "name": "Jeff Foote",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "NOP"
+    ],
+    "college": "Cornell University",
+    "country": "Poland · United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q2571956",
+    "name": "Jeff Foster",
+    "status": "retired",
+    "fromYear": 1999,
+    "toYear": 2012,
+    "pos": "C/PF",
+    "teams": [
+      "IND"
+    ],
+    "college": "Texas State University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "espn:5144091",
+    "name": "Jeremiah Fears",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "NOP"
+    ],
+    "college": "Oklahoma",
+    "country": "USA",
+    "height": "6' 3\""
+  },
+  {
+    "id": "Q1635011",
+    "name": "Jerry Fleishman",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [],
+    "college": "New York University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q3808332",
+    "name": "Jim Farmer",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "DAL",
+      "DEN",
+      "PHI",
+      "UTA"
+    ],
+    "college": "University of Alabama",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3808335",
+    "name": "Jim Fox",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BRK",
+      "CHI",
+      "DET",
+      "MIL",
+      "PHX"
+    ],
+    "college": "University of South Carolina",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q3808336",
+    "name": "Jim Fritsche",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "DET",
+      "LAL"
+    ],
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q553318",
+    "name": "Jimmer Fredette",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "CHI",
+      "NOP",
+      "NYK",
+      "SAC"
+    ],
+    "college": "Brigham Young University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q3806562",
+    "name": "Jimmy Foster",
+    "status": "retired",
+    "fromYear": 1975,
+    "toYear": 1976,
+    "pos": "PG",
+    "teams": [
+      "DEN"
+    ],
+    "college": "Becker College · University of Connecticut",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q2889515",
+    "name": "Joe Fabel",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "University of Pittsburgh",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q1691427",
+    "name": "Joe Fulks",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "GSW"
+    ],
+    "college": "Murray State University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q1590021",
+    "name": "Joel Freeland",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "POR"
+    ],
+    "college": "Farnham Heath End School",
+    "country": "United Kingdom",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q3809254",
+    "name": "John Fairchild",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "DEN",
+      "IND",
+      "LAL"
+    ],
+    "college": "Brigham Young University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "espn:5157066",
+    "name": "Johnny Furphy",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "IND"
+    ],
+    "college": "Kansas",
+    "country": "Australia",
+    "height": "6' 8\""
+  },
+  {
+    "id": "Q921771",
+    "name": "Jonny Flynn",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "HOU",
+      "MIN",
+      "POR"
+    ],
+    "college": "Syracuse University",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q313045",
+    "name": "Jordan Farmar",
+    "status": "retired",
+    "fromYear": 2006,
+    "toYear": 2016,
+    "pos": "PG",
+    "teams": [
+      "LAL",
+      "BRK",
+      "MEM",
+      "SAC"
+    ],
+    "college": "University of California, Los Angeles",
+    "country": "Israel · United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q77964800",
+    "name": "Jordan Ford",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "SAC"
+    ],
+    "college": "Saint Mary's College of California",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q729319",
+    "name": "Joseph Forte",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "BOS"
+    ],
+    "college": "University of North Carolina at Chapel Hill",
+    "country": "United States",
+    "height": "192 cm"
+  },
+  {
+    "id": "Q22959105",
+    "name": "Kay Felder",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "TOR"
+    ],
+    "college": "Oakland University",
+    "country": "United States",
+    "height": "175 cm"
+  },
+  {
+    "id": "Q928077",
+    "name": "Kenneth Faried",
+    "status": "retired",
+    "fromYear": 2011,
+    "toYear": 2018,
+    "pos": "PF",
+    "teams": [
+      "DEN",
+      "BRK",
+      "HOU"
+    ],
+    "college": "Morehead State University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q1624888",
+    "name": "Kenny Fields",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "MIL"
+    ],
+    "college": "University of California, Los Angeles",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q136773915",
+    "name": "Kingston Flemings",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "G",
+    "teams": [
+      "ATL"
+    ],
+    "college": "Houston",
+    "country": "USA",
+    "height": "6' 3\""
+  },
+  {
+    "id": "espn:4684793",
+    "name": "Kyle Filipowski",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "UTA"
+    ],
+    "college": "Duke",
+    "country": "USA",
+    "height": "6' 11\""
+  },
+  {
+    "id": "Q455757",
+    "name": "Kyrylo Fesenko",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "IND",
+      "UTA"
+    ],
+    "country": "Ukraine",
+    "height": "216 cm"
+  },
+  {
+    "id": "Q368573",
+    "name": "Landry Fields",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "NYK",
+      "TOR"
+    ],
+    "college": "Stanford University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q6402649",
+    "name": "Larry Fogle",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "NYK"
+    ],
+    "college": "University of Louisiana at Lafayette",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q745367",
+    "name": "Larry Foust",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "ATL",
+      "DET",
+      "LAL"
+    ],
+    "college": "La Salle University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3827144",
+    "name": "Larry Friend",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "NYK"
+    ],
+    "college": "University of California, Berkeley",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q2325610",
+    "name": "Lawrence Funderburke",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "CHI"
+    ],
+    "college": "Indiana University Bloomington · Ohio State University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3831343",
+    "name": "Levi Fontaine",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q977666",
+    "name": "Luis Flores",
+    "status": "retired",
+    "fromYear": 2004,
+    "toYear": 2005,
+    "pos": "PG",
+    "teams": [
+      "GSW",
+      "DEN"
+    ],
+    "college": "Rutgers University–New Brunswick",
+    "country": "Dominican Republic · United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q80713297",
+    "name": "Malachi Flynn",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "San Diego State University · Washington State University",
+    "country": "Turkey · United States"
+  },
+  {
+    "id": "Q1857885",
+    "name": "Marcus Fizer",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "CHI",
+      "MIL",
+      "NOP"
+    ],
+    "college": "Iowa State University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q24572734",
+    "name": "Markelle Fultz",
+    "status": "retired",
+    "fromYear": 2017,
+    "toYear": 2024,
+    "pos": "PG",
+    "teams": [
+      "ORL"
+    ],
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q54009923",
+    "name": "Matt Farrell",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "PHI"
+    ],
+    "college": "University of Notre Dame",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q3852000",
+    "name": "Matt Fish",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "DEN",
+      "MIA",
+      "NYK",
+      "WAS"
+    ],
+    "college": "University of North Carolina Wilmington",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q1377443",
+    "name": "Matt Freije",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "ATL",
+      "NOP"
+    ],
+    "college": "Vanderbilt University",
+    "country": "Lebanon · United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q52928145",
+    "name": "Melvin Frazier Jr.",
+    "status": "retired",
+    "fromYear": 2018,
+    "toYear": 2020,
+    "pos": "PG",
+    "teams": [
+      "ORL"
+    ],
+    "college": "Tulane University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q318916",
+    "name": "Michael Finley",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "BOS",
+      "DAL",
+      "PHX",
+      "SAS"
+    ],
+    "college": "University of Wisconsin–Madison",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q19518646",
+    "name": "Michael Frazier II",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "LAL"
+    ],
+    "college": "University of Florida",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3857391",
+    "name": "Mike Farmer",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "ATL",
+      "NYK",
+      "SAC",
+      "WAS"
+    ],
+    "college": "University of San Francisco",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3857389",
+    "name": "Mike Flynn",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "IND"
+    ],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q2900419",
+    "name": "Nat Frankel",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "Brooklyn College",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q987146",
+    "name": "Nick Fazekas",
+    "status": "retired",
+    "fromYear": 2007,
+    "toYear": 2008,
+    "pos": "C/PF",
+    "teams": [
+      "DAL"
+    ],
+    "college": "University of Nevada, Reno",
+    "country": "Japan · United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q588607",
+    "name": "Noel Felix",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "college": "California State University, Fresno",
+    "country": "Belize · United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q628081",
+    "name": "Pat Frink",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "SAC"
+    ],
+    "college": "University of Colorado Boulder",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3901325",
+    "name": "Phil Farbman",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "BOS"
+    ],
+    "college": "City College of New York",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q948237",
+    "name": "Phil Ford",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BRK",
+      "HOU",
+      "MIL"
+    ],
+    "college": "University of North Carolina at Chapel Hill",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q439037",
+    "name": "Randy Foye",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "DEN",
+      "MIN",
+      "OKC",
+      "UTA",
+      "WAS"
+    ],
+    "college": "Villanova University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "espn:5105977",
+    "name": "Rasheer Fleming",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "PHX"
+    ],
+    "college": "Saint Joseph's",
+    "country": "USA",
+    "height": "6' 9\""
+  },
+  {
+    "id": "Q384545",
+    "name": "Ray Felix",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "LAL",
+      "NYK"
+    ],
+    "college": "Long Island University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q371224",
+    "name": "Raymond Felton",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "CHA",
+      "DAL",
+      "DEN",
+      "NYK",
+      "POR"
+    ],
+    "college": "University of North Carolina at Chapel Hill",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q3934924",
+    "name": "Richie Frahm",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "HOU",
+      "MIN",
+      "POR"
+    ],
+    "college": "Gonzaga University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q380802",
+    "name": "Rick Fox",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "BOS",
+      "LAL"
+    ],
+    "college": "University of North Carolina at Chapel Hill",
+    "country": "Canada"
+  },
+  {
+    "id": "Q65927096",
+    "name": "Robert Franks",
+    "status": "retired",
+    "fromYear": 2021,
+    "toYear": 2021,
+    "pos": "PF",
+    "teams": [
+      "ORL"
+    ],
+    "college": "Washington State University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q548382",
+    "name": "Rod Foster",
+    "status": "retired",
+    "fromYear": 1983,
+    "toYear": 1986,
+    "pos": "PG",
+    "teams": [
+      "PHX"
+    ],
+    "college": "University of California, Los Angeles",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q3939847",
+    "name": "Rod Freeman",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "PHI"
+    ],
+    "college": "Vanderbilt University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3940266",
+    "name": "Rolando Ferreira",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "POR"
+    ],
+    "college": "University of Houston",
+    "country": "Brazil",
+    "height": "216 cm"
+  },
+  {
+    "id": "Q4356763",
+    "name": "Ron Feiereisel",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [],
+    "college": "DePaul University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q3940964",
+    "name": "Ron Filipek",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "PHI"
+    ],
+    "college": "Tennessee Technological University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q312651",
+    "name": "Rudy Fernández",
+    "status": "retired",
+    "fromYear": 2008,
+    "toYear": 2012,
+    "pos": "SF/SG",
+    "teams": [
+      "POR",
+      "DEN"
+    ],
+    "country": "Spain",
+    "height": "195 cm"
+  },
+  {
+    "id": "Q326355",
+    "name": "Sharrod Ford",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "PHX"
+    ],
+    "college": "Clemson University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q782461",
+    "name": "Sherell Ford",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "college": "University of Illinois Chicago · University of Illinois System",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "espn:3899664",
+    "name": "Simone Fontecchio",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "MIA"
+    ],
+    "country": "Italy",
+    "height": "6' 7\""
+  },
+  {
+    "id": "Q925099",
+    "name": "Sleepy Floyd",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "GSW",
+      "HOU",
+      "SAS"
+    ],
+    "college": "Georgetown University",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q354186",
+    "name": "Steve Francis",
+    "status": "retired",
+    "fromYear": 2004,
+    "toYear": 2006,
+    "pos": "PG/SG",
+    "teams": [
+      "ORL",
+      "HOU",
+      "NYK"
+    ],
+    "college": "Allegany College of Maryland · University of Maryland",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q461407",
+    "name": "T. J. Ford",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "IND",
+      "MIL",
+      "SAS",
+      "TOR"
+    ],
+    "college": "University of Texas at Austin",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q18921708",
+    "name": "Tacko Fall",
+    "status": "active",
+    "fromYear": 2019,
+    "toYear": 2026,
+    "pos": "C",
+    "teams": [
+      "BOS",
+      "PHI"
+    ],
+    "college": "UCF",
+    "country": "Senegal",
+    "height": "7' 6\""
+  },
+  {
+    "id": "Q3983054",
+    "name": "Tellis Frank",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "GSW",
+      "MIA",
+      "MIN"
+    ],
+    "college": "Western Kentucky University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q24572649",
+    "name": "Terrance Ferguson",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "OKC"
+    ],
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3984812",
+    "name": "Terry Furlow",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "ATL",
+      "CLE",
+      "PHI",
+      "UTA"
+    ],
+    "college": "Michigan State University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q18156606",
+    "name": "Tim Frazier",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "DET",
+      "NOP",
+      "PHI",
+      "POR"
+    ],
+    "college": "Pennsylvania State University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q2359600",
+    "name": "Todd Fuller",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "CHA",
+      "GSW",
+      "MIA",
+      "NOP",
+      "UTA"
+    ],
+    "college": "North Carolina State University · Western Carolina University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q3531765",
+    "name": "Tony Farmer",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "CHA",
+      "DEN",
+      "GSW"
+    ],
+    "college": "San José State University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3993237",
+    "name": "Tony Fuller",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "DET"
+    ],
+    "college": "Pepperdine University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q601681",
+    "name": "Tremaine Fowlkes",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "DET",
+      "IND"
+    ],
+    "college": "University of California, Berkeley",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q87451745",
+    "name": "Trent Forrest",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [],
+    "college": "Florida State University",
+    "country": "United States",
+    "height": "194 cm"
+  },
+  {
+    "id": "Q962408",
+    "name": "Vern Fleming",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BRK",
+      "IND"
+    ],
+    "college": "University of Georgia",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q74005",
+    "name": "Vitor Faverani",
+    "status": "retired",
+    "fromYear": 2013,
+    "toYear": 2014,
+    "pos": "PF",
+    "teams": [
+      "BOS"
+    ],
+    "country": "Brazil · Spain",
+    "height": "210 cm"
+  },
+  {
+    "id": "Q348696",
+    "name": "Walt Frazier",
+    "status": "retired",
+    "fromYear": 1967,
+    "toYear": 1977,
+    "pos": "PG",
+    "teams": [
+      "NYK",
+      "CLE"
+    ],
+    "college": "Southern Illinois University Carbondale",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q4018269",
+    "name": "Warren Fenley",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q976016",
+    "name": "Wilbert Frazier",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "BRK"
+    ],
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q4020006",
+    "name": "Will Franklin",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "SAS"
+    ],
+    "college": "Purdue University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q2252657",
+    "name": "World B. Free",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "CLE",
+      "GSW",
+      "HOU",
+      "PHI"
+    ],
+    "college": "Guilford College",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q8054397",
+    "name": "Yogi Ferrell",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "SAC"
+    ],
+    "college": "Indiana University Bloomington",
+    "country": "United States",
+    "height": "183 cm"
+  }
+]

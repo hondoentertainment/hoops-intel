@@ -1,0 +1,673 @@
+[
+  {
+    "id": "Q4714896",
+    "name": "Aleksandar Vezenkov",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "country": "Bulgaria · Cyprus · Greece",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q526873",
+    "name": "Alexander Volkov",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "ATL"
+    ],
+    "college": "National University of Physical Education and Sport of Ukraine",
+    "country": "Soviet Union · Ukraine",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q363445",
+    "name": "Anderson Varejão",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "CLE",
+      "GSW"
+    ],
+    "country": "Brazil",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q4894506",
+    "name": "Bernie Voorheis",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "SAC"
+    ],
+    "country": "United States",
+    "height": "178 cm"
+  },
+  {
+    "id": "Q3641353",
+    "name": "Bob Verga",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BRK",
+      "DEN",
+      "POR"
+    ],
+    "college": "Duke University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q389136",
+    "name": "Brett Vroman",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "UTA"
+    ],
+    "college": "University of California, Los Angeles",
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q459463",
+    "name": "Charlie Villanueva",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "DAL",
+      "DET",
+      "MIL"
+    ],
+    "college": "University of Connecticut",
+    "country": "Dominican Republic · United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q3667762",
+    "name": "Chico Vaughn",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "DET"
+    ],
+    "college": "Southern Illinois University Carbondale",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q2335565",
+    "name": "Danny Vranes",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "PHI"
+    ],
+    "college": "University of Utah",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q954582",
+    "name": "Darnell Valentine",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "CLE",
+      "POR"
+    ],
+    "college": "University of Kansas",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q686536",
+    "name": "David Vanterpool",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "WAS"
+    ],
+    "college": "St. Bonaventure University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q1632215",
+    "name": "David Vaughn III",
+    "status": "retired",
+    "fromYear": 1995,
+    "toYear": 1997,
+    "pos": "C/PF",
+    "teams": [
+      "ORL",
+      "BRK",
+      "CHI",
+      "GSW"
+    ],
+    "college": "University of Memphis",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q19865640",
+    "name": "Denzel Valentine",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "CHI"
+    ],
+    "college": "Michigan State University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q82831692",
+    "name": "Devin Vassell",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "SAS"
+    ],
+    "college": "Florida State",
+    "country": "USA",
+    "height": "6' 5\""
+  },
+  {
+    "id": "Q593919",
+    "name": "Ernie Vandeweghe",
+    "status": "retired",
+    "fromYear": 1949,
+    "toYear": 1956,
+    "pos": "SG",
+    "teams": [
+      "NYK"
+    ],
+    "college": "Columbia University Vagelos College of Physicians and Surgeons",
+    "country": "Canada",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q3746816",
+    "name": "Floyd Volker",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [],
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q2456047",
+    "name": "Frank Vogel",
+    "status": "retired",
+    "teams": [
+      "BOS",
+      "IND"
+    ],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "175 cm"
+  },
+  {
+    "id": "Q16236628",
+    "name": "Fred VanVleet",
+    "status": "active",
+    "fromYear": 2016,
+    "toYear": 2026,
+    "pos": "G",
+    "teams": [
+      "TOR",
+      "HOU"
+    ],
+    "college": "Wichita State",
+    "country": "USA",
+    "height": "6' 0\""
+  },
+  {
+    "id": "Q583380",
+    "name": "Fred Vinson",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "ATL"
+    ],
+    "college": "Chowan University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q61989472",
+    "name": "Gabe Vincent",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "MIA",
+      "SAC"
+    ],
+    "college": "UC Santa Barbara",
+    "country": "USA",
+    "height": "6' 2\""
+  },
+  {
+    "id": "Q3758558",
+    "name": "Gary Voce",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "college": "University of Notre Dame",
+    "country": "Jamaica · United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3759444",
+    "name": "Gene Vance",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "ATL"
+    ],
+    "college": "University of Illinois System",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q111049849",
+    "name": "Henri Veesaar",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "C",
+    "teams": [
+      "ATL"
+    ],
+    "college": "North Carolina",
+    "country": "Estonia",
+    "height": "7' 0\""
+  },
+  {
+    "id": "Q489158",
+    "name": "Jackson Vroman",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "PHX"
+    ],
+    "college": "Iowa State University",
+    "country": "Lebanon · United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q1377226",
+    "name": "Jacque Vaughn",
+    "status": "retired",
+    "fromYear": 2002,
+    "toYear": 2003,
+    "pos": "PG",
+    "teams": [
+      "ORL",
+      "ATL",
+      "BRK",
+      "SAS",
+      "UTA"
+    ],
+    "college": "University of Kansas",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q2274270",
+    "name": "Jake Voskuhl",
+    "status": "retired",
+    "fromYear": 2000,
+    "toYear": 2001,
+    "pos": "C",
+    "teams": [
+      "CHI",
+      "MIL",
+      "PHX"
+    ],
+    "college": "University of Connecticut",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q441654",
+    "name": "Jan Veselý",
+    "status": "retired",
+    "fromYear": 2011,
+    "toYear": 2014,
+    "pos": "C/PF",
+    "teams": [
+      "WAS",
+      "DEN"
+    ],
+    "country": "Czech Republic",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q29045021",
+    "name": "Jarred Vanderbilt",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "DEN",
+      "LAL"
+    ],
+    "college": "Kentucky",
+    "country": "USA",
+    "height": "6' 8\""
+  },
+  {
+    "id": "Q2373397",
+    "name": "Jarvis Varnado",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "BOS",
+      "CHI",
+      "MIA",
+      "PHI"
+    ],
+    "college": "Mississippi State University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q2567162",
+    "name": "Jay Vincent",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "DAL",
+      "DEN",
+      "LAL",
+      "PHI",
+      "SAS",
+      "WAS"
+    ],
+    "college": "Michigan State University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3810734",
+    "name": "João Vianna",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "DAL"
+    ],
+    "country": "Brazil",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3809664",
+    "name": "John Vallely",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "ATL",
+      "HOU"
+    ],
+    "college": "Orange Coast College · University of California, Los Angeles",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q380018",
+    "name": "Jonas Valančiūnas",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "MEM",
+      "TOR"
+    ],
+    "country": "Lithuania",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q20309874",
+    "name": "Juan Pablo Vaulet",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "country": "Argentina · Poland",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q1343292",
+    "name": "Kiki VanDeWeghe",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "BRK",
+      "DEN",
+      "NYK",
+      "POR"
+    ],
+    "college": "University of California, Los Angeles",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3836414",
+    "name": "Logan Vander Velden",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "University of Wisconsin–Green Bay",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q1626424",
+    "name": "Loy Vaught",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "DAL",
+      "DET",
+      "WAS"
+    ],
+    "college": "University of Michigan",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q2607044",
+    "name": "Marquinhos Vieira",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "MEM",
+      "NOP"
+    ],
+    "country": "Brazil",
+    "height": "207 cm"
+  },
+  {
+    "id": "Q3876044",
+    "name": "Nick Vanos",
+    "status": "retired",
+    "fromYear": 1985,
+    "toYear": 1987,
+    "pos": "C",
+    "teams": [
+      "PHX"
+    ],
+    "college": "Santa Clara University",
+    "country": "United States",
+    "height": "216 cm"
+  },
+  {
+    "id": "Q659886",
+    "name": "Nikola Vučević",
+    "status": "active",
+    "fromYear": 2012,
+    "toYear": 2026,
+    "pos": "C",
+    "teams": [
+      "ORL",
+      "BOS",
+      "CHI",
+      "PHI"
+    ],
+    "college": "USC",
+    "country": "USA",
+    "height": "6' 9\""
+  },
+  {
+    "id": "Q7045462",
+    "name": "Noah Vonleh",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "CHA",
+      "MIN",
+      "NYK",
+      "POR"
+    ],
+    "college": "Indiana University Bloomington",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q600960",
+    "name": "Peter Verhoeven",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "GSW",
+      "IND",
+      "POR",
+      "SAC"
+    ],
+    "college": "California State University, Fresno",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q19973718",
+    "name": "Rashad Vaughn",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "MIL"
+    ],
+    "college": "University of Nevada, Las Vegas",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q2569537",
+    "name": "Ratko Varda",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "DET",
+      "WAS"
+    ],
+    "country": "Bosnia and Herzegovina · Serbia",
+    "height": "216 cm"
+  },
+  {
+    "id": "Q3941143",
+    "name": "Ronnie Valentine",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "DEN"
+    ],
+    "college": "Old Dominion University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q2555675",
+    "name": "Sam Vincent",
+    "status": "retired",
+    "fromYear": 1989,
+    "toYear": 1992,
+    "pos": "PG",
+    "teams": [
+      "ORL",
+      "BOS",
+      "CHA",
+      "CHI"
+    ],
+    "college": "Michigan State University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q318926",
+    "name": "Sasha Vujačić",
+    "status": "retired",
+    "fromYear": 2004,
+    "toYear": 2017,
+    "pos": "SG",
+    "teams": [
+      "LAL",
+      "BRK",
+      "NYK"
+    ],
+    "country": "Slovenia",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q554815",
+    "name": "Slavko Vraneš",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "POR"
+    ],
+    "country": "Montenegro · Serbia and Montenegro",
+    "height": "226 cm"
+  },
+  {
+    "id": "Q529897",
+    "name": "Stojko Vranković",
+    "status": "retired",
+    "fromYear": 1990,
+    "toYear": 1999,
+    "pos": "C",
+    "teams": [
+      "BOS",
+      "MIN"
+    ],
+    "country": "Croatia",
+    "height": "218 cm"
+  },
+  {
+    "id": "espn:4997537",
+    "name": "Tristan Vukcevic",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "WAS"
+    ],
+    "country": "Italy",
+    "height": "7' 0\""
+  },
+  {
+    "id": "Q4013887",
+    "name": "Virgil Vaughn",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "BOS"
+    ],
+    "college": "Western Kentucky University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q1355070",
+    "name": "Vladimir Veremeenko",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "country": "Belarus"
+  }
+]
