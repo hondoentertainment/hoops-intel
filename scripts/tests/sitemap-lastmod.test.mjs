@@ -286,7 +286,9 @@ test("ask lastmod follows the daily edition when the page source is older", () =
 test("tonight and players lastmod follow the daily edition", () => {
   const later = (...dates) => dates.filter(Boolean).sort().at(-1);
   const pulseIso = extractExportedTimestamp(readFileSync(join(ROOT, "client/src/lib/pulseData.ts"), "utf8"));
-  const ctx = { buildDay: "2026-12-01", editionIso: "2026-09-02" };
+  // Build-day sentinel must not be a real edition date. Using today (Dec 1)
+  // made notEqual fail once pulseData.ts caught up to 2026-12-01.
+  const ctx = { buildDay: "2099-01-01", editionIso: "2026-09-02" };
   assert.equal(lastmodForLoc("/tonight", ctx), later(pulseIso, ctx.editionIso));
   assert.equal(lastmodForLoc("/players", ctx), later(pulseIso, ctx.editionIso));
   assert.equal(lastmodForLoc("/tonight", ctx), pulseIso);
