@@ -87,8 +87,13 @@ async function check({ path, type, optional }) {
     if (type === "asset404") {
       if (res.ok) return { ok: false, path, error: "expected missing asset to 404", durationMs };
       if (res.status !== 404) return { ok: false, path, error: `expected 404 got HTTP ${res.status}`, durationMs };
-      if (/text\/html/i.test(res.headers.get("content-type") || "")) {
+      const contentType = res.headers.get("content-type") || "";
+      if (/text\/html/i.test(contentType) || /<html/i.test(text)) {
         return { ok: false, path, error: "missing asset returned HTML shell", durationMs };
+      }
+      const cache = res.headers.get("cache-control") || "";
+      if (/immutable/i.test(cache) || /max-age=31536000/.test(cache)) {
+        return { ok: false, path, error: `missing asset cached as ${cache}`, durationMs };
       }
       return { ok: true, path, durationMs };
     }

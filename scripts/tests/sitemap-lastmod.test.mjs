@@ -821,17 +821,20 @@ test("generated team and player lastmods follow that page's content date", () =>
   if (slateTeam) {
     assert.equal(urls.find((u) => u.loc === `/team/${slateTeam.toLowerCase()}`)?.lastmod, editionIso);
   }
+  const tradeValueFile = existsSync(join(ROOT, "client/src/lib/tradeValueData.ts"))
+    ? readFileSync(join(ROOT, "client/src/lib/tradeValueData.ts"), "utf8")
+    : "";
   const paul = urls.find((u) => u.loc === "/player/chris-paul");
   if (paul && !substantive.has("Chris Paul")) {
     assert.match(paul.lastmod, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(paul.lastmod <= editionIso, `Chris Paul lastmod ${paul.lastmod} is after edition ${editionIso}`);
-    assert.notEqual(paul.lastmod, "2026-05-07");
-    assert.ok(paul.lastmod > "2026-05-07", `Chris Paul lastmod ${paul.lastmod} is still the May archive stamp`);
+    // The May 7 archive stamp is the floor only while the trade board still lists him.
+    if (tradeValueFile.includes('player: "Chris Paul"')) {
+      assert.notEqual(paul.lastmod, "2026-05-07");
+      assert.ok(paul.lastmod > "2026-05-07", `Chris Paul lastmod ${paul.lastmod} is still the May archive stamp`);
+    }
   }
   const playerUrls = urls.filter((u) => u.loc.startsWith("/player/"));
-  const tradeValueFile = existsSync(join(ROOT, "client/src/lib/tradeValueData.ts"))
-    ? readFileSync(join(ROOT, "client/src/lib/tradeValueData.ts"), "utf8")
-    : "";
   const playerDates = playerContentLastmods({ archiveFile, pulseFile, editionIso, tradeValueFile });
   const playerBySlug = new Map();
   for (const [name, iso] of playerDates) {
@@ -1033,10 +1036,11 @@ test("known routes rewrite to the SPA and unknown routes do not", () => {
   for (const path of locs) {
     assert.equal(path === "/" || isSpa(path), true, `${path} must stay a 200`);
   }
-  const asset = (vercel.headers || []).find((rule) => rule.source === "/assets/(.*)");
+  const preFilesystemAsset = (vercel.headers || []).find((rule) => rule.source === "/assets/(.*)");
   assert.equal(
-    asset?.headers?.find((header) => header.key === "Cache-Control")?.value,
-    "public, max-age=31536000, immutable",
+    preFilesystemAsset,
+    undefined,
+    "immutable /assets cache must not be a pre-filesystem header (it sticks to 404s)",
   );
   for (const source of ["/", "/index.html"]) {
     const rule = (vercel.headers || []).find((row) => row.source === source);
