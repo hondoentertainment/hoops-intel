@@ -100,7 +100,7 @@ async function check({ path, type, optional }) {
     }
     if (!res.ok && !optional) return { ok: false, path, error: `HTTP ${res.status}`, durationMs };
     if (!res.ok && optional) return { ok: true, optional, path, note: `optional HTTP ${res.status}`, durationMs };
-    if (type === "html" && !/<div id="root">/.test(text)) return { ok: false, path, error: "missing app root", durationMs };
+    if (type === "html" && !/<div id="root"[\s>]/.test(text)) return { ok: false, path, error: "missing app root", durationMs };
     if (type === "xml" && !/^<\?xml|<rss|<urlset/.test(text.trim())) return { ok: false, path, error: "unexpected XML body", durationMs };
     if (type === "json") {
       try {
