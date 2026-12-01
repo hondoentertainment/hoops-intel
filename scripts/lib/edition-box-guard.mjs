@@ -362,7 +362,7 @@ export function stampMissingGameResults(source, finals, dateEspn) {
   const empty = /export const gameResults\s*=\s*\[\s*\]\s*;/.test(match[0]);
   const next = empty
     ? `export const gameResults = [\n  ${extras.join(",\n  ")}\n];`
-    : match[0].replace(/\]\s*;\s*$/, `,\n  ${extras.join(",\n  ")}\n];`);
+    : match[0].replace(/,?\s*\]\s*;\s*$/, `,\n  ${extras.join(",\n  ")}\n];`);
   return source.replace(match[0], next);
 }
 

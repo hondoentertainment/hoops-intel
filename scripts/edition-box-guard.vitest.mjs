@@ -288,6 +288,18 @@ export const pulseIndex = [];`;
       allFinals,
     );
     expect(after.filter((error) => error.startsWith("missing gameResults"))).toEqual([]);
+
+    const trailing = src.replace(/\}\s*\];/, "},\n];");
+    const stampedTrailing = stampMissingGameResults(trailing, allFinals, "20261130");
+    expect(stampedTrailing).not.toMatch(/,\s*,/);
+    const trailingRows = extractExportLiteral(stampedTrailing, "gameResults");
+    expect(trailingRows.every((row) => row && row.awayTeam && row.homeTeam)).toBe(true);
+    expect(
+      collectEditionBoxErrors(
+        { pulseIndex: [], tickerItems: [], gameResults: trailingRows, statLeaders: [] },
+        allFinals,
+      ).filter((error) => error.startsWith("missing gameResults")),
+    ).toEqual([]);
   });
 
   it("stamps a short rebound leader to the ESPN slate high instead of aborting", () => {
