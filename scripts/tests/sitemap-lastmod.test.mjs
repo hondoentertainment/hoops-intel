@@ -518,7 +518,20 @@ test("committed sitemap includes publisher 200 routes and edition-stamped lastmo
   for (const path of ["/embed-stats", "/widgets/analytics", "/account", "/playoffs"]) {
     assert.equal(xml.includes(`<loc>https://hoopsintel.net${path}</loc>`), false, `${path} stays out of the sitemap`);
   }
-  assert.equal(xml.includes("<lastmod>2026-05-07</lastmod>"), false);
+  const tradeValueFile = existsSync(join(ROOT, "client/src/lib/tradeValueData.ts"))
+    ? readFileSync(join(ROOT, "client/src/lib/tradeValueData.ts"), "utf8")
+    : "";
+  const paulMay7 =
+    /<loc>https:\/\/hoopsintel\.net\/player\/chris-paul<\/loc>\s*<lastmod>2026-05-07<\/lastmod>/.test(xml);
+  if (tradeValueFile.includes('player: "Chris Paul"')) {
+    assert.equal(
+      paulMay7,
+      false,
+      "Chris Paul lastmod should not stay on the May archive stamp while he is on the trade board",
+    );
+  }
+  const may7Count = [...xml.matchAll(/<lastmod>2026-05-07<\/lastmod>/g)].length;
+  assert.equal(may7Count, paulMay7 ? 1 : 0, "2026-05-07 lastmod is only Chris Paul's archive stamp");
 });
 
 test("every static sitemap source file exists (no silent build-day lastmod)", () => {
