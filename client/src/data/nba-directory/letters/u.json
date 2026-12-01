@@ -1,0 +1,170 @@
+[
+  {
+    "id": "Q2631957",
+    "name": "Ben Uzoh",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BRK",
+      "CLE",
+      "TOR"
+    ],
+    "college": "University of Tulsa",
+    "country": "Nigeria · United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q532832",
+    "name": "Beno Udrih",
+    "status": "retired",
+    "fromYear": 2012,
+    "toYear": 2013,
+    "pos": "PG",
+    "teams": [
+      "ORL",
+      "MEM",
+      "MIA",
+      "MIL",
+      "NYK",
+      "SAS"
+    ],
+    "country": "Slovenia",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q1295015",
+    "name": "Edwin Ubiles",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "WAS"
+    ],
+    "college": "Siena University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q965531",
+    "name": "Ekpe Udoh",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "GSW",
+      "MIL",
+      "UTA"
+    ],
+    "college": "University of Michigan",
+    "country": "Nigeria · United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "espn:5106261",
+    "name": "Ernest Udeh Jr.",
+    "status": "active",
+    "pos": "C",
+    "teams": [
+      "CLE"
+    ],
+    "college": "Miami",
+    "country": "USA",
+    "height": "6' 9\""
+  },
+  {
+    "id": "Q3782510",
+    "name": "Hal Uplinger",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q1374718",
+    "name": "Ime Udoka",
+    "status": "retired",
+    "fromYear": 2009,
+    "toYear": 2010,
+    "pos": "SF",
+    "teams": [
+      "SAC",
+      "LAL",
+      "NYK",
+      "POR",
+      "SAS"
+    ],
+    "college": "University of San Francisco",
+    "country": "Nigeria · United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q22096243",
+    "name": "Jarrod Uthoff",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "DAL"
+    ],
+    "college": "University of Iowa",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3814433",
+    "name": "Kelvin Upshaw",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "BOS",
+      "DAL",
+      "GSW",
+      "MIA"
+    ],
+    "college": "University of Utah",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q203331",
+    "name": "Roko Ukić",
+    "status": "retired",
+    "fromYear": 2008,
+    "toYear": 2010,
+    "pos": "PG/SG",
+    "teams": [
+      "TOR",
+      "MIL"
+    ],
+    "country": "Croatia",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q17038792",
+    "name": "Tyler Ulis",
+    "status": "retired",
+    "fromYear": 2015,
+    "toYear": 2019,
+    "pos": "PG",
+    "teams": [
+      "PHX",
+      "CHI",
+      "GSW",
+      "SAC"
+    ],
+    "college": "University of Kentucky",
+    "country": "United States"
+  },
+  {
+    "id": "Q456776",
+    "name": "Wes Unseld",
+    "status": "retired",
+    "fromYear": 1968,
+    "toYear": 1981,
+    "pos": "C/PF",
+    "teams": [
+      "WAS"
+    ],
+    "college": "University of Louisville",
+    "country": "United States",
+    "height": "201 cm"
+  }
+]

@@ -1,0 +1,276 @@
+[
+  {
+    "id": "Q19662887",
+    "name": "Ante Toni Žižić",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "CLE"
+    ],
+    "country": "Croatia",
+    "height": "210 cm"
+  },
+  {
+    "id": "Q3640013",
+    "name": "Bill Zopf",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "MIL"
+    ],
+    "college": "Duquesne University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q5140477",
+    "name": "Cody Zeller",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "CHA"
+    ],
+    "college": "Indiana University Bloomington",
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q16152016",
+    "name": "Dennis Van Zant",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "SAS"
+    ],
+    "college": "Azusa Pacific University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q716638",
+    "name": "Derrick Zimmerman",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "BRK"
+    ],
+    "college": "Mississippi State University",
+    "country": "United States"
+  },
+  {
+    "id": "Q3758562",
+    "name": "Gary Zeller",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "WAS"
+    ],
+    "college": "Drake University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q1689849",
+    "name": "George Zidek",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "CHA",
+      "DEN"
+    ],
+    "college": "University of California, Los Angeles",
+    "country": "Czech Republic",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q2889541",
+    "name": "Harry Zeller",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "college": "Washington & Jefferson College",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q23761524",
+    "name": "Ivica Zubac",
+    "status": "active",
+    "pos": "C",
+    "teams": [
+      "LAL",
+      "IND"
+    ],
+    "country": "Bosnia & Herzegovina",
+    "height": "7' 0\""
+  },
+  {
+    "id": "Q3808390",
+    "name": "Jim Zoet",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "DET"
+    ],
+    "college": "Kent State University",
+    "country": "Canada",
+    "height": "216 cm"
+  },
+  {
+    "id": "Q2359221",
+    "name": "Luke Zeller",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "PHX"
+    ],
+    "college": "University of Notre Dame",
+    "country": "Georgia · United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q369563",
+    "name": "Matt Zunic",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "George Washington University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q1913679",
+    "name": "Max Zaslofsky",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "NYK"
+    ],
+    "college": "St. John's University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q16320595",
+    "name": "Paul Zipser",
+    "status": "retired",
+    "pos": "PF/SF/SG",
+    "teams": [],
+    "country": "Germany",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q767817",
+    "name": "Phil Zevenbergen",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "SAS"
+    ],
+    "college": "Edmonds College · Seattle Pacific University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q19364844",
+    "name": "Rade Zagorac",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "country": "Serbia",
+    "height": "204 cm"
+  },
+  {
+    "id": "espn:5157587",
+    "name": "Rocco Zikarsky",
+    "status": "active",
+    "pos": "C",
+    "teams": [
+      "MIN"
+    ],
+    "height": "7' 3\""
+  },
+  {
+    "id": "Q16010179",
+    "name": "Stan Zadel",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q19665350",
+    "name": "Stephen Zimmerman",
+    "status": "retired",
+    "fromYear": 2016,
+    "toYear": 2017,
+    "pos": "C",
+    "teams": [
+      "ORL"
+    ],
+    "college": "University of Nevada, Las Vegas",
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q3993330",
+    "name": "Tony Zeno",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "IND"
+    ],
+    "college": "Arizona State University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q1363884",
+    "name": "Tyler Zeller",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "BOS",
+      "CLE"
+    ],
+    "college": "University of North Carolina at Chapel Hill",
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q14399923",
+    "name": "Wang Zhelin",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "country": "People's Republic of China",
+    "height": "215 cm"
+  },
+  {
+    "id": "Q647405",
+    "name": "Wang Zhizhi",
+    "status": "retired",
+    "fromYear": 2003,
+    "toYear": 2005,
+    "pos": "C",
+    "teams": [
+      "MIA",
+      "DAL"
+    ],
+    "country": "People's Republic of China",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q4024087",
+    "name": "Zeke Zawoluk",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "GSW"
+    ],
+    "college": "St. John's University",
+    "country": "United States",
+    "height": "201 cm"
+  }
+]

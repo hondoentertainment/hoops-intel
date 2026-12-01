@@ -1,0 +1,1536 @@
+[
+  {
+    "id": "Q82831609",
+    "name": "Aaron Nesmith",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "IND"
+    ],
+    "college": "Vanderbilt",
+    "country": "USA",
+    "height": "6' 5\""
+  },
+  {
+    "id": "Q20711122",
+    "name": "Abdel Nader",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "OKC"
+    ],
+    "college": "Northern Illinois University",
+    "country": "Egypt · United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q1654215",
+    "name": "Al Negratti",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "college": "Seton Hall University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q444027",
+    "name": "Andrés Nocioni",
+    "status": "retired",
+    "fromYear": 2004,
+    "toYear": 2012,
+    "pos": "PF/SF",
+    "teams": [
+      "CHI",
+      "SAC",
+      "PHI"
+    ],
+    "country": "Argentina · Italy",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q67609172",
+    "name": "Andrew Nembhard",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "IND"
+    ],
+    "college": "Gonzaga",
+    "country": "Canada",
+    "height": "6' 4\""
+  },
+  {
+    "id": "Q2755996",
+    "name": "Andrew Nicholson",
+    "status": "retired",
+    "fromYear": 2012,
+    "toYear": 2016,
+    "pos": "PF",
+    "teams": [
+      "ORL"
+    ],
+    "college": "St. Bonaventure University",
+    "country": "Canada",
+    "height": "206 cm"
+  },
+  {
+    "id": "espn:4873201",
+    "name": "Asa Newell",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "ATL"
+    ],
+    "college": "Georgia",
+    "country": "USA",
+    "height": "6' 11\""
+  },
+  {
+    "id": "Q2568175",
+    "name": "Audie Norris",
+    "status": "retired",
+    "fromYear": 1982,
+    "toYear": 1985,
+    "pos": "C",
+    "teams": [
+      "POR"
+    ],
+    "college": "Jackson State University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3635239",
+    "name": "Barry Nelson",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "MIL"
+    ],
+    "college": "Duquesne University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q2346518",
+    "name": "Bevo Nordmann",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "ATL",
+      "BOS",
+      "NYK"
+    ],
+    "college": "Saint Louis University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q3639994",
+    "name": "Bill Newton",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "IND"
+    ],
+    "college": "Louisiana State University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q1617777",
+    "name": "Bob Nash",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "DET"
+    ],
+    "college": "University of Hawaiʻi at Mānoa",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q1608253",
+    "name": "Bob Netolicky",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "IND",
+      "SAS"
+    ],
+    "college": "Drake University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q65594",
+    "name": "Boniface N'Dong",
+    "status": "retired",
+    "fromYear": 2005,
+    "toYear": 2006,
+    "pos": "C",
+    "teams": [],
+    "country": "Germany · Senegal",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q4984295",
+    "name": "Boris Nachamkin",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "SAC"
+    ],
+    "college": "New York University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q443730",
+    "name": "Boštjan Nachbar",
+    "status": "retired",
+    "fromYear": 2002,
+    "toYear": 2008,
+    "pos": "PF/SF",
+    "teams": [
+      "HOU",
+      "NOP",
+      "BRK"
+    ],
+    "country": "Slovenia"
+  },
+  {
+    "id": "Q528585",
+    "name": "Brad Newley",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [],
+    "college": "UC Senior Secondary College Lake Ginninderra",
+    "country": "Australia",
+    "height": "200 cm"
+  },
+  {
+    "id": "Q769722",
+    "name": "Calvin Natt",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "DEN",
+      "IND",
+      "POR",
+      "SAS"
+    ],
+    "college": "University of Louisiana at Monroe",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3658790",
+    "name": "Carl Nicks",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "CLE",
+      "DEN",
+      "UTA"
+    ],
+    "college": "Indiana State University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q2566744",
+    "name": "Chuck Nevitt",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "CHI",
+      "DET",
+      "HOU",
+      "LAL",
+      "SAS"
+    ],
+    "college": "North Carolina State University",
+    "country": "United States",
+    "height": "226 cm"
+  },
+  {
+    "id": "Q1606869",
+    "name": "Chuck Noble",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "DET"
+    ],
+    "college": "University of Louisville",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3687074",
+    "name": "Connie Norman",
+    "status": "retired",
+    "fromYear": 1974,
+    "toYear": 1979,
+    "pos": "SG",
+    "teams": [
+      "PHI"
+    ],
+    "college": "University of Arizona",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q3695980",
+    "name": "Cotton Nash",
+    "status": "retired",
+    "fromYear": 1964,
+    "toYear": 1965,
+    "pos": "SF",
+    "teams": [
+      "LAL",
+      "GSW"
+    ],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3696461",
+    "name": "Craig Neal",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "DEN",
+      "MIA",
+      "POR"
+    ],
+    "college": "Georgia Tech",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3703044",
+    "name": "Dave Newmark",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "ATL",
+      "CHI"
+    ],
+    "college": "Columbia University",
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q1614388",
+    "name": "David Noel",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "MIL"
+    ],
+    "college": "University of North Carolina at Chapel Hill",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q27837999",
+    "name": "David Ugochukwu Nwaba",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "CHI",
+      "CLE"
+    ],
+    "college": "California Polytechnic State University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q2574037",
+    "name": "DeMarcus Nelson",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "CHI",
+      "GSW"
+    ],
+    "college": "Duke University",
+    "country": "Serbia · United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q2331672",
+    "name": "Demetris Nichols",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "CHI",
+      "NYK"
+    ],
+    "college": "Syracuse University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3705499",
+    "name": "Dennis Nutt",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "DAL"
+    ],
+    "college": "Texas Christian University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q44068",
+    "name": "Dirk Nowitzki",
+    "status": "retired",
+    "fromYear": 1998,
+    "toYear": 2019,
+    "pos": "PF",
+    "teams": [
+      "DAL"
+    ],
+    "country": "Germany",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q375600",
+    "name": "Don Nelson",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "BOS",
+      "DAL",
+      "GSW",
+      "LAL",
+      "MIL",
+      "NYK"
+    ],
+    "college": "University of Iowa",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q509573",
+    "name": "Dyron Nix",
+    "status": "retired",
+    "fromYear": 1989,
+    "toYear": 1990,
+    "pos": "SF",
+    "teams": [
+      "IND"
+    ],
+    "college": "University of Tennessee",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q1097554",
+    "name": "Ed Nealy",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "CHI",
+      "GSW",
+      "PHX",
+      "SAS"
+    ],
+    "college": "Kansas State University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q1291124",
+    "name": "Eduardo Nájera",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "BRK",
+      "CHA",
+      "DAL",
+      "DEN",
+      "GSW"
+    ],
+    "college": "University of Oklahoma",
+    "country": "Mexico",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q106112789",
+    "name": "Eli Ndiaye",
+    "status": "retired",
+    "fromYear": 2025,
+    "pos": "C",
+    "teams": [
+      "ATL"
+    ],
+    "country": "Senegal · Spain",
+    "height": "204 cm"
+  },
+  {
+    "id": "Q22959154",
+    "name": "Frank Ntilikina",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "NYK"
+    ],
+    "country": "France · Rwanda",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3753420",
+    "name": "Fritz Nagy",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "University of Akron · University of North Carolina at Chapel Hill",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q736815",
+    "name": "Gary Neal",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "CHA",
+      "SAS"
+    ],
+    "college": "La Salle University · Towson University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3759053",
+    "name": "Gaylon Nickerson",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "SAS"
+    ],
+    "college": "Northwestern Oklahoma State University · Wichita State University",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q1633921",
+    "name": "George Nostrand",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BOS"
+    ],
+    "college": "High Point University · University of Wyoming",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q17466552",
+    "name": "Georges Niang",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "UTA",
+      "GSW"
+    ],
+    "college": "Iowa State",
+    "country": "USA",
+    "height": "6' 6\""
+  },
+  {
+    "id": "espn:4702670",
+    "name": "Grant Nelson",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "BRK"
+    ],
+    "college": "Alabama",
+    "country": "USA",
+    "height": "6' 11\""
+  },
+  {
+    "id": "Q2632370",
+    "name": "Hamady N'Diaye",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "WAS"
+    ],
+    "college": "Rutgers University–New Brunswick",
+    "country": "Senegal",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q617619",
+    "name": "Henk Norel",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [],
+    "country": "Kingdom of the Netherlands",
+    "height": "210 cm"
+  },
+  {
+    "id": "Q5920488",
+    "name": "Howard Nathan",
+    "status": "retired",
+    "fromYear": 1995,
+    "toYear": 1996,
+    "pos": "PG",
+    "teams": [
+      "ATL"
+    ],
+    "college": "DePaul University",
+    "country": "United States",
+    "height": "180 cm"
+  },
+  {
+    "id": "Q2735542",
+    "name": "Ira Newble",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "ATL",
+      "CLE",
+      "LAL",
+      "SAS"
+    ],
+    "college": "Miami University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3804844",
+    "name": "Ivano Newbill",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "ATL",
+      "DET"
+    ],
+    "college": "Georgia Tech",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q137891621",
+    "name": "Izaiyah Nelson",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "F",
+    "teams": [
+      "ORL"
+    ],
+    "college": "South Florida",
+    "country": "USA",
+    "height": "6' 8\""
+  },
+  {
+    "id": "Q1609980",
+    "name": "Jack Nichols",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "ATL",
+      "BOS"
+    ],
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q317021",
+    "name": "Jameer Nelson",
+    "status": "retired",
+    "fromYear": 2004,
+    "toYear": 2014,
+    "pos": "PG",
+    "teams": [
+      "ORL",
+      "BOS",
+      "DAL",
+      "DEN"
+    ],
+    "college": "Saint Joseph's University",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q15651683",
+    "name": "James Nunnally",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "University of California, Santa Barbara",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q62031912",
+    "name": "Jaylen Nowell",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "MIN"
+    ],
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q1464679",
+    "name": "Jeff Nordgaard",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "MIL"
+    ],
+    "college": "University of Wisconsin–Green Bay",
+    "country": "Poland · United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3535728",
+    "name": "Jerry Nagel",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "DET"
+    ],
+    "college": "Loyola University Chicago",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q3808364",
+    "name": "Jim Neal",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "college": "Wofford College",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q3563535",
+    "name": "Jim Nolan",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "GSW"
+    ],
+    "college": "Georgia Tech",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q311735",
+    "name": "Joakim Noah",
+    "status": "retired",
+    "fromYear": 2007,
+    "toYear": 2016,
+    "pos": "C",
+    "teams": [
+      "CHI",
+      "NYK",
+      "MEM"
+    ],
+    "college": "University of Florida",
+    "country": "France · Sweden · United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q3809737",
+    "name": "Johnny Neumann",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "IND",
+      "LAL"
+    ],
+    "college": "University of Mississippi",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q2333450",
+    "name": "Johnny Newman",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "BRK",
+      "CHA",
+      "DAL",
+      "DEN",
+      "MIL",
+      "NOP",
+      "NYK"
+    ],
+    "college": "University of Richmond",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q1583419",
+    "name": "Johnny Norlander",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "Hamline University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q56194631",
+    "name": "Jordan Nwora",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "University of Louisville",
+    "country": "Nigeria · United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q310541",
+    "name": "Juan Carlos Navarro",
+    "status": "retired",
+    "fromYear": 2007,
+    "toYear": 2008,
+    "pos": "PG/SG",
+    "teams": [
+      "MEM"
+    ],
+    "country": "Spain",
+    "height": "192 cm"
+  },
+  {
+    "id": "Q1659574",
+    "name": "Julius Nwosu",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "SAS"
+    ],
+    "country": "Nigeria",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q115915",
+    "name": "Jusuf Nurkić",
+    "status": "active",
+    "pos": "C",
+    "teams": [
+      "DEN",
+      "POR",
+      "UTA"
+    ],
+    "country": "Bosnia & Herzegovina",
+    "height": "6' 11\""
+  },
+  {
+    "id": "Q3814501",
+    "name": "Ken Norman",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "ATL",
+      "MIL"
+    ],
+    "college": "University of Illinois Urbana-Champaign",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q16228709",
+    "name": "Kendrick Nunn",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "GSW",
+      "LAL",
+      "MIA"
+    ],
+    "college": "Oakland University · University of Illinois Urbana-Champaign",
+    "country": "Qatar · United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3814636",
+    "name": "Kenny Natt",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "CLE",
+      "IND",
+      "SAC",
+      "UTA"
+    ],
+    "college": "University of Louisiana at Monroe",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q3817490",
+    "name": "Kurt Nimphius",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "DAL",
+      "DET",
+      "PHI",
+      "SAS"
+    ],
+    "college": "Arizona State University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q1358452",
+    "name": "Larry Nance",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "CLE",
+      "PHX"
+    ],
+    "college": "Clemson University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q19605398",
+    "name": "Larry Nance Jr.",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "LAL",
+      "IND"
+    ],
+    "college": "Wyoming",
+    "country": "USA",
+    "height": "6' 6\""
+  },
+  {
+    "id": "Q2309134",
+    "name": "Lee Nailon",
+    "status": "retired",
+    "fromYear": 2003,
+    "toYear": 2004,
+    "pos": "PF",
+    "teams": [
+      "ORL",
+      "ATL",
+      "CHA",
+      "NYK",
+      "PHI"
+    ],
+    "college": "Southwestern Community College · Texas Christian University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q1459561",
+    "name": "Lloyd Neal",
+    "status": "retired",
+    "fromYear": 1972,
+    "toYear": 1979,
+    "pos": "C/PF",
+    "teams": [
+      "POR"
+    ],
+    "college": "Tennessee State University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q948744",
+    "name": "Louie Nelson",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BRK",
+      "SAC",
+      "SAS",
+      "UTA",
+      "WAS"
+    ],
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q5981921",
+    "name": "Lucas Nogueira",
+    "status": "retired",
+    "fromYear": 2014,
+    "pos": "C",
+    "teams": [
+      "TOR"
+    ],
+    "country": "Brazil · Spain",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q3280792",
+    "name": "Makhtar N'Diaye",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "MEM"
+    ],
+    "college": "University of Michigan",
+    "country": "France · Senegal · United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q19972620",
+    "name": "Malik Newman",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "Mississippi State University",
+    "country": "United States"
+  },
+  {
+    "id": "Q2527993",
+    "name": "Mamadou N'Diaye",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "ATL",
+      "DAL"
+    ],
+    "college": "Auburn University · Maine Central Institute",
+    "country": "Senegal",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q3850113",
+    "name": "Martin Nessley",
+    "status": "retired",
+    "fromYear": 1987,
+    "toYear": 1988,
+    "pos": "C/PF",
+    "teams": [
+      "SAC"
+    ],
+    "college": "Duke University",
+    "country": "United States",
+    "height": "218 cm"
+  },
+  {
+    "id": "Q17916949",
+    "name": "Maurice Ndour",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "NYK"
+    ],
+    "college": "Monroe University · Ohio University",
+    "country": "Senegal",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3854072",
+    "name": "Mel Nowell",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BRK"
+    ],
+    "college": "Ohio State University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q3854321",
+    "name": "Melvin Newbern",
+    "status": "retired",
+    "fromYear": 1992,
+    "toYear": 1993,
+    "pos": "SG",
+    "teams": [
+      "DET"
+    ],
+    "college": "University of Minnesota",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q513427",
+    "name": "Mike Newlin",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "BRK",
+      "HOU",
+      "NYK"
+    ],
+    "college": "University of Utah",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3857432",
+    "name": "Mike Niles",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "PHX"
+    ],
+    "college": "California State University, Fullerton",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3857433",
+    "name": "Mike Novak",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q100892038",
+    "name": "Miles Norris",
+    "status": "retired",
+    "fromYear": 2024,
+    "toYear": 2025,
+    "teams": [
+      "BOS"
+    ],
+    "college": "University of Oregon",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3729034",
+    "name": "Moochie Norris",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "HOU",
+      "NOP",
+      "NYK"
+    ],
+    "college": "Auburn University · University of West Florida",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q135244552",
+    "name": "Narcisse Ngoy",
+    "status": "retired",
+    "fromYear": 2025,
+    "teams": [],
+    "country": "France"
+  },
+  {
+    "id": "Q2757717",
+    "name": "Nemanja Nedović",
+    "status": "retired",
+    "fromYear": 2013,
+    "toYear": 2014,
+    "pos": "PG/SG",
+    "teams": [
+      "GSW"
+    ],
+    "country": "Serbia",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q357438",
+    "name": "Nenê",
+    "status": "retired",
+    "fromYear": 2016,
+    "toYear": 2019,
+    "pos": "C/PF",
+    "teams": [
+      "HOU",
+      "DEN",
+      "WAS"
+    ],
+    "country": "Brazil",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q4667056",
+    "name": "Nerlens Noel",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "DAL",
+      "OKC"
+    ],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q3339779",
+    "name": "Nick Nurse",
+    "status": "retired",
+    "teams": [
+      "TOR"
+    ],
+    "college": "University of Northern Iowa",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q2663482",
+    "name": "Norm Nixon",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "LAL"
+    ],
+    "college": "Duquesne University · Wofford College",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q3384851",
+    "name": "Paul Napolitano",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "LAL"
+    ],
+    "college": "University of San Francisco",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q3898129",
+    "name": "Paul Neumann",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "GSW",
+      "PHI"
+    ],
+    "college": "Stanford University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q1606779",
+    "name": "Paul Noel",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "NYK"
+    ],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q7152742",
+    "name": "Paul Nolen",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "college": "Texas Tech University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "espn:4397233",
+    "name": "Pete Nance",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "MIL"
+    ],
+    "college": "North Carolina",
+    "country": "USA",
+    "height": "6' 9\""
+  },
+  {
+    "id": "Q359370",
+    "name": "Rasho Nesterović",
+    "status": "retired",
+    "fromYear": 1999,
+    "toYear": 2010,
+    "pos": "C",
+    "teams": [
+      "MIN",
+      "SAS",
+      "TOR",
+      "IND"
+    ],
+    "country": "Greece · Slovenia · Socialist Federal Republic of Yugoslavia",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q2625359",
+    "name": "Raul Neto",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "PHI",
+      "UTA"
+    ],
+    "country": "Brazil · Italy",
+    "height": "184 cm"
+  },
+  {
+    "id": "Q2887755",
+    "name": "Rich Niemann",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BOS",
+      "DET",
+      "MIL"
+    ],
+    "college": "Saint Louis University",
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q3934925",
+    "name": "Richie Niemiera",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "University of Notre Dame",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q3942133",
+    "name": "Ruben Nembhard",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "POR"
+    ],
+    "college": "Weber State University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "espn:4433629",
+    "name": "Ryan Nembhard",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "DEN"
+    ],
+    "college": "Gonzaga",
+    "country": "Canada",
+    "height": "5' 11\""
+  },
+  {
+    "id": "Q24200",
+    "name": "Shabazz Napier",
+    "status": "retired",
+    "fromYear": 2015,
+    "toYear": 2019,
+    "pos": "PG",
+    "teams": [
+      "ORL",
+      "WAS",
+      "BRK",
+      "MIA",
+      "MIN"
+    ],
+    "college": "University of Connecticut",
+    "country": "United States"
+  },
+  {
+    "id": "Q3968109",
+    "name": "Stanley Noszka",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BOS"
+    ],
+    "college": "Duquesne University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q192955",
+    "name": "Steve Nash",
+    "status": "retired",
+    "fromYear": 1996,
+    "toYear": 2012,
+    "pos": "PG",
+    "teams": [
+      "PHX",
+      "DAL",
+      "LAL"
+    ],
+    "college": "Santa Clara University · St. Michaels University School",
+    "country": "Canada · South Africa",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q953338",
+    "name": "Steve Novak",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "DAL",
+      "HOU",
+      "MIL",
+      "NYK",
+      "OKC",
+      "SAS",
+      "TOR",
+      "UTA"
+    ],
+    "college": "Marquette University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q2520287",
+    "name": "Swen Nater",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "BRK",
+      "LAL",
+      "MIL",
+      "SAS"
+    ],
+    "college": "Cypress College · University of California, Los Angeles",
+    "country": "Kingdom of the Netherlands · United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q3979077",
+    "name": "Sylvester Norris",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "college": "Jackson State University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q137895516",
+    "name": "Tyler Nickel",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "F",
+    "teams": [
+      "NYK"
+    ],
+    "college": "Vanderbilt",
+    "country": "USA",
+    "height": "6' 8\""
+  },
+  {
+    "id": "Q1584515",
+    "name": "Tyrone Nesby",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "WAS"
+    ],
+    "college": "University of Nevada, Las Vegas",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q982612",
+    "name": "Vinny Del Negro",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "CHI",
+      "GSW",
+      "MIL",
+      "PHX",
+      "SAS"
+    ],
+    "college": "North Carolina State University",
+    "country": "Italy · United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q3699246",
+    "name": "Whitey Von Nieda",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [],
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q2627577",
+    "name": "Willie Naulls",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "BOS",
+      "GSW",
+      "NYK"
+    ],
+    "college": "University of California, Los Angeles",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q4020214",
+    "name": "Willie Norwood",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "DET",
+      "POR"
+    ],
+    "college": "Alcorn State University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "espn:5108024",
+    "name": "Yanic Konan Niederhauser",
+    "status": "active",
+    "pos": "C",
+    "teams": [
+      "LAC"
+    ],
+    "college": "Penn State",
+    "country": "Switzerland",
+    "height": "6' 11\""
+  },
+  {
+    "id": "Q55386728",
+    "name": "Zach Norvell Jr.",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "LAL"
+    ],
+    "college": "Gonzaga University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q76438339",
+    "name": "Zeke Nnaji",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "DEN"
+    ],
+    "college": "Arizona",
+    "country": "USA",
+    "height": "6' 10\""
+  }
+]

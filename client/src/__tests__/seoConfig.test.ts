@@ -52,7 +52,11 @@ describe("soft-launch and desk SEO", () => {
     const seo = resolveRouteSeo("/players");
     expect(seo?.noindex).toBeUndefined();
     expect(seo?.canonicalPath).toBe("/players");
-    expect(seo?.title).toMatch(/Player Index/i);
+    expect(seo?.title).toMatch(/Player Directory/i);
+    expect(seo?.jsonLd?.["@type"]).toBe("ItemList");
+    const items = seo?.jsonLd?.itemListElement as { name?: string }[] | undefined;
+    expect(items?.length).toBeGreaterThan(400);
+    expect(seo?.jsonLd?.numberOfItems).toBe(items?.length);
   });
 
   it("does not let compare or browse hubs own a player profile canonical", () => {

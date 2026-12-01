@@ -1,0 +1,2975 @@
+[
+  {
+    "id": "Q2620594",
+    "name": "A. J. Price",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "IND",
+      "MIN",
+      "PHX",
+      "WAS"
+    ],
+    "college": "University of Connecticut",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q15937973",
+    "name": "Adreian Payne",
+    "status": "retired",
+    "fromYear": 2014,
+    "toYear": 2017,
+    "pos": "PF",
+    "teams": [
+      "ATL",
+      "MIN",
+      "ORL"
+    ],
+    "college": "Michigan State University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q27443338",
+    "name": "Alec Peters",
+    "status": "retired",
+    "fromYear": 2017,
+    "toYear": 2018,
+    "pos": "SF",
+    "teams": [
+      "PHX"
+    ],
+    "college": "Valparaiso University",
+    "country": "United States"
+  },
+  {
+    "id": "Q62113739",
+    "name": "Aleksej Pokuševski",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "country": "Greece · Serbia",
+    "height": "214 cm"
+  },
+  {
+    "id": "Q3615422",
+    "name": "Andrae Patterson",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "MIN",
+      "UTA"
+    ],
+    "college": "Indiana University Bloomington",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q24002",
+    "name": "Andy Panko",
+    "status": "retired",
+    "fromYear": 2001,
+    "toYear": 2001,
+    "pos": "PF/SF",
+    "teams": [
+      "ATL"
+    ],
+    "college": "Lebanon Valley College",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q527022",
+    "name": "Andy Phillip",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "ATL",
+      "BOS",
+      "DET",
+      "GSW"
+    ],
+    "college": "University of Illinois System",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q381721",
+    "name": "Anthony Parker",
+    "status": "retired",
+    "fromYear": 1997,
+    "toYear": 2012,
+    "pos": "SG",
+    "teams": [
+      "PHI",
+      "ORL",
+      "TOR",
+      "CLE"
+    ],
+    "college": "Bradley University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q1458187",
+    "name": "Anthony Peeler",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "LAL",
+      "MIN",
+      "SAC",
+      "WAS"
+    ],
+    "college": "University of Missouri",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3618531",
+    "name": "Anthony Pullard",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "MIL"
+    ],
+    "college": "McNeese State University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q1626563",
+    "name": "Ben Poquette",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "CHI",
+      "CLE",
+      "DET",
+      "UTA"
+    ],
+    "college": "Central Michigan University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q1608824",
+    "name": "Billy Paultz",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "ATL",
+      "BRK",
+      "HOU",
+      "SAS",
+      "UTA"
+    ],
+    "college": "Cameron University · St. John's University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q3641331",
+    "name": "Bob Peterson",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "ATL",
+      "NYK"
+    ],
+    "college": "College of San Mateo · University of Oregon",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q368561",
+    "name": "Bob Pettit",
+    "status": "retired",
+    "fromYear": 1954,
+    "toYear": 1965,
+    "pos": "C/PF",
+    "teams": [
+      "ATL"
+    ],
+    "college": "Louisiana State University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3641333",
+    "name": "Bob Portman",
+    "status": "retired",
+    "fromYear": 1969,
+    "toYear": 1973,
+    "pos": "SF",
+    "teams": [
+      "GSW"
+    ],
+    "college": "Creighton University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3641332",
+    "name": "Bob Priddy",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "New Mexico State University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q2325711",
+    "name": "Bobby Phills",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "CHA",
+      "CLE",
+      "NOP"
+    ],
+    "college": "Southern University · Southern University System",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q19667582",
+    "name": "Bobby Portis",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "CHI",
+      "MIL",
+      "NYK",
+      "MIA"
+    ],
+    "college": "Arkansas",
+    "country": "USA",
+    "height": "6' 9\""
+  },
+  {
+    "id": "espn:4709138",
+    "name": "Brandin Podziemski",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "GSW"
+    ],
+    "college": "Santa Clara",
+    "country": "USA",
+    "height": "6' 4\""
+  },
+  {
+    "id": "Q4957016",
+    "name": "Brandon Paul",
+    "status": "retired",
+    "fromYear": 2017,
+    "toYear": 2018,
+    "pos": "SG",
+    "teams": [
+      "SAS"
+    ],
+    "college": "University of Illinois Urbana-Champaign",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q2352300",
+    "name": "Brent Price",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "HOU",
+      "SAC"
+    ],
+    "college": "University of South Carolina",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q3646339",
+    "name": "Bud Palmer",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "NYK"
+    ],
+    "college": "Princeton University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q20268371",
+    "name": "Cameron Payne",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "OKC"
+    ],
+    "college": "Murray State University",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q1061731",
+    "name": "Chandler Parsons",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "DAL",
+      "HOU"
+    ],
+    "college": "University of Florida",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q1439529",
+    "name": "Charles Pittman",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "PHX"
+    ],
+    "college": "University of Maryland",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q16107464",
+    "name": "Charley Parks",
+    "status": "retired",
+    "fromYear": 1968,
+    "toYear": 1969,
+    "pos": "SF",
+    "teams": [
+      "DEN"
+    ],
+    "college": "Idaho State University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3666674",
+    "name": "Charlie Paulk",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "CHI",
+      "MIL",
+      "NYK",
+      "SAC"
+    ],
+    "college": "University of Tulsa",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q2348512",
+    "name": "Cherokee Parks",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "DAL",
+      "GSW",
+      "MIN",
+      "SAS",
+      "WAS"
+    ],
+    "college": "Duke University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q46040",
+    "name": "Chris Paul",
+    "status": "retired",
+    "fromYear": 2005,
+    "toYear": 2025,
+    "pos": "PG",
+    "teams": [
+      "NOP",
+      "HOU",
+      "OKC",
+      "PHX",
+      "GSW",
+      "SAS"
+    ],
+    "college": "Wake Forest University",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q3675554",
+    "name": "Chris Porter",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "GSW"
+    ],
+    "college": "Auburn University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q1089188",
+    "name": "Chuck Person",
+    "status": "retired",
+    "fromYear": 1986,
+    "toYear": 1992,
+    "pos": "SF",
+    "teams": [
+      "IND",
+      "CHA",
+      "MIN",
+      "NOP",
+      "SAS"
+    ],
+    "college": "Auburn University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3680679",
+    "name": "Cliff Pondexter",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "CHI"
+    ],
+    "college": "California State University, Long Beach",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "espn:4701233",
+    "name": "Craig Porter Jr.",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "CLE"
+    ],
+    "college": "Wichita State",
+    "country": "USA",
+    "height": "6' 1\""
+  },
+  {
+    "id": "Q3699684",
+    "name": "Curtis Perry",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "HOU",
+      "MIL",
+      "PHX"
+    ],
+    "college": "Missouri State University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "espn:4279318",
+    "name": "Daeqwon Plowden",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "SAC"
+    ],
+    "college": "Bowling Green",
+    "country": "USA",
+    "height": "6' 6\""
+  },
+  {
+    "id": "Q122973705",
+    "name": "Darryn Peterson",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "G",
+    "teams": [
+      "UTA"
+    ],
+    "college": "Kansas",
+    "country": "USA",
+    "height": "6' 5\""
+  },
+  {
+    "id": "Q3703047",
+    "name": "Dave Piontek",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "ATL",
+      "WAS"
+    ],
+    "college": "Xavier University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3703049",
+    "name": "Dave Popson",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BOS",
+      "MIA",
+      "MIL"
+    ],
+    "college": "University of North Carolina at Chapel Hill",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q3703301",
+    "name": "David Pope",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "SAC"
+    ],
+    "college": "Norfolk State University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q472405",
+    "name": "Derrick Phelps",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "SAC"
+    ],
+    "college": "University of North Carolina at Chapel Hill",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q550654",
+    "name": "Desmond Penigar",
+    "status": "retired",
+    "fromYear": 2003,
+    "toYear": 2004,
+    "pos": "PF",
+    "teams": [
+      "ORL"
+    ],
+    "college": "Utah State University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q672096",
+    "name": "Dexter Pittman",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "ATL",
+      "MEM",
+      "MIA"
+    ],
+    "college": "University of Texas at Austin",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q5480389",
+    "name": "Dominic Pressley",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "CHI"
+    ],
+    "college": "Boston College",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q3084695",
+    "name": "Don Putman",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "University of Colorado Boulder",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "espn:5037873",
+    "name": "Drake Powell",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "BRK"
+    ],
+    "college": "North Carolina",
+    "country": "USA",
+    "height": "6' 5\""
+  },
+  {
+    "id": "Q209982",
+    "name": "Dražen Petrović",
+    "status": "retired",
+    "fromYear": 1989,
+    "toYear": 1993,
+    "pos": "SG",
+    "teams": [
+      "POR",
+      "BRK"
+    ],
+    "country": "Croatia · Socialist Federal Republic of Yugoslavia · Yugoslavia",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q100899914",
+    "name": "Drew Peterson",
+    "status": "retired",
+    "teams": [],
+    "college": "Rice University · University of Southern California",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q5318021",
+    "name": "Dwayne Polee",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [],
+    "college": "University of Nevada, Las Vegas",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q17294972",
+    "name": "Dwight Powell",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "BOS",
+      "DAL"
+    ],
+    "college": "Stanford University",
+    "country": "Canada",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q3274025",
+    "name": "Easy Parham",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "GSW"
+    ],
+    "college": "Texas Wesleyan University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q522252",
+    "name": "Ed Peterson",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "ATL"
+    ],
+    "college": "Cornell University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q1617178",
+    "name": "Ed Pinckney",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "BOS",
+      "MIA",
+      "MIL",
+      "PHI",
+      "PHX",
+      "SAC",
+      "TOR"
+    ],
+    "college": "Villanova University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3718950",
+    "name": "Eddie Phillips",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "college": "University of Alabama",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q16847519",
+    "name": "Elfrid Payton",
+    "status": "retired",
+    "fromYear": 2014,
+    "toYear": 2018,
+    "pos": "PG",
+    "teams": [
+      "ORL",
+      "NOP",
+      "PHX",
+      "NYK"
+    ],
+    "college": "University of Louisiana at Lafayette",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q1627828",
+    "name": "Elliot Perry",
+    "status": "retired",
+    "fromYear": 2000,
+    "toYear": 2001,
+    "pos": "PG",
+    "teams": [
+      "ORL",
+      "BRK",
+      "CHA",
+      "MEM",
+      "MIL",
+      "NOP",
+      "PHX"
+    ],
+    "college": "University of Memphis",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q2735520",
+    "name": "Emir Preldžić",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [],
+    "country": "Bosnia and Herzegovina · Slovenia · Turkey",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q51337300",
+    "name": "Eric Paschall",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "GSW"
+    ],
+    "college": "Fordham University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q2553181",
+    "name": "Eric Piatkowski",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "CHI",
+      "HOU",
+      "PHX"
+    ],
+    "college": "University of Nebraska–Lincoln",
+    "country": "Poland · United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q8962740",
+    "name": "Fred Paine",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "Westminster College",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q720041",
+    "name": "Gabe Pruitt",
+    "status": "retired",
+    "fromYear": 2007,
+    "toYear": 2009,
+    "pos": "PG/SG",
+    "teams": [
+      "BOS"
+    ],
+    "college": "University of Southern California",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q309872",
+    "name": "Gary Payton",
+    "status": "retired",
+    "fromYear": 2003,
+    "toYear": 2007,
+    "pos": "PG",
+    "teams": [
+      "LAL",
+      "MIL",
+      "BOS",
+      "MIA"
+    ],
+    "college": "Oregon State University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q19979256",
+    "name": "Gary Payton II",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "MIL",
+      "POR",
+      "GSW"
+    ],
+    "college": "Oregon State",
+    "country": "USA",
+    "height": "6' 2\""
+  },
+  {
+    "id": "Q1747218",
+    "name": "Gary Phillips",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BOS",
+      "GSW"
+    ],
+    "college": "University of Houston",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q3758539",
+    "name": "Gary Plummer",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "DEN",
+      "GSW"
+    ],
+    "college": "Boston University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3759434",
+    "name": "Gene Phillips",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "SAS"
+    ],
+    "college": "Southern Methodist University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q389975",
+    "name": "Geoff Petrie",
+    "status": "retired",
+    "fromYear": 1970,
+    "toYear": 1976,
+    "pos": "PG",
+    "teams": [
+      "POR"
+    ],
+    "college": "Princeton University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3760618",
+    "name": "George Pastushok",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "St. John's University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q3760621",
+    "name": "George Patterson",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "DET"
+    ],
+    "college": "University of Toledo",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3760623",
+    "name": "George Pearcy",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q3760626",
+    "name": "George Peeples",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "IND"
+    ],
+    "college": "University of Iowa",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q5548413",
+    "name": "Georgios Papagiannis",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "college": "Westtown School",
+    "country": "Greece",
+    "height": "220 cm"
+  },
+  {
+    "id": "Q3760872",
+    "name": "Gerald Paddio",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "IND",
+      "NYK"
+    ],
+    "college": "University of Nevada, Las Vegas",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3783446",
+    "name": "Harold Pressley",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "Villanova University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3784985",
+    "name": "Henry Pearcy",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q604855",
+    "name": "Howard Porter",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "BRK",
+      "CHI",
+      "DET",
+      "NYK"
+    ],
+    "college": "Villanova University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q6110020",
+    "name": "Jabari Parker",
+    "status": "retired",
+    "fromYear": 2014,
+    "toYear": 2022,
+    "pos": "PF/PG",
+    "teams": [
+      "MIL",
+      "CHI",
+      "ATL",
+      "WAS",
+      "SAC",
+      "BOS"
+    ],
+    "college": "Duke University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q4120804",
+    "name": "Jack Parkinson",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q3805632",
+    "name": "Jack Parr",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "college": "Kansas State University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3805634",
+    "name": "Jack Phelan",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "DePaul University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3805795",
+    "name": "Jacob Pullen",
+    "status": "retired",
+    "fromYear": 2017,
+    "toYear": 2018,
+    "pos": "PG/SG",
+    "teams": [
+      "PHI"
+    ],
+    "college": "Kansas State University",
+    "country": "Georgia · United States",
+    "height": "182 cm"
+  },
+  {
+    "id": "espn:3134908",
+    "name": "Jakob Poeltl",
+    "status": "active",
+    "pos": "C",
+    "teams": [
+      "TOR"
+    ],
+    "college": "Utah",
+    "country": "Austria",
+    "height": "7' 0\""
+  },
+  {
+    "id": "Q20714917",
+    "name": "Jakob Pöltl",
+    "status": "retired",
+    "fromYear": 2016,
+    "pos": "C",
+    "teams": [
+      "TOR"
+    ],
+    "college": "University of Utah",
+    "country": "Austria",
+    "height": "216 cm"
+  },
+  {
+    "id": "espn:4398390",
+    "name": "Jalen Pickett",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "LAC"
+    ],
+    "college": "Penn State",
+    "country": "USA",
+    "height": "6' 2\""
+  },
+  {
+    "id": "Q717793",
+    "name": "James Posey",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "BOS",
+      "DEN",
+      "HOU",
+      "IND",
+      "MEM",
+      "MIA",
+      "NOP"
+    ],
+    "college": "Xavier University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q100900865",
+    "name": "Jamorko Pickett",
+    "status": "retired",
+    "fromYear": 2021,
+    "toYear": 2022,
+    "teams": [
+      "DET"
+    ],
+    "college": "Georgetown University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q188222",
+    "name": "Jannero Pargo",
+    "status": "retired",
+    "fromYear": 2002,
+    "toYear": 2015,
+    "pos": "PG",
+    "teams": [
+      "LAL",
+      "CHI",
+      "TOR",
+      "NOP",
+      "ATL",
+      "WAS",
+      "CHA"
+    ],
+    "college": "University of Arkansas",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q106818330",
+    "name": "Jaron Pierre Jr.",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "G",
+    "teams": [
+      "NOP"
+    ],
+    "college": "SMU",
+    "country": "USA",
+    "height": "6' 6\""
+  },
+  {
+    "id": "Q100904346",
+    "name": "Jason Preston",
+    "status": "retired",
+    "teams": [],
+    "college": "Ohio University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q638486",
+    "name": "Jeremy Pargo",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "CLE",
+      "MEM",
+      "PHI"
+    ],
+    "college": "Gonzaga University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q5929389",
+    "name": "Jerry Paulson",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Manhattan University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q3808369",
+    "name": "Jim Palmer",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "NYK"
+    ],
+    "college": "University of Dayton",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q1458368",
+    "name": "Jim Paxson",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "BOS",
+      "POR"
+    ],
+    "college": "University of Dayton",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3808370",
+    "name": "Jim Paxson, Sr.",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "SAC"
+    ],
+    "college": "University of Dayton",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3808371",
+    "name": "Jim Petersen",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "GSW",
+      "HOU",
+      "SAC"
+    ],
+    "college": "University of Minnesota",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q964696",
+    "name": "Jim Pollard",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "LAL"
+    ],
+    "college": "Stanford University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q1458383",
+    "name": "Jim Price",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "DEN",
+      "DET",
+      "LAL",
+      "MIL"
+    ],
+    "college": "University of Louisville",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q1170394",
+    "name": "Joe Pace",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "college": "University of Maryland Eastern Shore",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q1390262",
+    "name": "Joel Przybilla",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "ATL",
+      "CHA",
+      "MIL",
+      "POR"
+    ],
+    "college": "University of Minnesota",
+    "country": "United States",
+    "height": "216 cm"
+  },
+  {
+    "id": "Q717593",
+    "name": "Johan Petro",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "ATL",
+      "BRK",
+      "DEN",
+      "OKC"
+    ],
+    "college": "INSEP",
+    "country": "France",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q3798501",
+    "name": "John Francis Robert Pelkington",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q659284",
+    "name": "John Paxson",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "CHI",
+      "SAS"
+    ],
+    "college": "University of Notre Dame",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q1123574",
+    "name": "John Pilch",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "LAL"
+    ],
+    "college": "University of Wyoming",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q3809548",
+    "name": "John Pinone",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "ATL"
+    ],
+    "college": "Villanova University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q4121303",
+    "name": "John Pritchard",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "college": "Drake University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3809743",
+    "name": "Johnny Payak",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "Bowling Green State University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q51654259",
+    "name": "Jontay Porter",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "college": "University of Missouri",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q50820763",
+    "name": "Jordan Poole",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "GSW",
+      "WAS",
+      "NOP"
+    ],
+    "college": "Michigan",
+    "country": "USA",
+    "height": "6' 4\""
+  },
+  {
+    "id": "Q204285",
+    "name": "Josh Powell",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "ATL",
+      "DAL",
+      "GSW",
+      "HOU",
+      "IND",
+      "LAL"
+    ],
+    "college": "North Carolina State University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q106819078",
+    "name": "Joshua Primo",
+    "status": "retired",
+    "teams": [],
+    "college": "University of Alabama",
+    "country": "Canada"
+  },
+  {
+    "id": "espn:5105553",
+    "name": "Julian Phillips",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "HOU"
+    ],
+    "college": "Tennessee",
+    "country": "USA",
+    "height": "6' 6\""
+  },
+  {
+    "id": "Q28731753",
+    "name": "Justin Patton",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "OKC"
+    ],
+    "college": "Creighton University",
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q1612746",
+    "name": "Kasib Powell",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "MIA"
+    ],
+    "college": "Texas Tech University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q131942",
+    "name": "Kendrick Perkins",
+    "status": "retired",
+    "fromYear": 2003,
+    "toYear": 2010,
+    "pos": "C",
+    "teams": [
+      "BOS",
+      "OKC",
+      "NOP"
+    ],
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q3814637",
+    "name": "Kenny Payne",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "PHI"
+    ],
+    "college": "University of Louisville",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q6397192",
+    "name": "Kevin Pangos",
+    "status": "retired",
+    "fromYear": 2021,
+    "toYear": 2022,
+    "pos": "PG",
+    "teams": [
+      "CLE"
+    ],
+    "college": "Gonzaga University",
+    "country": "Canada · Slovenia",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q268303",
+    "name": "Kevin Porter",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BRK",
+      "DET"
+    ],
+    "college": "Saint Francis University",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q58974788",
+    "name": "Kevin Porter Jr.",
+    "status": "active",
+    "fromYear": 2019,
+    "toYear": 2026,
+    "pos": "G",
+    "teams": [
+      "CLE",
+      "ORL"
+    ],
+    "college": "USC",
+    "country": "USA",
+    "height": "6' 5\""
+  },
+  {
+    "id": "Q3814840",
+    "name": "Kevin Pritchard",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BOS",
+      "GSW",
+      "MIA",
+      "PHI"
+    ],
+    "college": "University of Kansas",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q2897346",
+    "name": "Kevinn Pinkney",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "BOS"
+    ],
+    "college": "University of Nevada, Reno",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q248325",
+    "name": "Kirk Penney",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "MIA"
+    ],
+    "college": "University of Wisconsin–Madison",
+    "country": "New Zealand",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q118289236",
+    "name": "Koa Peat",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "F",
+    "teams": [
+      "PHX"
+    ],
+    "college": "Arizona",
+    "country": "USA",
+    "height": "6' 8\""
+  },
+  {
+    "id": "Q2288198",
+    "name": "Kosta Perović",
+    "status": "retired",
+    "fromYear": 2007,
+    "toYear": 2008,
+    "pos": "C",
+    "teams": [
+      "GSW"
+    ],
+    "country": "Serbia",
+    "height": "218 cm"
+  },
+  {
+    "id": "Q2608531",
+    "name": "Kostas Papanikolaou",
+    "status": "retired",
+    "fromYear": 2014,
+    "toYear": 2016,
+    "pos": "SF",
+    "teams": [
+      "HOU",
+      "DEN"
+    ],
+    "country": "Greece",
+    "height": "204 cm"
+  },
+  {
+    "id": "Q14834367",
+    "name": "Kristaps Porziņģis",
+    "status": "active",
+    "fromYear": 2015,
+    "toYear": 2026,
+    "pos": "C",
+    "teams": [
+      "NYK",
+      "DAL",
+      "WAS",
+      "BOS",
+      "GSW"
+    ],
+    "country": "Latvia",
+    "height": "7' 2\""
+  },
+  {
+    "id": "Q131443650",
+    "name": "Labaron Philon Jr.",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "G",
+    "teams": [
+      "PHI"
+    ],
+    "college": "Alabama",
+    "country": "USA",
+    "height": "6' 3\""
+  },
+  {
+    "id": "Q16734287",
+    "name": "Lamar Patterson",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "ATL"
+    ],
+    "college": "University of Pittsburgh",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3827112",
+    "name": "Laron Profit",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "LAL",
+      "WAS"
+    ],
+    "college": "University of Maryland",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q533101",
+    "name": "Lavor Postell",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "NYK"
+    ],
+    "college": "St. John's University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q557144",
+    "name": "Leon Powe",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "BOS",
+      "CLE",
+      "MEM"
+    ],
+    "college": "University of California, Berkeley",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q2110888",
+    "name": "Les Pugh",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "college": "Ohio State University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q17183534",
+    "name": "Lloyd Pierce",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "PHI"
+    ],
+    "college": "Santa Clara University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q27049090",
+    "name": "London Perrantes",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "CLE"
+    ],
+    "college": "University of Virginia",
+    "country": "United States"
+  },
+  {
+    "id": "Q3837904",
+    "name": "Loy Petersen",
+    "status": "retired",
+    "fromYear": 1968,
+    "toYear": 1970,
+    "pos": "SG",
+    "teams": [
+      "CHI"
+    ],
+    "college": "Oregon State University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q6758372",
+    "name": "Marcus Paige",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "University of North Carolina at Chapel Hill",
+    "country": "Serbia · United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q3849539",
+    "name": "Mark Pope",
+    "status": "retired",
+    "fromYear": 1997,
+    "toYear": 2005,
+    "pos": "PF",
+    "teams": [
+      "IND",
+      "MIL",
+      "DEN"
+    ],
+    "college": "Columbia University · Columbia University Vagelos College of Physicians and Surgeons",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q127125",
+    "name": "Mark Price",
+    "status": "retired",
+    "fromYear": 1997,
+    "toYear": 1998,
+    "pos": "PG",
+    "teams": [
+      "ORL",
+      "CLE",
+      "GSW",
+      "WAS"
+    ],
+    "college": "Georgia Tech",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q6773741",
+    "name": "Marshall Plumlee",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "college": "Duke University",
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q1654072",
+    "name": "Marty Passaglia",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Santa Clara University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q6783608",
+    "name": "Mason Plumlee",
+    "status": "active",
+    "pos": "C",
+    "teams": [
+      "BRK",
+      "DEN",
+      "POR",
+      "SAC"
+    ],
+    "college": "Duke",
+    "country": "USA",
+    "height": "7' 0\""
+  },
+  {
+    "id": "Q2351040",
+    "name": "Med Park",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "ATL"
+    ],
+    "college": "University of Missouri",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q3854073",
+    "name": "Mel Payton",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "Tulane University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q648455",
+    "name": "Mel Peterson",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "WAS"
+    ],
+    "college": "Wheaton College",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "espn:4432185",
+    "name": "Micah Peavy",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "OKC"
+    ],
+    "college": "Georgetown",
+    "country": "USA",
+    "height": "6' 7\""
+  },
+  {
+    "id": "espn:4066399",
+    "name": "Micah Potter",
+    "status": "active",
+    "pos": "C",
+    "teams": [
+      "POR"
+    ],
+    "college": "Wisconsin",
+    "country": "USA",
+    "height": "6' 9\""
+  },
+  {
+    "id": "Q28810445",
+    "name": "Michael Porter Jr.",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "BRK"
+    ],
+    "college": "Missouri",
+    "country": "USA",
+    "height": "6' 10\""
+  },
+  {
+    "id": "Q363460",
+    "name": "Mickaël Piétrus",
+    "status": "retired",
+    "fromYear": 2008,
+    "toYear": 2010,
+    "pos": "SF/SG",
+    "teams": [
+      "ORL",
+      "BOS",
+      "GSW",
+      "PHX",
+      "TOR"
+    ],
+    "country": "France",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q708983",
+    "name": "Mike Penberthy",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "LAL"
+    ],
+    "college": "The Master's University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q1618778",
+    "name": "Mike Peplowski",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "DET",
+      "MIL",
+      "WAS"
+    ],
+    "college": "Michigan State University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q1636850",
+    "name": "Mike Phelps",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "Alcorn State University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3857449",
+    "name": "Mike Price",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "IND",
+      "NYK",
+      "PHI"
+    ],
+    "college": "University of Illinois Urbana-Champaign",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q2080886",
+    "name": "Miles Plumlee",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "IND",
+      "MIL",
+      "PHX"
+    ],
+    "college": "Duke University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q2449958",
+    "name": "Milt Palacio",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BOS",
+      "CLE",
+      "PHX",
+      "TOR",
+      "UTA"
+    ],
+    "college": "Colorado State University · Midland College",
+    "country": "Belize · United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q957009",
+    "name": "Morris Peterson",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "NOP",
+      "OKC",
+      "TOR"
+    ],
+    "college": "Michigan State University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q15712510",
+    "name": "Myles Patrick",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "LAL"
+    ],
+    "college": "Auburn University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q443678",
+    "name": "Nikola Peković",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "MIN"
+    ],
+    "country": "Montenegro · Serbia · Serbia and Montenegro",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q127690215",
+    "name": "Noah Penda",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "F",
+    "teams": [
+      "ORL"
+    ],
+    "country": "France",
+    "height": "6' 7\""
+  },
+  {
+    "id": "Q16661017",
+    "name": "Norman Powell",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "POR",
+      "CHI"
+    ],
+    "college": "UCLA",
+    "country": "USA",
+    "height": "6' 4\""
+  },
+  {
+    "id": "Q26254277",
+    "name": "Norvel Pelle",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "PHI"
+    ],
+    "college": "Frederick K.C. Price III Christian Schools",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q2023534",
+    "name": "Olden Polynice",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "DET",
+      "SAC",
+      "UTA"
+    ],
+    "college": "University of Virginia",
+    "country": "Haiti · United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q2319853",
+    "name": "Oleksiy Pecherov",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "MIN"
+    ],
+    "country": "Ukraine",
+    "height": "213 cm"
+  },
+  {
+    "id": "espn:4595400",
+    "name": "Olivier-Maxence Prosper",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "MEM"
+    ],
+    "college": "Marquette",
+    "country": "Canada",
+    "height": "6' 7\""
+  },
+  {
+    "id": "Q7109779",
+    "name": "Otto Porter",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "CHI",
+      "WAS"
+    ],
+    "college": "Georgetown University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q359401",
+    "name": "Pablo Prigioni",
+    "status": "retired",
+    "fromYear": 2012,
+    "toYear": 2016,
+    "pos": "PG",
+    "teams": [
+      "NYK",
+      "HOU"
+    ],
+    "country": "Argentina · Italy",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q964139",
+    "name": "Patrick Patterson",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "HOU",
+      "SAC",
+      "TOR"
+    ],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q121647",
+    "name": "Paul Pierce",
+    "status": "retired",
+    "fromYear": 1998,
+    "toYear": 2017,
+    "pos": "SF",
+    "teams": [
+      "BOS",
+      "BRK",
+      "WAS"
+    ],
+    "college": "University of Kansas",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q2327355",
+    "name": "Paul Pressey",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "GSW",
+      "MIL",
+      "SAS"
+    ],
+    "college": "University of Tulsa",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q2662655",
+    "name": "Pavel Podkolzin",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "DAL"
+    ],
+    "country": "Russia",
+    "height": "226 cm"
+  },
+  {
+    "id": "Q32318040",
+    "name": "Payton Pritchard",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "BOS"
+    ],
+    "college": "Oregon",
+    "country": "USA",
+    "height": "6' 2\""
+  },
+  {
+    "id": "Q7182291",
+    "name": "Phil Pressey",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BOS",
+      "PHI",
+      "PHX"
+    ],
+    "college": "University of Missouri",
+    "country": "United States",
+    "height": "180 cm"
+  },
+  {
+    "id": "Q2713164",
+    "name": "Quincy Pondexter",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "MEM",
+      "NOP"
+    ],
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q100903059",
+    "name": "Quinten Post",
+    "status": "active",
+    "fromYear": 2024,
+    "toYear": 2026,
+    "pos": "C",
+    "teams": [
+      "GSW",
+      "MEM"
+    ],
+    "college": "Boston College",
+    "country": "Netherlands",
+    "height": "7' 0\""
+  },
+  {
+    "id": "Q3929805",
+    "name": "Ralph Polson",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "GSW",
+      "NYK"
+    ],
+    "college": "Whitworth University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q65553146",
+    "name": "Reggie Perry",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "college": "Mississippi State University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q2321637",
+    "name": "Richard Petruška",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "HOU"
+    ],
+    "college": "Loyola Marymount University · University of California, Los Angeles",
+    "country": "Czechoslovakia · Italy · Slovakia",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q361512",
+    "name": "Rickey Paulding",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "DET"
+    ],
+    "college": "University of Missouri",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q1745862",
+    "name": "Ricky Pierce",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "CHA",
+      "DEN",
+      "DET",
+      "GSW",
+      "IND",
+      "MIL",
+      "NOP"
+    ],
+    "college": "Rice University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q2362843",
+    "name": "Robert Pack",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BRK",
+      "DAL",
+      "DEN",
+      "MIN",
+      "NOP",
+      "POR",
+      "WAS"
+    ],
+    "college": "Tyler Junior College · University of Southern California",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q314614",
+    "name": "Robert Parish",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BOS",
+      "CHA",
+      "CHI",
+      "GSW",
+      "NOP"
+    ],
+    "college": "Centenary College of Louisiana",
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q26924866",
+    "name": "Rodney Purvis",
+    "status": "retired",
+    "fromYear": 2017,
+    "toYear": 2018,
+    "pos": "SG",
+    "teams": [
+      "ORL"
+    ],
+    "college": "North Carolina State University · University of Connecticut",
+    "country": "United States"
+  },
+  {
+    "id": "Q1621763",
+    "name": "Roger Phegley",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "BRK",
+      "CLE",
+      "DAL",
+      "SAS"
+    ],
+    "college": "Bradley University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q1799513",
+    "name": "Roger Powell",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "University of Illinois Urbana-Champaign",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3940978",
+    "name": "Ron Perry",
+    "status": "retired",
+    "fromYear": 1968,
+    "toYear": 1969,
+    "pos": "SG",
+    "teams": [
+      "BRK",
+      "IND"
+    ],
+    "college": "Virginia Tech",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q2311784",
+    "name": "Ronnie Price",
+    "status": "retired",
+    "fromYear": 2013,
+    "toYear": 2014,
+    "pos": "PG",
+    "teams": [
+      "ORL",
+      "LAL",
+      "PHX",
+      "POR",
+      "SAC",
+      "UTA"
+    ],
+    "college": "Nicholls State University · Utah Valley University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q3384094",
+    "name": "Roy Pugh",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "DET",
+      "GSW"
+    ],
+    "college": "Southern Methodist University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3942138",
+    "name": "Ruben Patterson",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "DEN",
+      "LAL",
+      "MIL",
+      "POR"
+    ],
+    "college": "Independence Community College · University of Cincinnati",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q1657660",
+    "name": "Sam Pellom",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "ATL",
+      "MIL"
+    ],
+    "college": "University at Buffalo",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q1361081",
+    "name": "Sam Perkins",
+    "status": "retired",
+    "fromYear": 1984,
+    "toYear": 2001,
+    "pos": "C/PF",
+    "teams": [
+      "DAL",
+      "LAL",
+      "IND"
+    ],
+    "college": "University of North Carolina at Chapel Hill",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q458552",
+    "name": "Sasha Pavlović",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "BOS",
+      "CLE",
+      "DAL",
+      "MIN",
+      "NOP",
+      "POR",
+      "UTA"
+    ],
+    "country": "Montenegro · Serbia",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q2452316",
+    "name": "Scot Pollard",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "BOS",
+      "CLE",
+      "DET",
+      "IND",
+      "SAC"
+    ],
+    "college": "University of Kansas",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q1621417",
+    "name": "Scott Padgett",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "BRK",
+      "HOU",
+      "MEM"
+    ],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q193637",
+    "name": "Scottie Pippen",
+    "status": "retired",
+    "fromYear": 1987,
+    "toYear": 2003,
+    "pos": "SF",
+    "teams": [
+      "CHI",
+      "HOU",
+      "POR"
+    ],
+    "college": "University of Central Arkansas",
+    "country": "United States",
+    "height": "204 cm"
+  },
+  {
+    "id": "Q100901254",
+    "name": "Scotty Pippen Jr.",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "MEM"
+    ],
+    "college": "Vanderbilt",
+    "country": "USA",
+    "height": "6' 2\""
+  },
+  {
+    "id": "espn:4709131",
+    "name": "Sean Pedulla",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "SAC"
+    ],
+    "college": "Ole Miss",
+    "country": "USA",
+    "height": "6' 1\""
+  },
+  {
+    "id": "Q53594529",
+    "name": "Shamorie Ponds",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "TOR"
+    ],
+    "college": "St. John's University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q720536",
+    "name": "Smush Parker",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "CLE",
+      "DET",
+      "LAL",
+      "MIA",
+      "PHX"
+    ],
+    "college": "College of Southern Idaho · Fordham University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q2593867",
+    "name": "Sonny Parker",
+    "status": "retired",
+    "fromYear": 1976,
+    "toYear": 1982,
+    "pos": "SF",
+    "teams": [
+      "GSW"
+    ],
+    "college": "Mineral Area College · Texas A&M University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3968110",
+    "name": "Stan Patrick",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "University of Illinois System",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q3968115",
+    "name": "Stan Pietkiewicz",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "DAL"
+    ],
+    "college": "Auburn University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3973381",
+    "name": "Steve Patterson",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "CHI"
+    ],
+    "college": "University of California, Los Angeles",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "espn:2990962",
+    "name": "Taurean Prince",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "DET"
+    ],
+    "college": "Baylor",
+    "country": "USA",
+    "height": "6' 6\""
+  },
+  {
+    "id": "Q295521",
+    "name": "Tayshaun Prince",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "BOS",
+      "DET",
+      "MEM",
+      "MIN"
+    ],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q2566735",
+    "name": "Terry Porter",
+    "status": "retired",
+    "fromYear": 1985,
+    "toYear": 1995,
+    "pos": "PG",
+    "teams": [
+      "POR",
+      "MIA",
+      "MIL",
+      "MIN",
+      "PHX",
+      "SAC",
+      "SAS"
+    ],
+    "college": "University of Wisconsin–Stevens Point",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q29258636",
+    "name": "Theo Pinson",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "BRK"
+    ],
+    "college": "University of North Carolina at Chapel Hill",
+    "country": "United States"
+  },
+  {
+    "id": "Q1747213",
+    "name": "Tim Perry",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BRK",
+      "PHI",
+      "PHX"
+    ],
+    "college": "Temple University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3992239",
+    "name": "Togo Palazzi",
+    "status": "retired",
+    "fromYear": 1954,
+    "toYear": 1956,
+    "pos": "SF/SG",
+    "teams": [
+      "BOS"
+    ],
+    "college": "College of the Holy Cross",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3992511",
+    "name": "Tom Patterson",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "Ouachita Baptist University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3992515",
+    "name": "Tom Payne",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "218 cm"
+  },
+  {
+    "id": "Q3992520",
+    "name": "Tom Piotrowski",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "POR"
+    ],
+    "college": "La Salle University",
+    "country": "United States",
+    "height": "216 cm"
+  },
+  {
+    "id": "Q193108",
+    "name": "Tony Parker",
+    "status": "retired",
+    "fromYear": 2001,
+    "toYear": 2019,
+    "pos": "PG",
+    "teams": [
+      "SAS",
+      "CHA"
+    ],
+    "college": "INSEP · Jean-Baptiste-de-La-Salle de Rouen School",
+    "country": "Belgium · France · United States"
+  },
+  {
+    "id": "Q7823209",
+    "name": "Tony Price",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "University of Pennsylvania",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q61946223",
+    "name": "Trayvon Palmer",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "Chicago State University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "espn:5023693",
+    "name": "Tyrese Proctor",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "CLE"
+    ],
+    "college": "Duke",
+    "country": "Australia",
+    "height": "6' 4\""
+  },
+  {
+    "id": "Q28105058",
+    "name": "Vincent Poirier",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BOS"
+    ],
+    "college": "Toulouse III - Paul Sabatier University",
+    "country": "France",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q645386",
+    "name": "Vitaly Potapenko",
+    "status": "retired",
+    "fromYear": 2005,
+    "pos": "C/PF",
+    "teams": [
+      "SAC",
+      "BOS"
+    ],
+    "college": "Wright State University",
+    "country": "Ukraine",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q4017995",
+    "name": "Walt Piatkowski",
+    "status": "retired",
+    "fromYear": 1968,
+    "toYear": 1970,
+    "pos": "PF",
+    "teams": [
+      "DEN"
+    ],
+    "college": "Bowling Green State University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q459312",
+    "name": "Walter Palmer",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "DAL"
+    ],
+    "college": "Dartmouth College",
+    "country": "United States",
+    "height": "216 cm"
+  },
+  {
+    "id": "Q3534528",
+    "name": "Warren Perkins",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "ATL"
+    ],
+    "college": "Tulane University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q4018607",
+    "name": "Wayne Pack",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "IND"
+    ],
+    "college": "Tennessee Technological University",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q616402",
+    "name": "Wesley Person",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "ATL",
+      "CLE",
+      "DEN",
+      "MEM",
+      "MIA",
+      "PHX",
+      "POR"
+    ],
+    "college": "Auburn University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q2919016",
+    "name": "Wiley Peck",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "SAS"
+    ],
+    "college": "Mississippi State University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q2565814",
+    "name": "Will Perdue",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "CHI",
+      "POR",
+      "SAS"
+    ],
+    "college": "Vanderbilt University",
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q8037275",
+    "name": "Worthy Patterson",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "ATL"
+    ],
+    "college": "University of Connecticut",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q76005502",
+    "name": "Yves Pons",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "University of Tennessee",
+    "country": "France",
+    "height": "197 cm"
+  },
+  {
+    "id": "Q393404",
+    "name": "Žarko Paspalj",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "SAS"
+    ],
+    "country": "Serbia · Socialist Federal Republic of Yugoslavia",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q319614",
+    "name": "Zaza Pachulia",
+    "status": "retired",
+    "fromYear": 2003,
+    "toYear": 2019,
+    "pos": "C/PF",
+    "teams": [
+      "ORL",
+      "MIL",
+      "ATL",
+      "DAL",
+      "GSW",
+      "DET"
+    ],
+    "country": "Georgia · Turkey",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q220565",
+    "name": "Zoran Planinić",
+    "status": "retired",
+    "fromYear": 2003,
+    "toYear": 2006,
+    "pos": "PG/SG",
+    "teams": [
+      "BRK"
+    ],
+    "country": "Croatia",
+    "height": "201 cm"
+  },
+  {
+    "id": "espn:4592979",
+    "name": "Zyon Pullin",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "MIN"
+    ],
+    "college": "Florida",
+    "country": "USA",
+    "height": "6' 4\""
+  }
+]

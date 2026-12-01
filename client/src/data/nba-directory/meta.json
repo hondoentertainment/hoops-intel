@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-12-01T11:31:31.621Z",
+  "season": "2026-27",
+  "activeCount": 531,
+  "allTimeCount": 5277,
+  "espnRosterCount": 531,
+  "espnMatched": 320,
+  "espnOnly": 211,
+  "espnAmbiguousNames": 0,
+  "wikidataPlayers": 5066,
+  "baaLeague": "Q810343",
+  "sources": [
+    {
+      "name": "Wikidata Query Service",
+      "url": "https://query.wikidata.org/",
+      "license": "CC0 1.0",
+      "what": "Humans (Q5) whose league (P118) is the NBA (Q155223) and whose occupation is basketball player (Q3665646). Names, NBA team memberships, person-level position (P413), height (P2048), educated-at (P69, high-school labels dropped), and citizenship (P27)."
+    },
+    {
+      "name": "ESPN NBA site API",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams",
+      "license": "Public roster feed already used by scripts/fetch-player-headshots.mjs. Not a redistributed ESPN database license.",
+      "what": "Current team rosters (2026-27). A player is active only when this feed lists them. ESPN fills current team abbreviation, position, height, college, and birth country when it sends them."
+    }
+  ],
+  "regen": "node scripts/fetch-player-directory.mjs"
+}

@@ -1,0 +1,4387 @@
+[
+  {
+    "id": "Q3605611",
+    "name": "Adrian Caldwell",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "DAL",
+      "HOU",
+      "IND",
+      "PHI"
+    ],
+    "college": "Southern Methodist University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3607481",
+    "name": "Al Carlson",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "college": "University of Oregon",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q1346751",
+    "name": "Al Cervi",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "ATL"
+    ],
+    "country": "United States",
+    "height": "180 cm"
+  },
+  {
+    "id": "Q27662581",
+    "name": "Alex Caruso",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "LAL",
+      "OKC"
+    ],
+    "college": "Texas A&M",
+    "country": "USA",
+    "height": "6' 5\""
+  },
+  {
+    "id": "Q4731604",
+    "name": "Allen Crabbe",
+    "status": "retired",
+    "fromYear": 2017,
+    "toYear": 2017,
+    "pos": "SG",
+    "teams": [
+      "BRK",
+      "POR"
+    ],
+    "college": "University of California, Berkeley",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q33113645",
+    "name": "Amir Coffey",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "University of Minnesota",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q572987",
+    "name": "Anthony Carter",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "DEN",
+      "MIA",
+      "MIN",
+      "NYK",
+      "SAS",
+      "TOR"
+    ],
+    "college": "Saddleback College · University of Hawaiʻi at Mānoa",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q3618485",
+    "name": "Anthony Cook",
+    "status": "retired",
+    "fromYear": 1993,
+    "toYear": 1994,
+    "pos": "C/PF",
+    "teams": [
+      "ORL",
+      "DEN",
+      "MIL",
+      "POR"
+    ],
+    "college": "University of Arizona",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q527780",
+    "name": "Antoine Carr",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "ATL",
+      "HOU",
+      "MEM",
+      "SAC",
+      "SAS",
+      "UTA"
+    ],
+    "college": "Wichita State University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q35489685",
+    "name": "Antonius Cleveland",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "ATL",
+      "DAL"
+    ],
+    "college": "Southeast Missouri State University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q650683",
+    "name": "Archie Clark",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "DET",
+      "LAL",
+      "PHI",
+      "WAS"
+    ],
+    "college": "University of Minnesota",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q6998620",
+    "name": "Armand Cure",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "United States Army War College",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q597939",
+    "name": "Art Collins",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "ATL"
+    ],
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q933952",
+    "name": "Austin Carr",
+    "status": "retired",
+    "fromYear": 1971,
+    "toYear": 1980,
+    "pos": "PG/SG",
+    "teams": [
+      "CLE",
+      "DAL",
+      "WAS"
+    ],
+    "college": "University of Notre Dame",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q781069",
+    "name": "Austin Croshere",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "DAL",
+      "GSW",
+      "IND",
+      "MIL",
+      "SAS"
+    ],
+    "college": "Providence College · Providence University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3635069",
+    "name": "Barney Cable",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "ATL",
+      "DET",
+      "WAS"
+    ],
+    "college": "Bradley University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3635223",
+    "name": "Barry Clemens",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "CHI",
+      "CLE",
+      "NYK",
+      "POR"
+    ],
+    "college": "Ohio Wesleyan University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3637929",
+    "name": "Ben Clyde",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "BOS"
+    ],
+    "college": "Ellsworth Community College · Florida State University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q599161",
+    "name": "Ben Coleman",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "BRK",
+      "DET",
+      "MIL",
+      "PHI"
+    ],
+    "college": "University of Maryland · University of Minnesota",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3638888",
+    "name": "Bert Cook",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "NYK"
+    ],
+    "college": "Utah State University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "espn:5104155",
+    "name": "Bilal Coulibaly",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "WAS"
+    ],
+    "country": "France",
+    "height": "6' 7\""
+  },
+  {
+    "id": "Q1607272",
+    "name": "Bill Calhoun",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "SAC"
+    ],
+    "college": "City College of San Francisco",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q862011",
+    "name": "Bill Cartwright",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "CHI",
+      "NYK"
+    ],
+    "college": "University of San Francisco",
+    "country": "United States",
+    "height": "216 cm"
+  },
+  {
+    "id": "Q3639960",
+    "name": "Bill Chamberlain",
+    "status": "retired",
+    "fromYear": 1973,
+    "toYear": 1974,
+    "pos": "SF",
+    "teams": [
+      "PHX"
+    ],
+    "college": "University of North Carolina at Chapel Hill",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3639961",
+    "name": "Bill Closs",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "college": "Rice University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q16105311",
+    "name": "Bill Crow",
+    "status": "retired",
+    "teams": [],
+    "college": "Brigham Young University · Cerritos College",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q2349875",
+    "name": "Bill Curley",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "BRK",
+      "DAL",
+      "DET",
+      "GSW",
+      "HOU",
+      "MIN",
+      "POR"
+    ],
+    "college": "Boston College",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q711505",
+    "name": "Billy Cunningham",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "PHI"
+    ],
+    "college": "University of North Carolina at Chapel Hill",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q2324380",
+    "name": "Bimbo Coles",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "ATL",
+      "BOS",
+      "CLE",
+      "GSW",
+      "MIA"
+    ],
+    "college": "Virginia Tech College of Liberal Arts and Human Sciences",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q775160",
+    "name": "Bob Carney",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Bradley University",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q3641277",
+    "name": "Bob Carpenter",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3641278",
+    "name": "Bob Carrington",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "BRK",
+      "IND"
+    ],
+    "college": "Boston College",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3641279",
+    "name": "Bob Christian",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "ATL",
+      "BRK",
+      "PHX",
+      "SAS"
+    ],
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q3641282",
+    "name": "Bob Cluggish",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "NYK"
+    ],
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q312643",
+    "name": "Bob Cousy",
+    "status": "retired",
+    "fromYear": 1950,
+    "toYear": 1963,
+    "pos": "PG",
+    "teams": [
+      "BOS",
+      "SAC"
+    ],
+    "college": "College of the Holy Cross",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q3641389",
+    "name": "Bobby Cattage",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "BRK"
+    ],
+    "college": "Auburn University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q942651",
+    "name": "Bobby Cook",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "University of Wisconsin–Madison",
+    "country": "United States",
+    "height": "178 cm"
+  },
+  {
+    "id": "Q3641392",
+    "name": "Bobby Croft",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "SAS"
+    ],
+    "college": "University of Tennessee",
+    "country": "Canada",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q28935440",
+    "name": "Bonzie Colson",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "college": "University of Notre Dame",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "espn:4592435",
+    "name": "Branden Carlson",
+    "status": "active",
+    "pos": "C",
+    "teams": [
+      "POR"
+    ],
+    "college": "Utah",
+    "country": "USA",
+    "height": "7' 0\""
+  },
+  {
+    "id": "Q56809232",
+    "name": "Brandon Clarke",
+    "status": "retired",
+    "fromYear": 2019,
+    "toYear": 2026,
+    "pos": "PF",
+    "teams": [
+      "MEM"
+    ],
+    "college": "Gonzaga University · San José State University",
+    "country": "Canada · United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q911981",
+    "name": "Brian Cardinal",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "DAL",
+      "DET",
+      "GSW",
+      "MEM",
+      "MIN",
+      "WAS"
+    ],
+    "college": "Purdue University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q2463660",
+    "name": "Brian Cook",
+    "status": "retired",
+    "fromYear": 2007,
+    "toYear": 2009,
+    "pos": "C/PF",
+    "teams": [
+      "ORL",
+      "HOU",
+      "LAL"
+    ],
+    "college": "University of Illinois Urbana-Champaign",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q17282759",
+    "name": "Bruno Caboclo",
+    "status": "retired",
+    "fromYear": 2019,
+    "pos": "PF",
+    "teams": [
+      "HOU",
+      "MEM",
+      "TOR"
+    ],
+    "country": "Brazil",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q16226899",
+    "name": "Bryce Cotton",
+    "status": "retired",
+    "fromYear": 2015,
+    "toYear": 2016,
+    "pos": "PG",
+    "teams": [
+      "MEM",
+      "PHX",
+      "UTA"
+    ],
+    "college": "Providence College",
+    "country": "Australia · United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "espn:4845374",
+    "name": "Bub Carrington",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "WAS"
+    ],
+    "college": "Pittsburgh",
+    "country": "USA",
+    "height": "6' 4\""
+  },
+  {
+    "id": "Q22069340",
+    "name": "Buddy Cate",
+    "status": "retired",
+    "teams": [],
+    "college": "Western Kentucky University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q970093",
+    "name": "Butch Carter",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "IND",
+      "LAL",
+      "NYK",
+      "PHI",
+      "TOR"
+    ],
+    "college": "Indiana University Bloomington",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q65030944",
+    "name": "Cade Cunningham",
+    "status": "active",
+    "fromYear": 2021,
+    "toYear": 2026,
+    "pos": "G",
+    "teams": [
+      "DET"
+    ],
+    "college": "Oklahoma State",
+    "country": "USA",
+    "height": "6' 6\""
+  },
+  {
+    "id": "Q3649982",
+    "name": "Cal Christensen",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "SAC"
+    ],
+    "college": "University of Toledo",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q1628310",
+    "name": "Calbert Cheaney",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "BOS",
+      "DEN",
+      "GSW",
+      "UTA"
+    ],
+    "college": "Indiana University Bloomington",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "espn:4845363",
+    "name": "Cam Christie",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "LAC"
+    ],
+    "college": "Minnesota",
+    "country": "USA",
+    "height": "6' 5\""
+  },
+  {
+    "id": "Q136766193",
+    "name": "Cameron Carr",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "G",
+    "teams": [
+      "LAL"
+    ],
+    "college": "Baylor",
+    "country": "USA",
+    "height": "6' 5\""
+  },
+  {
+    "id": "Q2332425",
+    "name": "Carlos Clark",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "BOS"
+    ],
+    "college": "University of Mississippi",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "espn:5105817",
+    "name": "Carson Cooper",
+    "status": "active",
+    "pos": "C",
+    "teams": [
+      "LAL"
+    ],
+    "college": "Michigan State",
+    "country": "USA",
+    "height": "6' 11\""
+  },
+  {
+    "id": "Q932879",
+    "name": "Cedric Ceballos",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "DAL",
+      "DET",
+      "LAL",
+      "MIA",
+      "PHX"
+    ],
+    "college": "California State University, Fullerton · Ventura College",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "espn:4903027",
+    "name": "Cedric Coward",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "MEM"
+    ],
+    "college": "Washington State",
+    "country": "USA",
+    "height": "6' 5\""
+  },
+  {
+    "id": "Q1753506",
+    "name": "Charles Claxton",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BOS"
+    ],
+    "college": "University of Georgia",
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q39073439",
+    "name": "Charles Cooke",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "NOP"
+    ],
+    "college": "James Madison University",
+    "country": "United States"
+  },
+  {
+    "id": "Q3666657",
+    "name": "Charlie Criss",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "MIL"
+    ],
+    "college": "New Mexico State University",
+    "country": "United States",
+    "height": "173 cm"
+  },
+  {
+    "id": "Q2498099",
+    "name": "Chet Carlisle",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3675009",
+    "name": "Chink Crossin",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "GSW"
+    ],
+    "college": "University of Pennsylvania",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q1617210",
+    "name": "Chris Carr",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "BOS",
+      "BRK",
+      "CHI",
+      "GSW",
+      "MIN",
+      "PHX"
+    ],
+    "college": "Southern Illinois University Carbondale",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q130549258",
+    "name": "Chris Cenac Jr.",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "F",
+    "teams": [
+      "BOS"
+    ],
+    "college": "Houston",
+    "country": "USA",
+    "height": "6' 11\""
+  },
+  {
+    "id": "Q1747364",
+    "name": "Chris Childs",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BRK",
+      "NYK",
+      "TOR"
+    ],
+    "college": "Boise State University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q55013949",
+    "name": "Chris Clemons",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Campbell University",
+    "country": "Central African Republic · United States",
+    "height": "175 cm"
+  },
+  {
+    "id": "Q376173",
+    "name": "Chris Copeland",
+    "status": "retired",
+    "fromYear": 2012,
+    "toYear": 2016,
+    "pos": "SF",
+    "teams": [
+      "NYK",
+      "IND",
+      "MIL"
+    ],
+    "college": "University of Colorado Boulder",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3675471",
+    "name": "Chris Corchiani",
+    "status": "retired",
+    "fromYear": 1992,
+    "toYear": 1993,
+    "pos": "PG",
+    "teams": [
+      "ORL",
+      "BOS",
+      "WAS"
+    ],
+    "college": "North Carolina State University",
+    "country": "Italy · United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q2913719",
+    "name": "Chris Crawford",
+    "status": "retired",
+    "fromYear": 1997,
+    "toYear": 2005,
+    "pos": "PF",
+    "teams": [
+      "ATL"
+    ],
+    "college": "Marquette University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q618550",
+    "name": "Chubby Cox",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "WAS"
+    ],
+    "college": "Villanova University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q705738",
+    "name": "Chuck Connors",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "BOS"
+    ],
+    "college": "Adelphi University",
+    "country": "United States",
+    "height": "197 cm"
+  },
+  {
+    "id": "Q942365",
+    "name": "Chuck Cooper",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "ATL",
+      "BOS",
+      "DET"
+    ],
+    "college": "Duquesne University · West Virginia State University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q2979330",
+    "name": "Clint Capela",
+    "status": "active",
+    "fromYear": 2019,
+    "toYear": 2026,
+    "pos": "C",
+    "teams": [
+      "ATL",
+      "HOU"
+    ],
+    "college": "INSEP",
+    "country": "Switzerland",
+    "height": "6' 10\""
+  },
+  {
+    "id": "Q100768560",
+    "name": "Colin Castleton",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "C",
+    "teams": [
+      "ORL"
+    ],
+    "college": "Florida",
+    "country": "USA",
+    "height": "6' 10\""
+  },
+  {
+    "id": "Q1647520",
+    "name": "Corey Crowder",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "SAS",
+      "UTA"
+    ],
+    "college": "Kentucky Wesleyan College",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q941838",
+    "name": "Corky Calhoun",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "IND",
+      "LAL",
+      "PHX",
+      "POR"
+    ],
+    "college": "University of Pennsylvania",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q5171327",
+    "name": "Cornelius Cash",
+    "status": "retired",
+    "fromYear": 1976,
+    "toYear": 1976,
+    "pos": "SF",
+    "teams": [
+      "DET"
+    ],
+    "college": "Bowling Green State University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q2897012",
+    "name": "Cory Carr",
+    "status": "retired",
+    "fromYear": 1999,
+    "toYear": 1999,
+    "pos": "SG",
+    "teams": [
+      "CHI"
+    ],
+    "college": "Texas Tech University",
+    "country": "Israel · United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q21028596",
+    "name": "Coty Clarke",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "BOS"
+    ],
+    "college": "Lawson State Community College · University of Arkansas",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q556674",
+    "name": "Daequan Cook",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "CHI",
+      "HOU",
+      "MIA",
+      "OKC"
+    ],
+    "college": "Ohio State University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q1132658",
+    "name": "Dallas Comegys",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "BRK",
+      "SAS"
+    ],
+    "college": "DePaul University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q1279973",
+    "name": "Dante Cunningham",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "CHA",
+      "MEM",
+      "MIN",
+      "NOP",
+      "POR"
+    ],
+    "college": "Villanova University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q554905",
+    "name": "Darren Collison",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "DAL",
+      "IND"
+    ],
+    "college": "University of California, Los Angeles",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q1170408",
+    "name": "Darwin Cook",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BRK",
+      "DEN",
+      "SAS",
+      "WAS"
+    ],
+    "college": "University of Portland",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q1132528",
+    "name": "Dave Corzine",
+    "status": "retired",
+    "fromYear": 1989,
+    "toYear": 1990,
+    "pos": "C/PF",
+    "teams": [
+      "ORL",
+      "CHI",
+      "SAS"
+    ],
+    "college": "DePaul University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q264393",
+    "name": "Dave Cowens",
+    "status": "retired",
+    "fromYear": 1970,
+    "toYear": 1983,
+    "pos": "C/PF/SF",
+    "teams": [
+      "BOS",
+      "MIL",
+      "GSW",
+      "NOP"
+    ],
+    "college": "Florida State University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3703149",
+    "name": "David Cooke",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "college": "Saint Mary's College of California",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q1184381",
+    "name": "Dell Curry",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "CHA",
+      "CLE",
+      "MIL",
+      "NOP",
+      "TOR"
+    ],
+    "college": "Virginia Tech College of Liberal Arts and Human Sciences",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q464312",
+    "name": "DeMarcus Cousins",
+    "status": "retired",
+    "fromYear": 2010,
+    "toYear": 2020,
+    "pos": "C",
+    "teams": [
+      "SAC",
+      "NOP",
+      "GSW",
+      "LAL"
+    ],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q179906",
+    "name": "DeMarre Carroll",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "ATL",
+      "BRK",
+      "DEN",
+      "HOU",
+      "MEM",
+      "SAS",
+      "UTA"
+    ],
+    "college": "University of Missouri · Vanderbilt University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q5255286",
+    "name": "Demetrius Calip",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "LAL"
+    ],
+    "college": "University of Michigan",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q2632962",
+    "name": "Derrick Caracter",
+    "status": "retired",
+    "fromYear": 2010,
+    "toYear": 2012,
+    "pos": "C",
+    "teams": [
+      "LAL"
+    ],
+    "college": "University of Louisville · University of Texas at El Paso",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3705888",
+    "name": "Derrick Chievous",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "CLE",
+      "HOU"
+    ],
+    "college": "University of Missouri",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q929320",
+    "name": "Derrick Coleman",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "CHA",
+      "DET",
+      "NOP",
+      "PHI"
+    ],
+    "college": "Syracuse University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q97154090",
+    "name": "Devin Cannady",
+    "status": "retired",
+    "teams": [],
+    "college": "Princeton University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "espn:4433188",
+    "name": "Devin Carter",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "BOS"
+    ],
+    "college": "Providence",
+    "country": "USA",
+    "height": "6' 2\""
+  },
+  {
+    "id": "Q52345678",
+    "name": "Devontae Cacok",
+    "status": "retired",
+    "pos": "C/F",
+    "teams": [],
+    "college": "University of North Carolina Wilmington",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3706354",
+    "name": "Dexter Cambridge",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "DAL"
+    ],
+    "college": "Lon Morris College · University of Texas at Austin",
+    "country": "The Bahamas",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q1617934",
+    "name": "Dick Cunningham",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "HOU",
+      "MIL"
+    ],
+    "college": "Murray State University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q3707680",
+    "name": "Dillard Crocker",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "Western Michigan University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3180283",
+    "name": "Dionte Christmas",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "PHX"
+    ],
+    "college": "Temple University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q946002",
+    "name": "Don Carlos",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q1634810",
+    "name": "Don Carlson",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [],
+    "college": "University of Minnesota",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q2733180",
+    "name": "Don Chaney",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "BOS",
+      "DET",
+      "HOU",
+      "LAL",
+      "NYK"
+    ],
+    "college": "University of Houston",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q1626928",
+    "name": "Don Collins",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "ATL",
+      "GSW",
+      "MIL",
+      "WAS"
+    ],
+    "college": "Washington State University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "espn:5105565",
+    "name": "Donovan Clingan",
+    "status": "active",
+    "pos": "C",
+    "teams": [
+      "POR"
+    ],
+    "college": "UConn",
+    "country": "USA",
+    "height": "7' 2\""
+  },
+  {
+    "id": "Q741265",
+    "name": "Doug Christie",
+    "status": "retired",
+    "fromYear": 2004,
+    "toYear": 2005,
+    "pos": "SG",
+    "teams": [
+      "ORL",
+      "DAL",
+      "LAL",
+      "NYK",
+      "SAC",
+      "TOR"
+    ],
+    "college": "Pepperdine University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q919954",
+    "name": "Doug Collins",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "CHI",
+      "DET",
+      "PHI",
+      "WAS"
+    ],
+    "college": "Illinois State University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q507634",
+    "name": "Duane Causwell",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "MIA",
+      "SAC"
+    ],
+    "college": "Temple University",
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q377852",
+    "name": "Duane Cooper",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "LAL",
+      "PHX"
+    ],
+    "college": "University of Southern California",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q660606",
+    "name": "Dwane Casey",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "espn:4433174",
+    "name": "Dylan Cardwell",
+    "status": "active",
+    "pos": "C",
+    "teams": [
+      "SAC"
+    ],
+    "college": "Auburn",
+    "country": "USA",
+    "height": "6' 10\""
+  },
+  {
+    "id": "Q1458225",
+    "name": "E. C. Coleman",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "GSW",
+      "HOU",
+      "UTA"
+    ],
+    "college": "Houston Christian University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q2445067",
+    "name": "Earl Clark",
+    "status": "retired",
+    "fromYear": 2010,
+    "toYear": 2012,
+    "pos": "SF",
+    "teams": [
+      "ORL",
+      "BRK",
+      "LAL",
+      "NYK",
+      "PHX"
+    ],
+    "college": "University of Louisville",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q2331753",
+    "name": "Earl Cureton",
+    "status": "retired",
+    "fromYear": 1980,
+    "toYear": 1997,
+    "pos": "C/PF",
+    "teams": [
+      "PHI",
+      "DET",
+      "CHI",
+      "CHA",
+      "TOR",
+      "HOU"
+    ],
+    "college": "Robert Morris University · University of Detroit Mercy",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3718838",
+    "name": "Ed Conlin",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "DET",
+      "GSW"
+    ],
+    "college": "Fordham University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q446513",
+    "name": "Eddy Curry",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "CHI",
+      "DAL",
+      "MIA",
+      "NYK"
+    ],
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q524908",
+    "name": "Elden Campbell",
+    "status": "retired",
+    "fromYear": 1990,
+    "toYear": 2005,
+    "pos": "C",
+    "teams": [
+      "LAL",
+      "CHA",
+      "NOP",
+      "DET"
+    ],
+    "college": "Clemson University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q2562915",
+    "name": "Ernie Calverley",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "United States Army War College",
+    "country": "United States",
+    "height": "178 cm"
+  },
+  {
+    "id": "Q2701620",
+    "name": "Facundo Campazzo",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "country": "Argentina · Spain",
+    "height": "179 cm"
+  },
+  {
+    "id": "Q3749269",
+    "name": "Fran Curran",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "University of Notre Dame",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q3751779",
+    "name": "Frank Card",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "DEN"
+    ],
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3752612",
+    "name": "Fred Carter",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "MIL",
+      "PHI"
+    ],
+    "college": "Mount St. Mary's University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q5315876",
+    "name": "Fred Christ",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "NYK"
+    ],
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q2652365",
+    "name": "Fred Cofield",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "CHI",
+      "NYK"
+    ],
+    "college": "Eastern Michigan University · University of Oregon",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q3752680",
+    "name": "Freddie Crawford",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "LAL",
+      "MIL",
+      "NYK",
+      "PHI"
+    ],
+    "college": "St. Bonaventure University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q50527655",
+    "name": "Gary Clark",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "college": "University of Cincinnati",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q2736194",
+    "name": "Gene Conley",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BOS",
+      "NYK"
+    ],
+    "college": "Washington State University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3759874",
+    "name": "Geno Carlisle",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "POR"
+    ],
+    "college": "Northwestern University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q3760212",
+    "name": "Geoff Crompton",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "DEN",
+      "MIL",
+      "POR",
+      "SAS"
+    ],
+    "college": "University of North Carolina at Chapel Hill",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q3760461",
+    "name": "George Carter",
+    "status": "retired",
+    "fromYear": 1972,
+    "toYear": 1973,
+    "pos": "SF/SG",
+    "teams": [
+      "BRK",
+      "DET"
+    ],
+    "college": "St. Bonaventure University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q1615621",
+    "name": "Gerald Calabrese",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "PHI"
+    ],
+    "college": "St. John's University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q29965061",
+    "name": "Gian Clavell",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "Colorado State University",
+    "country": "United States"
+  },
+  {
+    "id": "Q539543",
+    "name": "Harold Crisler",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "BOS"
+    ],
+    "college": "Iowa State University · San José State University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q1626986",
+    "name": "Harvey Catchings",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BRK",
+      "MIL",
+      "PHI"
+    ],
+    "college": "Hardin–Simmons University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3786300",
+    "name": "Hollis Copeland",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "NYK"
+    ],
+    "college": "Rutgers University–New Brunswick",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q1624855",
+    "name": "Howard Carter",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "DAL",
+      "DEN"
+    ],
+    "college": "Louisiana State University",
+    "country": "France · United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3787268",
+    "name": "Howie Carl",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "WAS"
+    ],
+    "college": "DePaul University",
+    "country": "United States",
+    "height": "175 cm"
+  },
+  {
+    "id": "Q14474298",
+    "name": "Ian Clark",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "DEN",
+      "GSW",
+      "UTA"
+    ],
+    "college": "Belmont University",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q17580192",
+    "name": "Isaia Cordinier",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "country": "France",
+    "height": "197 cm"
+  },
+  {
+    "id": "Q6078481",
+    "name": "Isaiah Canaan",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "HOU",
+      "PHI",
+      "PHX"
+    ],
+    "college": "Murray State University",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "espn:4683766",
+    "name": "Isaiah Collier",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "UTA"
+    ],
+    "college": "USC",
+    "country": "USA",
+    "height": "6' 4\""
+  },
+  {
+    "id": "espn:4592857",
+    "name": "Isaiah Crawford",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "HOU"
+    ],
+    "college": "Louisiana Tech",
+    "country": "USA",
+    "height": "6' 6\""
+  },
+  {
+    "id": "Q2329828",
+    "name": "Jack Coleman",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "ATL"
+    ],
+    "college": "University of Louisville",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q6111803",
+    "name": "Jack Cooley",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [],
+    "college": "University of Notre Dame",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3805566",
+    "name": "Jack Cotton",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "college": "University of Wyoming",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q585866",
+    "name": "Jae Crowder",
+    "status": "retired",
+    "fromYear": 2019,
+    "pos": "SF",
+    "teams": [
+      "MIA",
+      "BOS",
+      "CLE",
+      "DAL",
+      "UTA"
+    ],
+    "college": "Howard College · Marquette University · South Georgia Technical College",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3806275",
+    "name": "Jake Carter",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q100766917",
+    "name": "Jamal Cain",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "F",
+    "teams": [
+      "ORL"
+    ],
+    "college": "Oakland",
+    "country": "USA",
+    "height": "6' 7\""
+  },
+  {
+    "id": "Q447286",
+    "name": "Jamal Crawford",
+    "status": "retired",
+    "fromYear": 2017,
+    "pos": "PG/SG",
+    "teams": [
+      "MIN",
+      "PHX",
+      "ATL",
+      "CHI",
+      "GSW",
+      "NYK",
+      "POR"
+    ],
+    "college": "University of Michigan",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3806506",
+    "name": "James Collins",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "Florida State University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3806514",
+    "name": "James Cotton",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "California State University, Long Beach",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q1170430",
+    "name": "JamesOn Curry",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Oklahoma State University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q1341440",
+    "name": "Jared Cunningham",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "ATL",
+      "DAL",
+      "MIL"
+    ],
+    "college": "Oregon State University",
+    "country": "United States"
+  },
+  {
+    "id": "Q60323818",
+    "name": "Jarrett Culver",
+    "status": "retired",
+    "fromYear": 2019,
+    "toYear": 2023,
+    "pos": "SG",
+    "teams": [
+      "MIN",
+      "MEM",
+      "ATL"
+    ],
+    "college": "Texas Tech University",
+    "country": "United States"
+  },
+  {
+    "id": "Q2500189",
+    "name": "Jarron Collins",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "PHX",
+      "POR",
+      "UTA"
+    ],
+    "college": "Stanford University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q2308568",
+    "name": "Jason Caffey",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "CHI",
+      "GSW",
+      "MIL"
+    ],
+    "college": "University of Alabama",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q1683887",
+    "name": "Jason Collier",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "ATL",
+      "HOU"
+    ],
+    "college": "Indiana University Bloomington",
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q2317740",
+    "name": "Jason Collins",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "ATL",
+      "BOS",
+      "BRK",
+      "MEM",
+      "MIN",
+      "WAS"
+    ],
+    "college": "Stanford University",
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q2451555",
+    "name": "Javaris Crittenton",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "LAL",
+      "MEM",
+      "WAS"
+    ],
+    "college": "Georgia Tech",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q648447",
+    "name": "Jay Carty",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "LAL"
+    ],
+    "college": "Oregon State University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "espn:4432247",
+    "name": "Jaylen Clark",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "MIN"
+    ],
+    "college": "UCLA",
+    "country": "USA",
+    "height": "6' 5\""
+  },
+  {
+    "id": "Q3807778",
+    "name": "Jeff Cook",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "CLE",
+      "PHX",
+      "SAS",
+      "UTA"
+    ],
+    "college": "Idaho State University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q3807779",
+    "name": "Jeff Cross",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [],
+    "college": "University of Maine",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q1617143",
+    "name": "Jerry Chambers",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "ATL",
+      "LAL",
+      "PHX",
+      "SAS"
+    ],
+    "college": "University of Utah",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q1687804",
+    "name": "Jerry Colangelo",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "PHI"
+    ],
+    "college": "University of Illinois Urbana-Champaign · University of Kansas",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q35172580",
+    "name": "Jevon Carter",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "G",
+    "teams": [
+      "ORL",
+      "PHX"
+    ],
+    "college": "West Virginia",
+    "country": "USA",
+    "height": "6' 0\""
+  },
+  {
+    "id": "Q3808316",
+    "name": "Jim Caldwell",
+    "status": "retired",
+    "toYear": 1967,
+    "pos": "C",
+    "teams": [
+      "BRK",
+      "NYK"
+    ],
+    "college": "Georgia Tech",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q2333148",
+    "name": "Jim Chones",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BRK",
+      "CLE",
+      "LAL",
+      "WAS"
+    ],
+    "college": "Marquette University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q2331791",
+    "name": "Jim Cleamons",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "CLE",
+      "DAL",
+      "LAL",
+      "NYK",
+      "WAS"
+    ],
+    "college": "Ohio State University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q3808326",
+    "name": "Jim Creighton",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "ATL"
+    ],
+    "college": "University of Colorado Boulder",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q5315831",
+    "name": "Jimmy Carruth",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "MIL"
+    ],
+    "college": "Virginia Tech",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q3808408",
+    "name": "Jimmy Collins",
+    "status": "retired",
+    "fromYear": 1970,
+    "toYear": 1972,
+    "pos": "PG",
+    "teams": [
+      "CHI"
+    ],
+    "college": "New Mexico State University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q1469707",
+    "name": "Joe Barry Carroll",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "BRK",
+      "DEN",
+      "GSW",
+      "HOU",
+      "PHX"
+    ],
+    "college": "Purdue University",
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q568335",
+    "name": "Joe Caldwell",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "ATL",
+      "DET"
+    ],
+    "college": "Arizona State University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q19984620",
+    "name": "Joe Camic",
+    "status": "retired",
+    "teams": [
+      "ATL"
+    ],
+    "college": "Duquesne University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q52004627",
+    "name": "Joe Chealey",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "CHA"
+    ],
+    "college": "College of Charleston",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q3808643",
+    "name": "Joe Colone",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "NYK"
+    ],
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q890711",
+    "name": "Joe Cooke",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "CLE"
+    ],
+    "college": "Indiana University Bloomington",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q592854",
+    "name": "Joe Cooper",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "LAL",
+      "WAS"
+    ],
+    "college": "University of Colorado Boulder · University of Tulsa",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q3808644",
+    "name": "Joe Courtney",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "CHI",
+      "GSW",
+      "MIL",
+      "PHI",
+      "PHX",
+      "SAS"
+    ],
+    "college": "Mississippi State University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q928003",
+    "name": "Joe Crawford",
+    "status": "retired",
+    "fromYear": 2009,
+    "toYear": 2009,
+    "pos": "SF/SG",
+    "teams": [
+      "NYK"
+    ],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3808645",
+    "name": "Joe Crispin",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "LAL",
+      "PHX"
+    ],
+    "college": "Pennsylvania State University",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q1699578",
+    "name": "John Celestand",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "LAL"
+    ],
+    "college": "Villanova University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q2498467",
+    "name": "John Chaney",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q3809157",
+    "name": "John Coker",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "GSW",
+      "PHX",
+      "WAS"
+    ],
+    "college": "Boise State University",
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q28935742",
+    "name": "John Collins",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "DET"
+    ],
+    "college": "Wake Forest",
+    "country": "USA",
+    "height": "6' 9\""
+  },
+  {
+    "id": "Q3809170",
+    "name": "John Coughran",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "GSW"
+    ],
+    "college": "University of California, Berkeley",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q3809172",
+    "name": "John Crotty",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "DEN",
+      "DET",
+      "MIA",
+      "POR",
+      "UTA"
+    ],
+    "college": "University of Virginia",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q3809712",
+    "name": "Johnny Cox",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "WAS"
+    ],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q17302809",
+    "name": "Jordan Clarkson",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "LAL",
+      "NYK"
+    ],
+    "college": "Missouri",
+    "country": "USA",
+    "height": "6' 5\""
+  },
+  {
+    "id": "Q1363861",
+    "name": "Jordan Crawford",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "ATL",
+      "BOS",
+      "CHI",
+      "GSW",
+      "WAS"
+    ],
+    "college": "Indiana University Bloomington",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q316106",
+    "name": "José Calderón",
+    "status": "retired",
+    "fromYear": 2005,
+    "toYear": 2019,
+    "pos": "PG",
+    "teams": [
+      "TOR",
+      "DAL",
+      "DET",
+      "NYK",
+      "LAL",
+      "ATL",
+      "CLE"
+    ],
+    "country": "Spain",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q357096",
+    "name": "Josh Childress",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "ATL",
+      "BRK",
+      "NOP",
+      "PHX"
+    ],
+    "college": "Stanford University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q100768908",
+    "name": "Julian Champagnie",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "SAS"
+    ],
+    "college": "St. John's",
+    "country": "USA",
+    "height": "6' 7\""
+  },
+  {
+    "id": "Q100768909",
+    "name": "Justin Champagnie",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "BOS",
+      "TOR",
+      "WAS"
+    ],
+    "college": "Pittsburgh",
+    "country": "USA",
+    "height": "6' 6\""
+  },
+  {
+    "id": "Q3814315",
+    "name": "Keith Closs",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "college": "Central Connecticut State University",
+    "country": "United States",
+    "height": "221 cm"
+  },
+  {
+    "id": "Q763614",
+    "name": "Kelvin Cato",
+    "status": "retired",
+    "fromYear": 2004,
+    "toYear": 2006,
+    "pos": "C",
+    "teams": [
+      "ORL",
+      "DET",
+      "HOU",
+      "NYK",
+      "POR"
+    ],
+    "college": "University of South Alabama",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q525461",
+    "name": "Ken Charles",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "ATL"
+    ],
+    "college": "Fordham University",
+    "country": "Trinidad and Tobago",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q6387482",
+    "name": "Ken Corley",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "college": "University of Central Oklahoma",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q99457659",
+    "name": "Kennedy Chandler",
+    "status": "retired",
+    "teams": [],
+    "country": "United States",
+    "height": "180 cm"
+  },
+  {
+    "id": "Q2319183",
+    "name": "Kenny Carr",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [
+      "CLE",
+      "DET",
+      "LAL",
+      "POR"
+    ],
+    "college": "North Carolina State University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q13562909",
+    "name": "Kentavious Caldwell-Pope",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "DET",
+      "LAL",
+      "PHI"
+    ],
+    "college": "Georgia",
+    "country": "USA",
+    "height": "6' 5\""
+  },
+  {
+    "id": "Q2342473",
+    "name": "Keon Clark",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "DEN",
+      "SAC",
+      "TOR",
+      "UTA"
+    ],
+    "college": "University of Nevada, Las Vegas",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q19571571",
+    "name": "Kyle Collinsworth",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "DAL",
+      "TOR"
+    ],
+    "college": "Brigham Young University",
+    "country": "United States"
+  },
+  {
+    "id": "Q3826619",
+    "name": "Lanard Copeland",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "PHI"
+    ],
+    "college": "Georgia State University",
+    "country": "Australia · United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3827132",
+    "name": "Larry Cannon",
+    "status": "retired",
+    "fromYear": 1970,
+    "toYear": 1974,
+    "pos": "SG",
+    "teams": [
+      "DEN",
+      "IND",
+      "PHI"
+    ],
+    "college": "La Salle University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q7000040",
+    "name": "Larry Comley",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Kansas State University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q6490114",
+    "name": "Larry Conley",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q2566731",
+    "name": "Larry Costello",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "CHI",
+      "MIL",
+      "PHI"
+    ],
+    "college": "Niagara University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q1607091",
+    "name": "Len Chappell",
+    "status": "retired",
+    "pos": "C/PF/SF",
+    "teams": [
+      "ATL",
+      "CHI",
+      "CLE",
+      "DET",
+      "MIL",
+      "NYK",
+      "PHI",
+      "SAC",
+      "SAS"
+    ],
+    "college": "Wake Forest University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3830799",
+    "name": "Leroy Chollet",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "Canisius University · Loyola University New Orleans",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q3830796",
+    "name": "Leroy Combs",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "IND"
+    ],
+    "college": "Oklahoma State University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q3830948",
+    "name": "Lester Conner",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BRK",
+      "GSW",
+      "HOU",
+      "IND",
+      "LAL",
+      "MIL"
+    ],
+    "college": "Chabot College · Los Medanos College · Oregon State University",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q1102109",
+    "name": "Lionel Chalmers",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Xavier University",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "espn:4433149",
+    "name": "LJ Cryer",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "GSW"
+    ],
+    "college": "Houston",
+    "country": "USA",
+    "height": "6' 0\""
+  },
+  {
+    "id": "Q523214",
+    "name": "Lorenzo Charles",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "ATL"
+    ],
+    "college": "North Carolina State University",
+    "country": "Panama · United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q2331870",
+    "name": "M. L. Carr",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "BOS",
+      "DET"
+    ],
+    "college": "Guilford College",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q1469693",
+    "name": "Mack Calvin",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "CLE",
+      "DEN",
+      "LAL",
+      "SAS",
+      "UTA"
+    ],
+    "college": "Long Beach City College · University of Southern California",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q361134",
+    "name": "Marcus Camby",
+    "status": "retired",
+    "fromYear": 1996,
+    "toYear": 2013,
+    "pos": "C/PF",
+    "teams": [
+      "TOR",
+      "NYK",
+      "DEN",
+      "POR",
+      "HOU"
+    ],
+    "college": "University of Massachusetts Amherst",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q1997346",
+    "name": "Marcus Cousin",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "UTA"
+    ],
+    "college": "Seton Hall University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q432091",
+    "name": "Mardy Collins",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "NYK"
+    ],
+    "college": "Temple University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q370486",
+    "name": "Mario Chalmers",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "MEM",
+      "MIA"
+    ],
+    "college": "University of Kansas",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q3849464",
+    "name": "Mark Crow",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "BRK"
+    ],
+    "college": "Duke University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q23771652",
+    "name": "Marquese Chriss",
+    "status": "retired",
+    "fromYear": 2015,
+    "toYear": 2019,
+    "pos": "PF",
+    "teams": [
+      "PHX",
+      "CLE",
+      "HOU",
+      "GSW"
+    ],
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q1747397",
+    "name": "Marty Conlon",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "BOS",
+      "CHA",
+      "MIA",
+      "MIL"
+    ],
+    "college": "Providence College · Providence University",
+    "country": "Ireland · United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q1463557",
+    "name": "Mateen Cleaves",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "CLE",
+      "DET",
+      "SAC"
+    ],
+    "college": "Michigan State University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q1909170",
+    "name": "Matt Carroll",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "CHA",
+      "DAL",
+      "POR",
+      "SAS"
+    ],
+    "college": "University of Notre Dame",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q24004970",
+    "name": "Matt Costello",
+    "status": "retired",
+    "fromYear": 2017,
+    "toYear": 2018,
+    "pos": "PF",
+    "teams": [
+      "SAS"
+    ],
+    "college": "Michigan State University",
+    "country": "Ivory Coast · United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3852419",
+    "name": "Maurice Carter",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "LAL"
+    ],
+    "college": "Louisiana State University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q964593",
+    "name": "Maurice Cheeks",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "ATL",
+      "BRK",
+      "NYK",
+      "PHI",
+      "POR",
+      "SAS"
+    ],
+    "college": "West Texas A&M University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q107302659",
+    "name": "Max Christie",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "DAL"
+    ],
+    "college": "Michigan State",
+    "country": "USA",
+    "height": "6' 5\""
+  },
+  {
+    "id": "Q2275193",
+    "name": "Mel Counts",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "BOS",
+      "LAL",
+      "PHI",
+      "PHX",
+      "UTA",
+      "WAS"
+    ],
+    "college": "Oregon State University",
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q1469007",
+    "name": "Michael Cage",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "BRK",
+      "CLE",
+      "PHI"
+    ],
+    "college": "San Diego State University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q971538",
+    "name": "Michael Cooper",
+    "status": "retired",
+    "fromYear": 1978,
+    "toYear": 1990,
+    "pos": "PG/SF/SG",
+    "teams": [
+      "LAL",
+      "DEN"
+    ],
+    "college": "Pasadena City College · University of New Mexico",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q925163",
+    "name": "Michael Curry",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "DET",
+      "IND",
+      "PHI"
+    ],
+    "college": "Georgia Southern University",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q6846302",
+    "name": "Mike Champion",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "college": "Gonzaga University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "espn:3195",
+    "name": "Mike Conley",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "BOS"
+    ],
+    "college": "Ohio State",
+    "country": "USA",
+    "height": "6' 1\""
+  },
+  {
+    "id": "Q921340",
+    "name": "Mike Conley Jr.",
+    "status": "retired",
+    "fromYear": 2007,
+    "pos": "PG/SG",
+    "teams": [
+      "MEM"
+    ],
+    "college": "Ohio State University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q6880844",
+    "name": "Mitch Creek",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "BRK"
+    ],
+    "country": "Australia"
+  },
+  {
+    "id": "espn:4701208",
+    "name": "Moussa Cisse",
+    "status": "active",
+    "pos": "C",
+    "teams": [
+      "DAL"
+    ],
+    "college": "Memphis",
+    "country": "Guinea",
+    "height": "6' 11\""
+  },
+  {
+    "id": "Q554866",
+    "name": "Nando de Colo",
+    "status": "retired",
+    "fromYear": 2012,
+    "toYear": 2014,
+    "pos": "PG/SG",
+    "teams": [
+      "SAS",
+      "TOR"
+    ],
+    "country": "France",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q1381221",
+    "name": "Nathaniel Clifton",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "DET",
+      "NYK"
+    ],
+    "college": "Xavier University of Louisiana",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q64010219",
+    "name": "Nic Claxton",
+    "status": "active",
+    "pos": "C",
+    "teams": [
+      "CHI"
+    ],
+    "college": "Georgia",
+    "country": "USA",
+    "height": "6' 11\""
+  },
+  {
+    "id": "Q932863",
+    "name": "Nick Calathes",
+    "status": "retired",
+    "fromYear": 2013,
+    "toYear": 2015,
+    "pos": "PG/SG",
+    "teams": [
+      "MEM"
+    ],
+    "college": "University of Florida",
+    "country": "Greece · United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q520424",
+    "name": "Nick Collison",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "OKC"
+    ],
+    "college": "University of Kansas",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "espn:4702384",
+    "name": "Nique Clifford",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "OKC"
+    ],
+    "college": "Colorado State",
+    "country": "USA",
+    "height": "6' 5\""
+  },
+  {
+    "id": "espn:4712896",
+    "name": "Noah Clowney",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "BRK"
+    ],
+    "college": "Alabama",
+    "country": "USA",
+    "height": "6' 10\""
+  },
+  {
+    "id": "Q3878428",
+    "name": "Norm Cook",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "BOS",
+      "DEN"
+    ],
+    "college": "University of Kansas",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q965431",
+    "name": "Norris Cole",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "MIA",
+      "NOP"
+    ],
+    "college": "Cleveland State University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q523714",
+    "name": "Norris Coleman",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [],
+    "college": "Kansas State University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q971463",
+    "name": "Omar Cook",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "POR",
+      "TOR"
+    ],
+    "college": "St. John's University",
+    "country": "Montenegro · United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q517747",
+    "name": "Omri Casspi",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "CLE",
+      "HOU",
+      "SAC"
+    ],
+    "college": "Gymnasia Realit",
+    "country": "Israel",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q17180552",
+    "name": "Pat Connaughton",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "POR"
+    ],
+    "college": "University of Notre Dame",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q1132365",
+    "name": "Pat Cummings",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "DAL",
+      "MIA",
+      "MIL",
+      "NYK",
+      "UTA"
+    ],
+    "college": "University of Cincinnati",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q2658522",
+    "name": "Paul Cloyd",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [],
+    "college": "University of Wisconsin–Madison",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q2569994",
+    "name": "Pete Chilcutt",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "CLE",
+      "DET",
+      "HOU",
+      "MEM",
+      "UTA"
+    ],
+    "college": "University of North Carolina at Chapel Hill",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q3900798",
+    "name": "Pete Cross",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "SAC"
+    ],
+    "college": "University of San Francisco",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q18611047",
+    "name": "Petr Cornelie",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "country": "Czech Republic · France",
+    "height": "210 cm"
+  },
+  {
+    "id": "Q2566101",
+    "name": "Phil Chenier",
+    "status": "retired",
+    "fromYear": 1979,
+    "toYear": 1980,
+    "pos": "PG",
+    "teams": [
+      "IND",
+      "GSW"
+    ],
+    "college": "University of California, Berkeley",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "espn:4683860",
+    "name": "Quadir Copeland",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "HOU"
+    ],
+    "college": "NC State",
+    "country": "USA",
+    "height": "6' 6\""
+  },
+  {
+    "id": "Q7272263",
+    "name": "Quinn Cook",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "GSW",
+      "LAL"
+    ],
+    "college": "Duke University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q2556861",
+    "name": "Radisav Ćurčić",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "DAL"
+    ],
+    "country": "Israel · Serbia · Yugoslavia",
+    "height": "208 cm"
+  },
+  {
+    "id": "espn:4684443",
+    "name": "Rafael Castro",
+    "status": "active",
+    "pos": "F",
+    "teams": [
+      "ATL"
+    ],
+    "college": "George Washington",
+    "country": "USA",
+    "height": "6' 9\""
+  },
+  {
+    "id": "Q7286570",
+    "name": "Rakeem Christmas",
+    "status": "retired",
+    "pos": "C/PF/SF",
+    "teams": [
+      "IND"
+    ],
+    "college": "Syracuse University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q1419688",
+    "name": "Randolph Childress",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "DET",
+      "POR"
+    ],
+    "college": "Wake Forest University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q3930438",
+    "name": "Rastko Cvetković",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "DEN"
+    ],
+    "country": "Serbia · Yugoslavia",
+    "height": "216 cm"
+  },
+  {
+    "id": "Q3930616",
+    "name": "Ray Corley",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "ATL",
+      "DET"
+    ],
+    "college": "Georgetown University",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q3931717",
+    "name": "Reggie Carter",
+    "status": "retired",
+    "fromYear": 1980,
+    "toYear": 1982,
+    "pos": "PG",
+    "teams": [
+      "NYK"
+    ],
+    "college": "University of Hawaiʻi at Mānoa",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q1463192",
+    "name": "Rex Chapman",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "CHA",
+      "MIA",
+      "NOP",
+      "PHX",
+      "WAS"
+    ],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q3934787",
+    "name": "Richard Coffey",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "MIN"
+    ],
+    "college": "University of Minnesota",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q3935003",
+    "name": "Rick Calloway",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [],
+    "college": "Indiana University Bloomington · University of Kansas",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q339256",
+    "name": "Rick Carlisle",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BOS",
+      "BRK",
+      "DAL",
+      "DET",
+      "IND",
+      "NYK"
+    ],
+    "college": "University of Maine",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3938234",
+    "name": "Robert Churchwell",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "GSW"
+    ],
+    "college": "Georgetown University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q14324358",
+    "name": "Robert Covington",
+    "status": "retired",
+    "fromYear": 2014,
+    "toYear": 2019,
+    "pos": "PF",
+    "teams": [
+      "PHI",
+      "MIN",
+      "HOU"
+    ],
+    "college": "Tennessee State University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q2733947",
+    "name": "Rodney Carney",
+    "status": "retired",
+    "fromYear": 2006,
+    "toYear": 2010,
+    "pos": "SF",
+    "teams": [
+      "PHI",
+      "GSW",
+      "MEM",
+      "MIN"
+    ],
+    "college": "University of Memphis",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q1622114",
+    "name": "Ron Carter",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "IND",
+      "LAL"
+    ],
+    "college": "Virginia Military Institute",
+    "country": "United States",
+    "height": "196 cm"
+  },
+  {
+    "id": "Q3940958",
+    "name": "Ron Cavenall",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "NYK"
+    ],
+    "college": "Texas Southern University",
+    "country": "United States",
+    "height": "216 cm"
+  },
+  {
+    "id": "Q3940962",
+    "name": "Ron Crevier",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "DET",
+      "GSW"
+    ],
+    "college": "Boston College · Dawson College",
+    "country": "Canada",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q693834",
+    "name": "Russell Cross",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "GSW"
+    ],
+    "college": "Purdue University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q133286646",
+    "name": "Ryan Conwell",
+    "status": "active",
+    "fromYear": 2025,
+    "toYear": 2026,
+    "pos": "G",
+    "teams": [
+      "MIA"
+    ],
+    "college": "Louisville",
+    "country": "USA",
+    "height": "6' 3\""
+  },
+  {
+    "id": "Q360955",
+    "name": "Sam Cassell",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "BOS",
+      "BRK",
+      "DAL",
+      "HOU",
+      "MIL",
+      "MIN",
+      "PHX",
+      "WAS"
+    ],
+    "college": "Florida State University · Maine Central Institute",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q3476711",
+    "name": "Sean Colson",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "ATL",
+      "HOU"
+    ],
+    "college": "United States Army War College · University of Rhode Island",
+    "country": "United States",
+    "height": "183 cm"
+  },
+  {
+    "id": "Q16887646",
+    "name": "Semaj Christon",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Xavier University",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "Q7456454",
+    "name": "Seth Curry",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "DAL",
+      "MEM",
+      "PHX",
+      "POR",
+      "SAC"
+    ],
+    "college": "Duke University",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q65950890",
+    "name": "Sharife Cooper",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Auburn University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q2437570",
+    "name": "Sherron Collins",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "CHA"
+    ],
+    "college": "University of Kansas",
+    "country": "United States",
+    "height": "180 cm"
+  },
+  {
+    "id": "Q4109939",
+    "name": "Sid Catlett",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "college": "University of Notre Dame",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "espn:5081727",
+    "name": "Sidy Cissoko",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "POR"
+    ],
+    "country": "France",
+    "height": "6' 6\""
+  },
+  {
+    "id": "Q2568302",
+    "name": "Speedy Claxton",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "ATL",
+      "GSW",
+      "NOP",
+      "PHI",
+      "SAS"
+    ],
+    "college": "Hofstra University",
+    "country": "United States",
+    "height": "180 cm"
+  },
+  {
+    "id": "Q352159",
+    "name": "Stephen Curry",
+    "status": "active",
+    "fromYear": 2008,
+    "toYear": 2026,
+    "pos": "G",
+    "teams": [
+      "GSW"
+    ],
+    "college": "Davidson",
+    "country": "USA",
+    "height": "6' 2\""
+  },
+  {
+    "id": "espn:4845367",
+    "name": "Stephon Castle",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "SAS"
+    ],
+    "college": "UConn",
+    "country": "USA",
+    "height": "6' 6\""
+  },
+  {
+    "id": "Q3973324",
+    "name": "Steve Chubin",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "IND"
+    ],
+    "college": "United States Army War College · University of Rhode Island",
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q13460814",
+    "name": "Steve Clifford",
+    "status": "retired",
+    "teams": [
+      "CHA"
+    ],
+    "college": "University of Maine · University of Maine at Farmington",
+    "country": "United States"
+  },
+  {
+    "id": "Q1630075",
+    "name": "Steve Colter",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "CHI",
+      "CLE",
+      "PHI",
+      "POR",
+      "SAC",
+      "WAS"
+    ],
+    "college": "New Mexico State University",
+    "country": "United States",
+    "height": "190 cm"
+  },
+  {
+    "id": "Q3973325",
+    "name": "Steve Courtin",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "PHI"
+    ],
+    "college": "Saint Joseph's University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q3984803",
+    "name": "Terry Catledge",
+    "status": "retired",
+    "fromYear": 1989,
+    "toYear": 1993,
+    "pos": "PF",
+    "teams": [
+      "ORL",
+      "PHI",
+      "WAS"
+    ],
+    "college": "University of South Alabama",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q4892340",
+    "name": "Terry Crosby",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [
+      "SAC"
+    ],
+    "college": "University of Tennessee",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q588764",
+    "name": "Terry Cummings",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "GSW",
+      "MIL",
+      "NYK",
+      "PHI",
+      "SAS"
+    ],
+    "college": "DePaul University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3992448",
+    "name": "Tom Callahan",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "Rockhurst University",
+    "country": "United States",
+    "height": "185 cm"
+  },
+  {
+    "id": "Q963854",
+    "name": "Tom Chambers",
+    "status": "retired",
+    "pos": "C/PF",
+    "teams": [
+      "CHA",
+      "NOP",
+      "PHI",
+      "PHX",
+      "UTA"
+    ],
+    "college": "University of Utah",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q3992457",
+    "name": "Tom Copa",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "SAS"
+    ],
+    "college": "Marquette University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q2331770",
+    "name": "Tony Campbell",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "CLE",
+      "DAL",
+      "DET",
+      "LAL",
+      "MIN",
+      "NYK"
+    ],
+    "college": "Ohio State University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q16226914",
+    "name": "Torrey Craig",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "DEN"
+    ],
+    "college": "University of South Carolina Upstate",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q100767165",
+    "name": "Toumani Camara",
+    "status": "active",
+    "fromYear": 2023,
+    "toYear": 2026,
+    "pos": "F",
+    "teams": [
+      "POR"
+    ],
+    "college": "Dayton",
+    "country": "Belgium",
+    "height": "6' 7\""
+  },
+  {
+    "id": "Q30928984",
+    "name": "Troy Caupain",
+    "status": "retired",
+    "fromYear": 2018,
+    "toYear": 2019,
+    "pos": "PG",
+    "teams": [
+      "ORL"
+    ],
+    "college": "University of Cincinnati",
+    "country": "United States",
+    "height": "193 cm"
+  },
+  {
+    "id": "Q42727061",
+    "name": "Tyler Cavanaugh",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "ATL",
+      "UTA"
+    ],
+    "college": "Wake Forest University",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q62728876",
+    "name": "Tyler Cook",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [
+      "CLE"
+    ],
+    "college": "University of Iowa",
+    "country": "United States",
+    "height": "206 cm"
+  },
+  {
+    "id": "Q1886445",
+    "name": "Tyrone Corbin",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [
+      "ATL",
+      "CLE",
+      "MIA",
+      "MIN",
+      "PHX",
+      "SAC",
+      "SAS",
+      "TOR",
+      "UTA"
+    ],
+    "college": "DePaul University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q297146",
+    "name": "Tyson Chandler",
+    "status": "retired",
+    "fromYear": 2010,
+    "toYear": 2014,
+    "pos": "C",
+    "teams": [
+      "DAL",
+      "NYK",
+      "CHA",
+      "CHI",
+      "NOP",
+      "PHX"
+    ],
+    "country": "United States",
+    "height": "218 cm"
+  },
+  {
+    "id": "Q47532134",
+    "name": "Vernon Carey Jr.",
+    "status": "retired",
+    "pos": "C",
+    "teams": [],
+    "college": "Duke University · University School of Nova Southeastern University",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q431301",
+    "name": "Víctor Claver",
+    "status": "retired",
+    "fromYear": 2012,
+    "toYear": 2015,
+    "pos": "PF/SF",
+    "teams": [
+      "POR"
+    ],
+    "country": "Spain",
+    "height": "207 cm"
+  },
+  {
+    "id": "Q241261",
+    "name": "Vince Carter",
+    "status": "retired",
+    "fromYear": 1998,
+    "toYear": 2020,
+    "pos": "SF/SG",
+    "teams": [
+      "TOR",
+      "BRK",
+      "ORL",
+      "PHX",
+      "DAL",
+      "MEM",
+      "SAC",
+      "ATL"
+    ],
+    "college": "University of North Carolina at Chapel Hill",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q20830670",
+    "name": "Vitalis Chikoko",
+    "status": "retired",
+    "pos": "PF",
+    "teams": [],
+    "country": "Zimbabwe"
+  },
+  {
+    "id": "Q21209177",
+    "name": "Vlatko Čančar",
+    "status": "retired",
+    "pos": "SF",
+    "teams": [],
+    "country": "Slovenia",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q2735590",
+    "name": "Vonteego Cummings",
+    "status": "retired",
+    "fromYear": 1999,
+    "toYear": 2002,
+    "pos": "PG/SG",
+    "teams": [
+      "GSW",
+      "PHI"
+    ],
+    "college": "University of Pittsburgh",
+    "country": "United States",
+    "height": "191 cm"
+  },
+  {
+    "id": "espn:4896372",
+    "name": "Walter Clayton Jr.",
+    "status": "active",
+    "pos": "G",
+    "teams": [
+      "DAL"
+    ],
+    "college": "Florida",
+    "country": "USA",
+    "height": "6' 4\""
+  },
+  {
+    "id": "Q4018592",
+    "name": "Wayne Chapman",
+    "status": "retired",
+    "pos": "SG",
+    "teams": [
+      "DEN",
+      "IND"
+    ],
+    "college": "Western Kentucky University",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q680038",
+    "name": "Wayne Cooper",
+    "status": "retired",
+    "fromYear": 1978,
+    "toYear": 1989,
+    "pos": "C/PF",
+    "teams": [
+      "GSW",
+      "UTA",
+      "DAL",
+      "POR",
+      "DEN"
+    ],
+    "college": "LSU New Orleans",
+    "country": "United States",
+    "height": "208 cm"
+  },
+  {
+    "id": "Q28925029",
+    "name": "Wendell Carter Jr.",
+    "status": "active",
+    "fromYear": 2018,
+    "toYear": 2026,
+    "pos": "C",
+    "teams": [
+      "CHI",
+      "ORL"
+    ],
+    "college": "Duke",
+    "country": "USA",
+    "height": "6' 10\""
+  },
+  {
+    "id": "Q4019054",
+    "name": "Wesley Cox",
+    "status": "retired",
+    "fromYear": 1977,
+    "toYear": 1979,
+    "pos": "SF",
+    "teams": [
+      "GSW"
+    ],
+    "college": "University of Louisville",
+    "country": "United States",
+    "height": "198 cm"
+  },
+  {
+    "id": "Q17418404",
+    "name": "Will Cherry",
+    "status": "retired",
+    "pos": "PG",
+    "teams": [],
+    "college": "University of Montana",
+    "country": "United States"
+  },
+  {
+    "id": "Q1621778",
+    "name": "Will Conroy",
+    "status": "retired",
+    "pos": "PG/SG",
+    "teams": [
+      "HOU",
+      "MEM",
+      "MIN"
+    ],
+    "country": "United States",
+    "height": "188 cm"
+  },
+  {
+    "id": "Q4019975",
+    "name": "William Cunningham",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "PHI",
+      "TOR"
+    ],
+    "college": "Temple University",
+    "country": "United States",
+    "height": "211 cm"
+  },
+  {
+    "id": "Q8021424",
+    "name": "Willie Cauley-Stein",
+    "status": "retired",
+    "pos": "C",
+    "teams": [
+      "GSW",
+      "SAC"
+    ],
+    "college": "University of Kentucky",
+    "country": "United States",
+    "height": "213 cm"
+  },
+  {
+    "id": "Q714058",
+    "name": "Wilson Chandler",
+    "status": "retired",
+    "pos": "SF/SG",
+    "teams": [
+      "DEN",
+      "NYK",
+      "PHI"
+    ],
+    "college": "DePaul University",
+    "country": "United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q182455",
+    "name": "Wilt Chamberlain",
+    "status": "retired",
+    "fromYear": 1959,
+    "toYear": 1973,
+    "pos": "C",
+    "teams": [
+      "GSW",
+      "PHI",
+      "LAL"
+    ],
+    "college": "University of Kansas",
+    "country": "United States",
+    "height": "216 cm"
+  },
+  {
+    "id": "Q3569388",
+    "name": "Winston Crite",
+    "status": "retired",
+    "fromYear": 1987,
+    "toYear": 1988,
+    "pos": "PF",
+    "teams": [
+      "PHX"
+    ],
+    "college": "Texas A&M University",
+    "country": "United States",
+    "height": "201 cm"
+  },
+  {
+    "id": "Q50234274",
+    "name": "Xavier Cooks",
+    "status": "retired",
+    "fromYear": 2023,
+    "toYear": 2023,
+    "pos": "SF/SG",
+    "teams": [
+      "WAS"
+    ],
+    "college": "Winthrop University",
+    "country": "Australia · United States",
+    "height": "203 cm"
+  },
+  {
+    "id": "Q23880401",
+    "name": "Zach Collins",
+    "status": "active",
+    "fromYear": 2017,
+    "toYear": 2026,
+    "pos": "F",
+    "teams": [
+      "POR",
+      "CHI"
+    ],
+    "college": "Gonzaga",
+    "country": "USA",
+    "height": "6' 9\""
+  },
+  {
+    "id": "Q2458102",
+    "name": "Žarko Čabarkapa",
+    "status": "retired",
+    "fromYear": 2002,
+    "toYear": 2006,
+    "pos": "PF",
+    "teams": [
+      "PHX",
+      "GSW"
+    ],
+    "height": "211 cm"
+  },
+  {
+    "id": "Q65962094",
+    "name": "Zylan Cheatham",
+    "status": "retired",
+    "pos": "PF/SF",
+    "teams": [],
+    "college": "San Diego State University",
+    "country": "United States"
+  }
+]
