@@ -46,7 +46,10 @@ function NotificationBell({ idPrefix }: { idPrefix: string }) {
   const [emailError, setEmailError] = useState("");
   const [apiError, setApiError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [subscribed, setSubscribed] = useState(() => readDigestSignupHint());
+  const [subscribed, setSubscribed] = useState(false);
+  useEffect(() => {
+    setSubscribed(readDigestSignupHint());
+  }, []);
 
   const wrapRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);

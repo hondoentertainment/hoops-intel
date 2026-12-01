@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ToolPageLayout from "../components/ToolPageLayout";
 import { EnhancedButton } from "../components/enhanced/EnhancedUi";
 import { teamColors } from "../lib/teamColors";
@@ -7,11 +7,16 @@ import { getPreferences, setPreferences } from "../lib/userPreferences";
 const ABBRS = Object.keys(teamColors).sort();
 
 export default function Rivals() {
-  const [pairs, setPairs] = useState(() => {
-    if (typeof localStorage === "undefined") return [{ mine: "LAL", rival: "BOS" }];
-    const r = getPreferences().rivalPairs;
-    return r.length ? r.slice(0, 2) : [{ mine: "LAL", rival: "BOS" }];
-  });
+  const [pairs, setPairs] = useState([{ mine: "LAL", rival: "BOS" }]);
+
+  useEffect(() => {
+    try {
+      const saved = getPreferences().rivalPairs;
+      if (saved.length) setPairs(saved.slice(0, 2));
+    } catch {
+      // Preferences stay on the default pairing during prerender.
+    }
+  }, []);
 
   const save = () => {
     const next = getPreferences();

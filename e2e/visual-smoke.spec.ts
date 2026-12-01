@@ -18,7 +18,7 @@ function collectPageErrors(page: Page): string[] {
 test("home page renders the desk without uncaught errors", async ({ page }) => {
   const errors = collectPageErrors(page);
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator("h1").first()).toBeVisible();
+  await expect(page.locator("h1").filter({ visible: true }).first()).toBeVisible();
   await page.waitForTimeout(800);
   expect(errors, `uncaught page errors:\n${errors.join("\n")}`).toHaveLength(0);
 });

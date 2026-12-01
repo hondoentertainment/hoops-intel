@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Route, Switch, useLocation } from "wouter";
@@ -17,66 +17,64 @@ import SpaNavigator from "./components/SpaNavigator";
 import { incrementVisitCount } from "./lib/visitCount";
 import { syncEngagementBadges } from "./lib/badgeChecks";
 
-const Home = lazy(() => import("./pages/Home"));
-
-// Lazy load all other pages for code splitting
-const Archive = lazy(() => import("./pages/Archive"));
-const Player = lazy(() => import("./pages/Player"));
-const Team = lazy(() => import("./pages/Team"));
-const GameCenter = lazy(() => import("./pages/GameCenter"));
-const PulseHistory = lazy(() => import("./pages/PulseHistory"));
-const PlayoffBracket = lazy(() => import("./pages/PlayoffBracket"));
-const PlayoffSeriesRedirect = lazy(() => import("./pages/PlayoffSeriesRedirect"));
-const PickEm = lazy(() => import("./pages/PickEm"));
-const TradeValue = lazy(() => import("./pages/TradeValue"));
-const InjuryReport = lazy(() => import("./pages/InjuryReport"));
-const Standings = lazy(() => import("./pages/Standings"));
-const Tonight = lazy(() => import("./pages/Tonight"));
-const Players = lazy(() => import("./pages/Players"));
-const Trivia = lazy(() => import("./pages/Trivia"));
-const EightyTwoZero = lazy(() => import("./pages/EightyTwoZero"));
-const PlayerCard = lazy(() => import("./pages/PlayerCard"));
-const SeasonPerformance = lazy(() => import("./pages/SeasonPerformance"));
-
-// New feature pages
-const Momentum = lazy(() => import("./pages/Momentum"));
-const LineupIntel = lazy(() => import("./pages/LineupIntel"));
-const TradeSimulator = lazy(() => import("./pages/TradeSimulator"));
-const ClutchFactor = lazy(() => import("./pages/ClutchFactor"));
-const DraftTracker = lazy(() => import("./pages/DraftTracker"));
-const SentimentPulse = lazy(() => import("./pages/SentimentPulse"));
-const CoachCorner = lazy(() => import("./pages/CoachCorner"));
-const Projections = lazy(() => import("./pages/Projections"));
-const Badges = lazy(() => import("./pages/Badges"));
-const CommunityPulse = lazy(() => import("./pages/CommunityPulse"));
-const WatchGuide = lazy(() => import("./pages/WatchGuide"));
-const Widgets = lazy(() => import("./pages/Widgets"));
-const EmbedPublisherStats = lazy(() => import("./pages/EmbedPublisherStats"));
-const PodcastCompanion = lazy(() => import("./pages/PodcastCompanion"));
-const HistoryEngine = lazy(() => import("./pages/HistoryEngine"));
-const RefReports = lazy(() => import("./pages/RefReports"));
-const AskAI = lazy(() => import("./pages/AskAI"));
-const MyPulse = lazy(() => import("./pages/MyPulse"));
-const Pro = lazy(() => import("./pages/Pro"));
-const Account = lazy(() => import("./pages/Account"));
-const Embed = lazy(() => import("./pages/Embed"));
-const Tools = lazy(() => import("./pages/Tools"));
-const More = lazy(() => import("./pages/More"));
-const Unsubscribe = lazy(() => import("./pages/Unsubscribe"));
-const PlayerCompare = lazy(() => import("./pages/PlayerCompare"));
-const BettingIntel = lazy(() => import("./pages/BettingIntel"));
-const PrintEdition = lazy(() => import("./pages/PrintEdition"));
-const GuestPulse = lazy(() => import("./pages/GuestPulse"));
-const Rivals = lazy(() => import("./pages/Rivals"));
-const PulseMethodology = lazy(() => import("./pages/PulseMethodology"));
-const WidgetAnalytics = lazy(() => import("./pages/WidgetAnalytics"));
-const CreatorQueue = lazy(() => import("./pages/CreatorQueue"));
-const NotFound = lazy(() => import("./pages/NotFound"));
-const About = lazy(() => import("./pages/TrustPages").then((m) => ({ default: m.AboutPage })));
-const Methodology = lazy(() => import("./pages/TrustPages").then((m) => ({ default: m.MethodologyPage })));
-const Privacy = lazy(() => import("./pages/TrustPages").then((m) => ({ default: m.PrivacyPage })));
-const Terms = lazy(() => import("./pages/TrustPages").then((m) => ({ default: m.TermsPage })));
-const Contact = lazy(() => import("./pages/TrustPages").then((m) => ({ default: m.ContactPage })));
+import {
+  About,
+  Account,
+  Archive,
+  AskAI,
+  Badges,
+  BettingIntel,
+  ClutchFactor,
+  CoachCorner,
+  CommunityPulse,
+  Contact,
+  CreatorQueue,
+  DraftTracker,
+  EightyTwoZero,
+  Embed,
+  EmbedPublisherStats,
+  GameCenter,
+  GuestPulse,
+  HistoryEngine,
+  Home,
+  InjuryReport,
+  LineupIntel,
+  Methodology,
+  Momentum,
+  More,
+  MyPulse,
+  NotFound,
+  PickEm,
+  Player,
+  PlayerCard,
+  PlayerCompare,
+  Players,
+  PlayoffBracket,
+  PlayoffSeriesRedirect,
+  PodcastCompanion,
+  PrintEdition,
+  Privacy,
+  Pro,
+  Projections,
+  PulseHistory,
+  PulseMethodology,
+  RefReports,
+  Rivals,
+  SeasonPerformance,
+  SentimentPulse,
+  Standings,
+  Team,
+  Terms,
+  Tonight,
+  Tools,
+  TradeSimulator,
+  TradeValue,
+  Trivia,
+  Unsubscribe,
+  WatchGuide,
+  WidgetAnalytics,
+  Widgets,
+} from "./routePreload";
 
 function ProductAnalytics() {
   const [enabled, setEnabled] = useState(false);

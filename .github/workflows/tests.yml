@@ -80,10 +80,10 @@ jobs:
         run: node --test scripts/tests/season-mode.test.mjs scripts/tests/content-quality-constants.test.mjs scripts/tests/generate-momentum.test.mjs scripts/tests/validate-output.test.mjs
 
       - name: Deployment smoke JSON wait (node:test)
-        run: node --test scripts/tests/smoke-json.test.mjs
+        run: node --test scripts/tests/smoke-json.test.mjs scripts/tests/deploy-sha.test.mjs
 
       - name: Sitemap lastmod + player index quality (node:test)
-        run: node --test scripts/tests/sitemap-lastmod.test.mjs scripts/tests/site-review-paths.test.mjs
+        run: node --test scripts/tests/sitemap-lastmod.test.mjs scripts/tests/asset-miss-routes.test.mjs scripts/tests/site-review-paths.test.mjs
 
       - name: RSS well-formed + newest edition (node:test)
         run: node --test scripts/tests/rss-feed.test.mjs
@@ -93,6 +93,12 @@ jobs:
 
       - name: Vite build
         run: npx vite build
+
+      - name: Prerender public routes
+        run: node scripts/prerender.mjs
+
+      - name: Verify prerendered titles, canonicals, and unknown-route 404
+        run: node scripts/verify-prerender.mjs
 
       - name: Verify embed bundle shipped
         run: node scripts/verify-dist-embed.mjs

@@ -128,7 +128,7 @@ test("Vite preview aliases /rss to rss.xml so local preview is not SPA HTML", ()
 test("Vercel SPA fallback cannot swallow rss.xml, and /rss rewrites to XML", () => {
   const vercel = JSON.parse(readFileSync(join(ROOT, "vercel.json"), "utf8"));
   const spaPatterns = (vercel.rewrites || [])
-    .filter((r) => r.destination === "/index.html")
+    .filter((r) => r.destination === "/spa.html")
     .map((r) => new RegExp(`^${r.source.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/:([A-Za-z0-9_]+)/g, "[^/]+")}$`));
   assert.ok(spaPatterns.length > 0, "SPA rewrite should exist");
   assert.equal(spaPatterns.some((re) => re.test("/rss.xml")), false);

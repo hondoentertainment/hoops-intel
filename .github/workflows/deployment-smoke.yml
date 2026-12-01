@@ -1,7 +1,7 @@
 name: Deployment Smoke
 
 # Verifies production after content workflows push to main:
-#   1. Poll until feed.xml / sitemap.xml fingerprint matches checkout (Vercel deploy landed)
+#   1. Poll until /build-sha.txt is the checked-out commit (Vercel deploy of that SHA is READY)
 #   2. Run HTTP smoke checks (routes + API handlers)
 #
 # Also runs on a daily schedule as a safety net and supports manual base URL override.

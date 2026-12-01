@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useState } from "react";
 import { gamePreviews } from "../lib/pulseData";
 import { getPreferences, type UserPreferences } from "../lib/userPreferences";
 
@@ -14,17 +14,22 @@ function rivalryMatchesPreview(
 }
 
 export default function RivalTonightBanner() {
-  const hit = useMemo(() => {
-    const pairs = typeof localStorage !== "undefined" ? getPreferences().rivalPairs ?? [] : [];
-    if (!pairs.length) return null;
+  const [hit, setHit] = useState<{
+    preview: (typeof gamePreviews)[number];
+    mine: string;
+    rival: string;
+  } | null>(null);
+  useEffect(() => {
+    const pairs = getPreferences().rivalPairs ?? [];
+    if (!pairs.length) return;
     const prev = gamePreviews.find((g) =>
       pairs.some((p) => rivalryMatchesPreview(p, String(g.awayTeam), String(g.homeTeam))),
     );
     const p = pairs.find((pr) =>
       prev ? rivalryMatchesPreview(pr, String(prev.awayTeam), String(prev.homeTeam)) : false,
     );
-    if (!prev || !p) return null;
-    return { preview: prev, mine: p.mine, rival: p.rival };
+    if (!prev || !p) return;
+    setHit({ preview: prev, mine: p.mine, rival: p.rival });
   }, []);
 
   if (!hit) return null;

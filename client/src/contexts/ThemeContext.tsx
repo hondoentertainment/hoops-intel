@@ -19,19 +19,30 @@ export function ThemeProvider({
   children: React.ReactNode;
   switchable?: boolean;
 }) {
-  const [theme, setTheme] = useState<"dark" | "light">(() => {
-    if (typeof window !== "undefined") {
-      const stored = localStorage.getItem("theme");
-      if (stored === "dark" || stored === "light") return stored;
-    }
-    return "light";
-  });
+  const [theme, setTheme] = useState<"dark" | "light">("light");
+  const storedApplied = React.useRef(false);
 
   useEffect(() => {
+    if (!storedApplied.current) {
+      storedApplied.current = true;
+      try {
+        const stored = localStorage.getItem("theme");
+        if (stored === "dark" || stored === "light") {
+          setTheme(stored);
+          return;
+        }
+      } catch {
+        // Storage can throw in private mode. Keep the prerendered light desk.
+      }
+    }
     const root = document.documentElement;
     root.classList.toggle("dark", theme === "dark");
     root.classList.toggle("light", theme === "light");
-    localStorage.setItem("theme", theme);
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // Ignore quota and private-mode failures.
+    }
   }, [theme]);
 
   const toggleTheme = () => {

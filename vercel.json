@@ -28,227 +28,227 @@
     },
     {
       "source": "/game/:gameId",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/player/:slug",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/team/:abbr",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/embed/:id",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/card/:player",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/playoffs/series/:seriesId",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/archive",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/pulse-history",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/playoffs",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/scores",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/pulse",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/pick-em",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/trade-value",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/injuries",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/standings",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/tonight",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/players",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/trivia",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/82-0",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/performance",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/momentum",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/lineups",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/trade-simulator",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/clutch",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/draft",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/sentiment",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/tactics",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/projections",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/badges",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/community-pulse",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/watch-guide",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/widgets",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/widgets/analytics",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/embed-stats",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/podcast-companion",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/history",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/refs",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/ask",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/my-pulse",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/pro",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/account",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/tools",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/more",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/unsubscribe",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/compare-players",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/betting-intel",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/print-edition",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/guest-pulse",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/pulse-methodology",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/rivals",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/creator-queue",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/about",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/methodology",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/privacy",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/terms",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     },
     {
       "source": "/contact",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     }
   ],
   "headers": [
@@ -324,6 +324,24 @@
     },
     {
       "source": "/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/spa.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/build-sha.txt",
       "headers": [
         {
           "key": "Cache-Control",

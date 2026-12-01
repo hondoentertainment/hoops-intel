@@ -290,7 +290,12 @@ export default function StandingsBoard({
   const headingId = framed ? "standings-heading" : undefined;
 
   return (
-    <div data-testid="standings-board" className="min-w-0 max-w-full">
+    // Mobile stacks Related tools under this board. Reserving the loaded
+    // height keeps that aside from jumping when the ESPN table arrives.
+    <div
+      data-testid="standings-board"
+      className={framed ? "min-w-0 max-w-full" : "min-w-0 max-w-full max-lg:min-h-[1774px]"}
+    >
       {framed ? (
         <div className="mb-5 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
           <div>

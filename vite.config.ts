@@ -1,4 +1,4 @@
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, existsSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
@@ -10,6 +10,59 @@ function rewriteRssPath() {
   return (req, _res, next) => {
     const url = req.url || "";
     if (url === "/rss" || url.startsWith("/rss?")) req.url = "/rss.xml" + url.slice(4);
+    next();
+  };
+}
+
+// Preview has no Vercel rewrite layer. Prerendered dist/<route>/index.html
+// wins, known app paths fall through to the empty spa.html shell, and
+// anything else is the desk 404 — the same order production uses.
+function previewLikeVercel() {
+  const distRoot = path.resolve(__dirname, "dist");
+  let patterns = [];
+  try {
+    const vercel = JSON.parse(readFileSync(path.resolve(__dirname, "vercel.json"), "utf8"));
+    patterns = (vercel.rewrites || [])
+      .filter((rule) => rule.destination === "/spa.html")
+      .map(
+        (rule) =>
+          new RegExp(
+            `^${String(rule.source).replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/:([A-Za-z0-9_]+)/g, "[^/]+")}$`,
+          ),
+      );
+  } catch {
+    patterns = [];
+  }
+  return (req, res, next) => {
+    const raw = req.url || "/";
+    const pathname = (raw.split("?")[0] || "/").replace(/\/+$/, "") || "/";
+    if (pathname.startsWith("/api/")) {
+      next();
+      return;
+    }
+    if (pathname !== "/" && !pathname.includes(".")) {
+      const rel = pathname.replace(/^\/+/, "");
+      const index = path.resolve(distRoot, rel, "index.html");
+      if (index.startsWith(distRoot + path.sep) && existsSync(index)) {
+        const query = raw.includes("?") ? `?${raw.split("?").slice(1).join("?")}` : "";
+        req.url = `/${rel}/index.html${query}`;
+        next();
+        return;
+      }
+      if (patterns.some((pattern) => pattern.test(pathname))) {
+        const query = raw.includes("?") ? `?${raw.split("?").slice(1).join("?")}` : "";
+        req.url = `/spa.html${query}`;
+        next();
+        return;
+      }
+      const notFound = path.join(distRoot, "404.html");
+      if (existsSync(notFound)) {
+        res.statusCode = 404;
+        res.setHeader("content-type", "text/html; charset=utf-8");
+        res.end(readFileSync(notFound));
+        return;
+      }
+    }
     next();
   };
 }
@@ -58,6 +111,8 @@ function standingsDevApi() {
   };
 }
 
+const ssrBuild = process.env.HI_SSR_BUILD === "1";
+
 export default defineConfig({
   plugins: [
     react(),
@@ -69,6 +124,7 @@ export default defineConfig({
       },
       configurePreviewServer(server) {
         server.middlewares.use(rewriteRssPath());
+        server.middlewares.use(previewLikeVercel());
         server.middlewares.use(standingsDevApi());
       },
     },
@@ -80,21 +136,26 @@ export default defineConfig({
   },
   root: "client",
   publicDir: path.resolve(__dirname, "./public"),
-  build: {
-    outDir: "../dist",
-    emptyOutDir: true,
-    rollupOptions: {
-      input: {
-        main: path.resolve(__dirname, "client/index.html"),
-        embed: path.resolve(__dirname, "client/embed.html"),
-      },
-      output: {
-        entryFileNames(chunkInfo) {
-          return chunkInfo.name === "embed" ? "embed.js" : "assets/[name]-[hash].js";
+  build: ssrBuild
+    ? {
+        outDir: "../dist/server",
+        emptyOutDir: true,
+      }
+    : {
+        outDir: "../dist",
+        emptyOutDir: true,
+        rollupOptions: {
+          input: {
+            main: path.resolve(__dirname, "client/index.html"),
+            embed: path.resolve(__dirname, "client/embed.html"),
+          },
+          output: {
+            entryFileNames(chunkInfo) {
+              return chunkInfo.name === "embed" ? "embed.js" : "assets/[name]-[hash].js";
+            },
+            chunkFileNames: "assets/[name]-[hash].js",
+            assetFileNames: "assets/[name]-[hash][extname]",
+          },
         },
-        chunkFileNames: "assets/[name]-[hash].js",
-        assetFileNames: "assets/[name]-[hash][extname]",
       },
-    },
-  },
 });

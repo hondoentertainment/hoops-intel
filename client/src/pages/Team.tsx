@@ -26,33 +26,28 @@ export default function Team() {
   const params = useParams<{ abbr: string }>();
   const abbr = canonicalizeTeamCode(params.abbr || "");
   const fullName = TEAM_NAMES[abbr];
-  const [teamIntel, setTeamIntel] = useState<TeamIntelResponse | null>(() => getTeamIntelByAbbr(abbr));
-  const [intelLoading, setIntelLoading] = useState(true);
+  const localIntel = abbr ? getTeamIntelByAbbr(abbr) : null;
+  const [fetchedIntel, setFetchedIntel] = useState<{ abbr: string; data: TeamIntelResponse } | null>(null);
+  const teamIntel = fetchedIntel?.abbr === abbr ? fetchedIntel.data : localIntel;
   const [intelUnavailable, setIntelUnavailable] = useState(false);
 
   useEffect(() => {
-    if (!abbr || !fullName) {
-      setIntelLoading(false);
-      return;
-    }
+    if (!abbr || !fullName) return;
     let active = true;
-    setIntelLoading(true);
+    setIntelUnavailable(false);
     fetch(`/api/team-intel?abbr=${encodeURIComponent(abbr.toLowerCase())}`)
       .then(async (res) => {
         if (!res.ok) throw new Error(`team-intel ${res.status}`);
         return res.json();
       })
       .then((data) => {
-        if (active && !data.error) setTeamIntel(data.data ?? data);
+        if (active && !data.error) setFetchedIntel({ abbr, data: data.data ?? data });
       })
       .catch(() => {
         if (active) {
-          setTeamIntel(getTeamIntelByAbbr(abbr));
+          setFetchedIntel((prev) => (prev?.abbr === abbr ? null : prev));
           setIntelUnavailable(true);
         }
-      })
-      .finally(() => {
-        if (active) setIntelLoading(false);
       });
     return () => {
       active = false;
@@ -100,7 +95,7 @@ export default function Team() {
     );
   }
 
-  if (intelLoading || !teamIntel) {
+  if (!teamIntel) {
     return (
       <ToolPageLayout subtitle={`TEAM · ${abbr}`} showRelated={false} showBreadcrumbs={false}>
         <TeamPageSkeleton />

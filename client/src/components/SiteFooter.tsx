@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { EnhancedButton } from "./enhanced/EnhancedUi";
 import { FOOTER_QUICK_LINKS, TRUST_FOOTER_LINKS, type MainNavLink } from "../lib/siteNav";
 import { pulseEdition } from "../lib/pulseEditionMeta";
 import { subscribeDigestEmail, readDigestSignupHint } from "../lib/subscribeDigest";
-import { editionHourLabel } from "../lib/pacificTime";
+import { editionHourLabel, losAngelesYear } from "../lib/pacificTime";
 import { bettingDisclaimer } from "../lib/bettingLineStory";
 import { useToast } from "../contexts/ToastContext";
 
@@ -39,7 +39,10 @@ export default function SiteFooter() {
   const [emailError, setEmailError] = useState("");
   const [apiError, setApiError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [subscribed, setSubscribed] = useState(() => readDigestSignupHint());
+  const [subscribed, setSubscribed] = useState(false);
+  useEffect(() => {
+    setSubscribed(readDigestSignupHint());
+  }, []);
 
   const handleSubscribe = async () => {
     if (!footerEmailOk(email)) {
@@ -169,7 +172,7 @@ export default function SiteFooter() {
           {bettingDisclaimer()}
         </p>
         <p className="text-xs" style={{ color: "var(--hi-muted,#686359)" }}>
-          © {new Date().getFullYear()} Hoops Intel · Not affiliated with the NBA · Data for entertainment purposes
+          © {losAngelesYear()} Hoops Intel · Not affiliated with the NBA · Data for entertainment purposes
         </p>
       </div>
     </footer>

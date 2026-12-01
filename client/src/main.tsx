@@ -1,10 +1,27 @@
 import React from "react";
-import ReactDOM from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App";
+import { preloadPath } from "./routePreload";
 import "./styles/index.css";
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
+const rootEl = document.getElementById("root")!;
+const tree = (
   <React.StrictMode>
     <App />
   </React.StrictMode>
 );
+
+async function boot() {
+  if (rootEl.hasAttribute("data-prerendered")) {
+    try {
+      await preloadPath(window.location.pathname);
+      hydrateRoot(rootEl, tree);
+      return;
+    } catch (err) {
+      console.warn("[hoops-intel] hydrate failed, rendering on the client", err);
+    }
+  }
+  createRoot(rootEl).render(tree);
+}
+
+void boot();

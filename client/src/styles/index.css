@@ -244,6 +244,15 @@ body {
   height: 100%;
 }
 
+/* Both desk layouts ship in the HTML. CSS picks one before paint so hydration
+   does not swap the tree when the viewport is a phone. */
+.hi-wide-only { display: contents; }
+.hi-narrow-only { display: none; }
+@media (max-width: 767px) {
+  .hi-wide-only { display: none !important; }
+  .hi-narrow-only { display: contents; }
+}
+
 @media (max-width: 767px) {
   .ask-fill-scroll.has-mobile-tabbar {
     min-height: 0 !important;

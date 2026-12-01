@@ -112,9 +112,9 @@ function pacificIsoDay(date: Date): string {
 
 /** True when the edition display date is a Pacific calendar day behind `now`. */
 export function isDeskEditionStale(now = new Date(), display = pulseEdition.date): boolean {
-  const parsed = new Date(`${display} 12:00:00`);
-  if (Number.isNaN(parsed.getTime())) return false;
-  return pacificIsoDay(parsed) < pacificIsoDay(now);
+  const editionIso = displayDateToIso(display);
+  if (!editionIso) return false;
+  return editionIso < pacificIsoDay(now);
 }
 
 /** User-facing note when /tonight or /injuries would show yesterday under today's chrome. */

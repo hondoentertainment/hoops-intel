@@ -18,12 +18,19 @@ type WidgetSize = "small" | "medium" | "large";
 type WidgetTheme = "dark" | "light";
 
 function useQueryParams() {
-  const params = new URLSearchParams(window.location.search);
-  const theme = (params.get("theme") === "light" ? "light" : "dark") as WidgetTheme;
-  const rawSize = params.get("size");
-  const size: WidgetSize =
-    rawSize === "small" || rawSize === "medium" || rawSize === "large" ? rawSize : "medium";
-  return { theme, size };
+  const [query, setQuery] = useState<{ theme: WidgetTheme; size: WidgetSize }>({
+    theme: "dark",
+    size: "medium",
+  });
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const theme = (params.get("theme") === "light" ? "light" : "dark") as WidgetTheme;
+    const rawSize = params.get("size");
+    const size: WidgetSize =
+      rawSize === "small" || rawSize === "medium" || rawSize === "large" ? rawSize : "medium";
+    setQuery({ theme, size });
+  }, []);
+  return query;
 }
 
 type EBProps = { children: ReactNode; widgetId?: string; theme: WidgetTheme };
