@@ -3134,29 +3134,19 @@
     "height": "208 cm"
   },
   {
-    "id": "espn:3195",
-    "name": "Mike Conley",
+    "id": "Q921340",
+    "name": "Mike Conley Jr.",
     "status": "active",
+    "fromYear": 2007,
+    "toYear": 2026,
     "pos": "G",
     "teams": [
+      "MEM",
       "BOS"
     ],
     "college": "Ohio State",
     "country": "USA",
     "height": "6' 1\""
-  },
-  {
-    "id": "Q921340",
-    "name": "Mike Conley Jr.",
-    "status": "retired",
-    "fromYear": 2007,
-    "pos": "PG/SG",
-    "teams": [
-      "MEM"
-    ],
-    "college": "Ohio State University",
-    "country": "United States",
-    "height": "185 cm"
   },
   {
     "id": "Q6880844",

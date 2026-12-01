@@ -3260,11 +3260,17 @@
     "height": "6' 0\""
   },
   {
-    "id": "espn:6430",
-    "name": "Jimmy Butler III",
+    "id": "Q498348",
+    "name": "Jimmy Butler",
     "status": "active",
+    "fromYear": 2011,
+    "toYear": 2026,
     "pos": "F",
     "teams": [
+      "CHI",
+      "MIN",
+      "PHI",
+      "MIA",
       "GSW"
     ],
     "college": "Marquette",
@@ -4728,11 +4734,14 @@
     "height": "6' 6\""
   },
   {
-    "id": "espn:3195",
-    "name": "Mike Conley",
+    "id": "Q921340",
+    "name": "Mike Conley Jr.",
     "status": "active",
+    "fromYear": 2007,
+    "toYear": 2026,
     "pos": "G",
     "teams": [
+      "MEM",
       "BOS"
     ],
     "college": "Ohio State",
@@ -5278,8 +5287,8 @@
     "height": "6' 9\""
   },
   {
-    "id": "espn:4278078",
-    "name": "P.J. Washington",
+    "id": "Q29044852",
+    "name": "P. J. Washington",
     "status": "active",
     "pos": "F",
     "teams": [
@@ -6022,11 +6031,14 @@
     "height": "6' 7\""
   },
   {
-    "id": "espn:2530530",
-    "name": "T.J. McConnell",
+    "id": "Q16228369",
+    "name": "T. J. McConnell",
     "status": "active",
+    "fromYear": 2015,
+    "toYear": 2026,
     "pos": "G",
     "teams": [
+      "PHI",
       "IND"
     ],
     "college": "Arizona",
@@ -6169,13 +6181,15 @@
     "height": "6' 10\""
   },
   {
-    "id": "Q5256411",
-    "name": "Tim Hardaway Jr.",
+    "id": "Q352319",
+    "name": "Tim Hardaway",
     "status": "active",
     "pos": "G",
     "teams": [
-      "ATL",
-      "NYK",
+      "DAL",
+      "DEN",
+      "GSW",
+      "IND",
       "MIA"
     ],
     "college": "Michigan",

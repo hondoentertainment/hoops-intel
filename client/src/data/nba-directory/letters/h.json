@@ -4417,8 +4417,8 @@
   {
     "id": "Q352319",
     "name": "Tim Hardaway",
-    "status": "retired",
-    "pos": "PG",
+    "status": "active",
+    "pos": "G",
     "teams": [
       "DAL",
       "DEN",
@@ -4426,23 +4426,22 @@
       "IND",
       "MIA"
     ],
-    "college": "University of Texas at El Paso",
-    "country": "United States",
-    "height": "183 cm"
+    "college": "Michigan",
+    "country": "USA",
+    "height": "6' 5\""
   },
   {
     "id": "Q5256411",
     "name": "Tim Hardaway Jr.",
-    "status": "active",
-    "pos": "G",
+    "status": "retired",
+    "pos": "SG",
     "teams": [
       "ATL",
-      "NYK",
-      "MIA"
+      "NYK"
     ],
-    "college": "Michigan",
-    "country": "USA",
-    "height": "6' 5\""
+    "college": "University of Michigan",
+    "country": "United States",
+    "height": "196 cm"
   },
   {
     "id": "Q549048",

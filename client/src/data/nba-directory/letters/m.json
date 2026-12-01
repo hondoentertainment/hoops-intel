@@ -5843,22 +5843,12 @@
   {
     "id": "Q16228369",
     "name": "T. J. McConnell",
-    "status": "retired",
-    "fromYear": 2015,
-    "pos": "PG",
-    "teams": [
-      "PHI"
-    ],
-    "college": "Duquesne University · University of Arizona",
-    "country": "United States",
-    "height": "188 cm"
-  },
-  {
-    "id": "espn:2530530",
-    "name": "T.J. McConnell",
     "status": "active",
+    "fromYear": 2015,
+    "toYear": 2026,
     "pos": "G",
     "teams": [
+      "PHI",
       "IND"
     ],
     "college": "Arizona",

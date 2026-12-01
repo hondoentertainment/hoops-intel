@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { collegesOverlap, namesAlign, personKeys } from "../../../scripts/fetch-player-directory.mjs";
 import { playerHeadshotIds } from "../lib/playerHeadshotData";
 import {
   directoryLetter,
@@ -108,6 +109,21 @@ describe("nba directory query", () => {
   });
 });
 
+describe("roster name reconciliation", () => {
+  it("treats spaced initials and a missing generational suffix as the same core name", () => {
+    expect(personKeys("T.J. McConnell").core).toBe(personKeys("T. J. McConnell").core);
+    expect(personKeys("P.J. Washington").core).toBe("pj washington");
+    expect(namesAlign("T.J. McConnell", "T. J. McConnell")).toBe(true);
+    expect(namesAlign("P.J. Washington", "P. J. Washington")).toBe(true);
+    expect(namesAlign("Jimmy Butler III", "Jimmy Butler")).toBe(true);
+    expect(namesAlign("Mike Conley", "Mike Conley Jr.")).toBe(true);
+    expect(namesAlign("Gary Trent Jr.", "Gary Trent")).toBe(true);
+    expect(collegesOverlap("Marquette", "Marquette University")).toBe(true);
+    expect(collegesOverlap("Ohio State", "Ohio State University")).toBe(true);
+    expect(collegesOverlap("Duke", "Ohio University")).toBe(false);
+  });
+});
+
 describe("nba directory data shape", () => {
   const meta = JSON.parse(readFileSync(join(dataDir, "meta.json"), "utf8")) as {
     activeCount: number;
@@ -163,5 +179,21 @@ describe("nba directory data shape", () => {
     expect(overlap / active.length).toBeGreaterThan(0.75);
     expect(overlap / headshots.size).toBeGreaterThan(0.75);
     expect(active.length).toBe(meta.espnRosterCount);
+
+    const byCore = new Map<string, DirectoryPlayer[]>();
+    for (const row of all) {
+      const key = personKeys(row.name).core;
+      const list = byCore.get(key) ?? [];
+      list.push(row);
+      byCore.set(key, list);
+    }
+    for (const core of ["jimmy butler", "mike conley", "tj mcconnell", "pj washington"]) {
+      const rows = byCore.get(core) ?? [];
+      expect(rows.map((row) => row.status)).toEqual(["active"]);
+      expect(rows[0]?.id.startsWith("espn:")).toBe(false);
+    }
+    const trent = byCore.get("gary trent") ?? [];
+    expect(trent.map((row) => row.status).sort()).toEqual(["active", "retired"]);
+    expect(trent.find((row) => row.status === "retired")?.name).toBe("Gary Trent");
   });
 });

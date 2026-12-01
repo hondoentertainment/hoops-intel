@@ -163,6 +163,44 @@ function suffixOf(tokens) {
   return /^(jr|sr|ii|iii|iv|v)$/.test(last) ? last : "";
 }
 
+/** Comparison key: generational suffix split off, and "T. J." collapsed to "tj". */
+export function personKeys(name) {
+  const tokens = normalizeName(name).split(" ").filter(Boolean);
+  const suffix = suffixOf(tokens);
+  const body = suffix ? tokens.slice(0, -1) : tokens;
+  const core = [];
+  let initials = "";
+  for (const token of body) {
+    if (token.length === 1) {
+      initials += token;
+      continue;
+    }
+    if (initials) {
+      core.push(initials);
+      initials = "";
+    }
+    core.push(token);
+  }
+  if (initials) core.push(initials);
+  return { suffix, core: core.join(" ") };
+}
+
+export function collegesOverlap(left, right) {
+  const keys = (value) =>
+    String(value || "")
+      .split("·")
+      .map((part) =>
+        normalizeName(part)
+          .replace(/\b(university|college|of|the|at|and)\b/g, " ")
+          .replace(/\s+/g, " ")
+          .trim(),
+      )
+      .filter((part) => part.length >= 4);
+  const a = keys(left);
+  const b = keys(right);
+  return a.some((x) => b.some((y) => x === y || x.includes(y) || y.includes(x)));
+}
+
 function directoryLetter(name) {
   const cleaned = name.replace(/[,]?\s+\b(Jr|Sr|II|III|IV|V)\b\.?/gi, "").trim();
   const parts = cleaned.split(/\s+/).filter(Boolean);
@@ -296,7 +334,7 @@ function seedDetailsFromCache() {
 }
 
 async function loadDetails(ids) {
-  const details = seedDetailsFromCache();
+  const details = REFRESH ? new Map() : seedDetailsFromCache();
   const missing = ids.filter((id) => !details.has(id));
   console.log(`  detail cache hit ${ids.length - missing.length}, fetch ${missing.length}`);
   const chunkSize = 40;
@@ -451,22 +489,21 @@ async function loadEspn() {
   return { namesToAbbr, roster, teamsOk: ok };
 }
 
-function namesAlign(espnName, wdName) {
-  const left = normalizeName(espnName).split(" ").filter(Boolean);
-  const right = normalizeName(wdName).split(" ").filter(Boolean);
-  if (!left.length || !right.length || suffixOf(left) !== suffixOf(right)) return false;
-  const leftCore = suffixOf(left) ? left.slice(0, -1) : left;
-  const rightCore = suffixOf(right) ? right.slice(0, -1) : right;
-  if (!leftCore.length || !rightCore.length || leftCore.at(-1) !== rightCore.at(-1)) return false;
-  if (leftCore.join(" ") === rightCore.join(" ")) return true;
-  const leftSet = new Set(leftCore);
-  const rightSet = new Set(rightCore);
+export function namesAlign(espnName, wdName) {
+  const left = personKeys(espnName);
+  const right = personKeys(wdName);
+  if (!left.core || !right.core) return false;
+  if (left.core === right.core) return true;
+  if (left.suffix !== right.suffix) return false;
+  const a = left.core.split(" ");
+  const b = right.core.split(" ");
+  if (a.at(-1) !== b.at(-1)) return false;
+  const leftSet = new Set(a);
+  const rightSet = new Set(b);
   const subset = [...leftSet].every((token) => rightSet.has(token)) || [...rightSet].every((token) => leftSet.has(token));
   if (subset && leftSet.size !== rightSet.size) return true;
-  const a = leftCore[0];
-  const b = rightCore[0];
-  if (a.length >= 3 && b.length >= 3 && a !== b && (a.startsWith(b) || b.startsWith(a))) {
-    return Math.abs(a.length - b.length) >= 3 && leftCore.slice(1).join(" ") === rightCore.slice(1).join(" ");
+  if (a[0] && b[0] && a[0].length >= 3 && b[0].length >= 3 && a[0] !== b[0] && (a[0].startsWith(b[0]) || b[0].startsWith(a[0]))) {
+    return Math.abs(a[0].length - b[0].length) >= 3 && a.slice(1).join(" ") === b.slice(1).join(" ");
   }
   return false;
 }
@@ -481,16 +518,30 @@ function buildRecords(players, details, espn) {
   }
   const matchByPlayer = new Map();
   const usedEspn = new Set();
+  const corroborated = (player, athlete) => {
+    const detail = details.get(player.id);
+    const career = teamsFromStints(detail?.stints || [], espn.namesToAbbr);
+    if (athlete.team && career.teams.includes(athlete.team)) return true;
+    return collegesOverlap((detail?.colleges || []).join(" · "), athlete.college || "");
+  };
+  const resolveHits = (hits, athlete) => {
+    if (hits.length === 0) return [];
+    if (hits.length === 1) {
+      const sameSuffix = personKeys(athlete.name).suffix === personKeys(hits[0].name).suffix;
+      return sameSuffix || corroborated(hits[0], athlete) ? hits : [];
+    }
+    if (athlete.team) {
+      const onTeam = hits.filter((player) => corroborated(player, athlete) && teamsFromStints(details.get(player.id)?.stints || [], espn.namesToAbbr).teams.includes(athlete.team));
+      if (onTeam.length === 1) return onTeam;
+    }
+    const sameSuffix = hits.filter((player) => personKeys(athlete.name).suffix === personKeys(player.name).suffix);
+    if (sameSuffix.length === 1) return sameSuffix;
+    const backed = hits.filter((player) => corroborated(player, athlete));
+    return backed.length === 1 ? backed : [];
+  };
   for (const athlete of espn.roster) {
     if ((espnByName.get(normalizeName(athlete.name)) || []).length !== 1) continue;
-    let hits = players.filter((player) => namesAlign(athlete.name, player.name));
-    if (hits.length > 1 && athlete.team) {
-      const onTeam = hits.filter((player) => {
-        const career = teamsFromStints(details.get(player.id)?.stints || [], espn.namesToAbbr);
-        return career.teams.includes(athlete.team);
-      });
-      if (onTeam.length === 1) hits = onTeam;
-    }
+    const hits = resolveHits(players.filter((player) => namesAlign(athlete.name, player.name)), athlete);
     if (hits.length !== 1) continue;
     const hit = hits[0];
     if (matchByPlayer.has(hit.id)) continue;
@@ -638,7 +689,10 @@ async function main() {
   console.log(JSON.stringify({ active: active.length, allTime: built.records.length, espn: espn.roster.length, matched: built.espnMatched, espnOnly: built.espnOnly, skipped: built.espnSkipped }, null, 2));
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+const invokedDirectly = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
+if (invokedDirectly) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

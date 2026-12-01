@@ -3158,27 +3158,15 @@
   {
     "id": "Q498348",
     "name": "Jimmy Butler",
-    "status": "retired",
+    "status": "active",
     "fromYear": 2011,
-    "toYear": 2024,
-    "pos": "SF/SG",
+    "toYear": 2026,
+    "pos": "F",
     "teams": [
       "CHI",
       "MIN",
       "PHI",
       "MIA",
-      "GSW"
-    ],
-    "college": "Marquette University · Tyler Junior College",
-    "country": "United States",
-    "height": "201 cm"
-  },
-  {
-    "id": "espn:6430",
-    "name": "Jimmy Butler III",
-    "status": "active",
-    "pos": "F",
-    "teams": [
       "GSW"
     ],
     "college": "Marquette",
