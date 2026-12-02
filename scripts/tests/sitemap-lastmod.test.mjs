@@ -268,9 +268,20 @@ test("publisher 200 routes are in the static sitemap list", () => {
 });
 
 test("trivia lastmod follows the daily edition, not the page component", () => {
-  const ctx = { buildDay: BUILD_DAY_SENTINEL, editionIso: "2026-12-01" };
-  assert.equal(lastmodForLoc("/trivia", ctx), "2026-12-01");
+  const later = (...dates) => dates.filter(Boolean).sort().at(-1);
+  const pulseIso = extractExportedTimestamp(readFileSync(join(ROOT, "client/src/lib/pulseData.ts"), "utf8"));
+  assert.match(pulseIso ?? "", /^\d{4}-\d{2}-\d{2}$/);
+  // A fixed edition day collides once the committed pulse stamp moves past it.
+  const shiftIso = (iso, days) => {
+    const [year, month, day] = iso.split("-").map(Number);
+    return new Date(Date.UTC(year, month - 1, day + days)).toISOString().slice(0, 10);
+  };
+  const ctx = { buildDay: BUILD_DAY_SENTINEL, editionIso: shiftIso(pulseIso, 1) };
+  assert.equal(lastmodForLoc("/trivia", ctx), later(pulseIso, ctx.editionIso));
+  assert.equal(lastmodForLoc("/trivia", ctx), ctx.editionIso);
   assert.notEqual(lastmodForLoc("/trivia", ctx), ctx.buildDay);
+  const older = { buildDay: BUILD_DAY_SENTINEL, editionIso: shiftIso(pulseIso, -1) };
+  assert.equal(lastmodForLoc("/trivia", older), pulseIso);
 });
 
 test("watch-guide lastmod follows the guide date or the edition, not the build day", () => {
