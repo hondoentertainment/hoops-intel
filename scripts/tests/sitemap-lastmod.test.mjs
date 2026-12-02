@@ -35,6 +35,10 @@ import { assertThinPlayerShells, pulseCardThinShellLocs, THIN_PLAYER_SHELLS } fr
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
 
+// Outside any real edition. A build-day sentinel on a current-season date
+// collides once the committed edition lands on that calendar day.
+const BUILD_DAY_SENTINEL = "2099-01-01";
+
 const lists = {
   historical: new Set(["Michael Jordan", "Kobe Bryant", "Hakeem Olajuwon"]),
   retired: new Set(["Chris Paul"]),
@@ -87,7 +91,7 @@ export const momentumData = {
 
 test("home lastmod uses edition date, not build/deploy day", () => {
   assert.equal(
-    lastmodForLoc("/", { buildDay: "2026-08-21", editionIso: "2026-08-20" }),
+    lastmodForLoc("/", { buildDay: BUILD_DAY_SENTINEL, editionIso: "2026-08-20" }),
     "2026-08-20",
   );
 });
@@ -95,18 +99,18 @@ test("home lastmod uses edition date, not build/deploy day", () => {
 test("game lastmod without a content row stays on the tip-off date, not the build day", () => {
   assert.equal(
     lastmodForLoc("/game/NYK-SAS-20260613", {
-      buildDay: "2026-08-21",
+      buildDay: BUILD_DAY_SENTINEL,
       editionIso: "2026-08-20",
       gameLastmods: new Map(),
     }),
     "2026-06-13",
   );
   assert.notEqual(
-    lastmodForLoc("/game/NYK-SAS-20260613", { buildDay: "2026-08-21", editionIso: "2026-08-20" }),
-    "2026-08-21",
+    lastmodForLoc("/game/NYK-SAS-20260613", { buildDay: BUILD_DAY_SENTINEL, editionIso: "2026-08-20" }),
+    BUILD_DAY_SENTINEL,
   );
   assert.notEqual(
-    lastmodForLoc("/game/NYK-SAS-20260613", { buildDay: "2026-08-21", editionIso: "2026-08-20" }),
+    lastmodForLoc("/game/NYK-SAS-20260613", { buildDay: BUILD_DAY_SENTINEL, editionIso: "2026-08-20" }),
     "2026-08-20",
   );
 });
@@ -128,7 +132,7 @@ export const gamePreviews = [
   assert.equal(map.get("DET-BOS-20991231"), "2100-01-02");
   assert.equal(map.has("LAL-GSW-20990101"), false);
 
-  const ctx = { buildDay: "2026-10-29", editionIso: "2099-12-31", gameLastmods: map };
+  const ctx = { buildDay: BUILD_DAY_SENTINEL, editionIso: "2099-12-31", gameLastmods: map };
   assert.equal(lastmodForLoc("/game/BOS-PHI-20991230", ctx), "2099-12-31");
   assert.equal(lastmodForLoc("/game/NYK-SAS-20991230", ctx), "2099-12-31");
   assert.equal(lastmodForLoc("/game/DET-BOS-20991231", ctx), "2100-01-02");
@@ -160,7 +164,7 @@ export const gamePreviews = [];`,
   });
   assert.equal(scheduledOnly.has("BOS-PHI-20990603"), false);
   assert.equal(
-    lastmodForLoc("/game/BOS-PHI-20990603", { buildDay: "2026-10-29", editionIso: "2099-12-31", gameLastmods: scheduledOnly }),
+    lastmodForLoc("/game/BOS-PHI-20990603", { buildDay: BUILD_DAY_SENTINEL, editionIso: "2099-12-31", gameLastmods: scheduledOnly }),
     "2099-06-03",
   );
 
@@ -185,15 +189,15 @@ test("momentum lastmod prefers generatedDate over the narrative date", () => {
   assert.equal(contentDate, generated[1], "lastmod source must be generatedDate, not the narrative date");
   const later = (...dates) => dates.filter(Boolean).sort().at(-1);
   assert.equal(
-    lastmodForLoc("/momentum", { buildDay: "2099-01-01", editionIso: "2000-01-01" }),
+    lastmodForLoc("/momentum", { buildDay: BUILD_DAY_SENTINEL, editionIso: "2000-01-01" }),
     later(contentDate, "2000-01-01"),
   );
-  assert.notEqual(contentDate, "2099-01-01");
+  assert.notEqual(contentDate, BUILD_DAY_SENTINEL);
 });
 
 test("momentum and sentiment lastmod follow the daily edition when content is frozen", () => {
   const later = (...dates) => dates.filter(Boolean).sort().at(-1);
-  const futureDesk = { buildDay: "2026-12-01", editionIso: "2099-01-01" };
+  const futureDesk = { buildDay: BUILD_DAY_SENTINEL, editionIso: "2099-12-31" };
   for (const [path, rel] of [
     ["/momentum", "client/src/lib/momentumData.ts"],
     ["/sentiment", "client/src/lib/sentimentData.ts"],
@@ -202,7 +206,7 @@ test("momentum and sentiment lastmod follow the daily edition when content is fr
     assert.ok(contentIso, `${rel} should export a generated date`);
     assert.equal(lastmodForLoc(path, futureDesk), futureDesk.editionIso, path);
     assert.equal(
-      lastmodForLoc(path, { buildDay: "2026-12-01", editionIso: "2000-01-01" }),
+      lastmodForLoc(path, { buildDay: BUILD_DAY_SENTINEL, editionIso: "2000-01-01" }),
       later(contentIso, "2000-01-01"),
       path,
     );
@@ -224,7 +228,7 @@ test("podcast lastmod prefers generatedDate over the episode date", () => {
   assert.notEqual(contentDate, "2026-06-09");
   const later = (...dates) => dates.filter(Boolean).sort().at(-1);
   assert.equal(
-    lastmodForLoc("/podcast-companion", { buildDay: "2026-08-21", editionIso: "2026-08-20" }),
+    lastmodForLoc("/podcast-companion", { buildDay: BUILD_DAY_SENTINEL, editionIso: "2026-08-20" }),
     later(contentDate, "2026-08-20"),
   );
 });
@@ -232,13 +236,13 @@ test("podcast lastmod prefers generatedDate over the episode date", () => {
 test("podcast-companion lastmod advances with the daily edition when content is frozen", () => {
   const podcastIso = extractExportedTimestamp(readFileSync(join(ROOT, "client/src/lib/podcastData.ts"), "utf8"));
   const later = (...dates) => dates.filter(Boolean).sort().at(-1);
-  const ctx = { buildDay: "2026-12-01", editionIso: "2026-09-02" };
+  const ctx = { buildDay: BUILD_DAY_SENTINEL, editionIso: "2026-09-02" };
   assert.equal(lastmodForLoc("/podcast-companion", ctx), later(podcastIso, ctx.editionIso));
   assert.equal(lastmodForLoc("/podcast-companion", ctx), "2026-09-02");
 });
 
 test("publisher 200 routes lastmod follow the edition when page sources are older", () => {
-  const ctx = { buildDay: "2026-12-01", editionIso: "2026-09-02" };
+  const ctx = { buildDay: BUILD_DAY_SENTINEL, editionIso: "2026-09-02" };
   assert.equal(lastmodForLoc("/embed-stats", ctx), "2026-09-02");
   assert.equal(lastmodForLoc("/widgets/analytics", ctx), "2026-09-02");
 });
@@ -264,7 +268,7 @@ test("publisher 200 routes are in the static sitemap list", () => {
 });
 
 test("trivia lastmod follows the daily edition, not the page component", () => {
-  const ctx = { buildDay: "2099-01-01", editionIso: "2026-12-01" };
+  const ctx = { buildDay: BUILD_DAY_SENTINEL, editionIso: "2026-12-01" };
   assert.equal(lastmodForLoc("/trivia", ctx), "2026-12-01");
   assert.notEqual(lastmodForLoc("/trivia", ctx), ctx.buildDay);
 });
@@ -273,13 +277,13 @@ test("watch-guide lastmod follows the guide date or the edition, not the build d
   const guideIso = extractExportedTimestamp(readFileSync(join(ROOT, "client/src/lib/watchGuideData.ts"), "utf8"));
   assert.ok(guideIso, "watchGuideData should export a generated date");
   const later = (...dates) => dates.filter(Boolean).sort().at(-1);
-  const ctx = { buildDay: "2026-12-01", editionIso: "2026-09-02" };
+  const ctx = { buildDay: BUILD_DAY_SENTINEL, editionIso: "2026-09-02" };
   assert.equal(lastmodForLoc("/watch-guide", ctx), later(guideIso, ctx.editionIso));
   assert.notEqual(lastmodForLoc("/watch-guide", ctx), ctx.buildDay);
 });
 
 test("ask lastmod follows the daily edition when the page source is older", () => {
-  const ctx = { buildDay: "2026-12-01", editionIso: "2026-09-02" };
+  const ctx = { buildDay: BUILD_DAY_SENTINEL, editionIso: "2026-09-02" };
   assert.equal(lastmodForLoc("/ask", ctx), "2026-09-02");
 });
 
@@ -322,7 +326,7 @@ test("history and refs lastmod advance with the daily edition when content is fr
   const historyIso = extractExportedTimestamp(readFileSync(join(ROOT, "client/src/lib/historyData.ts"), "utf8"));
   const refsIso = extractExportedTimestamp(readFileSync(join(ROOT, "client/src/lib/refData.ts"), "utf8"));
   const later = (...dates) => dates.filter(Boolean).sort().at(-1);
-  const ctx = { buildDay: "2026-12-01", editionIso: "2026-09-02" };
+  const ctx = { buildDay: BUILD_DAY_SENTINEL, editionIso: "2026-09-02" };
   assert.equal(lastmodForLoc("/history", ctx), later(historyIso, ctx.editionIso));
   assert.equal(lastmodForLoc("/refs", ctx), later(refsIso, ctx.editionIso));
   assert.equal(lastmodForLoc("/history", ctx), "2026-09-02");
@@ -331,8 +335,8 @@ test("history and refs lastmod advance with the daily edition when content is fr
 
 test("weekly tool pages lastmod advance with the daily edition when content is frozen", () => {
   const later = (...dates) => dates.filter(Boolean).sort().at(-1);
-  const ctx = { buildDay: "2026-12-01", editionIso: "2026-09-02" };
-  const futureDesk = { buildDay: "2026-12-01", editionIso: "2099-01-01" };
+  const ctx = { buildDay: BUILD_DAY_SENTINEL, editionIso: "2026-09-02" };
+  const futureDesk = { buildDay: BUILD_DAY_SENTINEL, editionIso: "2099-12-31" };
   const frozenTools = [
     ["/lineups", "client/src/lib/lineupData.ts"],
     ["/clutch", "client/src/lib/clutchData.ts"],
@@ -356,7 +360,7 @@ test("weekly tool pages lastmod advance with the daily edition when content is f
 
 test("player profile lastmod follows that player's desk date, not the build day", () => {
   const ctx = {
-    buildDay: "2026-12-01",
+    buildDay: BUILD_DAY_SENTINEL,
     editionIso: "2026-09-14",
     latestArchiveIso: "2026-10-20",
     playerLastmods: new Map([
@@ -580,14 +584,19 @@ test("buildSitemapXml skips broken entries and never emits a truncated url block
       { loc: "/player/broken", lastmod: "not-a-date", changefreq: "weekly", priority: "0.5" },
       { loc: "not-a-path", lastmod: "2026-09-10", changefreq: "weekly", priority: "0.5" },
     ],
-    { buildDay: "2026-09-11" },
+    { buildDay: BUILD_DAY_SENTINEL },
   );
   assertWellFormedSitemap(xml);
   assert.match(
     xml,
     /<url>\s*<loc>https:\/\/hoopsintel\.net\/player\/jaime-jaquez-jr<\/loc>\s*<lastmod>2026-09-10<\/lastmod>\s*<changefreq>weekly<\/changefreq>\s*<priority>0\.5<\/priority>\s*<\/url>/,
   );
-  assert.match(xml, /<loc>https:\/\/hoopsintel\.net\/player\/broken<\/loc>\s*<lastmod>2026-09-11<\/lastmod>/);
+  assert.match(
+    xml,
+    new RegExp(
+      `<loc>https:\\/\\/hoopsintel\\.net\\/player\\/broken<\\/loc>\\s*<lastmod>${BUILD_DAY_SENTINEL}<\\/lastmod>`,
+    ),
+  );
   assert.doesNotMatch(xml, /not-a-path/);
   assert.equal((xml.match(/<url>/g) || []).length, (xml.match(/<\/url>/g) || []).length);
 });
