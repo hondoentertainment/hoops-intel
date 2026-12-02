@@ -16,7 +16,14 @@ export interface PlayerTrend {
   currentRank: number;
   currentScore: number;
   history: { date: string; rank: number | null; score: number | null }[];
-  weeklyChange: number; // rank change over last 7 days
+  weeklyChange: number; // current rank minus the older rank in the window; negative means the player climbed
+}
+
+/** Rank 1 is the top spot, so a negative rank delta is a move up. */
+export function moverDirection(weeklyChange: number): "up" | "down" | "flat" {
+  if (weeklyChange < 0) return "up";
+  if (weeklyChange > 0) return "down";
+  return "flat";
 }
 
 // Get the current Pulse Index as a snapshot
@@ -61,9 +68,11 @@ export function getPlayerTrends(): PlayerTrend[] {
     });
 
     const recentRanks = history.filter((h) => h.rank !== null).slice(0, 7);
+    // Subtract the older rank from the current one. A smaller rank is a higher
+    // spot, so 40 → 1 is −39 (a climb) and 1 → 9 is +8 (a drop).
     const weeklyChange =
       recentRanks.length >= 2
-        ? (recentRanks[recentRanks.length - 1]!.rank ?? 0) - (recentRanks[0]!.rank ?? 0)
+        ? (recentRanks[0]!.rank ?? 0) - (recentRanks[recentRanks.length - 1]!.rank ?? 0)
         : 0;
 
     trends.push({
@@ -84,11 +93,11 @@ export function getBiggestMovers(): { risers: PlayerTrend[]; fallers: PlayerTren
   const trends = getPlayerTrends();
   const withChange = trends.filter((t) => t.weeklyChange !== 0);
   const risers = withChange
-    .filter((t) => t.weeklyChange < 0) // lower rank = better
+    .filter((t) => moverDirection(t.weeklyChange) === "up")
     .sort((a, b) => a.weeklyChange - b.weeklyChange)
     .slice(0, 3);
   const fallers = withChange
-    .filter((t) => t.weeklyChange > 0)
+    .filter((t) => moverDirection(t.weeklyChange) === "down")
     .sort((a, b) => b.weeklyChange - a.weeklyChange)
     .slice(0, 3);
   return { risers, fallers };
