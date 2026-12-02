@@ -272,8 +272,13 @@ test("trivia lastmod follows the daily edition, not the page component", () => {
 test("watch-guide lastmod follows the guide date or the edition, not the build day", () => {
   const guideIso = extractExportedTimestamp(readFileSync(join(ROOT, "client/src/lib/watchGuideData.ts"), "utf8"));
   assert.ok(guideIso, "watchGuideData should export a generated date");
+  assert.match(guideIso, /^\d{4}-\d{2}-\d{2}$/);
   const later = (...dates) => dates.filter(Boolean).sort().at(-1);
-  const ctx = { buildDay: "2026-12-01", editionIso: "2026-09-02" };
+  const shiftIso = (iso, days) => {
+    const [year, month, day] = iso.split("-").map(Number);
+    return new Date(Date.UTC(year, month - 1, day + days)).toISOString().slice(0, 10);
+  };
+  const ctx = { buildDay: shiftIso(guideIso, 1), editionIso: shiftIso(guideIso, -30) };
   assert.equal(lastmodForLoc("/watch-guide", ctx), later(guideIso, ctx.editionIso));
   assert.notEqual(lastmodForLoc("/watch-guide", ctx), ctx.buildDay);
 });
