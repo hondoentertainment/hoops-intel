@@ -86,9 +86,11 @@ jobs:
           git config user.name "hoops-intel-bot"
           git config user.email "bot@hoopsintel.net"
           git commit -m "Midday refresh: $(date +'%B %-d, %Y' --date='TZ="America/Los_Angeles" now')"
+          git status --short || true
           for attempt in 1 2 3; do
-            git pull --rebase origin ${{ github.ref_name }} && git push origin ${{ github.ref_name }} && exit 0
+            git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin ${{ github.ref_name }} && exit 0
             echo "::warning::Push attempt $attempt failed — retrying after rebase"
+            git status --short || true
             sleep 10
           done
           exit 1

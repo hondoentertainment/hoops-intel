@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { execFileSync } from "child_process";
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "fs";
 import { tmpdir } from "os";
 import { dirname, join } from "path";
@@ -179,4 +180,54 @@ test("sentiment and watch-guide generators repair before they write", () => {
   assert.doesNotMatch(daily, /return "export const sentimentData = \{"/);
   assert.ok(stage.indexOf("validateOutput") < stage.indexOf("git add"));
   assert.match(stage, /refusing to stage midday files/);
+  assert.match(stage, /client\/src\/lib\/lineOpenersArchiveData\.ts/);
+  assert.match(stage, /client\/src\/lib\/oddsBooksData\.ts/);
+});
+
+test("midday refresh stages every tracked file the line sync writes", () => {
+  const stage = readFileSync(join(ROOT, "scripts/stage-midday-refresh.mjs"), "utf8");
+  const sync = readFileSync(join(ROOT, "scripts/sync-line-movement.mjs"), "utf8");
+  const odds = readFileSync(join(ROOT, "scripts/lib/fetch-odds-api.mjs"), "utf8");
+  const workflow = readFileSync(join(ROOT, ".github/workflows/midday-refresh.yml"), "utf8");
+  const daily = readFileSync(join(ROOT, ".github/workflows/daily-update.yml"), "utf8");
+
+  assert.match(sync, /client\/src\/lib\/lineOpenersArchiveData\.ts/);
+  assert.match(odds, /client\/src\/lib\/oddsBooksData\.ts/);
+  assert.match(stage, /lineOpenersArchiveData\.ts/);
+  assert.match(stage, /oddsBooksData\.ts/);
+  assert.match(workflow, /git pull --rebase --autostash origin/);
+  assert.match(daily, /git pull --rebase --autostash origin/);
+});
+
+test("unstaged tracked files block rebase unless --autostash is set", () => {
+  const dir = mkdtempSync(join(tmpdir(), "midday-rebase-"));
+  const git = (args, extra = {}) =>
+    execFileSync("git", ["-c", "user.name=test", "-c", "user.email=test@example.com", ...args], {
+      cwd: dir,
+      encoding: "utf8",
+      ...extra,
+    });
+
+  git(["init", "-b", "main"]);
+  writeFileSync(join(dir, "staged.txt"), "one\n");
+  writeFileSync(join(dir, "leftover.txt"), "keep\n");
+  git(["add", "."]);
+  git(["commit", "-m", "base"]);
+  const bare = join(dir, "origin.git");
+  git(["init", "--bare", bare]);
+  git(["remote", "add", "origin", bare]);
+  git(["push", "-u", "origin", "main"]);
+  writeFileSync(join(dir, "staged.txt"), "two\n");
+  git(["add", "staged.txt"]);
+  git(["commit", "-m", "refresh"]);
+  writeFileSync(join(dir, "leftover.txt"), "dirty\n");
+
+  assert.throws(
+    () => git(["pull", "--rebase", "origin", "main"], { stdio: "pipe" }),
+    /unstaged changes/,
+  );
+
+  const pulled = git(["pull", "--rebase", "--autostash", "origin", "main"]);
+  assert.match(pulled, /Already up to date|Successfully rebased|Current branch/i);
+  assert.equal(readFileSync(join(dir, "leftover.txt"), "utf8"), "dirty\n");
 });

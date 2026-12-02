@@ -16,6 +16,10 @@ const MIDDAY_PATHS = [
   "client/src/lib/momentumData.ts",
   "client/src/lib/watchGuideData.ts",
   "client/src/lib/lineMovementData.ts",
+  // sync-line-movement.mjs writes the opener archive on every midday
+  // sync. Leaving it unstaged blocks `git pull --rebase` (2026-12-02).
+  "client/src/lib/lineOpenersArchiveData.ts",
+  "client/src/lib/oddsBooksData.ts",
   "public/sitemap.xml",
 ];
 
