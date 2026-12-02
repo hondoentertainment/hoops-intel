@@ -1,9 +1,12 @@
-// Season Performance Page — AI Model Prediction Tracking
-// Tracks Hoops Intel's prediction accuracy across the entire 2025-26 NBA season
+// Season Performance Page — 2025–26 model record archive.
+// The monthly rows are a committed snapshot through March 24, 2026.
+// No graded 2026–27 record exists, so the date label stays archival.
 
 import { useState } from "react";
 import ToolPageLayout from "../components/ToolPageLayout";
 import { DeskFilterChip } from "../components/enhanced/EnhancedUi";
+import { pulseEdition } from "../lib/pulseEditionMeta";
+import { performanceArchiveCopy } from "../lib/seasonPerformanceLabel";
 // ═══════════════════════════════════════════════════════════
 // SEASON PERFORMANCE DATA
 // Aggregated prediction results across all editions
@@ -37,7 +40,7 @@ interface TeamAccuracy {
   pct: number;
 }
 
-const monthlyData: MonthlyRecord[] = [
+export const monthlyData: MonthlyRecord[] = [
   { month: "October", correct: 42, total: 58, ats: 30, atsTotal: 58, featuredCorrect: 8, featuredTotal: 10 },
   { month: "November", correct: 89, total: 128, ats: 65, atsTotal: 128, featuredCorrect: 18, featuredTotal: 24 },
   { month: "December", correct: 94, total: 136, ats: 71, atsTotal: 136, featuredCorrect: 19, featuredTotal: 26 },
@@ -123,7 +126,8 @@ function barWidth(n: number, d: number): string {
 
 function getAccuracyColor(pctVal: number): string {
   if (pctVal >= 80) return "#10B981";
-  if (pctVal >= 70) return "var(--hi-accent)";
+  // Hex, not var(--hi-accent): a CSS variable cannot take a hex alpha suffix.
+  if (pctVal >= 70) return "#C8102E";
   if (pctVal >= 60) return "#F59E0B";
   return "#EF4444";
 }
@@ -165,6 +169,7 @@ type TabId = "overview" | "monthly" | "teams" | "notable";
 export default function SeasonPerformance() {
   const [tab, setTab] = useState<TabId>("overview");
   const [teamSort, setTeamSort] = useState<"pct" | "total">("pct");
+  const archive = performanceArchiveCopy(pulseEdition.date);
 
   const sortedTeams = [...teamAccuracyData].sort((a, b) =>
     teamSort === "pct" ? b.pct - a.pct : b.total - a.total
@@ -178,16 +183,44 @@ export default function SeasonPerformance() {
   ];
 
   const overallPct = parseFloat(pct(totalCorrect, totalGames));
+  const bestMonth = monthlyData.reduce((best, row) => {
+    const rate = row.total === 0 ? 0 : row.correct / row.total;
+    const bestRate = best.total === 0 ? 0 : best.correct / best.total;
+    return rate > bestRate ? row : best;
+  }, monthlyData[0]!);
 
   return (
     <ToolPageLayout
       subtitle="SEASON PERFORMANCE"
-      sectionLabel="Model accuracy"
+      sectionLabel="2025–26 archive"
       title="AI model season performance"
-      description="Tracking Hoops Intel's prediction accuracy across the 2025-26 NBA season · Updated March 24, 2026"
+      description={archive.label}
       maxWidth="2xl"
       showBreadcrumbs={false}
     >
+
+        {archive.note ? (
+          <aside
+            data-testid="performance-archive-note"
+            className="hi-notice mb-8"
+            style={{
+              background: "var(--hi-surface, #FFFFFF)",
+              border: "1px solid var(--hi-control-border, #827C70)",
+              marginBottom: "2rem",
+            }}
+          >
+            <p className="enhanced-kicker mb-2">Season archive</p>
+            <p
+              className="text-base leading-6"
+              style={{
+                color: "var(--hi-muted, #686359)",
+                fontFamily: "var(--hi-font-display)",
+              }}
+            >
+              {archive.note}
+            </p>
+          </aside>
+        ) : null}
 
         {/* Hero Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
@@ -226,8 +259,8 @@ export default function SeasonPerformance() {
             <div className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--hi-text-secondary,#5c5c58)", fontFamily: "var(--hi-font-display)" }}>
               Season Accuracy Trend
             </div>
-            <div className="text-xs" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
-              Win rate by month
+            <div className="text-xs" style={{ color: "var(--hi-muted,#686359)" }}>
+              {archive.trendCaption}
             </div>
           </div>
           <div className="space-y-2">
@@ -238,15 +271,16 @@ export default function SeasonPerformance() {
                   <div className="w-12 text-xs text-right" style={{ color: "var(--hi-muted,#5c5c58)", fontFamily: "var(--hi-font-mono)" }}>
                     {m.month.slice(0, 3)}
                   </div>
-                  <div className="flex-1 h-6 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.04)" }}>
+                  <div className="flex-1 h-6 rounded-full overflow-hidden" style={{ background: "var(--hi-surface-2, #EFECE4)" }}>
                     <div
-                      className="h-full rounded-full flex items-center justify-end pr-2 text-[10px] font-semibold text-white transition-all duration-500"
-                      style={{ width: barWidth(m.correct, m.total), background: `linear-gradient(90deg, ${getAccuracyColor(p)}66, ${getAccuracyColor(p)})`, minWidth: "40px" }}
-                    >
-                      {pct(m.correct, m.total)}%
-                    </div>
+                      className="h-full rounded-full"
+                      style={{ width: barWidth(m.correct, m.total), background: getAccuracyColor(p), minWidth: "4px" }}
+                    />
                   </div>
-                  <div className="w-14 text-xs text-right" style={{ color: "var(--hi-text-secondary,#5c5c58)", fontFamily: "var(--hi-font-mono)" }}>
+                  <div className="w-12 text-xs text-right font-semibold" style={{ color: "var(--hi-text,#14120B)", fontFamily: "var(--hi-font-mono)" }}>
+                    {pct(m.correct, m.total)}%
+                  </div>
+                  <div className="w-14 text-xs text-right" style={{ color: "var(--hi-muted,#686359)", fontFamily: "var(--hi-font-mono)" }}>
                     {m.correct}/{m.total}
                   </div>
                 </div>
@@ -276,7 +310,7 @@ export default function SeasonPerformance() {
               </div>
               <div className="grid md:grid-cols-2 gap-4">
                 {[
-                  { label: "Best Month", value: "January — 69.0% (98/142)", detail: "Model performed best during the midseason when rosters stabilized and patterns emerged" },
+                  { label: "Best Month", value: `${bestMonth.month} — ${pct(bestMonth.correct, bestMonth.total)}% (${bestMonth.correct}/${bestMonth.total})`, detail: "Highest straight-up rate in the archived months." },
                   { label: "Strongest Category", value: "Featured Games — 74.4%", detail: "Higher accuracy on marquee matchups where more data and context is available" },
                   { label: "Best Team to Predict", value: "OKC Thunder — 86.7%", detail: "SGA's dominance and the Thunder's consistency made them the most predictable team" },
                   { label: "Hardest Team to Predict", value: "Dallas Mavericks — 55.1%", detail: "Tanking teams with rookie variance create the most uncertainty" },
@@ -305,7 +339,7 @@ export default function SeasonPerformance() {
                   <li className="flex items-start gap-2"><span style={{ color: "#10B981" }}>+</span>Excellent at predicting blowouts and high-spread games</li>
                   <li className="flex items-start gap-2"><span style={{ color: "#10B981" }}>+</span>Strong performance on featured/nationally televised games</li>
                   <li className="flex items-start gap-2"><span style={{ color: "#10B981" }}>+</span>Accurately identifies dominant team performances (OKC, SAS, DET)</li>
-                  <li className="flex items-start gap-2"><span style={{ color: "#10B981" }}>+</span>Improving month-over-month as season patterns emerge</li>
+                  <li className="flex items-start gap-2"><span style={{ color: "#10B981" }}>+</span>Read season patterns more clearly once rosters stabilized</li>
                   <li className="flex items-start gap-2"><span style={{ color: "#10B981" }}>+</span>March 22: Perfect 9/9 prediction sweep</li>
                 </ul>
               </div>
@@ -405,9 +439,9 @@ export default function SeasonPerformance() {
             <div className="flex gap-2 mb-4">
               <button
                 onClick={() => setTeamSort("pct")}
-                className="px-3 py-1.5 rounded text-xs font-medium transition-colors"
+                className="px-3 min-h-11 rounded text-xs font-medium transition-colors"
                 style={{
-                  background: teamSort === "pct" ? "rgba(142,200,240,0.15)" : "rgba(255,255,255,0.04)",
+                  background: teamSort === "pct" ? "rgba(142,200,240,0.15)" : "var(--hi-surface-2,#EFECE4)",
                   color: teamSort === "pct" ? "var(--hi-accent-text,#146a8c)" : "var(--hi-muted,#5c5c58)",
                   border: `1px solid ${teamSort === "pct" ? "rgba(142,200,240,0.3)" : "rgba(255,255,255,0.06)"}`,
                 }}
@@ -416,9 +450,9 @@ export default function SeasonPerformance() {
               </button>
               <button
                 onClick={() => setTeamSort("total")}
-                className="px-3 py-1.5 rounded text-xs font-medium transition-colors"
+                className="px-3 min-h-11 rounded text-xs font-medium transition-colors"
                 style={{
-                  background: teamSort === "total" ? "rgba(142,200,240,0.15)" : "rgba(255,255,255,0.04)",
+                  background: teamSort === "total" ? "rgba(142,200,240,0.15)" : "var(--hi-surface-2,#EFECE4)",
                   color: teamSort === "total" ? "var(--hi-accent-text,#146a8c)" : "var(--hi-muted,#5c5c58)",
                   border: `1px solid ${teamSort === "total" ? "rgba(142,200,240,0.3)" : "rgba(255,255,255,0.06)"}`,
                 }}
@@ -447,10 +481,10 @@ export default function SeasonPerformance() {
                     {team.abbr}
                   </a>
                   <div className="flex-1">
-                    <div className="h-4 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.04)" }}>
+                    <div className="h-4 rounded-full overflow-hidden" style={{ background: "var(--hi-surface-2, #EFECE4)" }}>
                       <div
                         className="h-full rounded-full transition-all duration-300"
-                        style={{ width: `${team.pct}%`, background: `linear-gradient(90deg, ${getAccuracyColor(team.pct)}66, ${getAccuracyColor(team.pct)})` }}
+                        style={{ width: `${team.pct}%`, background: getAccuracyColor(team.pct) }}
                       />
                     </div>
                   </div>
