@@ -3,7 +3,7 @@ import { readFileSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 import { generate, isSitemapIndexablePlayer } from "../generate-sitemap.mjs";
-import { assertThinPlayerShells } from "../validate-generated-structure.mjs";
+import { assertThinPlayerShells, pulseCardThinShellLocs } from "../validate-generated-structure.mjs";
 import { THIN_PLAYER_SHELLS, thinShellViolation } from "../lib/thin-player-shells.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -117,9 +117,23 @@ export const injuryUpdates = [${THIN_PLAYER_SHELLS.map((row) => `{player:"${row.
   it("keeps the shell list in one module", () => {
     const gen = readFileSync(join(ROOT, "scripts/generate-sitemap.mjs"), "utf8");
     const val = readFileSync(join(ROOT, "scripts/validate-generated-structure.mjs"), "utf8");
+    const check = readFileSync(join(ROOT, "scripts/verify-prerender.mjs"), "utf8");
     expect(gen).not.toMatch(/THIN_PLAYER_SHELLS\s*=\s*\[/);
     expect(val).not.toMatch(/THIN_PLAYER_SHELLS\s*=\s*\[/);
+    expect(check).not.toMatch(/THIN\s*=\s*\[/);
     expect(gen).toContain("./lib/thin-player-shells.mjs");
     expect(val).toContain("./lib/thin-player-shells.mjs");
+    expect(check).toContain("./lib/thin-player-shells.mjs");
+    expect(check).toContain("pulseCardThinShellLocs");
+  });
+
+  it("committed sitemap matches the Pulse-card lift", () => {
+    const pulse = readFileSync(join(ROOT, "client/src/lib/pulseData.ts"), "utf8");
+    const sitemap = readFileSync(join(ROOT, "public/sitemap.xml"), "utf8");
+    const lifted = new Set(pulseCardThinShellLocs(pulse));
+    for (const row of THIN_PLAYER_SHELLS) {
+      const onSitemap = sitemap.includes(`https://hoopsintel.net${row.loc}</loc>`);
+      expect(onSitemap, row.loc).toBe(lifted.has(row.loc));
+    }
   });
 });
