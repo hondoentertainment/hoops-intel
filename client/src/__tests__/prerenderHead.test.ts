@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { gamePreviews, gameResults } from "../lib/pulseData";
+import { gamePreviews, gameResults, pulseIndex } from "../lib/pulseData";
+import { playerHasSubstantiveDeskCard } from "../lib/playerRosterStatus";
 import { dynamicPrerenderPaths, headForRoute } from "../lib/prerenderHead";
 
 describe("prerender head", () => {
@@ -12,10 +13,16 @@ describe("prerender head", () => {
     expect(standings.noindex).toBe(false);
   });
 
-  it("keeps thin player shells noindex", () => {
-    for (const slug of ["kawhi-leonard", "vj-edgecombe", "ja-morant", "jamal-murray"]) {
+  it("indexes a thin-shell player only with a substantive Pulse card", () => {
+    for (const { slug, name } of [
+      { slug: "kawhi-leonard", name: "Kawhi Leonard" },
+      { slug: "vj-edgecombe", name: "VJ Edgecombe" },
+      { slug: "ja-morant", name: "Ja Morant" },
+      { slug: "jamal-murray", name: "Jamal Murray" },
+    ]) {
       const head = headForRoute(`/player/${slug}`);
-      expect(head.noindex, slug).toBe(true);
+      const card = pulseIndex.find((row) => row.player === name);
+      expect(head.noindex, slug).toBe(!playerHasSubstantiveDeskCard(card));
       expect(head.canonicalUrl).toBe(`https://hoopsintel.net/player/${slug}`);
     }
   });

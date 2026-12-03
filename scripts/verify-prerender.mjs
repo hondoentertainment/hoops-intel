@@ -6,10 +6,11 @@ import { createServer } from "node:http";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { pulseCardThinShellLocs } from "./validate-generated-structure.mjs";
+import { THIN_PLAYER_SHELLS } from "./lib/thin-player-shells.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
-const THIN = ["/player/kawhi-leonard", "/player/vj-edgecombe", "/player/ja-morant", "/player/jamal-murray"];
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
@@ -113,21 +114,25 @@ if (pages.some((row) => row.route.startsWith("/players/"))) {
   fail("directory rows must not be separate prerender paths");
 }
 
-for (const route of THIN) {
-  const page = pages.find((row) => row.route === route);
-  if (!page) fail(`${route} was not prerendered`);
-  else if (!/noindex/i.test(page.robots)) fail(`${route} must stay noindex`);
-}
-
 const sitemap = readFileSync(join(ROOT, "public/sitemap.xml"), "utf8");
 const sitemapPlayerUrls = sitemap.match(/<loc>https:\/\/hoopsintel\.net\/player\/[^<]+<\/loc>/g) ?? [];
 if (sitemapPlayerUrls.length > 400) {
   fail(`sitemap lists ${sitemapPlayerUrls.length} player URLs; directory rows stay off it`);
 }
-for (const route of THIN) {
-  if (sitemap.includes(`https://hoopsintel.net${route}<` ) || sitemap.includes(`https://hoopsintel.net${route}</loc>`)) {
-    fail(`${route} is on the sitemap`);
+const pulseFile = readFileSync(join(ROOT, "client/src/lib/pulseData.ts"), "utf8");
+const liftedThin = new Set(pulseCardThinShellLocs(pulseFile));
+for (const row of THIN_PLAYER_SHELLS) {
+  const page = pages.find((entry) => entry.route === row.loc);
+  if (!page) {
+    fail(`${row.loc} was not prerendered`);
+    continue;
   }
+  const onSitemap = sitemap.includes(`https://hoopsintel.net${row.loc}</loc>`);
+  if (liftedThin.has(row.loc)) {
+    if (/noindex/i.test(page.robots)) fail(`${row.loc} has a Pulse card and must be indexable`);
+    if (!onSitemap) fail(`${row.loc} has a Pulse card and must be on the sitemap`);
+  } else if (!/noindex/i.test(page.robots)) fail(`${row.loc} must stay noindex`);
+  else if (onSitemap) fail(`${row.loc} is on the sitemap`);
 }
 
 for (const page of pages.filter((row) => row.route.startsWith("/game/"))) {

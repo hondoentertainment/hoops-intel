@@ -35,7 +35,7 @@
     "health": "node scripts/health-check.mjs",
     "smoke:deploy": "node scripts/deployment-smoke.mjs",
     "wait:deploy": "node scripts/wait-for-deployment.mjs",
-    "test:pre-push": "node scripts/validate-schema.mjs && node scripts/validate-generated-structure.mjs && node scripts/validate-playoff-pulse-drift.mjs && node scripts/tests/validate-content.mjs --hard-only && npx vite build && node scripts/verify-dist-embed.mjs && node scripts/verify-dist-sitemap.mjs && node scripts/verify-dist-rss.mjs",
+    "test:pre-push": "node scripts/validate-schema.mjs && node scripts/validate-generated-structure.mjs && node scripts/validate-playoff-pulse-drift.mjs && node scripts/tests/validate-content.mjs --hard-only && npx vite build && node scripts/prerender.mjs && node scripts/verify-prerender.mjs && node scripts/verify-dist-embed.mjs && node scripts/verify-dist-sitemap.mjs && node scripts/verify-dist-rss.mjs",
     "ops:preflight": "node scripts/ops-preflight.mjs",
     "ops:preflight:strict": "node scripts/ops-preflight.mjs --strict",
     "smoke:push": "node scripts/smoke-push.mjs",
