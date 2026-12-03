@@ -15,67 +15,25 @@ export interface LineOpenerArchiveEdition {
 /** Recent opener (and optional closer) snapshots for Betting Intel history. */
 export const lineOpenersArchive: LineOpenerArchiveEdition[] = [
   {
-    editionDate: "December 2, 2026",
+    editionDate: "December 3, 2026",
     games: [
       {
-        awayTeam: "DEN",
-        homeTeam: "PHI",
-        openingSpread: "PHI -4.0",
-        closingSpread: "PHI -4.5",
+        awayTeam: "WAS",
+        homeTeam: "MIA",
+        openingSpread: "MIA -8.0",
+        closingSpread: "MIA -8.5",
       },
       {
-        awayTeam: "TOR",
-        homeTeam: "SAS",
-        openingSpread: "SAS -9.0",
-        closingSpread: "SAS -9.0",
+        awayTeam: "CLE",
+        homeTeam: "CHI",
+        openingSpread: "CLE -1.0",
+        closingSpread: "CLE -1.5",
       },
       {
-        awayTeam: "LAL",
-        homeTeam: "NOP",
-        openingSpread: "LAL -6.5",
-        closingSpread: "LAL -7.0",
-      },
-      {
-        awayTeam: "BRK",
-        homeTeam: "OKC",
-        openingSpread: "OKC -9.0",
-        closingSpread: "OKC -9.5",
-      },
-      {
-        awayTeam: "IND",
-        homeTeam: "ATL",
-        openingSpread: "ATL -3.5",
-        closingSpread: "ATL -3.5",
-      },
-      {
-        awayTeam: "NYK",
-        homeTeam: "MIL",
-        openingSpread: "NYK -6.0",
-        closingSpread: "NYK -6.5",
-      },
-      {
-        awayTeam: "ORL",
-        homeTeam: "DAL",
-        openingSpread: "DAL -3.0",
-        closingSpread: "DAL -3.5",
-      },
-      {
-        awayTeam: "CHA",
-        homeTeam: "BOS",
-        openingSpread: "BOS -11.5",
-        closingSpread: "BOS -12.0",
-      },
-      {
-        awayTeam: "SAC",
-        homeTeam: "PHX",
-        openingSpread: "PHX -13.0",
-        closingSpread: "PHX -13.5",
-      },
-      {
-        awayTeam: "MIN",
-        homeTeam: "LAC",
-        openingSpread: "MIN -6.0",
-        closingSpread: "MIN -6.5",
+        awayTeam: "UTA",
+        homeTeam: "POR",
+        openingSpread: "POR -11.0",
+        closingSpread: "POR -11.5",
       }
     ],
   }

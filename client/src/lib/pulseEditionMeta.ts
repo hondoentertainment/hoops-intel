@@ -1,13 +1,13 @@
 // Generated from pulseData.ts by scripts/generate-sitemap.mjs.
 // The shell imports this stamp so the morning edition is not in the entry bundle.
 export const pulseEdition = {
-  "date": "December 2, 2026",
-  "edition": "Vol. 2026 · No. 309",
-  "subtitle": "Scottie Barnes 39 PTS / 9 AST Steals the Night · Pascal Siakam 38 PTS Torches Cleveland · Klay Thompson 7 Threes in Miami Win",
+  "date": "December 3, 2026",
+  "edition": "Vol. 2026 · No. 310",
+  "subtitle": "Luka Doncic 45 PTS / 12 REB / 11 AST in LAL Win · Jamal Murray 39 PTS / 7-9 3PT in PHI Blowout Loss · Brooklyn Upsets OKC Behind MPJ 35 / Mikel Brown 24",
   "editionContext": "regular"
 } as const;
 
 export const narrative = {
-  "headline": "Barnes' 39-Point Masterpiece Isn't Enough as Houston Holds Off Toronto; Siakam Erupts for 38 as Indiana Rolls Cleveland; Thompson Rains Seven Threes in Miami",
-  "subhead": "Tuesday's eight-game slate delivered star-level performances that fell on the wrong side of the scoreboard, a Darius Garland-led Clippers heist in Phoenix, and Klay Thompson reminding everyone exactly who he is."
+  "headline": "Luka Doncic Posts 45-12-11 as Lakers Pull Away in New Orleans; Murray's 39-Point Eruption Isn't Enough Against Philadelphia's Depth; Brooklyn Stuns Oklahoma City",
+  "subhead": "Wednesday's 11-game slate was headlined by Luka Doncic's most complete performance of the season, a Jamal Murray scoring explosion that fell 16 points short of Denver's deficit, and a Nets road upset that exposed Oklahoma City's post-Holmgren vulnerabilities."
 } as const;
