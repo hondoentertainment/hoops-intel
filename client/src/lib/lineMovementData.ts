@@ -16,20 +16,20 @@ export const lineMovementRows: LineMovementRow[] = [
     homeTeam: "MIA",
     openingSpread: "MIA -8.0",
     closingSpread: "MIA -8.5",
-    updatedAt: "2026-12-04T06:43:24.218Z",
+    updatedAt: "2026-12-04T08:15:21.153Z",
   },
   {
     awayTeam: "CLE",
     homeTeam: "CHI",
     openingSpread: "CLE -1.0",
     closingSpread: "CLE -1.5",
-    updatedAt: "2026-12-04T06:43:24.218Z",
+    updatedAt: "2026-12-04T08:15:21.153Z",
   },
   {
     awayTeam: "UTA",
     homeTeam: "POR",
     openingSpread: "POR -11.0",
     closingSpread: "POR -11.5",
-    updatedAt: "2026-12-04T06:43:24.218Z",
+    updatedAt: "2026-12-04T08:15:21.153Z",
   }
 ];
