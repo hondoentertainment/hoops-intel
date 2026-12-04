@@ -253,6 +253,93 @@ body {
   .hi-narrow-only { display: contents; }
 }
 
+/* Phone Pulse and Game use their own padding. Game detail swaps the masthead
+   for a Scores back bar; the desktop header is unchanged at 768px and up. */
+@media (max-width: 767px) {
+  /* shellClassName lands on <main>, not the page shell. */
+  main.hi-mobile-pulse,
+  main.hi-mobile-game {
+    padding: 0 !important;
+  }
+  main.hi-mobile-pulse > nav,
+  main.hi-mobile-game > nav,
+  main.hi-mobile-pulse > .mb-8,
+  main.hi-mobile-game > .mb-8,
+  main.hi-mobile-pulse .desk-page-ask,
+  main.hi-mobile-game .desk-page-ask,
+  main.hi-mobile-pulse aside {
+    display: none !important;
+  }
+  .has-mobile-tabbar:has(> main.hi-mobile-game) > header,
+  .has-mobile-tabbar:has(> main.hi-mobile-pulse) > footer,
+  .has-mobile-tabbar:has(> main.hi-mobile-game) > footer {
+    display: none !important;
+  }
+}
+
+/* The unlayered * reset beats Tailwind's layered margin and padding utilities.
+   These phone desks opt back in, scoped so the rest of the desk is untouched. */
+[data-testid="mobile-pulse"] .p-\[18px\],
+[data-testid="mobile-game"] .p-\[18px\] { padding: 18px; }
+[data-testid="mobile-pulse"] .p-3,
+[data-testid="mobile-game"] .p-3 { padding: 0.75rem; }
+[data-testid="mobile-pulse"] .p-\[3px\],
+[data-testid="mobile-game"] .p-\[3px\] { padding: 3px; }
+[data-testid="mobile-pulse"] .px-1,
+[data-testid="mobile-game"] .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+[data-testid="mobile-pulse"] .px-1\.5,
+[data-testid="mobile-game"] .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+[data-testid="mobile-pulse"] .px-2,
+[data-testid="mobile-game"] .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+[data-testid="mobile-pulse"] .px-4,
+[data-testid="mobile-game"] .px-4 { padding-left: 1rem; padding-right: 1rem; }
+[data-testid="mobile-pulse"] .px-5,
+[data-testid="mobile-game"] .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+[data-testid="mobile-pulse"] .pl-1\.5,
+[data-testid="mobile-game"] .pl-1\.5 { padding-left: 0.375rem; }
+[data-testid="mobile-pulse"] .pr-3,
+[data-testid="mobile-game"] .pr-3 { padding-right: 0.75rem; }
+[data-testid="mobile-pulse"] .py-2,
+[data-testid="mobile-game"] .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+[data-testid="mobile-pulse"] .py-2\.5,
+[data-testid="mobile-game"] .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+[data-testid="mobile-pulse"] .py-3\.5,
+[data-testid="mobile-game"] .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+[data-testid="mobile-pulse"] .pt-2,
+[data-testid="mobile-game"] .pt-2 { padding-top: 0.5rem; }
+[data-testid="mobile-pulse"] .pt-3,
+[data-testid="mobile-game"] .pt-3 { padding-top: 0.75rem; }
+[data-testid="mobile-pulse"] .pt-3\.5,
+[data-testid="mobile-game"] .pt-3\.5 { padding-top: 0.875rem; }
+[data-testid="mobile-pulse"] .pt-4,
+[data-testid="mobile-game"] .pt-4 { padding-top: 1rem; }
+[data-testid="mobile-pulse"] .pt-5,
+[data-testid="mobile-game"] .pt-5 { padding-top: 1.25rem; }
+[data-testid="mobile-pulse"] .pt-6,
+[data-testid="mobile-game"] .pt-6 { padding-top: 1.5rem; }
+[data-testid="mobile-pulse"] .pb-2,
+[data-testid="mobile-game"] .pb-2 { padding-bottom: 0.5rem; }
+[data-testid="mobile-pulse"] .pb-8,
+[data-testid="mobile-game"] .pb-8 { padding-bottom: 2rem; }
+[data-testid="mobile-pulse"] .pb-\[18px\],
+[data-testid="mobile-game"] .pb-\[18px\] { padding-bottom: 18px; }
+[data-testid="mobile-pulse"] .mt-0\.5,
+[data-testid="mobile-game"] .mt-0\.5 { margin-top: 0.125rem; }
+[data-testid="mobile-pulse"] .mt-1,
+[data-testid="mobile-game"] .mt-1 { margin-top: 0.25rem; }
+[data-testid="mobile-pulse"] .mt-2,
+[data-testid="mobile-game"] .mt-2 { margin-top: 0.5rem; }
+[data-testid="mobile-pulse"] .mt-2\.5,
+[data-testid="mobile-game"] .mt-2\.5 { margin-top: 0.625rem; }
+[data-testid="mobile-pulse"] .mt-3,
+[data-testid="mobile-game"] .mt-3 { margin-top: 0.75rem; }
+[data-testid="mobile-pulse"] .mt-4,
+[data-testid="mobile-game"] .mt-4 { margin-top: 1rem; }
+[data-testid="mobile-pulse"] .mt-6,
+[data-testid="mobile-game"] .mt-6 { margin-top: 1.5rem; }
+[data-testid="mobile-pulse"] .mx-4,
+[data-testid="mobile-game"] .mx-4 { margin-left: 1rem; margin-right: 1rem; }
+
 @media (max-width: 767px) {
   .ask-fill-scroll.has-mobile-tabbar {
     min-height: 0 !important;

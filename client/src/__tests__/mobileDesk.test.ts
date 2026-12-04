@@ -1,13 +1,23 @@
 import { describe, expect, it } from "vitest";
 import {
   compactCountingLine,
+  editionChipLabel,
   editionNumber,
   editionStandingLines,
   editionStories,
   finalScoreChips,
   finalsPagerLabel,
+  gameStatusLabel,
+  leadersForMatchup,
+  lineFacts,
   mobileMastheadKicker,
+  pulseBoardRows,
+  pulseIndexKicker,
   scoreLeaderLine,
+  scoreWinner,
+  shortSlateDate,
+  splitRecap,
+  splitStatLine,
   teamNickname,
   tonightScoreChips,
 } from "../lib/mobileDesk";
@@ -87,5 +97,68 @@ describe("mobile desk copy", () => {
     expect(lines[0]?.record).toMatch(/^\d+-\d+$/);
     expect(lines[0]?.record).toBe("16-4");
     expect(lines[0]?.name).toBe("Spurs");
+  });
+});
+
+const PULSE_FIXTURE = [
+  {
+    rank: 2,
+    player: "Ada Lovelace",
+    team: "POR",
+    teamRecord: "10-3",
+    indexScore: 91.2,
+    trend: "down",
+    keyStats: "22 PTS · 8 REB · 4 AST",
+    note: "Second.",
+  },
+  {
+    rank: 1,
+    player: "Grace Hopper",
+    team: "SAS",
+    teamRecord: "12-1",
+    indexScore: 98.4,
+    trend: "up",
+    keyStats: "35 PTS · 9 REB · 6 AST · 2 STL · +18",
+    note: "First on the fixture slate.",
+  },
+];
+
+describe("mobile pulse and game copy", () => {
+  it("builds a phone pulse board from counting lines, not a hardcoded night", () => {
+    expect(pulseIndexKicker("December 4, 2026", "Vol. 2026 · No. 311")).toBe("PULSE INDEX · DEC 4 · NO. 311");
+    expect(pulseIndexKicker(pulseEdition.date, pulseEdition.edition)).toMatch(/^PULSE INDEX · [A-Z]{3} \d+ · NO\. \d+$/);
+    const board = pulseBoardRows(PULSE_FIXTURE);
+    expect(board.map((row) => row.rank)).toEqual([1, 2]);
+    expect(board[0]?.stats.map((stat) => stat.label)).toEqual(["PTS", "REB", "AST", "STL"]);
+    expect(board[0]?.plusMinus).toBe("+18");
+    expect(board[0]?.line).toBe("35 PTS · 9 REB · 6 AST");
+    expect(board[0]?.href).toContain("/player/");
+    expect(board[1]?.trend).toBe("down");
+    expect(splitStatLine("18 PTS off the bench").stats).toEqual([]);
+  });
+
+  it("orders game leaders from the teams that actually played", () => {
+    const leaders = leadersForMatchup(["SAS", "GSW"], PULSE_FIXTURE, {
+      name: "Grace Hopper",
+      line: "35 PTS · 9 REB · 6 AST · 2 STL · +18",
+    });
+    expect(leaders.map((leader) => leader.name)).toEqual(["Grace Hopper"]);
+    expect(leaders[0]?.plusMinus).toBe("+18");
+    const preview = leadersForMatchup(["PHI", "ATL"], PULSE_FIXTURE);
+    expect(preview).toEqual([]);
+    expect(lineFacts({ spread: "PHI -5.0", openingSpread: "PHI -4.5", overUnder: "224.5" })).toEqual([
+      { label: "Spread", value: "PHI -5.0" },
+      { label: "Opened", value: "PHI -4.5" },
+      { label: "Total", value: "224.5" },
+    ]);
+    expect(lineFacts({})).toEqual([]);
+    expect(scoreWinner(85, 123)).toBe("home");
+    expect(scoreWinner(null, null)).toBe("none");
+    expect(gameStatusLabel("preview")).toBe("Preview");
+    expect(shortSlateDate("December 4, 2026")).toMatch(/^Fri, Dec 4$/);
+    expect(editionChipLabel("December 4, 2026")).toBe("Dec 4 edition");
+    const recap = splitRecap("Spurs run it out. Castle scored 32. Wembanyama anchored both ends.");
+    expect(recap.headline).toBe("Spurs run it out.");
+    expect(recap.body).toContain("Castle scored 32.");
   });
 });
