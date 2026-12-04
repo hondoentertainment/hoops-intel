@@ -1,5 +1,5 @@
 import { editionNumber as chromeEditionNumber, mobileMastheadKicker as chromeMastheadKicker, parseEditionDisplayDate } from "./editionChrome";
-import { teamName } from "./identity";
+import { playerSlug, teamName } from "./identity";
 import { zoneForSeed, type ConferenceId, type StandingZone } from "./standings";
 import {
   eastStandings,
@@ -184,4 +184,213 @@ export function scoreLeaderLine(game: DeskGame): string {
   const name = performerLastName(game.topPerformer);
   const line = compactCountingLine(game.topLine).replace(/ · /g, " ");
   return line ? `${name} · ${line}` : name;
+}
+
+export interface CountingStat {
+  value: string;
+  label: string;
+}
+
+export interface PulseBoardRow {
+  rank: number;
+  player: string;
+  team: string;
+  teamLabel: string;
+  record: string;
+  score: string;
+  trend: "up" | "down" | "flat";
+  stats: CountingStat[];
+  line: string;
+  note: string;
+  plusMinus?: string;
+  href: string;
+}
+
+export interface PulseBoardSource {
+  rank: number;
+  player: string;
+  team: string;
+  teamRecord?: string;
+  indexScore: number;
+  trend?: string;
+  keyStats?: string;
+  note?: string;
+}
+
+export interface MobileGameLeader {
+  name: string;
+  team: string;
+  line: string;
+  plusMinus?: string;
+  href: string;
+}
+
+export interface LineFact {
+  label: string;
+  value: string;
+}
+
+/** Pull counting stats out of an edition line. A bare +/− token is plus-minus, not a category. */
+export function splitStatLine(line: string): { stats: CountingStat[]; plusMinus?: string } {
+  const stats: CountingStat[] = [];
+  let plusMinus: string | undefined;
+  for (const part of line.split("·").map((piece) => piece.trim()).filter(Boolean)) {
+    if (/^[+-]\d+(?:\.\d+)?$/.test(part)) {
+      plusMinus = part;
+      continue;
+    }
+    const match = part.match(/^([+-]?\d+(?:\.\d+)?)\s+([A-Za-z0-9]{2,5})$/);
+    if (!match?.[1] || !match[2]) continue;
+    stats.push({ value: match[1], label: match[2].toUpperCase() });
+  }
+  return { stats, plusMinus };
+}
+
+function trendOf(trend?: string): PulseBoardRow["trend"] {
+  if (trend === "down") return "down";
+  if (trend === "up") return "up";
+  return "flat";
+}
+
+export function pulseBoardRows(rows: readonly PulseBoardSource[]): PulseBoardRow[] {
+  return [...rows]
+    .sort((a, b) => a.rank - b.rank)
+    .map((row) => {
+      const split = splitStatLine(row.keyStats ?? "");
+      return {
+        rank: row.rank,
+        player: row.player,
+        team: row.team,
+        teamLabel: teamName(row.team),
+        record: row.teamRecord ?? "",
+        score: Number(row.indexScore).toFixed(1),
+        trend: trendOf(row.trend),
+        stats: split.stats.slice(0, 5),
+        line: split.stats.slice(0, 3).map((stat) => `${stat.value} ${stat.label}`).join(" · "),
+        note: (row.note ?? "").replace(/\s+/g, " ").trim(),
+        plusMinus: split.plusMinus,
+        href: `/player/${playerSlug(row.player)}`,
+      };
+    });
+}
+
+/** PULSE INDEX · DEC 4 · NO. 311 */
+export function pulseIndexKicker(display = pulseEdition.date, edition = pulseEdition.edition): string {
+  const parsed = parseEditionDisplayDate(display);
+  const number = editionNumber(edition);
+  const when = parsed
+    ? `${parsed.toLocaleDateString("en-US", { month: "short" }).toUpperCase()} ${parsed.getDate()}`
+    : display;
+  return ["PULSE INDEX", when, number ? `NO. ${number}` : ""].filter(Boolean).join(" · ");
+}
+
+/** Fri, Dec 4 — calendar day from a display date, noon-local so the weekday does not shift. */
+export function shortSlateDate(display: string): string {
+  const parsed = parseEditionDisplayDate(display);
+  if (!parsed) return display;
+  const weekday = parsed.toLocaleDateString("en-US", { weekday: "short" });
+  const month = parsed.toLocaleDateString("en-US", { month: "short" });
+  return `${weekday}, ${month} ${parsed.getDate()}`;
+}
+
+export function editionChipLabel(display: string): string {
+  const parsed = parseEditionDisplayDate(display);
+  if (!parsed) return "Today’s edition";
+  const month = parsed.toLocaleDateString("en-US", { month: "short" });
+  return `${month} ${parsed.getDate()} edition`;
+}
+
+export function gameStatusLabel(status: string): string {
+  if (status === "final") return "Final";
+  if (status === "live") return "Live";
+  if (status === "preview") return "Preview";
+  return "Scheduled";
+}
+
+export function scoreWinner(away: number | null, home: number | null): "away" | "home" | "tie" | "none" {
+  if (away == null || home == null) return "none";
+  if (away === home) return "tie";
+  return away > home ? "away" : "home";
+}
+
+/** Pulse Index rows describe the edition's finals, not every game those teams ever play. */
+export function editionBoxCoversGame(
+  gameId: string,
+  status: string,
+  results: readonly { gameId?: string }[] = gameResults,
+): boolean {
+  if (status !== "final") return false;
+  const wanted = gameId.toUpperCase();
+  return results.some((game) => (game.gameId || "").toUpperCase() === wanted);
+}
+
+function leaderFromLine(name: string, line: string | undefined, team = ""): MobileGameLeader {
+  const split = splitStatLine(line ?? "");
+  return {
+    name,
+    team,
+    line: split.stats.slice(0, 4).map((stat) => `${stat.value} ${stat.label}`).join(" · ") || (line ?? "").trim(),
+    plusMinus: split.plusMinus,
+    href: `/player/${playerSlug(name)}`,
+  };
+}
+
+export function leadersForMatchup(
+  teams: readonly string[],
+  index: readonly PulseBoardSource[],
+  top?: { name?: string; line?: string },
+  includeEditionBox = false,
+): MobileGameLeader[] {
+  const wanted = new Set(teams.map((team) => team.toUpperCase()));
+  const leaders: MobileGameLeader[] = includeEditionBox
+    ? pulseBoardRows(index.filter((row) => wanted.has(row.team.toUpperCase()))).map((row) => ({
+        name: row.player,
+        team: row.team,
+        line: row.line,
+        plusMinus: row.plusMinus,
+        href: row.href,
+      }))
+    : [];
+  const topName = top?.name?.trim();
+  if (!topName) return leaders;
+  const known = includeEditionBox
+    ? index.find((row) => row.player === topName && wanted.has(row.team.toUpperCase()))
+    : undefined;
+  const fromGame = leaderFromLine(topName, top?.line, known?.team ?? "");
+  const existing = leaders.findIndex((leader) => leader.name === topName);
+  if (existing >= 0) {
+    const [leader] = leaders.splice(existing, 1);
+    if (leader) {
+      leaders.unshift(top?.line ? { ...leader, line: fromGame.line, plusMinus: fromGame.plusMinus } : leader);
+    }
+    return leaders;
+  }
+  leaders.unshift(fromGame);
+  return leaders;
+}
+
+export function lineFacts(betting?: { spread?: string; openingSpread?: string; overUnder?: string }): LineFact[] {
+  if (!betting) return [];
+  const facts: LineFact[] = [];
+  if (betting.spread) facts.push({ label: "Spread", value: betting.spread });
+  if (betting.openingSpread && betting.openingSpread !== betting.spread) {
+    facts.push({ label: "Opened", value: betting.openingSpread });
+  }
+  if (betting.overUnder) facts.push({ label: "Total", value: betting.overUnder });
+  return facts;
+}
+
+/** First sentence as the deck headline. A clipped sentence keeps its tail in the body. */
+export function splitRecap(text: string): { headline: string; body: string } {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (!clean) return { headline: "", body: "" };
+  const sentences = clean.split(/(?<=[.!?])\s+/).filter(Boolean);
+  const first = sentences[0] ?? clean;
+  const headline = clip(first, 110);
+  if (headline.endsWith("…")) {
+    const kept = headline.slice(0, -1).trim();
+    const restOfFirst = first.startsWith(kept) ? first.slice(kept.length).trim() : "";
+    return { headline, body: [restOfFirst, ...sentences.slice(1)].filter(Boolean).join(" ") };
+  }
+  return { headline, body: sentences.slice(1).join(" ") };
 }

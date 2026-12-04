@@ -1,8 +1,14 @@
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { getPlayerTrends, getBiggestMovers, moverDirection, type PlayerTrend } from "../lib/pulseHistory";
 import { slugify } from "../lib/searchUtils";
 import ToolPageLayout from "../components/ToolPageLayout";
 import { DeskFilterChip } from "../components/enhanced/EnhancedUi";
+import MobilePulse from "../components/mobile/MobilePulse";
+import PreferencesSetup from "../components/PreferencesSetup";
+import { useToast } from "../contexts/ToastContext";
+import { pulseBoardRows, pulseIndexKicker } from "../lib/mobileDesk";
+import { pulseIndex } from "../lib/pulseData";
+import { hasPreferences } from "../lib/userPreferences";
 
 // ═══════════════════════════════════════════════════════════
 // TREND CHART — SVG sparkline with labels
@@ -104,9 +110,17 @@ function MoverCard({ trend }: { trend: PlayerTrend }) {
 // ═══════════════════════════════════════════════════════════
 
 export default function PulseHistory() {
+  const { toast } = useToast();
   const [sortBy, setSortBy] = useState<"rank" | "score" | "change">("rank");
+  const [showMyPulse, setShowMyPulse] = useState(false);
+  const [showPrefsSetup, setShowPrefsSetup] = useState(false);
   const trends = useMemo(() => getPlayerTrends(), []);
   const { risers, fallers } = useMemo(() => getBiggestMovers(), []);
+  const board = useMemo(() => pulseBoardRows(pulseIndex), []);
+
+  useEffect(() => {
+    setShowMyPulse(hasPreferences());
+  }, []);
 
   const sorted = useMemo(() => {
     const copy = [...trends];
@@ -123,8 +137,9 @@ export default function PulseHistory() {
       sectionLabel="Rankings over time"
       title="Pulse Index History"
       description="Track how player rankings shift day to day. Trends based on recent edition data."
+      shellClassName="hi-mobile-pulse"
     >
-
+      <div className="hi-wide-only">
         {/* Biggest Movers */}
         {(risers.length > 0 || fallers.length > 0) && (
           <div className="mb-8">
@@ -192,6 +207,28 @@ export default function PulseHistory() {
             );
           })}
         </div>
+      </div>
+      <div className="hi-narrow-only">
+        <MobilePulse
+          kicker={pulseIndexKicker()}
+          rows={board}
+          risers={risers}
+          fallers={fallers}
+          trends={trends}
+          showMyPulse={showMyPulse}
+          onSetMyPulse={() => setShowPrefsSetup(true)}
+        />
+      </div>
+      {showPrefsSetup && (
+        <PreferencesSetup
+          onClose={() => setShowPrefsSetup(false)}
+          onSave={() => {
+            setShowPrefsSetup(false);
+            setShowMyPulse(true);
+            toast("My Pulse preferences saved");
+          }}
+        />
+      )}
     </ToolPageLayout>
   );
 }
