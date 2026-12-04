@@ -3,6 +3,7 @@ import type { GameCenterResponse } from "../../lib/gameCenter";
 import { gameCenterLineMovement } from "../../lib/gameCenter";
 import { playerSlug } from "../../lib/identity";
 import {
+  editionBoxCoversGame,
   editionChipLabel,
   gameStatusLabel,
   leadersForMatchup,
@@ -224,10 +225,12 @@ async function shareGame(title: string) {
 }
 
 export function mobileGameLeaders(game: GameCenterResponse, index: readonly PulseBoardSource[]): MobileGameLeader[] {
-  return leadersForMatchup([game.away.abbr, game.home.abbr], index, {
-    name: game.topPerformer,
-    line: game.topLine,
-  });
+  return leadersForMatchup(
+    [game.away.abbr, game.home.abbr],
+    index,
+    { name: game.topPerformer, line: game.topLine },
+    editionBoxCoversGame(game.gameId, game.status),
+  );
 }
 
 export default function MobileGame({

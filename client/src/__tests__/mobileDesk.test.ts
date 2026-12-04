@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   compactCountingLine,
+  editionBoxCoversGame,
   editionChipLabel,
   editionNumber,
   editionStandingLines,
@@ -137,15 +138,30 @@ describe("mobile pulse and game copy", () => {
     expect(splitStatLine("18 PTS off the bench").stats).toEqual([]);
   });
 
-  it("orders game leaders from the teams that actually played", () => {
-    const leaders = leadersForMatchup(["SAS", "GSW"], PULSE_FIXTURE, {
+  it("keeps Pulse box lines on the edition final and off every other game", () => {
+    const otherNight = leadersForMatchup(["SAS", "GSW"], PULSE_FIXTURE, {
+      name: "Other Player",
+      line: "10 PTS · 2 REB",
+    });
+    expect(otherNight.map((leader) => leader.name)).toEqual(["Other Player"]);
+    expect(otherNight[0]?.line).toBe("10 PTS · 2 REB");
+    expect(otherNight[0]?.team).toBe("");
+
+    const sameSlate = leadersForMatchup(["SAS", "GSW"], PULSE_FIXTURE, {
       name: "Grace Hopper",
       line: "35 PTS · 9 REB · 6 AST · 2 STL · +18",
-    });
-    expect(leaders.map((leader) => leader.name)).toEqual(["Grace Hopper"]);
-    expect(leaders[0]?.plusMinus).toBe("+18");
-    const preview = leadersForMatchup(["PHI", "ATL"], PULSE_FIXTURE);
+    }, true);
+    expect(sameSlate.map((leader) => leader.name)).toEqual(["Grace Hopper"]);
+    expect(sameSlate[0]?.plusMinus).toBe("+18");
+    expect(sameSlate.some((leader) => leader.team === "POR")).toBe(false);
+
+    const bothTeams = leadersForMatchup(["SAS", "POR"], PULSE_FIXTURE, undefined, true);
+    expect(bothTeams.map((leader) => leader.name)).toEqual(["Grace Hopper", "Ada Lovelace"]);
+    const preview = leadersForMatchup(["SAS", "POR"], PULSE_FIXTURE);
     expect(preview).toEqual([]);
+    expect(editionBoxCoversGame("PHI-ATL-20261204", "preview", [{ gameId: "PHI-ATL-20261204" }])).toBe(false);
+    expect(editionBoxCoversGame("WAS-MIA-20261203", "final", [{ gameId: "WAS-MIA-20261203" }])).toBe(true);
+    expect(editionBoxCoversGame("MIA-BOS-20260401", "final", [{ gameId: "WAS-MIA-20261203" }])).toBe(false);
     expect(lineFacts({ spread: "PHI -5.0", openingSpread: "PHI -4.5", overUnder: "224.5" })).toEqual([
       { label: "Spread", value: "PHI -5.0" },
       { label: "Opened", value: "PHI -4.5" },

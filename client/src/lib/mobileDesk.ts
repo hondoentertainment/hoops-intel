@@ -313,36 +313,59 @@ export function scoreWinner(away: number | null, home: number | null): "away" | 
   return away > home ? "away" : "home";
 }
 
+/** Pulse Index rows describe the edition's finals, not every game those teams ever play. */
+export function editionBoxCoversGame(
+  gameId: string,
+  status: string,
+  results: readonly { gameId?: string }[] = gameResults,
+): boolean {
+  if (status !== "final") return false;
+  const wanted = gameId.toUpperCase();
+  return results.some((game) => (game.gameId || "").toUpperCase() === wanted);
+}
+
+function leaderFromLine(name: string, line: string | undefined, team = ""): MobileGameLeader {
+  const split = splitStatLine(line ?? "");
+  return {
+    name,
+    team,
+    line: split.stats.slice(0, 4).map((stat) => `${stat.value} ${stat.label}`).join(" · ") || (line ?? "").trim(),
+    plusMinus: split.plusMinus,
+    href: `/player/${playerSlug(name)}`,
+  };
+}
+
 export function leadersForMatchup(
   teams: readonly string[],
   index: readonly PulseBoardSource[],
   top?: { name?: string; line?: string },
+  includeEditionBox = false,
 ): MobileGameLeader[] {
   const wanted = new Set(teams.map((team) => team.toUpperCase()));
-  const leaders: MobileGameLeader[] = pulseBoardRows(index.filter((row) => wanted.has(row.team.toUpperCase()))).map((row) => ({
-    name: row.player,
-    team: row.team,
-    line: row.line,
-    plusMinus: row.plusMinus,
-    href: row.href,
-  }));
+  const leaders: MobileGameLeader[] = includeEditionBox
+    ? pulseBoardRows(index.filter((row) => wanted.has(row.team.toUpperCase()))).map((row) => ({
+        name: row.player,
+        team: row.team,
+        line: row.line,
+        plusMinus: row.plusMinus,
+        href: row.href,
+      }))
+    : [];
   const topName = top?.name?.trim();
   if (!topName) return leaders;
+  const known = includeEditionBox
+    ? index.find((row) => row.player === topName && wanted.has(row.team.toUpperCase()))
+    : undefined;
+  const fromGame = leaderFromLine(topName, top?.line, known?.team ?? "");
   const existing = leaders.findIndex((leader) => leader.name === topName);
   if (existing >= 0) {
     const [leader] = leaders.splice(existing, 1);
-    if (leader) leaders.unshift(leader);
+    if (leader) {
+      leaders.unshift(top?.line ? { ...leader, line: fromGame.line, plusMinus: fromGame.plusMinus } : leader);
+    }
     return leaders;
   }
-  const split = splitStatLine(top?.line ?? "");
-  const known = index.find((row) => row.player === topName);
-  leaders.unshift({
-    name: topName,
-    team: known?.team ?? "",
-    line: split.stats.slice(0, 4).map((stat) => `${stat.value} ${stat.label}`).join(" · ") || (top?.line ?? "").trim(),
-    plusMinus: split.plusMinus,
-    href: `/player/${playerSlug(topName)}`,
-  });
+  leaders.unshift(fromGame);
   return leaders;
 }
 
