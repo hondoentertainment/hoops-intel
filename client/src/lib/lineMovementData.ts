@@ -8,28 +8,21 @@ export interface LineMovementRow {
   updatedAt: string;
 }
 
-export const lineMovementEditionDate = "December 3, 2026";
+export const lineMovementEditionDate = "December 4, 2026";
 
 export const lineMovementRows: LineMovementRow[] = [
   {
-    awayTeam: "WAS",
-    homeTeam: "MIA",
-    openingSpread: "MIA -8.0",
-    closingSpread: "MIA -8.5",
-    updatedAt: "2026-12-04T08:15:21.153Z",
+    awayTeam: "PHI",
+    homeTeam: "ATL",
+    openingSpread: "PHI -4.5",
+    closingSpread: "PHI -5.0",
+    updatedAt: "2026-12-04T13:09:05.073Z",
   },
   {
-    awayTeam: "CLE",
-    homeTeam: "CHI",
-    openingSpread: "CLE -1.0",
-    closingSpread: "CLE -1.5",
-    updatedAt: "2026-12-04T08:15:21.153Z",
-  },
-  {
-    awayTeam: "UTA",
-    homeTeam: "POR",
-    openingSpread: "POR -11.0",
-    closingSpread: "POR -11.5",
-    updatedAt: "2026-12-04T08:15:21.153Z",
+    awayTeam: "SAS",
+    homeTeam: "DAL",
+    openingSpread: "SAS -4.0",
+    closingSpread: "SAS -4.5",
+    updatedAt: "2026-12-04T13:09:05.073Z",
   }
 ];
