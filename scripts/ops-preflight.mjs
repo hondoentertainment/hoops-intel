@@ -32,6 +32,11 @@ const OPTIONAL_KEYS = [
   "BLUESKY_APP_PASSWORD",
 ];
 
+/** Smoke can kick a Vercel deploy if the GitHub App misses a bot push. */
+const OPTIONAL_DEPLOY_KEYS = [
+  "VERCEL_DEPLOY_HOOK_URL",
+];
+
 const strict = process.argv.includes("--strict");
 
 function statusFor(key) {
@@ -49,6 +54,11 @@ for (const key of KEYS) {
 
 console.log("\nOptional — social distribution (workflow dry-runs when unset)\n");
 for (const key of OPTIONAL_KEYS) {
+  console.log(`  ${key}: ${statusFor(key)}`);
+}
+
+console.log("\nOptional — Deployment Smoke webhook-miss fallback (no-ops when unset)\n");
+for (const key of OPTIONAL_DEPLOY_KEYS) {
   console.log(`  ${key}: ${statusFor(key)}`);
 }
 console.log("");

@@ -75,6 +75,8 @@ jobs:
         if: github.event_name != 'workflow_dispatch' || inputs.skip_wait != true
         env:
           SMOKE_BASE_URL: ${{ inputs.base_url || 'https://hoopsintel.net' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
         run: npm run wait:deploy
 
       - name: Smoke test deployment

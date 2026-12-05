@@ -107,4 +107,5 @@ Series IDs use `{E|W|F}{roundRank}-{higherTeam}-{lowerTeam}` where the digit is 
 | Vercel build fails on `*Data.ts` | Truncated AI output — weekly/daily gate should block; repair file and push |
 | Weekly commit broke prod | Partial failure committed before May 2026 hardening — now exits 1 on partial |
 | Smoke fails after push | Vercel deploy lag — re-run Deployment Smoke with `skip_wait: false` |
+| Smoke times out; live `/build-sha.txt` is the previous SHA; Vercel has no deployment for the new commit | GitHub App missed the bot `git push` | Redeploy that SHA in Vercel. Optional: set Actions secret `VERCEL_DEPLOY_HOOK_URL` so smoke kicks a deploy after 90s with no Vercel GitHub status |
 | Ops issue opened daily | Missing Vercel env — complete preflight checklist |
