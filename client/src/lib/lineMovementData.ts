@@ -8,21 +8,56 @@ export interface LineMovementRow {
   updatedAt: string;
 }
 
-export const lineMovementEditionDate = "December 5, 2026";
+export const lineMovementEditionDate = "December 6, 2026";
 
 export const lineMovementRows: LineMovementRow[] = [
   {
-    awayTeam: "BOS",
-    homeTeam: "DET",
-    openingSpread: "DET -1.0",
-    closingSpread: "DET -1.5",
-    updatedAt: "2026-12-06T08:13:26.286Z",
+    awayTeam: "PHX",
+    homeTeam: "HOU",
+    openingSpread: "HOU -7.0",
+    closingSpread: "HOU -7.5",
+    updatedAt: "2026-12-06T13:08:39.783Z",
   },
   {
-    awayTeam: "MEM",
-    homeTeam: "POR",
-    openingSpread: "POR -2.0",
-    closingSpread: "POR -2.5",
-    updatedAt: "2026-12-06T08:13:26.286Z",
+    awayTeam: "MIL",
+    homeTeam: "UTA",
+    openingSpread: "UTA -1.0",
+    closingSpread: "UTA -1.5",
+    updatedAt: "2026-12-06T13:08:39.783Z",
+  },
+  {
+    awayTeam: "ORL",
+    homeTeam: "CLE",
+    openingSpread: "CLE -1.5",
+    closingSpread: "CLE -1.5",
+    updatedAt: "2026-12-06T13:08:39.783Z",
+  },
+  {
+    awayTeam: "WAS",
+    homeTeam: "NYK",
+    openingSpread: "NYK -6.5",
+    closingSpread: "NYK -7.0",
+    updatedAt: "2026-12-06T13:08:39.783Z",
+  },
+  {
+    awayTeam: "LAC",
+    homeTeam: "MIN",
+    openingSpread: "MIN -11.0",
+    closingSpread: "MIN -11.5",
+    updatedAt: "2026-12-06T13:08:39.783Z",
+  },
+  {
+    awayTeam: "LAL",
+    homeTeam: "OKC",
+    openingSpread: "LAL -2.5",
+    closingSpread: "LAL -3.0",
+    updatedAt: "2026-12-06T13:08:39.783Z",
+  },
+  {
+    awayTeam: "SAC",
+    homeTeam: "DEN",
+    openingSpread: "DEN -12.0",
+    closingSpread: "DEN -12.5",
+    updatedAt: "2026-12-06T13:08:39.783Z",
   }
 ];
