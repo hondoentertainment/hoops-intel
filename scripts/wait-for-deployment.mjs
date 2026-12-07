@@ -11,6 +11,13 @@
 
 import { standingsRosterOk, waitForJson } from "./lib/smoke-json.mjs";
 import { expectedDeploySha, remoteShaReady } from "./lib/deploy-sha.mjs";
+import {
+  buildShaPollUrl,
+  deployWaitTimeoutMessage,
+  fetchVercelGitStatus,
+  shouldTriggerDeployHook,
+  triggerDeployHook,
+} from "./lib/vercel-git-status.mjs";
 
 const base = (process.env.SMOKE_BASE_URL || process.argv.find((a) => a.startsWith("http")) || "https://hoopsintel.net").replace(
   /\/+$/,
@@ -18,6 +25,7 @@ const base = (process.env.SMOKE_BASE_URL || process.argv.find((a) => a.startsWit
 );
 const maxWaitMs = Number(process.env.DEPLOY_MAX_WAIT_MS || 600_000);
 const intervalMs = Number(process.env.DEPLOY_POLL_MS || 15_000);
+const hookGraceMs = Number(process.env.DEPLOY_HOOK_GRACE_MS || 90_000);
 const skipWait = process.argv.includes("--skip-wait");
 const readyJsonPaths = (process.env.DEPLOY_READY_JSON_PATHS ?? "/api/standings")
   .split(",")
@@ -54,9 +62,14 @@ async function main() {
   console.log(`[deploy-wait] waiting for ${base}/build-sha.txt (${expectedSha})`);
 
   const start = Date.now();
+  const hookUrl = String(process.env.VERCEL_DEPLOY_HOOK_URL || "").trim();
+  let vercelStarted = null;
+  let hookTriggered = false;
+  let loggedMissingStatus = false;
+
   while (Date.now() - start < maxWaitMs) {
     try {
-      const res = await fetch(`${base}/build-sha.txt`, {
+      const res = await fetch(buildShaPollUrl(base), {
         headers: { "User-Agent": "HoopsIntelDeployWait/1.0", "Cache-Control": "no-cache" },
         signal: AbortSignal.timeout(15_000),
       });
@@ -85,10 +98,45 @@ async function main() {
     } catch (err) {
       console.warn(`[deploy-wait] poll error: ${err.message}`);
     }
+
+    try {
+      const gitStatus = await fetchVercelGitStatus({
+        repository: process.env.GITHUB_REPOSITORY,
+        sha: expectedSha,
+        token: process.env.GITHUB_TOKEN || process.env.GH_TOKEN,
+      });
+      if (gitStatus.ok) {
+        vercelStarted = gitStatus.started;
+        if (!gitStatus.started && !loggedMissingStatus) {
+          loggedMissingStatus = true;
+          console.log("[deploy-wait] GitHub has no Vercel status for this SHA yet");
+        }
+      }
+    } catch (err) {
+      console.warn(`[deploy-wait] GitHub status poll error: ${err.message}`);
+    }
+
+    if (shouldTriggerDeployHook({
+      hookUrl,
+      alreadyTriggered: hookTriggered,
+      vercelStarted,
+      elapsedMs: Date.now() - start,
+      graceMs: hookGraceMs,
+    })) {
+      hookTriggered = true;
+      console.warn("[deploy-wait] no Vercel GitHub status — POSTing deploy hook");
+      try {
+        await triggerDeployHook(hookUrl);
+        console.log("[deploy-wait] deploy hook accepted");
+      } catch (err) {
+        console.warn(`[deploy-wait] deploy hook failed: ${err.message}`);
+      }
+    }
+
     await sleep(intervalMs);
   }
 
-  console.error(`[deploy-wait] timed out after ${Math.round(maxWaitMs / 1000)}s`);
+  console.error(deployWaitTimeoutMessage({ maxWaitMs, vercelStarted }));
   process.exit(1);
 }
 
