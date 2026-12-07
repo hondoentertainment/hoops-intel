@@ -15,49 +15,31 @@ export interface LineOpenerArchiveEdition {
 /** Recent opener (and optional closer) snapshots for Betting Intel history. */
 export const lineOpenersArchive: LineOpenerArchiveEdition[] = [
   {
-    editionDate: "December 6, 2026",
+    editionDate: "December 7, 2026",
     games: [
       {
-        awayTeam: "PHX",
-        homeTeam: "HOU",
-        openingSpread: "HOU -7.0",
-        closingSpread: "HOU -7.5",
+        awayTeam: "MIA",
+        homeTeam: "IND",
+        openingSpread: "MIA -4.0",
+        closingSpread: "MIA -4.5",
       },
       {
-        awayTeam: "MIL",
-        homeTeam: "UTA",
-        openingSpread: "UTA -1.0",
-        closingSpread: "UTA -1.5",
+        awayTeam: "CHA",
+        homeTeam: "TOR",
+        openingSpread: "TOR -4.5",
+        closingSpread: "TOR -5.0",
       },
       {
-        awayTeam: "ORL",
-        homeTeam: "CLE",
-        openingSpread: "CLE -1.5",
-        closingSpread: "CLE -1.5",
+        awayTeam: "BRK",
+        homeTeam: "CHI",
+        openingSpread: "CHI -2.5",
+        closingSpread: "CHI -2.5",
       },
       {
-        awayTeam: "WAS",
-        homeTeam: "NYK",
-        openingSpread: "NYK -6.5",
-        closingSpread: "NYK -7.0",
-      },
-      {
-        awayTeam: "LAC",
-        homeTeam: "MIN",
-        openingSpread: "MIN -11.0",
-        closingSpread: "MIN -11.5",
-      },
-      {
-        awayTeam: "LAL",
-        homeTeam: "OKC",
-        openingSpread: "LAL -2.5",
-        closingSpread: "LAL -3.0",
-      },
-      {
-        awayTeam: "SAC",
-        homeTeam: "DEN",
-        openingSpread: "DEN -12.0",
-        closingSpread: "DEN -12.5",
+        awayTeam: "GSW",
+        homeTeam: "NOP",
+        openingSpread: "GSW -2.0",
+        closingSpread: "GSW -2.5",
       }
     ],
   }
