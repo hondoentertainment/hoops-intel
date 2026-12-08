@@ -82,13 +82,33 @@ export function recallScroll(key: string): number | null {
  * Scroll to an in-page anchor once it exists — lazy routes render after a
  * Suspense tick, so the element may not be in the DOM on the first frame.
  */
+/** Prefer the copy that is actually on screen. Phone and desktop desks both mark the same anchor. */
+export function visibleHashTarget(id: string): HTMLElement | null {
+  if (!id || id.includes('"')) return document.getElementById(id);
+  const nodes = document.querySelectorAll(`[data-anchor="${id}"]`);
+  for (const node of nodes) {
+    if (node instanceof HTMLElement && isRendered(node)) return node;
+  }
+  const byId = document.getElementById(id);
+  return byId && isRendered(byId) ? byId : null;
+}
+
+function isRendered(el: HTMLElement): boolean {
+  for (let node: HTMLElement | null = el; node; node = node.parentElement) {
+    if (getComputedStyle(node).display === "none") return false;
+  }
+  if (el.getClientRects().length > 0) return true;
+  // jsdom does not layout. An element with no display:none ancestor is the target.
+  return document.body?.clientWidth === 0;
+}
+
 export function scrollToHash(hash: string, maxFrames = 60): void {
   const id = decodeURIComponent(hash.replace(/^#/, ""));
   if (!id) return;
   const behavior: ScrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
   let frames = 0;
   const attempt = () => {
-    const el = document.getElementById(id);
+    const el = visibleHashTarget(id);
     if (el) {
       el.scrollIntoView({ behavior, block: "start" });
       return;

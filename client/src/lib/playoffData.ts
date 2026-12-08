@@ -144,6 +144,32 @@ export function playoffSeriesOpponent(series: PlayoffSeries, teamAbbr: string): 
 
 export const isPlayoffsActive = (): boolean => playoffSeries.length > 0;
 
+const UNSEEDED_TEAMS = new Set(["", "TBD", "TBA"]);
+
+function namedPlayoffTeam(code: string | undefined): boolean {
+  const team = (code ?? "").trim().toUpperCase();
+  return team.length > 0 && !UNSEEDED_TEAMS.has(team);
+}
+
+/** Seeds 1–16 are assigned. ESPN's 99 means the seed was not published. */
+function assignedPlayoffSeed(seed: number | undefined): boolean {
+  return typeof seed === "number" && Number.isInteger(seed) && seed >= 1 && seed <= 16;
+}
+
+/**
+ * Live board when the synced ledger has a real team or an assigned seed.
+ * An empty array, or TBD rows with no seed, is the regular-season hold.
+ */
+export function playoffBoardReady(series: readonly PlayoffSeries[] = playoffSeries): boolean {
+  return series.some(
+    (row) =>
+      namedPlayoffTeam(row.higherTeam) ||
+      namedPlayoffTeam(row.lowerTeam) ||
+      assignedPlayoffSeed(row.higherSeed) ||
+      assignedPlayoffSeed(row.lowerSeed),
+  );
+}
+
 /** True when the synced board has only NBA Finals series (or at least one finals-round matchup). */
 export function isFinalsActive(): boolean {
   return playoffSeries.some((s) => s.round === "finals");

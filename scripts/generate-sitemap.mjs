@@ -550,7 +550,7 @@ export function lastmodForLoc(loc, ctx) {
   if (loc === "/" || loc === "/archive" || loc === "/pulse-history") {
     return maxIso(ctx.editionIso, loc === "/archive" ? ctx.latestArchiveIso : null) ?? ctx.buildDay;
   }
-  if (loc === "/playoffs" || loc.startsWith("/playoffs/series/")) {
+  if (loc.startsWith("/playoffs/series/")) {
     return maxIso(ctx.playoffContentIso, ctx.editionIso) ?? ctx.buildDay;
   }
   if (loc.startsWith("/player/")) {
@@ -577,6 +577,7 @@ export function lastmodForLoc(loc, ctx) {
     "/injuries",
     "/standings",
     "/tonight",
+    "/playoffs",
     "/watch-guide",
     "/trivia",
     "/players",
@@ -700,7 +701,7 @@ export function generate({ write = true, pulseSource = null, playoffSource = nul
     { loc: "/", priority: "1.0", changefreq: "daily" },
     { loc: "/archive", priority: "0.8", changefreq: "daily" },
     { loc: "/pulse-history", priority: "0.7", changefreq: "daily" },
-    ...(playoffsListed ? [{ loc: "/playoffs", ...playoffsHubMeta }] : []),
+    { loc: "/playoffs", ...playoffsHubMeta },
     ...staticToolPaths.map(({ loc, priority, changefreq }) => ({ loc, priority, changefreq })),
   ];
 
@@ -790,7 +791,7 @@ export function generate({ write = true, pulseSource = null, playoffSource = nul
   const xml = buildSitemapXml(urls, { buildDay });
   const written = urls.filter((u) => buildUrlEntry(u, { buildDay }));
   if (editionIso) {
-    for (const path of ["/", "/players", "/injuries", "/tonight"]) {
+    for (const path of ["/", "/players", "/injuries", "/tonight", "/playoffs"]) {
       const row = written.find((u) => u.loc === path);
       if (row?.lastmod !== editionIso) {
         throw new Error(`sitemap lastmod for ${path} is ${row?.lastmod ?? "missing"}, expected edition ${editionIso}`);

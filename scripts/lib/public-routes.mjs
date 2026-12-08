@@ -54,7 +54,8 @@ export const SITE_REVIEW_PATHS = [
   "/sitemap.xml",
 ];
 
-/** Static tool paths written to sitemap.xml (excludes /, /archive, /pulse-history, /playoffs).
+/** Static tool paths written to sitemap.xml (excludes /, /archive, /pulse-history).
+ * /playoffs is written with those hubs so the route stays listed with no series on file.
  * /account stays off: robots.txt Disallow plus a noindex account hub.
  * Thin player shells (no Pulse card) are omitted by generate-sitemap, not this list. */
 export const SITEMAP_STATIC_ROUTES = [

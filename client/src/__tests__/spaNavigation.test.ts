@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { NON_SPA_PATH_RE, recallScroll, rememberScroll, scrollKeyFor, shouldIntercept } from "../lib/spaNavigation";
+import { NON_SPA_PATH_RE, recallScroll, rememberScroll, scrollKeyFor, shouldIntercept, visibleHashTarget } from "../lib/spaNavigation";
 import { HOT_ROUTES, importerForPath } from "../lib/routePreload";
 
 const ORIGIN = "https://hoopsintel.net";
@@ -50,6 +50,24 @@ describe("shouldIntercept", () => {
   it("still intercepts routes whose names merely contain dots or api", () => {
     expect(shouldIntercept(click(), anchor({ pathname: "/82-0" }), ORIGIN)).toBe(true);
     expect(NON_SPA_PATH_RE.test("/rapid-city")).toBe(false);
+  });
+});
+
+describe("visibleHashTarget", () => {
+  it("skips a display:none copy and uses the rendered anchor", () => {
+    const hidden = document.createElement("div");
+    hidden.style.display = "none";
+    const hiddenAnchor = document.createElement("section");
+    hiddenAnchor.id = "pulse-index";
+    hiddenAnchor.dataset.anchor = "pulse-index";
+    hidden.append(hiddenAnchor);
+    const shown = document.createElement("section");
+    shown.dataset.anchor = "pulse-index";
+    shown.id = "pulse-index-visible";
+    document.body.append(hidden, shown);
+    expect(visibleHashTarget("pulse-index")).toBe(shown);
+    hidden.remove();
+    shown.remove();
   });
 });
 

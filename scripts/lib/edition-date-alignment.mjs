@@ -6,7 +6,7 @@ const MONTHS = [
   "July", "August", "September", "October", "November", "December",
 ];
 
-const DESK_LASTMOD_PATHS = ["/", "/players", "/injuries", "/tonight"];
+const DESK_LASTMOD_PATHS = ["/", "/players", "/injuries", "/tonight", "/playoffs"];
 
 /** "October 4, 2026" → "2026-10-04". Display strings only — no Date timezone shift. */
 export function displayDateToIso(display) {

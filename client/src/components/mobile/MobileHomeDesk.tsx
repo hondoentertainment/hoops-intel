@@ -228,7 +228,13 @@ export default function MobileHomeDesk({
       </section>
 
       {pulseRows.length > 0 ? (
-        <section className="px-4 pt-6" aria-labelledby="mobile-pulse-title">
+        <section
+          id="pulse-index"
+          data-anchor="pulse-index"
+          className="px-4 pt-6"
+          aria-labelledby="mobile-pulse-title"
+          style={{ scrollMarginTop: "var(--hi-header-offset)" }}
+        >
           <div className="flex items-end justify-between gap-3 pb-2 border-b-2" style={{ borderColor: "var(--hi-text,#141414)" }}>
             <h2 id="mobile-pulse-title" className="text-[22px] leading-7 font-semibold tracking-[-0.22px]" style={{ fontFamily: "var(--hi-font-display)", color: "var(--hi-text,#141414)" }}>
               Pulse Index

@@ -504,6 +504,7 @@ test("committed sitemap includes publisher 200 routes and edition-stamped lastmo
   for (const path of [
     "/",
     "/tonight",
+    "/playoffs",
     "/injuries",
     "/players",
     "/my-pulse",
@@ -539,7 +540,7 @@ test("committed sitemap includes publisher 200 routes and edition-stamped lastmo
     assert.match(block[1], /^\d{4}-\d{2}-\d{2}$/);
     assert.notEqual(block[1], "2099-01-01");
   }
-  for (const path of ["/embed-stats", "/widgets/analytics", "/account", "/playoffs"]) {
+  for (const path of ["/embed-stats", "/widgets/analytics", "/account"]) {
     assert.equal(xml.includes(`<loc>https://hoopsintel.net${path}</loc>`), false, `${path} stays out of the sitemap`);
   }
   const tradeValueFile = existsSync(join(ROOT, "client/src/lib/tradeValueData.ts"))
@@ -639,13 +640,14 @@ test("generate writes a well-formed sitemap with complete player profile URLs", 
       assert.equal(locs.has(path), false, `${path} stays out of the sitemap`);
       continue;
     }
-    if (path === "/playoffs") {
-      assert.equal(locs.has(path), playoffsListed, "/playoffs follows synced series data");
-      continue;
-    }
     assert.equal(locs.has(path), true, `public route missing from sitemap: ${path}`);
     assert.match(urls.find((u) => u.loc === path).lastmod, /^\d{4}-\d{2}-\d{2}$/);
   }
+  assert.equal(
+    urls.some((u) => u.loc.startsWith("/playoffs/series/")),
+    playoffsListed,
+    "series URLs follow synced series data",
+  );
   const livePulse = readFileSync(join(ROOT, "client/src/lib/pulseData.ts"), "utf8");
   assertPlayerLocsFollowSubstantiveCards(urls, livePulse);
   const home = urls.find((u) => u.loc === "/");
@@ -1040,14 +1042,36 @@ test("no sitemap URL is noindex", () => {
   }
 });
 
-test("playoffs hub is listed only after series data exists", () => {
+test("playoffs hub is listed with the edition lastmod, and series pages follow synced data", () => {
+  const pulseIso = extractExportedTimestamp(readFileSync(join(ROOT, "client/src/lib/pulseData.ts"), "utf8"));
+  assert.match(pulseIso ?? "", /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(
+    lastmodForLoc("/playoffs", { buildDay: BUILD_DAY_SENTINEL, editionIso: "2026-12-08" }),
+    "2026-12-08",
+  );
+  assert.equal(
+    lastmodForLoc("/playoffs", { buildDay: BUILD_DAY_SENTINEL, editionIso: "2099-12-31" }),
+    "2099-12-31",
+  );
+  assert.notEqual(
+    lastmodForLoc("/playoffs", { buildDay: BUILD_DAY_SENTINEL, editionIso: "2026-12-08" }),
+    BUILD_DAY_SENTINEL,
+  );
+
   const empty = generate({ write: false });
-  assert.equal(empty.urls.some((u) => u.loc === "/playoffs"), false);
+  const hub = empty.urls.find((u) => u.loc === "/playoffs");
+  assert.ok(hub, "/playoffs is listed with no series on file");
+  assert.equal(hub.lastmod, pulseIso);
+  assert.notEqual(hub.lastmod, BUILD_DAY_SENTINEL);
+  assert.equal(empty.urls.some((u) => u.loc.startsWith("/playoffs/series/")), false);
+
   const playoffSource = `BEGIN_PLAYOFF_SERIES_SYNC
 export const playoffSeries = [{ seriesId: "E1-BOS-NYK", status: "active" }];
 END_PLAYOFF_SERIES_SYNC`;
   const listed = generate({ write: false, playoffSource });
-  assert.ok(listed.urls.some((u) => u.loc === "/playoffs"));
+  const listedHub = listed.urls.find((u) => u.loc === "/playoffs");
+  assert.ok(listedHub);
+  assert.equal(listedHub.lastmod, pulseIso);
   assert.ok(listed.urls.some((u) => u.loc === "/playoffs/series/E1-BOS-NYK"));
 });
 
