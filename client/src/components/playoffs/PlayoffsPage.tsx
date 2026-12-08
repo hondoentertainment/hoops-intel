@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { playoffSeries, playoffMovers } from "../../lib/playoffData";
+import { playoffBoardReady, playoffMovers, playoffSeries, type PlayoffSeries } from "../../lib/playoffData";
 import { nextPendingGame, playoffSnapshot, todayISOLocal } from "../../lib/playoffAnalytics";
 import { filterPlayoffBoard, playoffBoardCounts, sortPlayoffBoard, type PlayoffBoardMode } from "../../lib/playoffBoardFilter";
 import { mergePlayoffSeriesWithLive } from "../../lib/playoffLiveMerge";
@@ -19,7 +19,7 @@ import { PlayoffsSkeleton } from "./PlayoffsSkeleton";
 import { SeriesCard, sortedSeriesCardsData } from "./SeriesCard";
 import { TakeawaysSection } from "./TakeawaysSection";
 import EditorialShell from "../../components/EditorialShell";
-import { DeskFilterChip, EmptyState, EnhancedButton, PageHero } from "../../components/enhanced/EnhancedUi";
+import { DeskFilterChip } from "../../components/enhanced/EnhancedUi";
 import { PlayoffMoversDesk } from "./PlayoffMoversDesk";
 import { PlayoffBracketBoard } from "./PlayoffBracketBoard";
 import { TeamPageLinks } from "../TeamPageLinks";
@@ -150,7 +150,96 @@ function SeriesHeroStrip({
   );
 }
 
-export function PlayoffsPage() {
+const HOLDING_LINKS = [
+  { href: "/standings", label: "Standings", hint: "The seeding race" },
+  { href: "/tonight", label: "Tonight", hint: "Tonight's slate" },
+  { href: "/#pulse-index", label: "Pulse Index", hint: "Today's rankings" },
+] as const;
+
+function PlayoffHoldingState() {
+  return (
+    <section
+      className="desk-page-stack"
+      data-testid="playoff-holding"
+      aria-labelledby="playoff-holding-title"
+      style={{ background: "#F6F4EF", color: "#14120B" }}
+    >
+      <header className="flex flex-col gap-3 min-w-0 max-w-xl">
+        <p
+          className="enhanced-kicker"
+          style={{ color: "#C8102E", fontFamily: '"Source Serif 4", "Iowan Old Style", Palatino, "Palatino Linotype", serif' }}
+        >
+          Playoffs
+        </p>
+        <h1
+          id="playoff-holding-title"
+          className="editorial-heading text-[1.75rem] leading-8 sm:text-[2.5rem] sm:leading-[1.15] min-w-0"
+          style={{
+            color: "#14120B",
+            fontFamily: '"Source Serif 4", "Iowan Old Style", Palatino, "Palatino Linotype", serif',
+          }}
+        >
+          The bracket unlocks at playoff seeding
+        </h1>
+        <p className="text-base leading-relaxed m-0 max-w-xl" style={{ color: "#686359" }}>
+          No series or seeds are on file. The live board returns when the bracket is set.
+        </p>
+        <div className="h-px w-full" style={{ background: "#827C70" }} />
+      </header>
+      <nav aria-label="Useful now">
+        <ul className="flex flex-col gap-3 w-full max-w-xl list-none p-0 m-0">
+          {HOLDING_LINKS.map((link) => (
+            <li key={link.href} className="min-w-0">
+              <a
+                href={link.href}
+                className="flex w-full min-w-0 flex-col justify-center gap-1 rounded-2xl border no-underline focus:outline-none focus-visible:ring-[3px] focus-visible:ring-[#1D4E89]"
+                style={{
+                  minHeight: 44,
+                  padding: "14px 16px",
+                  borderColor: "#827C70",
+                  background: "#FFFFFF",
+                  color: "#14120B",
+                }}
+              >
+                <span
+                  className="text-lg leading-6"
+                  style={{
+                    color: "#14120B",
+                    fontFamily: '"Source Serif 4", "Iowan Old Style", Palatino, "Palatino Linotype", serif',
+                    fontWeight: 700,
+                  }}
+                >
+                  {link.label}
+                </span>
+                <span className="text-base leading-6" style={{ color: "#686359" }}>
+                  {link.hint}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </section>
+  );
+}
+
+export function PlayoffsDesk({ series }: { series: readonly PlayoffSeries[] }) {
+  if (!playoffBoardReady(series)) {
+    return (
+      <EditorialShell
+        header={{ subtitle: "PLAYOFFS", subtitleAccent: true }}
+        padded={false}
+      >
+        <div className="desk-page-main max-w-[1400px] mx-auto">
+          <PlayoffHoldingState />
+        </div>
+      </EditorialShell>
+    );
+  }
+  return <PlayoffsLiveDesk series={series} />;
+}
+
+function PlayoffsLiveDesk({ series }: { series: readonly PlayoffSeries[] }) {
   const [heroIx, setHeroIx] = useState(0);
   const [hydrated, setHydrated] = useState(false);
   const [boardMode, setBoardMode] = useState<PlayoffBoardMode>("active");
@@ -158,8 +247,8 @@ export function PlayoffsPage() {
   const { data: liveData } = useLiveScores();
 
   const mergedSeries = useMemo(
-    () => mergePlayoffSeriesWithLive(playoffSeries, liveData?.games),
-    [liveData?.games, playoffSeries],
+    () => mergePlayoffSeriesWithLive([...series], liveData?.games),
+    [liveData?.games, series],
   );
 
   const dataKey = mergedSeries.map((s) => `${s.seriesId}-${s.higherWins}-${s.lowerWins}-${s.games.map((g) => g.status + g.homeScore + g.awayScore).join("")}`).join("|");
@@ -227,21 +316,6 @@ export function PlayoffsPage() {
         )}
         {!hydrated ? (
           <PlayoffsSkeleton />
-        ) : !hasBoard ? (
-          <div className="desk-page-stack">
-            <PageHero
-              kicker="Playoffs"
-              title="Board idle"
-              description="Postseason telemetry is syncing — no series rows on file yet."
-            />
-            <EmptyState
-              title="No series rows on file"
-              body="Open today's desk while the bracket loads."
-              pill="BOARD IDLE"
-              pillTone="accent"
-            />
-            <EnhancedButton href="/">Return to today's desk</EnhancedButton>
-          </div>
         ) : (
           <>
             <SeriesHeroStrip pool={pool} heroIx={heroIx} onSelect={setHeroIx} />
@@ -273,4 +347,8 @@ export function PlayoffsPage() {
       </div>
     </EditorialShell>
   );
+}
+
+export function PlayoffsPage() {
+  return <PlayoffsDesk series={playoffSeries} />;
 }

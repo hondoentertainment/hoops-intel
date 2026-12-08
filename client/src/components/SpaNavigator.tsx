@@ -105,8 +105,10 @@ export default function SpaNavigator() {
   // guard covers whichever order React flushes the two in.
   useEffect(() => {
     if (skipNextScrollEffect.current) {
-      // First mount — the browser already put us where we belong.
       skipNextScrollEffect.current = false;
+      // The desk scrolls inside .hi-app-scroll, so a deep link's native
+      // fragment scroll never reaches a phone or desktop Pulse block.
+      if (window.location.hash) scrollToHash(window.location.hash);
       return;
     }
     if (performance.now() - lastPopTime.current < 500) return;

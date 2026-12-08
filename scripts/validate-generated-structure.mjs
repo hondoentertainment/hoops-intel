@@ -210,10 +210,14 @@ export function validateWorldClassRoutes() {
     }
     const playoffSource = readFileSync(join(ROOT, "client/src/lib/playoffData.ts"), "utf8");
     const seriesSync = playoffSource.match(/BEGIN_PLAYOFF_SERIES_SYNC([\s\S]*?)END_PLAYOFF_SERIES_SYNC/)?.[1] ?? "";
+    assertCond(
+      locs.some((loc) => loc === "https://hoopsintel.net/playoffs"),
+      "include /playoffs in the sitemap",
+    );
     if (!/seriesId:\s*"/.test(seriesSync)) {
       assertCond(
-        !locs.some((loc) => loc === "https://hoopsintel.net/playoffs" || loc.includes("/playoffs/series/")),
-        "keep /playoffs out of the sitemap until series data exists",
+        !locs.some((loc) => loc.includes("/playoffs/series/")),
+        "keep series URLs out of the sitemap until series data exists",
       );
     }
     for (const required of [

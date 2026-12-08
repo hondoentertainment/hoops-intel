@@ -353,8 +353,8 @@ export default function EnhancedDesk({ showMyPulse }: { showMyPulse: boolean }) 
                 </div>
               </DeskPanel>
             ) : (
-              <>
-                <div id="pulse-index" className="hidden md:block">
+              <div id="pulse-index" data-anchor="pulse-index" className="flex flex-col gap-2 min-w-0" style={{ scrollMarginTop: "var(--hi-header-offset)" }}>
+                <div className="hidden md:block">
                   <SectionHeader eyebrow="HOMEPAGE MODULE" title="Pulse Index" action="How Pulse works →" actionHref="/pulse-methodology" />
                 </div>
                 <div className="md:hidden">
@@ -370,7 +370,7 @@ export default function EnhancedDesk({ showMyPulse }: { showMyPulse: boolean }) 
                     <PulseRow key={row.rank} {...row} compact />
                   ))}
                 </div>
-              </>
+              </div>
             )}
 
             <AskInFlowCta />

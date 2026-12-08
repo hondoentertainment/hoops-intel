@@ -146,8 +146,8 @@ describe("editorial UX primitives", () => {
     expect(playoffs).toContain("EditorialShell");
     expect(playoffs).toContain("desk-page-main");
     expect(playoffs).toContain("DeskFilterChip");
-    expect(playoffs).toContain("PageHero");
-    expect(playoffs).toContain("EmptyState");
+    expect(playoffs).toContain("playoff-holding");
+    expect(playoffs).toContain("The bracket unlocks at playoff seeding");
 
     const embed = readFileSync(join(srcDir, "pages/Embed.tsx"), "utf8");
     expect(embed).not.toContain("EditorialShell");
