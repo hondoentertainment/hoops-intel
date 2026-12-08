@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useParams } from "wouter";
 import { EmptyState, EnhancedButton } from "../components/enhanced/EnhancedUi";
 import ToolPageLayout from "../components/ToolPageLayout";
+import MobileGame, { mobileGameLeaders, MobileGameLoading, MobileGameMissing } from "../components/mobile/MobileGame";
+import { pulseIndex } from "../lib/pulseData";
 import ErrorBlock from "../components/ErrorBlock";
 import ShareButton from "../components/ShareButton";
 import { getGameCenterById, gameCenterLineMovement, gameCenterShareMeta, mergeLiveIntoGameCenter, matchLiveScoreboardGame, sportsEventJsonLd, type GameCenterResponse } from "../lib/gameCenter";
@@ -121,8 +123,14 @@ export default function GameCenter() {
         title="Loading matchup"
         showRelated={false}
         showBreadcrumbs={false}
+        shellClassName="hi-mobile-game"
       >
-        <Skeleton />
+        <div className="hi-wide-only">
+          <Skeleton />
+        </div>
+        <div className="hi-narrow-only">
+          <MobileGameLoading />
+        </div>
       </ToolPageLayout>
     );
   }
@@ -136,16 +144,22 @@ export default function GameCenter() {
         description="That game is not on today’s edition or the cached slate."
         showRelated={false}
         breadcrumbs={[{ label: "Today's desk", href: "/" }, { label: "Scores", href: "/scores" }, { label: "Not found" }]}
+        shellClassName="hi-mobile-game"
       >
-        <EmptyState
-          kicker="Game not found"
-          title="No Game Center match for this ID"
-          body="That game is not on today’s edition or the cached slate."
-          pill="BACK TO SCORES"
-          pillTone="accent"
-        />
-        <div className="flex justify-center">
-          <EnhancedButton href="/scores">Back to scores</EnhancedButton>
+        <div className="hi-wide-only">
+          <EmptyState
+            kicker="Game not found"
+            title="No Game Center match for this ID"
+            body="That game is not on today’s edition or the cached slate."
+            pill="BACK TO SCORES"
+            pillTone="accent"
+          />
+          <div className="flex justify-center">
+            <EnhancedButton href="/scores">Back to scores</EnhancedButton>
+          </div>
+        </div>
+        <div className="hi-narrow-only">
+          <MobileGameMissing />
         </div>
       </ToolPageLayout>
     );
@@ -164,6 +178,8 @@ export default function GameCenter() {
   const playoffIntel = activePlayoffSeries ? resolveSeriesIntel(activePlayoffSeries) : undefined;
   const playoffNext = activePlayoffSeries ? nextPendingGame(activePlayoffSeries) : undefined;
 
+  const leaders = mobileGameLeaders(game, pulseIndex);
+
   return (
     <ToolPageLayout
       subtitle="GAME CENTER"
@@ -173,7 +189,9 @@ export default function GameCenter() {
         { label: "Scores", href: "/scores" },
         { label: `${game.away.abbr} at ${game.home.abbr}` },
       ]}
+      shellClassName="hi-mobile-game"
     >
+      <div className="hi-wide-only">
         {error && (
           <div className="mb-4">
             <ErrorBlock
@@ -400,6 +418,14 @@ export default function GameCenter() {
             </div>
           </aside>
         </div>
+      </div>
+      <div className="hi-narrow-only">
+        <MobileGame
+          game={game}
+          leaders={leaders}
+          notice={error ? "Live Game Center API unavailable. Showing cached edition data." : undefined}
+        />
+      </div>
     </ToolPageLayout>
   );
 }
