@@ -22,6 +22,7 @@ import ToolPageLayout from "../components/ToolPageLayout";
 import ErrorBlock from "../components/ErrorBlock";
 import { PlayerPageSkeleton } from "../components/PageSkeletons";
 import ShareButton from "../components/ShareButton";
+import MobilePlayer from "../components/mobile/MobilePlayer";
 
 function findPlayer(slug: string) {
   const all = getAllPlayers();
@@ -185,7 +186,80 @@ export default function Player() {
         { label: "Players", href: "/players" },
         { label: player.name },
       ]}
+      shellClassName="hi-mobile-player"
     >
+      <div className="hi-narrow-only">
+        <MobilePlayer
+          name={player.name}
+          slug={slug}
+          teams={player.teams}
+          mentions={player.mentions}
+          roster={roster}
+          frame={frame}
+          availability={availability}
+          pulse={
+            currentPulse
+              ? {
+                  rank: currentPulse.rank,
+                  indexScore: currentPulse.indexScore,
+                  trend: currentPulse.trend,
+                  keyStats: currentPulse.keyStats,
+                  note: currentPulse.note,
+                }
+              : null
+          }
+          thinShell={thinShell}
+          showCompare={Boolean(substantive || roster?.status === "retired")}
+          lastGame={
+            frame?.live && currentGame
+              ? {
+                  away: currentGame.awayTeam,
+                  awayScore: currentGame.awayScore,
+                  home: currentGame.homeTeam,
+                  homeScore: currentGame.homeScore,
+                  line: currentGame.topLine,
+                  recap: currentGame.recap,
+                  href: `/game/${currentGame.gameId}`,
+                }
+              : null
+          }
+          recentGames={
+            frame?.live
+              ? (intel?.recentGames ?? []).map((game) => ({
+                  id: game.gameId,
+                  title: game.title,
+                  detail: game.line || game.status,
+                  href: game.link,
+                }))
+              : []
+          }
+          upcomingGames={
+            frame?.live
+              ? (intel?.upcomingGames ?? []).map((game) => ({
+                  id: game.gameId,
+                  title: game.title,
+                  detail: game.time || game.tv || "Scheduled",
+                  href: game.link,
+                }))
+              : []
+          }
+          editions={editions.map((ed: { id?: string; displayDate?: string; headline?: string; topPlayer?: string; topStatLine?: string }) => ({
+            id: String(ed.id ?? ed.displayDate ?? ed.headline),
+            displayDate: String(ed.displayDate ?? ""),
+            headline: String(ed.headline ?? ""),
+            top: ed.topPlayer === player.name,
+            topStatLine: ed.topPlayer === player.name && ed.topStatLine ? String(ed.topStatLine) : undefined,
+          }))}
+          coverageEmpty={coverageEmpty}
+          liveEmpty={liveEmpty}
+          shareUrl={shareUrl}
+          shareText={shareTweet}
+          updatedLabel={pulseEdition.date}
+          intelUnavailable={intelUnavailable}
+          topAwards={editions.filter((ed: { topPlayer?: string }) => ed.topPlayer === player.name).length}
+        />
+      </div>
+      <div className="hi-wide-only">
         {roster && roster.status !== "active" && (
           <div
             className="enhanced-card p-4 mb-4"
@@ -622,6 +696,7 @@ export default function Player() {
             />
           </div>
         </div>
+      </div>
     </ToolPageLayout>
   );
 }

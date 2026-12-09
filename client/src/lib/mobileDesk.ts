@@ -1,6 +1,13 @@
 import { editionNumber as chromeEditionNumber, mobileMastheadKicker as chromeMastheadKicker, parseEditionDisplayDate } from "./editionChrome";
 import { playerSlug, teamName } from "./identity";
-import { zoneForSeed, type ConferenceId, type StandingZone } from "./standings";
+import { playerHasSubstantiveDeskCard } from "./playerRosterStatus";
+import {
+  PLAYIN_CUTOFF_SEED,
+  PLAYOFF_CUTOFF_SEED,
+  zoneForSeed,
+  type ConferenceId,
+  type StandingZone,
+} from "./standings";
 import {
   eastStandings,
   gamePreviews,
@@ -378,6 +385,88 @@ export function lineFacts(betting?: { spread?: string; openingSpread?: string; o
   }
   if (betting.overUnder) facts.push({ label: "Total", value: betting.overUnder });
   return facts;
+}
+
+export interface PhoneStandingsRow {
+  seed: number;
+  abbr: string;
+  name: string;
+  record: string;
+  gb: string;
+  last10: string;
+  streak: string;
+  zone: StandingZone;
+  href: string;
+  /** Playoff cut sits on seed 6. Play-in cut sits on seed 10. Seed order only. */
+  cutAfter: "playoff" | "play-in" | null;
+}
+
+export interface PhoneConferenceSource {
+  seed: number;
+  team: string;
+  wins: number;
+  losses: number;
+  gb: string;
+  last10: string;
+  streak: string;
+  zone: StandingZone;
+}
+
+/**
+ * One conference, seed order, columns a 390px table can hold: rank, team,
+ * W-L, GB, last 10, streak. Cuts follow the same seeds as the desktop board.
+ */
+export function phoneConferenceRows(rows: readonly PhoneConferenceSource[]): PhoneStandingsRow[] {
+  return [...rows]
+    .sort((a, b) => a.seed - b.seed || a.team.localeCompare(b.team))
+    .map((row) => ({
+      seed: row.seed,
+      abbr: row.team,
+      name: teamNickname(row.team),
+      record: `${row.wins}-${row.losses}`,
+      gb: row.gb || "—",
+      last10: row.last10 || "—",
+      streak: row.streak || "—",
+      zone: row.zone,
+      href: `/team/${row.team.toLowerCase()}`,
+      cutAfter:
+        row.seed === PLAYOFF_CUTOFF_SEED ? "playoff" : row.seed === PLAYIN_CUTOFF_SEED ? "play-in" : null,
+    }));
+}
+
+export function phoneCutLabel(cut: "playoff" | "play-in"): string {
+  return cut === "playoff" ? "Playoff cut" : "Play-in cut";
+}
+
+export interface PhonePulseCard {
+  score: string;
+  rank: number;
+  trend: PulseBoardRow["trend"];
+  stats: CountingStat[];
+  note: string;
+}
+
+/** Pulse card for a phone profile. Missing counting line, note, or score stays empty. */
+export function phonePulseCard(
+  card?: {
+    rank?: number;
+    indexScore?: number | null;
+    trend?: string;
+    keyStats?: string | null;
+    note?: string | null;
+  } | null,
+): PhonePulseCard | null {
+  if (!card || typeof card.rank !== "number" || !playerHasSubstantiveDeskCard(card)) return null;
+  const split = splitStatLine(card.keyStats ?? "");
+  const stats = split.stats.slice(0, 6);
+  if (split.plusMinus) stats.push({ value: split.plusMinus, label: "+/-" });
+  return {
+    score: Number(card.indexScore).toFixed(1),
+    rank: card.rank,
+    trend: trendOf(card.trend),
+    stats,
+    note: (card.note ?? "").replace(/\s+/g, " ").trim(),
+  };
 }
 
 /** First sentence as the deck headline. A clipped sentence keeps its tail in the body. */

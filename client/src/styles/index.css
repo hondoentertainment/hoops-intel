@@ -275,6 +275,27 @@ body {
   .has-mobile-tabbar:has(> main.hi-mobile-game) > footer {
     display: none !important;
   }
+
+  /* Standings keeps the masthead. Player uses its own back bar. */
+  main.hi-mobile-standings,
+  main.hi-mobile-player {
+    padding: 0 !important;
+  }
+  main.hi-mobile-standings > nav,
+  main.hi-mobile-player > nav,
+  main.hi-mobile-standings > .mb-8,
+  main.hi-mobile-player > .mb-8,
+  main.hi-mobile-standings .desk-page-ask,
+  main.hi-mobile-player .desk-page-ask,
+  main.hi-mobile-standings aside,
+  main.hi-mobile-player aside {
+    display: none !important;
+  }
+  .has-mobile-tabbar:has(> main.hi-mobile-player) > header,
+  .has-mobile-tabbar:has(> main.hi-mobile-player) > footer,
+  .has-mobile-tabbar:has(> main.hi-mobile-standings) > footer {
+    display: none !important;
+  }
 }
 
 /* The unlayered * reset beats Tailwind's layered margin and padding utilities.

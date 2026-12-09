@@ -89,7 +89,7 @@ describe("site review pages", () => {
         <Route path="/player/:slug" component={Player} />
       </Switch>,
     );
-    expect(await screen.findByRole("heading", { name: archive!.name })).toBeInTheDocument();
+    expect((await screen.findAllByRole("heading", { name: archive!.name })).length).toBeGreaterThan(0);
     expect(screen.queryByTestId("player-injury-badge")).not.toBeInTheDocument();
     expect(screen.queryByTestId("player-availability-clear")).not.toBeInTheDocument();
   });
@@ -165,16 +165,16 @@ describe("site review pages", () => {
           <Route path="/player/:slug" component={Player} />
         </Switch>,
       );
-      expect(await screen.findByRole("heading", { name })).toBeInTheDocument();
+      expect((await screen.findAllByRole("heading", { name })).length).toBeGreaterThan(0);
       await waitFor(() => {
         expect(document.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe(
           indexable ? "index, follow" : "noindex, nofollow",
         );
       });
       if (!substantive) {
-        expect(screen.getByTestId("player-thin-next")).toBeInTheDocument();
+        expect(screen.getAllByTestId("player-thin-next").length).toBeGreaterThan(0);
       } else if (card) {
-        expect(screen.queryByTestId("player-thin-next")).not.toBeInTheDocument();
+        expect(screen.queryAllByTestId("player-thin-next")).toHaveLength(0);
       }
       cleanup();
     }
