@@ -8,21 +8,8 @@ export interface LineMovementRow {
   updatedAt: string;
 }
 
-export const lineMovementEditionDate = "December 8, 2026";
+export const lineMovementEditionDate = "December 9, 2026";
 
 export const lineMovementRows: LineMovementRow[] = [
-  {
-    awayTeam: "BOS",
-    homeTeam: "ATL",
-    openingSpread: "BOS -1.5",
-    closingSpread: "BOS -2.0",
-    updatedAt: "2026-12-09T08:18:08.795Z",
-  },
-  {
-    awayTeam: "SAS",
-    homeTeam: "MEM",
-    openingSpread: "SAS -3.0",
-    closingSpread: "SAS -3.5",
-    updatedAt: "2026-12-09T08:18:08.795Z",
-  }
+
 ];
