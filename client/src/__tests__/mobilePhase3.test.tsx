@@ -158,6 +158,105 @@ describe("mobile player screen", () => {
     expect(screen.queryByTestId("player-thin-next")).toBeNull();
   });
 
+  it("keeps slate games for a player who was not the top performer", () => {
+    render(
+      <MobilePlayer
+        name="Devin Vassell"
+        slug="devin-vassell"
+        teams={["SAS"]}
+        mentions={3}
+        roster={ACTIVE}
+        frame={LIVE}
+        availability={null}
+        pulse={null}
+        thinShell
+        showCompare={false}
+        lastGame={null}
+        recentGames={[
+          {
+            id: "SAS-MEM-20261208",
+            title: "SAS 109 @ MEM 91",
+            detail: "Victor Wembanyama",
+            href: "/game/SAS-MEM-20261208",
+          },
+        ]}
+        upcomingGames={[
+          {
+            id: "BOS-SAS-20261210",
+            title: "BOS @ SAS",
+            detail: "7:00 PM ET",
+            href: "/game/BOS-SAS-20261210",
+          },
+        ]}
+        editions={[]}
+        coverageEmpty={{ kicker: "Desk", title: "Unused", body: "Unused", pill: "UNUSED" }}
+        liveEmpty={{
+          kicker: "Desk coverage",
+          title: "No Pulse counting line for Devin Vassell",
+          body: "Fixture.",
+          pill: "NO PULSE LINE",
+        }}
+        shareUrl="https://hoopsintel.net/player/devin-vassell"
+        shareText="Devin Vassell"
+        updatedLabel="December 8, 2026"
+        intelUnavailable={false}
+        topAwards={0}
+      />,
+    );
+    expect(screen.getByRole("link", { name: /SAS 109 @ MEM 91/ })).toHaveAttribute("href", "/game/SAS-MEM-20261208");
+    expect(screen.getByText("Victor Wembanyama")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /BOS @ SAS/ })).toHaveAttribute("href", "/game/BOS-SAS-20261210");
+    expect(screen.queryByRole("heading", { name: "Last game" })).toBeNull();
+  });
+
+  it("does not repeat the featured last game in the related list", () => {
+    render(
+      <MobilePlayer
+        name="Victor Wembanyama"
+        slug="victor-wembanyama"
+        teams={["SAS"]}
+        mentions={12}
+        roster={ACTIVE}
+        frame={LIVE}
+        availability={null}
+        pulse={null}
+        thinShell
+        showCompare={false}
+        lastGame={{
+          away: "SAS",
+          awayScore: 109,
+          home: "MEM",
+          homeScore: 91,
+          href: "/game/SAS-MEM-20261208",
+        }}
+        recentGames={[
+          {
+            id: "SAS-MEM-20261208",
+            title: "SAS 109 @ MEM 91",
+            detail: "35 PTS",
+            href: "/game/SAS-MEM-20261208",
+          },
+          {
+            id: "BOS-ATL-20261208",
+            title: "BOS 111 @ ATL 97",
+            detail: "Jayson Tatum",
+            href: "/game/BOS-ATL-20261208",
+          },
+        ]}
+        editions={[]}
+        coverageEmpty={{ kicker: "Desk", title: "Unused", body: "Unused", pill: "UNUSED" }}
+        liveEmpty={null}
+        shareUrl="https://hoopsintel.net/player/victor-wembanyama"
+        shareText="Victor Wembanyama"
+        updatedLabel="December 8, 2026"
+        intelUnavailable={false}
+        topAwards={1}
+      />,
+    );
+    expect(screen.getAllByRole("link", { name: /SAS 109/ })).toHaveLength(1);
+    expect(screen.getByRole("link", { name: /BOS 111 @ ATL 97/ })).toHaveAttribute("href", "/game/BOS-ATL-20261208");
+  });
+
   it("renders a thin shell without a Pulse card or invented line", () => {
     render(
       <MobilePlayer

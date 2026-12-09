@@ -35,6 +35,13 @@ export interface MobilePlayerGame {
   href: string;
 }
 
+export interface MobilePlayerSlateGame {
+  id: string;
+  title: string;
+  detail?: string;
+  href: string;
+}
+
 export interface MobilePlayerPulse {
   rank?: number;
   indexScore?: number | null;
@@ -55,6 +62,8 @@ export default function MobilePlayer({
   thinShell,
   showCompare,
   lastGame,
+  recentGames = [],
+  upcomingGames = [],
   editions,
   coverageEmpty,
   liveEmpty,
@@ -75,6 +84,9 @@ export default function MobilePlayer({
   thinShell: boolean;
   showCompare: boolean;
   lastGame: MobilePlayerGame | null;
+  /** Team and related games from player intel. The featured last game is not repeated. */
+  recentGames?: MobilePlayerSlateGame[];
+  upcomingGames?: MobilePlayerSlateGame[];
   editions: MobilePlayerEdition[];
   coverageEmpty: { kicker: string; title: string; body: string; pill: string };
   liveEmpty: { kicker: string; title: string; body: string; pill: string } | null;
@@ -85,6 +97,7 @@ export default function MobilePlayer({
   topAwards: number;
 }) {
   const card = frame?.live ? phonePulseCard(pulse) : null;
+  const relatedGames = recentGames.filter((game) => game.href && game.href !== lastGame?.href);
   const [editionsOpen, setEditionsOpen] = useState(false);
   const [shareNote, setShareNote] = useState("");
   const shownEditions = editionsOpen ? editions : editions.slice(0, 3);
@@ -419,6 +432,9 @@ export default function MobilePlayer({
           </section>
         ) : null}
 
+        {upcomingGames.length > 0 ? <SlateList heading="Upcoming" games={upcomingGames} /> : null}
+        {relatedGames.length > 0 ? <SlateList heading="Related games" games={relatedGames} /> : null}
+
         {availability ? (
           <section
             style={{
@@ -619,6 +635,41 @@ function StatGrid({ heading, stats }: { heading?: string; stats: CountingStat[] 
           </div>
         ))}
       </div>
+    </section>
+  );
+}
+
+function SlateList({ heading, games }: { heading: string; games: MobilePlayerSlateGame[] }) {
+  return (
+    <section>
+      <h2 style={sectionHeading}>{heading}</h2>
+      <ul style={{ listStyle: "none", margin: "8px 0 0", padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
+        {games.map((game) => (
+          <li key={game.id || game.href}>
+            <a
+              href={game.href}
+              className={focusRing}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "center",
+                minHeight: 44,
+                padding: "8px 12px",
+                borderRadius: 12,
+                border: `1px solid ${border}`,
+                background: "var(--hi-surface,#FFFFFF)",
+                color: ink,
+                textDecoration: "none",
+              }}
+            >
+              <span style={{ fontSize: 15, lineHeight: "20px", fontWeight: 700, overflowWrap: "break-word" }}>{game.title}</span>
+              {game.detail ? (
+                <span style={{ marginTop: 2, fontSize: 13, lineHeight: "18px", color: muted, overflowWrap: "break-word" }}>{game.detail}</span>
+              ) : null}
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

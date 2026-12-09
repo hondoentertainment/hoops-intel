@@ -223,6 +223,26 @@ export default function Player() {
                 }
               : null
           }
+          recentGames={
+            frame?.live
+              ? (intel?.recentGames ?? []).map((game) => ({
+                  id: game.gameId,
+                  title: game.title,
+                  detail: game.line || game.status,
+                  href: game.link,
+                }))
+              : []
+          }
+          upcomingGames={
+            frame?.live
+              ? (intel?.upcomingGames ?? []).map((game) => ({
+                  id: game.gameId,
+                  title: game.title,
+                  detail: game.time || game.tv || "Scheduled",
+                  href: game.link,
+                }))
+              : []
+          }
           editions={editions.map((ed: { id?: string; displayDate?: string; headline?: string; topPlayer?: string; topStatLine?: string }) => ({
             id: String(ed.id ?? ed.displayDate ?? ed.headline),
             displayDate: String(ed.displayDate ?? ""),
