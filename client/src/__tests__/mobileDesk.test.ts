@@ -12,6 +12,9 @@ import {
   leadersForMatchup,
   lineFacts,
   mobileMastheadKicker,
+  phoneConferenceRows,
+  phoneCutLabel,
+  phonePulseCard,
   pulseBoardRows,
   pulseIndexKicker,
   scoreLeaderLine,
@@ -22,6 +25,7 @@ import {
   teamNickname,
   tonightScoreChips,
 } from "../lib/mobileDesk";
+import { zoneForSeed } from "../lib/standings";
 import { pulseEdition } from "../lib/pulseData";
 
 const LONG_RECAP =
@@ -176,5 +180,51 @@ describe("mobile pulse and game copy", () => {
     const recap = splitRecap("Spurs run it out. Castle scored 32. Wembanyama anchored both ends.");
     expect(recap.headline).toBe("Spurs run it out.");
     expect(recap.body).toContain("Castle scored 32.");
+  });
+});
+
+const PHONE_CONF = ["SAS", "LAL", "HOU", "POR", "MIN", "MEM", "GSW", "OKC", "DEN", "DAL", "PHX", "NOP", "LAC", "SAC", "UTA"];
+
+describe("phone standings and player cards", () => {
+  it("fits a conference into seed order with playoff and play-in cuts", () => {
+    const rows = phoneConferenceRows(
+      PHONE_CONF.map((team, index) => ({
+        seed: index + 1,
+        team,
+        wins: 15 - index,
+        losses: index,
+        gb: index === 0 ? "—" : String(index),
+        last10: "8-2",
+        streak: index % 2 ? "L1" : "W3",
+        zone: zoneForSeed(index + 1),
+      })),
+    );
+    expect(rows).toHaveLength(15);
+    expect(rows.map((row) => row.seed)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
+    expect(rows[0]).toMatchObject({ abbr: "SAS", name: "Spurs", record: "15-0", gb: "—", last10: "8-2", streak: "W3" });
+    expect(rows[3]?.name).toBe("Blazers");
+    expect(rows.filter((row) => row.cutAfter === "playoff").map((row) => row.seed)).toEqual([6]);
+    expect(rows.filter((row) => row.cutAfter === "play-in").map((row) => row.seed)).toEqual([10]);
+    expect(phoneCutLabel("playoff")).toBe("Playoff cut");
+    expect(phoneCutLabel("play-in")).toBe("Play-in cut");
+    expect(rows[0]?.href).toBe("/team/sas");
+  });
+
+  it("builds a pulse card only from a substantive counting line", () => {
+    expect(phonePulseCard(null)).toBeNull();
+    expect(phonePulseCard({ rank: 4, indexScore: 70, keyStats: "", note: "Context only." })).toBeNull();
+    expect(phonePulseCard({ rank: 4, indexScore: 70, keyStats: "10 PTS", note: "" })).toBeNull();
+    const card = phonePulseCard({
+      rank: 1,
+      indexScore: 98.5,
+      trend: "up",
+      keyStats: "35 PTS · 14 REB · 1 AST · 0 STL · 3 BLK · 4 3PM",
+      note: "Fixture note.",
+    });
+    expect(card?.score).toBe("98.5");
+    expect(card?.rank).toBe(1);
+    expect(card?.trend).toBe("up");
+    expect(card?.stats.map((stat) => stat.label)).toEqual(["PTS", "REB", "AST", "STL", "BLK", "3PM"]);
+    expect(card?.note).toBe("Fixture note.");
   });
 });
