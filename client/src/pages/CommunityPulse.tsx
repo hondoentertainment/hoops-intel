@@ -3,8 +3,15 @@
 
 import { useState, useCallback, useEffect } from "react";
 import ToolPageLayout from "../components/ToolPageLayout";
-import { SeasonChip } from "../components/enhanced/EnhancedUi";
-import { communityPulseData } from "../lib/communityPulseView";
+import {
+  communityPulseData,
+  MVP_LADDER_SCORE_NOTE,
+  NO_MEANINGFUL_DISAGREEMENT,
+  scoreRanks,
+  voteKey,
+  votesByCommunityRank,
+  type CommunityBiggestDisagreement,
+} from "../lib/communityPulseView";
 import { ratablePlayers } from "../lib/communityRatablePlayers";
 
 // ═══════════════════════════════════════════════════════════
@@ -39,7 +46,11 @@ function saveVotes(votes: UserVote[]) {
 
 function GapIndicator({ gap }: { gap: number }) {
   const absGap = Math.abs(gap);
-  const color = gap > 0 ? "#10B981" : gap < 0 ? "#F43F5E" : "var(--hi-text-secondary,#5c5c5a)";
+  const color = gap > 0
+    ? "var(--hi-success,#1B7A45)"
+    : gap < 0
+      ? "var(--hi-danger,#9B2C2C)"
+      : "var(--hi-muted,#686359)";
   const label = gap > 0 ? `+${gap.toFixed(1)}` : gap < 0 ? gap.toFixed(1) : "0";
   const barWidth = Math.min(100, absGap * 8);
 
@@ -47,12 +58,11 @@ function GapIndicator({ gap }: { gap: number }) {
     <div className="flex items-center gap-2">
       <div
         className="flex-1 rounded-full overflow-hidden relative"
-        style={{ height: "4px", background: "rgba(255,255,255,0.06)" }}
+        style={{ height: "4px", background: "var(--hi-surface-2,#EFECE4)" }}
       >
-        {/* Center line */}
         <div
           className="absolute top-0 h-full w-px"
-          style={{ left: "50%", background: "rgba(255,255,255,0.15)" }}
+          style={{ left: "50%", background: "var(--hi-control-border,#827C70)" }}
         />
         {/* Gap bar */}
         <div
@@ -83,14 +93,14 @@ function ScoreBar({ value, max, color, label }: { value: number; max: number; co
   return (
     <div className="flex items-center gap-2">
       <span
-        className="text-[10px] w-20 text-right uppercase tracking-wider"
-        style={{ color: "var(--hi-text-secondary,#5c5c58)", fontFamily: "var(--hi-font-body)" }}
+        className="text-xs w-24 text-right uppercase tracking-wider"
+        style={{ color: "var(--hi-muted,#686359)", fontFamily: "var(--hi-font-body)" }}
       >
         {label}
       </span>
       <div
         className="flex-1 rounded-full overflow-hidden"
-        style={{ height: "6px", background: "rgba(255,255,255,0.06)" }}
+        style={{ height: "6px", background: "var(--hi-surface-2,#EFECE4)" }}
       >
         <div
           className="h-full rounded-full transition-all"
@@ -99,7 +109,7 @@ function ScoreBar({ value, max, color, label }: { value: number; max: number; co
       </div>
       <span
         className="text-xs font-bold tabular-nums w-10 text-right"
-        style={{ color, fontFamily: "var(--hi-font-mono)" }}
+        style={{ color: "var(--hi-text,#14120B)", fontFamily: "var(--hi-font-mono)" }}
       >
         {value.toFixed(1)}
       </span>
@@ -142,33 +152,31 @@ function VotingSection({ onSubmit }: { onSubmit: () => void }) {
   if (submitted) {
     return (
       <div
-        className="rounded-xl p-6 text-center"
-        style={{
-          background: "rgba(16,185,129,0.08)",
-          border: "1px solid rgba(16,185,129,0.2)",
-        }}
+        className="enhanced-card text-center"
+        style={{ borderColor: "var(--hi-control-border,#827C70)", padding: "24px" }}
       >
-        <div className="text-3xl mb-2">{"\u2705"}</div>
         <h3
-          className="text-base font-bold mb-1"
-          style={{ color: "#10B981", fontFamily: "var(--hi-font-body)" }}
+          className="text-base font-bold"
+          style={{ color: "var(--hi-success,#1B7A45)", fontFamily: "var(--hi-font-body)", marginBottom: "4px" }}
         >
           Vote Submitted
         </h3>
         <p
-          className="text-xs mb-3"
-          style={{ color: "var(--hi-text-secondary,#5c5c58)", fontFamily: "var(--hi-font-body)" }}
+          className="text-sm"
+          style={{ color: "var(--hi-muted,#686359)", fontFamily: "var(--hi-font-body)", marginBottom: "12px" }}
         >
-          You rated {votedCount} player{votedCount !== 1 ? "s" : ""}. See how your picks compare below.
+          You rated {votedCount} player{votedCount !== 1 ? "s" : ""}. Your ratings stay in this browser.
         </p>
         <button
           onClick={() => setSubmitted(false)}
-          className="text-xs font-semibold px-4 py-2 rounded-lg transition-all hover:opacity-80"
+          type="button"
+          className="text-sm font-semibold rounded-lg transition-all hover:opacity-80 min-h-11"
           style={{
-            background: "rgba(255,255,255,0.06)",
-            color: "var(--hi-muted,#5c5c58)",
-            border: "1px solid rgba(255,255,255,0.08)",
+            background: "var(--hi-surface-2,#EFECE4)",
+            color: "var(--hi-text,#14120B)",
+            border: "1px solid var(--hi-control-border,#827C70)",
             fontFamily: "var(--hi-font-body)",
+            padding: "0 16px",
           }}
         >
           Update Votes
@@ -179,61 +187,58 @@ function VotingSection({ onSubmit }: { onSubmit: () => void }) {
 
   return (
     <div
-      className="rounded-xl overflow-hidden"
-      style={{
-        background: "rgba(255,255,255,0.02)",
-        border: "1px solid rgba(255,255,255,0.07)",
-      }}
+      className="enhanced-card overflow-hidden"
+      style={{ borderColor: "var(--hi-control-border,#827C70)" }}
     >
       <div
-        className="px-5 py-4 border-b"
-        style={{ borderColor: "var(--hi-muted,#5c5c58)" }}
+        className="border-b"
+        style={{ borderColor: "var(--hi-hairline,#E4E0D6)", padding: "16px 20px" }}
       >
         <h2
           className="text-sm font-bold uppercase tracking-wider"
-          style={{ color: "var(--hi-accent-text,#146a8c)", fontFamily: "var(--hi-font-display)" }}
+          style={{ color: "var(--hi-brand,#C8102E)", fontFamily: "var(--hi-font-display)" }}
         >
           Rate Players (1-10)
         </h2>
         <p
-          className="text-xs mt-1"
-          style={{ color: "var(--hi-text-secondary,#5c5c58)", fontFamily: "var(--hi-font-body)" }}
+          className="text-sm"
+          style={{ color: "var(--hi-muted,#686359)", fontFamily: "var(--hi-font-body)", marginTop: "4px" }}
         >
           Rate each player's current form. 10 = elite, 1 = struggling.
         </p>
       </div>
 
-      <div className="divide-y" style={{ borderColor: "var(--hi-muted,#5c5c58)" }}>
+      <div className="divide-y" style={{ borderColor: "var(--hi-hairline,#E4E0D6)" }}>
         {ratablePlayers.map((p) => (
           <div
             key={p.player}
-            className="px-5 py-3 flex items-center gap-3"
-            style={{ borderColor: "var(--hi-muted,#5c5c58)" }}
+            className="flex flex-col gap-2"
+            style={{ borderColor: "var(--hi-hairline,#E4E0D6)", padding: "12px 20px" }}
           >
-            <div className="flex-1 min-w-0">
+            <div>
               <div
-                className="text-sm font-semibold truncate"
-                style={{ color: "var(--hi-muted,#5c5c58)", fontFamily: "var(--hi-font-body)" }}
+                className="text-sm font-semibold"
+                style={{ color: "var(--hi-text,#14120B)", fontFamily: "var(--hi-font-body)" }}
               >
                 {p.player}
               </div>
               <div
-                className="text-[11px]"
-                style={{ color: "var(--hi-text-secondary,#5c5c58)", fontFamily: "var(--hi-font-mono)" }}
+                className="text-xs"
+                style={{ color: "var(--hi-muted,#686359)", fontFamily: "var(--hi-font-mono)" }}
               >
                 {p.team}
               </div>
             </div>
 
-            {/* Score buttons */}
-            <div className="flex gap-1">
+            <div className="grid grid-cols-5 gap-1">
               {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => {
                 const isSelected = scores[p.player] === n;
                 return (
                   <button
                     key={n}
+                    type="button"
                     onClick={() => handleScore(p.player, n)}
-                    className="w-7 h-7 rounded text-xs font-bold transition-all"
+                    className="min-h-11 w-full rounded text-xs font-bold transition-all"
                     style={{
                       background: isSelected
                         ? n >= 8 ? "rgba(16,185,129,0.18)" : n >= 5 ? "rgba(142,200,240,0.22)" : "rgba(244,63,94,0.16)"
@@ -258,25 +263,27 @@ function VotingSection({ onSubmit }: { onSubmit: () => void }) {
       </div>
 
       <div
-        className="px-5 py-4 flex items-center justify-between border-t"
-        style={{ borderColor: "var(--hi-muted,#5c5c58)" }}
+        className="flex items-center justify-between border-t"
+        style={{ borderColor: "var(--hi-hairline,#E4E0D6)", padding: "16px 20px" }}
       >
         <span
-          className="text-xs"
-          style={{ color: "var(--hi-text-secondary,#5c5c58)", fontFamily: "var(--hi-font-body)" }}
+          className="text-sm"
+          style={{ color: "var(--hi-muted,#686359)", fontFamily: "var(--hi-font-body)" }}
         >
           {votedCount} of {ratablePlayers.length} rated
         </span>
         <button
           onClick={handleSubmit}
           disabled={votedCount === 0}
-          className="px-6 py-2.5 rounded-lg text-sm font-bold uppercase tracking-wider transition-all"
+          type="button"
+          className="rounded-lg text-sm font-bold uppercase tracking-wider transition-all min-h-11"
           style={{
-            background: votedCount > 0 ? "rgba(142,200,240,0.2)" : "rgba(255,255,255,0.03)",
-            color: votedCount > 0 ? "var(--hi-accent-text,#146a8c)" : "var(--hi-muted,#5c5c58)",
-            border: `1px solid ${votedCount > 0 ? "rgba(142,200,240,0.3)" : "rgba(255,255,255,0.06)"}`,
+            background: votedCount > 0 ? "var(--hi-brand,#C8102E)" : "var(--hi-surface-2,#EFECE4)",
+            color: votedCount > 0 ? "var(--hi-cta-ink,#F6F4EF)" : "var(--hi-muted,#686359)",
+            border: "1px solid var(--hi-control-border,#827C70)",
             fontFamily: "var(--hi-font-display)",
             cursor: votedCount > 0 ? "pointer" : "not-allowed",
+            padding: "0 24px",
           }}
         >
           Submit Vote
@@ -290,103 +297,116 @@ function VotingSection({ onSubmit }: { onSubmit: () => void }) {
 // MAIN PAGE
 // ═══════════════════════════════════════════════════════════
 
+function BiggestDisagreementCard({ pick }: { pick: CommunityBiggestDisagreement | null }) {
+  return (
+    <section
+      className="enhanced-card"
+      data-testid="biggest-disagreement"
+      aria-label="Biggest disagreement"
+      style={{ borderColor: "var(--hi-control-border,#827C70)", padding: "20px 24px" }}
+    >
+      <h2
+        className="text-sm font-bold uppercase tracking-wider"
+        style={{ color: "var(--hi-brand,#C8102E)", fontFamily: "var(--hi-font-display)", marginBottom: "8px" }}
+      >
+        Biggest Disagreement
+      </h2>
+      {pick ? (
+        <>
+          <p
+            className="text-base font-bold"
+            data-testid="biggest-disagreement-player"
+            style={{ color: "var(--hi-text,#14120B)", fontFamily: "var(--hi-font-body)", marginBottom: "4px" }}
+          >
+            {pick.player}
+          </p>
+          <p
+            className="text-sm leading-relaxed"
+            data-testid="biggest-disagreement-copy"
+            style={{ color: "var(--hi-muted,#686359)", fontFamily: "var(--hi-font-body)" }}
+          >
+            Community rank: <span className="font-bold" style={{ color: "var(--hi-text,#14120B)" }}>#{pick.communityRank}</span>
+            {" \u00B7 "}
+            AI rank: <span className="font-bold" style={{ color: "var(--hi-text,#14120B)" }}>#{pick.aiRank}</span>
+            {" \u00B7 "}
+            {pick.direction}
+          </p>
+        </>
+      ) : (
+        <p
+          className="text-sm leading-relaxed"
+          data-testid="biggest-disagreement-empty"
+          style={{ color: "var(--hi-muted,#686359)", fontFamily: "var(--hi-font-body)" }}
+        >
+          {NO_MEANINGFUL_DISAGREEMENT}
+        </p>
+      )}
+    </section>
+  );
+}
+
 export default function CommunityPulse() {
   const [, setRefresh] = useState(0);
   const data = communityPulseData;
-
-  // Sort by community score for community ranking
-  const sortedByCommunity = [...data.votes].sort((a, b) => b.communityScore - a.communityScore);
-  const sortedByAI = [...data.votes].sort((a, b) => b.aiScore - a.aiScore);
+  const sortedByCommunity = votesByCommunityRank(data.votes);
+  const communityRanks = scoreRanks(data.votes, "communityScore");
+  const aiRanks = scoreRanks(data.votes, "aiScore");
 
   return (
     <ToolPageLayout
       subtitle="COMMUNITY PULSE"
       sectionLabel="Community Pulse"
       title="Your rankings vs. AI"
-      description={`${data.weekLabel} · ${data.totalVoters.toLocaleString()} voters this week`}
+      description={`${data.weekLabel} · ${MVP_LADDER_SCORE_NOTE}`}
       maxWidth="md"
-      headerToolbarExtra={
-        <span className="text-xs whitespace-nowrap" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
-          {data.weekLabel}
-        </span>
-      }
     >
-        <div className="flex flex-wrap items-center gap-3 mb-6">
-          <SeasonChip>{data.totalVoters.toLocaleString()} voters</SeasonChip>
-        </div>
+      <div className="flex flex-col gap-6">
+        <p
+          className="text-sm m-0"
+          style={{ color: "var(--hi-muted,#686359)", fontFamily: "var(--hi-font-body)" }}
+        >
+          This board is not a vote count.
+        </p>
 
-        {/* Voting Section */}
         <VotingSection onSubmit={() => setRefresh((r) => r + 1)} />
 
-        {/* Biggest Disagreement */}
-        <div
-          className="rounded-xl p-5"
-          style={{
-            background: "linear-gradient(135deg, rgba(244,63,94,0.08) 0%, rgba(251,146,60,0.06) 100%)",
-            border: "1px solid rgba(244,63,94,0.15)",
-          }}
-        >
-          <div className="flex items-start gap-3">
-            <span className="text-2xl">{"\u{1F525}"}</span>
-            <div>
-              <h3
-                className="text-sm font-bold uppercase tracking-wider mb-1"
-                style={{ color: "#F43F5E", fontFamily: "var(--hi-font-display)" }}
-              >
-                Biggest Disagreement
-              </h3>
-              <p
-                className="text-base font-bold mb-1"
-                style={{ color: "var(--hi-text,#0a0a0a)", fontFamily: "var(--hi-font-body)" }}
-              >
-                {data.biggestDisagreement.player}
-              </p>
-              <p
-                className="text-xs"
-                style={{ color: "var(--hi-muted,#5c5c58)", fontFamily: "var(--hi-font-body)" }}
-              >
-                Community Rank: <span className="font-bold" style={{ color: "#F59E0B" }}>#{data.biggestDisagreement.communityRank}</span>
-                {" \u00B7 "}
-                AI Rank: <span className="font-bold" style={{ color: "var(--hi-accent-text,#146a8c)" }}>#{data.biggestDisagreement.aiRank}</span>
-                {" \u00B7 "}
-                <span style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>{data.biggestDisagreement.direction}</span>
-              </p>
-            </div>
-          </div>
-        </div>
+        <BiggestDisagreementCard pick={data.biggestDisagreement} />
 
-        {/* Side-by-side comparison */}
         <div>
           <h2
-            className="text-sm font-bold uppercase tracking-wider mb-4"
-            style={{ color: "var(--hi-accent-text,#146a8c)", fontFamily: "var(--hi-font-display)" }}
+            className="text-sm font-bold uppercase tracking-wider"
+            style={{ color: "var(--hi-brand,#C8102E)", fontFamily: "var(--hi-font-display)", marginBottom: "8px" }}
           >
             Community vs. AI Rankings
           </h2>
+          <p
+            className="text-sm leading-relaxed"
+            style={{ color: "var(--hi-muted,#686359)", fontFamily: "var(--hi-font-body)", marginBottom: "16px" }}
+          >
+            Ladder scores are estimated from the weekly MVP rank, not from votes. Tied scores share a rank.
+          </p>
 
-          <div className="space-y-2">
-            {sortedByCommunity.map((vote, idx) => {
-              const aiRank = sortedByAI.findIndex((v) => v.player === vote.player) + 1;
-              const communityRank = idx + 1;
+          <div className="flex flex-col gap-2">
+            {sortedByCommunity.map((vote) => {
+              const key = voteKey(vote);
+              const communityRank = communityRanks.get(key) ?? 0;
+              const aiRank = aiRanks.get(key) ?? 0;
               const rankDiff = aiRank - communityRank;
 
               return (
                 <div
-                  key={vote.player}
-                  className="rounded-lg p-4"
-                  style={{
-                    background: "rgba(255,255,255,0.02)",
-                    border: "1px solid rgba(255,255,255,0.06)",
-                  }}
+                  key={key}
+                  className="enhanced-card"
+                  style={{ borderColor: "var(--hi-control-border,#827C70)", padding: "16px 20px" }}
                 >
-                  <div className="flex items-center gap-3 mb-2">
-                    {/* Community rank */}
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1" style={{ marginBottom: "8px" }}>
                     <div
-                      className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm"
+                      className="flex-shrink-0 min-h-11 min-w-11 rounded-lg flex items-center justify-center font-bold text-sm"
                       style={{
-                        background: "rgba(245,158,11,0.12)",
-                        color: "#F59E0B",
+                        background: "var(--hi-surface-2,#EFECE4)",
+                        color: "var(--hi-text,#14120B)",
                         fontFamily: "var(--hi-font-display)",
+                        border: "1px solid var(--hi-control-border,#827C70)",
                       }}
                     >
                       {communityRank}
@@ -395,30 +415,29 @@ export default function CommunityPulse() {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
                         <span
-                          className="text-sm font-semibold truncate"
-                          style={{ color: "var(--hi-muted,#5c5c58)", fontFamily: "var(--hi-font-body)" }}
+                          className="text-sm font-semibold"
+                          style={{ color: "var(--hi-text,#14120B)", fontFamily: "var(--hi-font-body)" }}
                         >
                           {vote.player}
                         </span>
                         <span
-                          className="text-[10px]"
-                          style={{ color: "var(--hi-text-secondary,#5c5c58)", fontFamily: "var(--hi-font-mono)" }}
+                          className="text-xs"
+                          style={{ color: "var(--hi-muted,#686359)", fontFamily: "var(--hi-font-mono)" }}
                         >
                           {vote.team}
                         </span>
                       </div>
                     </div>
 
-                    {/* Rank diff badge */}
                     {rankDiff !== 0 && (
                       <span
-                        className="text-[10px] font-bold px-1.5 py-0.5 rounded"
+                        className="text-xs font-bold rounded shrink-0"
                         style={{
-                          background: rankDiff > 0
-                            ? "rgba(16,185,129,0.12)"
-                            : "rgba(244,63,94,0.12)",
-                          color: rankDiff > 0 ? "#10B981" : "#F43F5E",
+                          background: rankDiff > 0 ? "var(--hi-canvas-soft,#FBF9F4)" : "var(--hi-brand-soft,#F8E6E8)",
+                          color: rankDiff > 0 ? "var(--hi-success,#1B7A45)" : "var(--hi-danger,#9B2C2C)",
                           fontFamily: "var(--hi-font-display)",
+                          border: "1px solid var(--hi-control-border,#827C70)",
+                          padding: "4px 8px",
                         }}
                       >
                         {rankDiff > 0 ? `\u2191${rankDiff}` : `\u2193${Math.abs(rankDiff)}`} vs AI
@@ -426,14 +445,12 @@ export default function CommunityPulse() {
                     )}
                   </div>
 
-                  {/* Score comparison */}
-                  <div className="space-y-1">
-                    <ScoreBar value={vote.communityScore} max={100} color="#F59E0B" label="Community" />
-                    <ScoreBar value={vote.aiScore} max={100} color="var(--hi-accent)" label="AI Pulse" />
+                  <div className="flex flex-col gap-1">
+                    <ScoreBar value={vote.communityScore} max={100} color="var(--hi-amber-display,#8A5A00)" label="MVP ladder" />
+                    <ScoreBar value={vote.aiScore} max={100} color="var(--hi-brand,#C8102E)" label="AI Pulse" />
                   </div>
 
-                  {/* Gap */}
-                  <div className="mt-2">
+                  <div style={{ marginTop: "8px" }}>
                     <GapIndicator gap={vote.gap} />
                   </div>
                 </div>
@@ -442,30 +459,24 @@ export default function CommunityPulse() {
           </div>
         </div>
 
-        {/* Weekly Narrative */}
-        <div
-          className="rounded-xl p-5"
-          style={{
-            background: "rgba(255,255,255,0.02)",
-            border: "1px solid rgba(255,255,255,0.06)",
-          }}
+        <section
+          className="enhanced-card"
+          style={{ borderColor: "var(--hi-control-border,#827C70)", padding: "20px 24px" }}
         >
-          <h3
-            className="text-sm font-bold uppercase tracking-wider mb-3"
-            style={{ color: "var(--hi-accent-text,#146a8c)", fontFamily: "var(--hi-font-display)" }}
+          <h2
+            className="text-sm font-bold uppercase tracking-wider"
+            style={{ color: "var(--hi-brand,#C8102E)", fontFamily: "var(--hi-font-display)", marginBottom: "12px" }}
           >
             Weekly Narrative
-          </h3>
+          </h2>
           <p
             className="text-sm leading-relaxed"
-            style={{ color: "var(--hi-muted,#5c5c58)", fontFamily: "var(--hi-font-body)" }}
+            style={{ color: "var(--hi-muted,#686359)", fontFamily: "var(--hi-font-body)" }}
           >
             {data.narrative}
           </p>
-        </div>
-
-        {/* Footer spacer */}
-        <div className="h-12" />
+        </section>
+      </div>
     </ToolPageLayout>
   );
 }
