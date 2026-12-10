@@ -1,10 +1,30 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { Router } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import MobileScores from "../components/mobile/MobileScores";
 import MobileHomeDesk from "../components/mobile/MobileHomeDesk";
-import { gameResults, narrative } from "../lib/pulseData";
+import { narrative } from "../lib/pulseData";
+
+vi.mock("../lib/pulseData", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../lib/pulseData")>();
+  return {
+    ...actual,
+    gameResults: [
+      {
+        homeTeam: "PHX",
+        homeScore: 109,
+        awayTeam: "DAL",
+        awayScore: 113,
+        status: "final" as const,
+        topPerformer: "Cooper Flagg",
+        topLine: "34 PTS · 7 REB · 8 AST",
+        recap: "Dallas closed it on the road.",
+        gameId: "DAL-PHX-20261127",
+      },
+    ],
+  };
+});
 
 function renderScores(path = "/tonight", standingsError: string | null = null) {
   const { hook } = memoryLocation({ path });
@@ -20,11 +40,11 @@ describe("mobile scores", () => {
     renderScores();
     expect(screen.getByRole("heading", { name: "Scores" })).toBeInTheDocument();
     expect(screen.getByText(/Source: ESPN/)).toBeInTheDocument();
-    if (gameResults.length === 0) {
-      expect(screen.getByText("No finals on this slate.")).toBeInTheDocument();
-    } else {
-      expect(screen.getAllByText("FINAL").length).toBeGreaterThan(0);
-    }
+    expect(screen.getAllByText("FINAL")).toHaveLength(1);
+    expect(screen.getByText("DAL")).toBeInTheDocument();
+    expect(screen.getByText("PHX")).toBeInTheDocument();
+    expect(screen.getByText(/Nov 27 · 1 final/)).toBeInTheDocument();
+    expect(screen.queryByText("No finals on this slate.")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("tab", { name: "Standings" }));
     expect(screen.getByTestId("mobile-scores-standings")).toBeInTheDocument();
     expect(screen.getAllByTestId("mobile-standings-row").length).toBeGreaterThan(0);
