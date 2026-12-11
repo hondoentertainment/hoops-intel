@@ -33,27 +33,48 @@ export function cleanArchiveLiteral(text) {
     .replace(/[;,]+$/, "");
 }
 
+function optionalArray(pulseSource, name) {
+  try {
+    const value = extractExportLiteral(pulseSource, name);
+    return Array.isArray(value) ? value : [];
+  } catch {
+    return [];
+  }
+}
+
+function matchupAbbrs(games) {
+  return games.flatMap((game) => [game.awayTeam, game.homeTeam]);
+}
+
 export function archiveEntryFromPulse(pulseSource, { editionISO, editionDisplay } = {}) {
   if (!editionISO || !editionDisplay) {
     throw new Error("archive stamp needs editionISO and editionDisplay");
   }
   const pulseEdition = extractExportLiteral(pulseSource, "pulseEdition");
   const narrative = extractExportLiteral(pulseSource, "narrative");
-  const pulseIndex = extractExportLiteral(pulseSource, "pulseIndex");
-  const gameResults = extractExportLiteral(pulseSource, "gameResults");
-  const leader = Array.isArray(pulseIndex) ? pulseIndex[0] ?? {} : {};
-  const results = Array.isArray(gameResults) ? gameResults : [];
+  const pulseIndex = optionalArray(pulseSource, "pulseIndex");
+  const results = optionalArray(pulseSource, "gameResults");
+  const previews = optionalArray(pulseSource, "gamePreviews");
+  const rookies = optionalArray(pulseSource, "rookieWatch");
+  const fantasy = optionalArray(pulseSource, "fantasyAlerts");
+  const injuries = optionalArray(pulseSource, "injuryUpdates");
+  const leaders = optionalArray(pulseSource, "statLeaders");
+  const leader = pulseIndex[0] ?? {};
   const players = unique([
-    leader.player,
+    ...pulseIndex.map((row) => row.player),
     ...results.map((game) => game.topPerformer),
-    ...(Array.isArray(pulseIndex) ? pulseIndex.map((row) => row.player) : []),
+    ...rookies.map((row) => row.player),
+    ...fantasy.map((row) => row.player),
+    ...injuries.map((row) => row.player),
+    ...leaders.map((row) => row.player),
   ]);
-  const abbrs = unique(results.flatMap((game) => [game.awayTeam, game.homeTeam]));
+  const abbrs = unique([...matchupAbbrs(results), ...matchupAbbrs(previews)]);
   const teams = abbrs.flatMap((abbr) => [abbr, ABBR_TO_NAME[abbr] ?? abbr]);
   const tags = unique([
     leader.player,
     leader.team,
     ...results.slice(0, 4).map((game) => game.topPerformer?.split(" ").pop()),
+    ...previews.slice(0, 3).map((game) => game.homeTeam),
     "NBA",
   ]).slice(0, 7);
   while (tags.length < 5) tags.push("NBA");
@@ -64,7 +85,7 @@ export function archiveEntryFromPulse(pulseSource, { editionISO, editionDisplay 
     displayDate: editionDisplay,
     headline: String(narrative?.headline || pulseEdition?.subtitle || editionDisplay),
     subheadline: String(narrative?.subhead || pulseEdition?.subtitle || ""),
-    gamesCount: results.length,
+    gamesCount: results.length || previews.length,
     topStory: firstSentence(results[0]?.recap || narrative?.body?.[0] || narrative?.headline || ""),
     topPlayer: String(leader.player || results[0]?.topPerformer || ""),
     topStatLine: String(leader.keyStats || results[0]?.topLine || ""),

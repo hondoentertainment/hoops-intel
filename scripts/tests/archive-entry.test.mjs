@@ -56,6 +56,32 @@ test("truncated Claude archive text falls back to a pulse stamp", async () => {
   assert.equal(parsed.displayDate, display);
 });
 
+test("preview-only slates still index tonight's teams and section players", () => {
+  const pulse = `
+export const pulseEdition = {date:"December 10, 2026"};
+export const narrative = {headline:"PHI hosts DET",subhead:"East measuring stick",body:["Preview slate."]};
+export const pulseIndex = [{rank:1,player:"Victor Wembanyama",team:"SAS",keyStats:"35 PTS"}];
+export const gameResults = [];
+export const gamePreviews = [
+  {homeTeam:"PHI",awayTeam:"DET",gameId:"DET-PHI-20261210"},
+  {homeTeam:"LAL",awayTeam:"UTA",gameId:"UTA-LAL-20261210"},
+];
+export const rookieWatch = [{rank:1,player:"Cooper Flagg",team:"DAL"}];
+export const fantasyAlerts = [{player:"Franz Wagner",team:"ORL"}];
+export const injuryUpdates = [{player:"Chet Holmgren",team:"OKC"}];
+export const statLeaders = [];
+`;
+  const entry = archiveEntryFromPulse(pulse, { editionISO: "2026-12-10", editionDisplay: "December 10, 2026" });
+  assert.ok(entry.teams.includes("PHI"));
+  assert.ok(entry.teams.includes("Philadelphia 76ers"));
+  assert.ok(entry.teams.includes("DET"));
+  assert.ok(entry.teams.includes("UTA"));
+  assert.ok(entry.players.includes("Cooper Flagg"));
+  assert.ok(entry.players.includes("Franz Wagner"));
+  assert.ok(entry.players.includes("Chet Holmgren"));
+  assert.equal(entry.gamesCount, 2);
+});
+
 test("a pulse-stamped archive satisfies the committed date gate", async () => {
   const { display, iso } = pulseEditionStamp(pulseSource);
   const resolved = await resolveArchiveEntry({
