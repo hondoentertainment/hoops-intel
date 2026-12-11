@@ -11,6 +11,7 @@ import { toESPNDate, toISODate, toDisplayDate } from "./lib/daily-dates.mjs";
 import { seasonMode, editionContextForMode, stampEditionContext, REGULAR_SEASON_OPEN_DAY } from "./lib/season-mode.mjs";
 import { collectPulsePublicationErrors, stampPreviewGameIds } from "./lib/edition-date-alignment.mjs";
 import { collectParseErrors, extractExportLiteral, repairPulseSource } from "./lib/pulse-export-parse.mjs";
+import { resolveArchiveEntry } from "./lib/archive-entry.mjs";
 import { canonicalNbaAbbrev, dropNonNbaMatchupObjects, isNbaFranchiseAbbrev, stampCanonicalTeamAbbrevs } from "./lib/content-quality-constants.mjs";
 import { attachOfficialBoxLines, collectEditionBoxErrors, promptPlayerLine, slateStatLeaders, stampMissingGameResults, stampStatLeadersSource } from "./lib/edition-box-guard.mjs";
 import { correctEditionProse } from "./lib/edition-prose-guard.mjs";
@@ -417,30 +418,27 @@ Keep it to one line, valid JSON-compatible syntax (strings in double quotes, no 
 
   const archiveMsg = await claudeGenerate("archive entry", {
     model: "claude-sonnet-4-6",
-    max_tokens: 1024,
+    max_tokens: 4096,
     messages: [{ role: "user", content: archivePrompt }],
   });
 
-  // Strip any accidental markdown fences Claude tacked on.
-  let archiveEntry = archiveMsg.content[0].text.trim()
-    .replace(/^```(?:json|ts|typescript|js|javascript)?\n?/m, "")
-    .replace(/\n?```$/m, "")
-    .trim();
-  // Drop a trailing semicolon or comma if Claude added one.
-  archiveEntry = archiveEntry.replace(/[;,]+$/, "");
-
-  // Validate the entry is a parseable JS object literal *before* we touch
-  // archiveData.ts. The 2026-04-21 incident was caused by Claude returning
-  // entries with broken keys like `tags:["..."]` (missing close-quote on
-  // the key) which then poisoned the build for two days.
   const { transform } = await import("esbuild");
+  let archiveEntry;
   try {
-    await transform(`const __entry = ${archiveEntry};`, { loader: "ts", format: "esm" });
+    const resolved = await resolveArchiveEntry({
+      claudeText: archiveMsg.content[0].text,
+      pulseSource: contentToWrite,
+      editionISO,
+      editionDisplay: editionDate,
+      transform,
+    });
+    archiveEntry = resolved.entry;
+    if (resolved.source === "pulse") {
+      console.warn("⚠ Claude archive literal failed parse — stamped entry from pulseData.ts");
+    }
   } catch (err) {
-    const first = (err.errors?.[0]?.text || err.message || String(err)).split("\n")[0];
-    console.error(`❌ archive entry failed parse check: ${first}`);
-    console.error("   Skipping archiveData.ts update — pulseData.ts already updated successfully.");
-    return;
+    console.error(`❌ archive entry failed: ${err.message || err}`);
+    process.exit(1);
   }
 
   const archivePath = join(ROOT, "client/src/lib/archiveData.ts");
@@ -471,6 +469,7 @@ Keep it to one line, valid JSON-compatible syntax (strings in double quotes, no 
     const first = (err.errors?.[0]?.text || err.message || String(err)).split("\n")[0];
     console.error(`❌ archiveData.ts post-write parse failed: ${first}`);
     console.error("   Rolled back to previous archive content.");
+    process.exit(1);
   }
 
   console.log(`\n✅ Done! Vol. 2026 · No. ${editionNo} — ${editionDate}`);
