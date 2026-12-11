@@ -4,7 +4,7 @@ import { memoryLocation } from "wouter/memory-location";
 import { describe, expect, it } from "vitest";
 import MobileScores from "../components/mobile/MobileScores";
 import MobileHomeDesk from "../components/mobile/MobileHomeDesk";
-import { narrative } from "../lib/pulseData";
+import { gameResults, narrative } from "../lib/pulseData";
 
 function renderScores(path = "/tonight", standingsError: string | null = null) {
   const { hook } = memoryLocation({ path });
@@ -20,7 +20,11 @@ describe("mobile scores", () => {
     renderScores();
     expect(screen.getByRole("heading", { name: "Scores" })).toBeInTheDocument();
     expect(screen.getByText(/Source: ESPN/)).toBeInTheDocument();
-    expect(screen.getAllByText("FINAL").length).toBeGreaterThan(0);
+    if (gameResults.length === 0) {
+      expect(screen.getByText("No finals on this slate.")).toBeInTheDocument();
+    } else {
+      expect(screen.getAllByText("FINAL").length).toBeGreaterThan(0);
+    }
     fireEvent.click(screen.getByRole("tab", { name: "Standings" }));
     expect(screen.getByTestId("mobile-scores-standings")).toBeInTheDocument();
     expect(screen.getAllByTestId("mobile-standings-row").length).toBeGreaterThan(0);
