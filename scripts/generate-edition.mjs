@@ -14,6 +14,7 @@ import { collectParseErrors, extractExportLiteral, repairPulseSource } from "./l
 import { resolveArchiveEntry } from "./lib/archive-entry.mjs";
 import { canonicalNbaAbbrev, dropNonNbaMatchupObjects, isNbaFranchiseAbbrev, stampCanonicalTeamAbbrevs } from "./lib/content-quality-constants.mjs";
 import { attachOfficialBoxLines, collectEditionBoxErrors, promptPlayerLine, slateStatLeaders, stampMissingGameResults, stampStatLeadersSource } from "./lib/edition-box-guard.mjs";
+import { cupFinalTeamStandings, isNbaCupChampionship, regularSeasonCompetition, stampCupFinalStandings } from "./lib/cup-standings.mjs";
 import { correctEditionProse } from "./lib/edition-prose-guard.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -45,6 +46,9 @@ function parseGames(espnData) {
     return {
       eventId: e.id ?? "",
       status: done ? "final" : "scheduled",
+      competition: isNbaCupChampionship(comp) ? "NBA Cup Championship" : undefined,
+      countsTowardRegularSeason: regularSeasonCompetition(comp, e.season?.type),
+      seasonYear: e.season?.year,
       homeTeam: canonicalNbaAbbrev(home?.team?.abbreviation ?? ""),
       homeTeamFull: home?.team?.displayName ?? "",
       homeRecord: home?.records?.[0]?.summary ?? "",
@@ -95,6 +99,16 @@ async function main() {
 
   const finalGames = yesterdayGames.filter((g) => g.status === "final");
   const scheduledGames = todayGames.filter((g) => g.status !== "final");
+  const cupFinals = finalGames.filter((game) => game.competition === "NBA Cup Championship");
+  const cupTeams = new Set(cupFinals.flatMap((game) => [game.homeTeam, game.awayTeam]));
+  let confirmedCupStandings = {};
+  if (cupTeams.size) {
+    const year = cupFinals[0].seasonYear;
+    if (!Number.isInteger(year)) throw new Error("ESPN did not supply the Cup finalists’ season year");
+    const res = await fetch(`https://site.api.espn.com/apis/v2/sports/basketball/nba/standings?season=${year}&seasontype=2&type=0`);
+    if (!res.ok) throw new Error(`ESPN regular-season standings unavailable: ${res.status}`);
+    confirmedCupStandings = cupFinalTeamStandings(await res.json(), cupTeams);
+  }
 
   console.log(`   Yesterday: ${finalGames.length} final games`);
   console.log(`   Tonight:   ${scheduledGames.length} scheduled games`);
@@ -242,6 +256,12 @@ ${offDayResults ? `
 - Lead narrative/ticker with series context, injury updates, and tonight's schedule instead of recaps
 ` : ""}
 
+${cupTeams.size ? `
+## Verified regular-season standings for the Cup finalists
+The NBA Cup Championship does not count toward regular-season records or player totals. Keep the final and its box score in the recap; label it the NBA Cup Championship. Use these verified records for standings, Pulse Index, and copy.
+${JSON.stringify(confirmedCupStandings)}
+` : ""}
+
 ## Tonight's Schedule (${todayESPN}) — ESPN API
 ${JSON.stringify(scheduledGames, null, 2)}
 
@@ -257,7 +277,7 @@ ${playoffInstructions}${seasonWindowInstructions}
 3. Write crisp, sharp copy — not a box score recitation; actual insights
 4. Pulse Index: rank the top 10 performers editorially, not just by points. Players must be unique — never repeat a name to fill a rank. keyStats must be that player's own playerLines row. The note and rationale must be about that player, not a different one. For each player, add a \`rationale\` field: a single sentence explaining specifically why this player deserves their exact rank position relative to the players ranked just above and below them. statLeaders must be the slate high in playerLines for that category; a tie may name either player, and the value must equal the box.
 5. Report spreads and totals for tonight's games when the snapshot has them. If a number is missing, a reasonable estimate is allowed and marketThesis must say it is an estimate. For each gamePreviews row include **openingSpread** (morning opener, e.g. "NYK -4.5") and **spread** (current board number). When movement is expected, opener and spread should differ by roughly 0.5–1.5 points — never omit openingSpread on playoff or featured slates. Add **marketThesis** (1–2 sentences of market context: what moved or held, and the injury, rest, pace, or rotation fact the number is responding to). Hoops Intel never gives betting picks. marketThesis explains the number. It must not tell the reader to bet a side, a total, or a prop. Do not write "sharp money", "sharps", "fade", "best bet", "lock", "take the over", "take the under", "lay the number", "cover", or "backing". **prediction** is a straight-up game read for the desk and Pick 'Em: who is likely to win the game, and why. It is a basketball projection, not a point spread.
-6. Standings: export as TWO separate arrays — \`export const eastStandings = [...]\` and \`export const westStandings = [...]\`, then \`export const standings = [...eastStandings, ...westStandings];\`. In the regular season, update by applying last night's results. Before opening night (preseason), copy the prior-season finals through unchanged — do not invent current-season records.
+6. Standings: export as TWO separate arrays — \`export const eastStandings = [...]\` and \`export const westStandings = [...]\`, then \`export const standings = [...eastStandings, ...westStandings];\`. In the regular season, apply only results with countsTowardRegularSeason=true; earlier Cup rounds count. Never add the Cup final to a regular-season record, streak or player total. Before opening night (preseason), copy the prior-season finals through unchanged — do not invent current-season records.
 7. Conversation read: write 6 clearly synthetic, paraphrased conversation summaries. Do NOT impersonate real journalists, invent direct quotes, or attribute reporting. Use author/outlet fields only as broad source-category labels such as "Hoops Intel Desk" / "Generated conversation read".
 8. Keep all TypeScript exports exactly matching the schema — no extra fields, no missing ones
 9. Format: single-line objects per export (no line breaks inside object literals) to match the existing style. Every export statement MUST end with a semicolon before the next \`export const\` — a missing semicolon fails the build.
@@ -352,6 +372,13 @@ Output ONLY the complete TypeScript file. Start with the comment header. No mark
       for (const change of proseFix.changes) {
         const where = change.gameId ? `${change.surface} ${change.gameId}` : change.surface;
         console.log(`✓ prose ${change.action} [${where}]: ${change.detail}`);
+      }
+      if (parseErrors.length === 0) {
+        try {
+          newPulseContent = stampCupFinalStandings(newPulseContent, confirmedCupStandings);
+        } catch (err) {
+          parseErrors = [err.message];
+        }
       }
       if (parseErrors.length === 0) parseErrors = collectEditionBoxErrors(scope, finalGames);
     }

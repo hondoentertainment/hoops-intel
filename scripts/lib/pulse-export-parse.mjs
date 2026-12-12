@@ -93,7 +93,7 @@ function stripTopLevelTsAssertion(literal) {
   return literal;
 }
 
-export function extractExportLiteral(src, name, scope = {}) {
+export function exportLiteralBounds(src, name) {
   // Allow `export const name: Type =` so sentimentData.ts parses. The
   // annotation sits before `=`; excess-property checks depend on that type.
   const re = new RegExp(
@@ -136,6 +136,11 @@ export function extractExportLiteral(src, name, scope = {}) {
   }
   if (end < 0) throw new Error("could not find terminating ;");
 
+  return { start, end };
+}
+
+export function extractExportLiteral(src, name, scope = {}) {
+  const { start, end } = exportLiteralBounds(src, name);
   const literal = stripTopLevelTsAssertion(src.slice(start, end).trim());
   try {
     const keys = Object.keys(scope);
