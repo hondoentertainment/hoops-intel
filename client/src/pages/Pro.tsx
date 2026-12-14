@@ -50,7 +50,7 @@ const FEATURES = [
   },
   {
     title: "Pick ’Em accountability",
-    body: "Advanced pick stats and streak history tied to the Pulse Accountability model.",
+    body: "Your settled Pick ’Em stats and streaks. The desk’s graded straight-up record is public on Performance, and a game counts only when a saved read and a final both exist.",
   },
 ];
 

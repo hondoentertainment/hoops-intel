@@ -7,6 +7,7 @@ import { Router } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
 import { ToastProvider } from "../contexts/ToastContext";
 import { pulseEdition } from "../lib/pulseEditionMeta";
+import { seasonPerformanceLedger } from "../lib/seasonPerformanceLedger";
 import {
   PERFORMANCE_ARCHIVE_NOTE,
   PERFORMANCE_ARCHIVE_THROUGH_ISO,
@@ -15,6 +16,7 @@ import {
   performanceDateLabel,
   performanceSnapshotIsStale,
 } from "../lib/seasonPerformanceLabel";
+import { performancePageModel } from "../lib/seasonPerformanceStats";
 import SeasonPerformance, { monthlyData } from "../pages/SeasonPerformance";
 
 const srcDir = dirname(fileURLToPath(import.meta.url));
@@ -49,7 +51,8 @@ describe("season performance date label", () => {
     expect(copy.label).not.toContain(pulseEdition.date);
     expect(dateLabelReadsAsCurrent(copy.note)).toBe(false);
     expect(copy.note).toBe(PERFORMANCE_ARCHIVE_NOTE);
-    expect(copy.note).toMatch(/2026–27 tracking hasn't started/);
+    expect(copy.note).toMatch(/Prior season/);
+    expect(copy.note).not.toMatch(/hasn't started/);
 
     expect(dateLabelReadsAsCurrent("Updated March 24, 2026")).toBe(true);
     expect(dateLabelReadsAsCurrent(`Updated ${pulseEdition.date}`)).toBe(true);
@@ -77,16 +80,24 @@ describe("season performance date label", () => {
         </Router>
       </ToastProvider>,
     );
+    const live = performancePageModel(seasonPerformanceLedger);
     const lede = container.querySelector(".hi-lede");
     expect(lede).not.toBeNull();
-    expect(lede).toHaveTextContent("2025–26 season · final through Mar 24, 2026");
+    expect(live.mode).toBe("live");
+    expect(lede).toHaveTextContent(live.lede);
+    expect(lede).toHaveTextContent("2026–27 season · through");
     expect(dateLabelReadsAsCurrent(lede?.textContent ?? "")).toBe(false);
+    expect(container.textContent).not.toMatch(/hasn't started/);
     expect(container.textContent).not.toMatch(/Updated March 24, 2026/);
     expect(container.textContent).not.toMatch(new RegExp(`Updated ${pulseEdition.date}`));
 
+    const archiveLabel = container.querySelector("[data-testid='performance-archive-label']");
+    expect(archiveLabel).toHaveTextContent("2025–26 season · final through Mar 24, 2026");
     const note = container.querySelector("[data-testid='performance-archive-note']");
     expect(note).toHaveTextContent(PERFORMANCE_ARCHIVE_NOTE);
     expect(dateLabelReadsAsCurrent(note?.textContent ?? "")).toBe(false);
+    expect(container.textContent).toContain(live.summary?.throughDisplay ?? "");
+    expect(container.textContent).toContain(`${live.summary?.straightUp.total} graded`);
 
     expect(container.textContent).toContain("477-206");
     expect(container.textContent).toContain("69.8% accuracy");
@@ -105,7 +116,9 @@ describe("season performance date label", () => {
   it("does not hardcode a current-looking Updated date on the page", () => {
     const src = readFileSync(join(srcDir, "../pages/SeasonPerformance.tsx"), "utf8");
     expect(src).not.toMatch(/Updated March 24, 2026/);
+    expect(src).not.toMatch(/hasn't started/);
     expect(src).toContain("performanceArchiveCopy(pulseEdition.date)");
-    expect(src).toContain("description={archive.label}");
+    expect(src).toContain("description={live.lede}");
+    expect(src).not.toContain("seasonPerformancePending");
   });
 });

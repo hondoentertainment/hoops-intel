@@ -1,12 +1,18 @@
-// Season Performance Page — 2025–26 model record archive.
-// The monthly rows are a committed snapshot through March 24, 2026.
-// No graded 2026–27 record exists, so the date label stays archival.
+// Season performance — graded 2026–27 desk reads, with the 2025–26 snapshot beneath.
+// Grades come from saved morning reads paired with later finals. Nothing here is backfilled.
 
 import { useState } from "react";
 import ToolPageLayout from "../components/ToolPageLayout";
-import { DeskFilterChip } from "../components/enhanced/EnhancedUi";
+import { DeskFilterChip, StatCard as DeskStat } from "../components/enhanced/EnhancedUi";
 import { pulseEdition } from "../lib/pulseEditionMeta";
+import { seasonPerformanceLedger } from "../lib/seasonPerformanceLedger";
 import { performanceArchiveCopy } from "../lib/seasonPerformanceLabel";
+import {
+  atsSubtext,
+  formatSplit,
+  performancePageModel,
+  type PerformancePageModel,
+} from "../lib/seasonPerformanceStats";
 // ═══════════════════════════════════════════════════════════
 // SEASON PERFORMANCE DATA
 // Aggregated prediction results across all editions
@@ -166,10 +172,104 @@ function StatCard({ label, value, sub, color }: { label: string; value: string; 
 
 type TabId = "overview" | "monthly" | "teams" | "notable";
 
+function LiveSeason({ model }: { model: PerformancePageModel }) {
+  const summary = model.summary;
+  return (
+    <section aria-labelledby="live-season-record" data-testid="performance-live" className="mb-12">
+      <h2 id="live-season-record" className="sr-only">2026–27 desk record</h2>
+      <aside
+        className="hi-notice mb-6"
+        style={{
+          background: "var(--hi-surface, #FFFFFF)",
+          border: "1px solid var(--hi-control-border, #827C70)",
+        }}
+      >
+        <p className="enhanced-kicker mb-2">How this record is counted</p>
+        <p className="text-base leading-6" style={{ color: "var(--hi-muted, #686359)", fontFamily: "var(--hi-font-display)" }}>
+          {model.disclosure}
+        </p>
+      </aside>
+
+      {summary ? (
+        <>
+          <p className="text-base leading-6 mb-4" data-testid="performance-sample" style={{ color: "var(--hi-text, #14120B)" }}>
+            Through {summary.throughDisplay}. {summary.straightUp.total} graded {summary.straightUp.total === 1 ? "read" : "reads"}.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+            <DeskStat
+              kicker="Straight-up"
+              value={formatSplit(summary.straightUp)}
+              sub={`${summary.straightUp.pct}% · ${summary.straightUp.total} graded`}
+            />
+            <DeskStat
+              kicker="Against the spread"
+              value={summary.ats.total === 0 ? "—" : formatSplit(summary.ats)}
+              sub={summary.ats.total === 0 ? "No recorded line on the graded reads." : atsSubtext(summary)}
+            />
+            <DeskStat
+              kicker="Featured games"
+              value={summary.featured.total === 0 ? "—" : formatSplit(summary.featured)}
+              sub={summary.featured.total === 0
+                ? "No graded read was marked featured."
+                : `${summary.featured.pct}% · ${summary.featured.total} marked featured`}
+            />
+            <DeskStat
+              kicker="Sample"
+              value={String(summary.straightUp.total)}
+              sub={`${summary.monthly.length} ${summary.monthly.length === 1 ? "month" : "months"} with a graded read`}
+            />
+          </div>
+
+          <div
+            className="rounded-xl p-5 mb-6"
+            style={{ background: "var(--hi-surface, #FFFFFF)", border: "1px solid var(--hi-control-border, #827C70)" }}
+          >
+            <h3 className="text-base font-semibold mb-1" style={{ fontFamily: "var(--hi-font-display)", color: "var(--hi-text, #14120B)" }}>
+              Straight-up by month
+            </h3>
+            <p className="text-base leading-6 mb-4" style={{ color: "var(--hi-muted, #686359)" }}>
+              Each row is that month’s graded reads, through {summary.throughDisplay}.
+            </p>
+            <div className="space-y-3">
+              {summary.monthly.map((month) => (
+                <div key={month.key} className="grid grid-cols-1 gap-1 min-[480px]:grid-cols-[5.5rem_minmax(0,1fr)_auto] min-[480px]:items-center min-[480px]:gap-3">
+                  <div className="text-base" style={{ fontFamily: "var(--hi-font-display)", color: "var(--hi-text, #14120B)" }}>{month.month}</div>
+                  <div className="h-3 rounded-full overflow-hidden" style={{ background: "var(--hi-surface-2, #EFECE4)" }} aria-hidden="true">
+                    <div
+                      className="h-full rounded-full"
+                      style={{ width: `${month.pct}%`, background: "var(--hi-brand, #C8102E)", minWidth: "4px" }}
+                    />
+                  </div>
+                  <div className="text-base tabular-nums" style={{ color: "var(--hi-muted, #686359)", fontFamily: "var(--hi-font-display)" }}>
+                    {month.pct}% · {month.correct}/{month.total}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </>
+      ) : null}
+
+      <div className="space-y-3" data-testid="performance-exclusions">
+        {model.excludedNote ? (
+          <p className="text-base leading-6" style={{ color: "var(--hi-muted, #686359)" }}>{model.excludedNote}</p>
+        ) : null}
+        {model.ungradedNote ? (
+          <p className="text-base leading-6" style={{ color: "var(--hi-muted, #686359)" }}>{model.ungradedNote}</p>
+        ) : null}
+        {model.preseasonNote ? (
+          <p className="text-base leading-6" style={{ color: "var(--hi-muted, #686359)" }}>{model.preseasonNote}</p>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
 export default function SeasonPerformance() {
   const [tab, setTab] = useState<TabId>("overview");
   const [teamSort, setTeamSort] = useState<"pct" | "total">("pct");
   const archive = performanceArchiveCopy(pulseEdition.date);
+  const live = performancePageModel(seasonPerformanceLedger);
 
   const sortedTeams = [...teamAccuracyData].sort((a, b) =>
     teamSort === "pct" ? b.pct - a.pct : b.total - a.total
@@ -192,12 +292,29 @@ export default function SeasonPerformance() {
   return (
     <ToolPageLayout
       subtitle="SEASON PERFORMANCE"
-      sectionLabel="2025–26 archive"
-      title="AI model season performance"
-      description={archive.label}
+      sectionLabel={live.mode === "live" ? "2026–27 season" : "2026–27"}
+      title="Desk straight-up record"
+      description={live.lede}
       maxWidth="2xl"
       showBreadcrumbs={false}
     >
+        <LiveSeason model={live} />
+
+        <section aria-labelledby="prior-season-archive">
+        <h2
+          id="prior-season-archive"
+          className="hi-title text-[1.75rem] leading-8 mb-2"
+          style={{ fontFamily: "var(--hi-font-display)", color: "var(--hi-text, #14120B)" }}
+        >
+          2025–26 archive
+        </h2>
+        <p
+          className="text-base leading-6 mb-4"
+          data-testid="performance-archive-label"
+          style={{ color: "var(--hi-muted, #686359)", fontFamily: "var(--hi-font-display)" }}
+        >
+          {archive.label}
+        </p>
 
         {archive.note ? (
           <aside
@@ -223,7 +340,7 @@ export default function SeasonPerformance() {
         ) : null}
 
         {/* Hero Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+        <div className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-4 gap-3 mb-8">
           <StatCard
             label="Overall Record"
             value={`${totalCorrect}-${totalGames - totalCorrect}`}
@@ -363,8 +480,9 @@ export default function SeasonPerformance() {
         )}
 
         {tab === "monthly" && (
+          <div className="overflow-x-auto">
           <div
-            className="rounded-xl overflow-hidden"
+            className="rounded-xl overflow-hidden min-w-[40rem]"
             style={{ border: "1px solid rgba(255,255,255,0.06)" }}
           >
             {/* Table Header */}
@@ -431,6 +549,7 @@ export default function SeasonPerformance() {
                 {totalFeatured}/{totalFeaturedGames}
               </div>
             </div>
+          </div>
           </div>
         )}
 
@@ -547,11 +666,12 @@ export default function SeasonPerformance() {
             Past performance does not guarantee future accuracy. For entertainment purposes only.
           </p>
           <div className="mt-3 flex justify-center gap-3">
-            <a href="/" className="text-xs" style={{ color: "var(--hi-accent-text,#146a8c)" }}>Home</a>
-            <a href="/archive" className="text-xs" style={{ color: "var(--hi-accent-text,#146a8c)" }}>Archive</a>
-            <a href="/pick-em" className="text-xs" style={{ color: "var(--hi-accent-text,#146a8c)" }}>Pick&apos;Em</a>
+            <a href="/" className="text-base min-h-11 inline-flex items-center" style={{ color: "var(--hi-accent-text,#1D4E89)" }}>Home</a>
+            <a href="/archive" className="text-base min-h-11 inline-flex items-center" style={{ color: "var(--hi-accent-text,#1D4E89)" }}>Archive</a>
+            <a href="/pick-em" className="text-base min-h-11 inline-flex items-center" style={{ color: "var(--hi-accent-text,#1D4E89)" }}>Pick&apos;Em</a>
           </div>
         </div>
+        </section>
     </ToolPageLayout>
   );
 }

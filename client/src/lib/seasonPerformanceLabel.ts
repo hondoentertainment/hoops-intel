@@ -1,16 +1,15 @@
 import { displayDateToIso, isoToDisplayDate } from "./dataTrust";
 
 /**
- * /performance is a committed snapshot, not a daily pipeline output.
- * scripts/settle-picks.mjs settles visitor Pick'em rows only, and no
- * graded 2026–27 model record is stored. A cutoff before the current
- * edition must not wear an "Updated" stamp.
+ * Date label for the committed 2025–26 snapshot.
+ * The 2026–27 record is graded separately from saved reads.
+ * A cutoff before the current edition must not wear an "Updated" stamp.
  */
 export const PERFORMANCE_ARCHIVE_THROUGH_ISO = "2026-03-24";
 export const PERFORMANCE_ARCHIVE_SEASON = "2025–26";
 
 export const PERFORMANCE_ARCHIVE_NOTE =
-  "2026–27 tracking hasn't started. The numbers below are the final 2025–26 season archive.";
+  "Prior season. These rows are the committed 2025–26 snapshot through March 24, 2026, kept separate from the 2026–27 record above.";
 
 const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
