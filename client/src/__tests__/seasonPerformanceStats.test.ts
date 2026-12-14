@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { isoToDisplayDate } from "../lib/dataTrust";
 import { seasonPerformanceLedger } from "../lib/seasonPerformanceLedger";
 import type { DeskGradeRow, SeasonPerformanceLedger } from "../lib/seasonPerformanceStats";
 import {
@@ -128,11 +129,18 @@ describe("desk record grading", () => {
   it("grades the committed ledger only from saved reads and finals", () => {
     const grades = gradeLedger(seasonPerformanceLedger);
     expect(grades.length).toBe(seasonPerformanceLedger.graded.length);
+    const regularThrough = seasonPerformanceLedger.graded
+      .filter((row) => row.season === "regular")
+      .reduce((max, row) => (row.date > max ? row.date : max), "");
+    const throughDisplay = isoToDisplayDate(regularThrough);
     const live = performancePageModel(seasonPerformanceLedger);
+    expect(regularThrough >= "2026-10-20").toBe(true);
+    expect(throughDisplay).toBeTruthy();
     expect(live.mode).toBe("live");
-    expect(live.summary?.through).toBe("2026-12-13");
+    expect(live.summary?.through).toBe(regularThrough);
+    expect(live.summary?.throughDisplay).toBe(throughDisplay);
     expect(live.summary && live.summary.straightUp.total).toBeGreaterThan(0);
-    expect(live.lede).toBe("2026–27 season · through December 13, 2026");
+    expect(live.lede).toBe(`2026–27 season · through ${throughDisplay}`);
 
     const bos = seasonPerformanceLedger.graded.find((g) => g.gameId === "BOS-BRK-20261213");
     const hou = seasonPerformanceLedger.graded.find((g) => g.gameId === "HOU-CHI-20261213");
