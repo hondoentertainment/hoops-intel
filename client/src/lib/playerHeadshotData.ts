@@ -150,6 +150,7 @@ export const playerHeadshotIds: Record<string, number> = {
   "dorian finney smith": 2578185,
   "drake powell": 5037873,
   "draymond green": 6589,
+  "drew peterson": 4397689,
   "drew timme": 4431695,
   "dru smith": 4066993,
   "duncan robinson": 3157465,

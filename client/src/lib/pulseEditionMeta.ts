@@ -1,13 +1,13 @@
 // Generated from pulseData.ts by scripts/generate-sitemap.mjs.
 // The shell imports this stamp so the morning edition is not in the entry bundle.
 export const pulseEdition = {
-  "date": "December 13, 2026",
-  "edition": "Vol. 2026 · No. 319",
-  "subtitle": "Mitchell's 38 Drops in a Loss · Jokic's +34 Anchors Denver Blowout · Giannis Wins Kaseya Thriller",
+  "date": "December 14, 2026",
+  "edition": "Vol. 2026 · No. 320",
+  "subtitle": "Wembanyama Drops 46 in OT Thriller · Nesmith's 32 Stuns Detroit · Acuff Jr. Erupts for 36 in Losing Effort",
   "editionContext": "regular"
 } as const;
 
 export const narrative = {
-  "headline": "Donovan Mitchell's 38-Point Masterpiece Couldn't Save Cleveland as Golden State Stole the Win 116-106",
-  "subhead": "Mitchell was electric — six threes, 38 points, everything a franchise cornerstone is supposed to deliver in a must-win home environment — but Golden State's balanced attack led by Yaxel Lendeborg's 27-point, 9-assist effort and Brandin Podziemski's 24 points proved too deep for a Cleveland team that couldn't get stops when it mattered. Meanwhile, Nikola Jokic orchestrated a Denver demolition in Utah and the Miami Heat survived a Jalen Brunson push to claim a 104-98 ABC victory over the Knicks."
+  "headline": "Victor Wembanyama Delivers a 46-Point Overtime Masterpiece as San Antonio Survives the Clippers 111-106",
+  "subhead": "Wembanyama was transcendent — 46 points, 15 rebounds, 8 assists, 3 steals, 3 blocks in overtime against a Darius Garland-led Clippers squad that refused to fold until the final buzzer. Meanwhile Aaron Nesmith torched Detroit for 32 points and 6 threes as Indiana upset the Pistons 122-108, and the Pelicans ran Sacramento off the floor 122-110 behind Michael Porter Jr.'s 28 and Derik Queen's double-double off the bench."
 } as const;
