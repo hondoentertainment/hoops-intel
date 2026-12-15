@@ -329,7 +329,7 @@ export default function MobilePro({
           </ul>
         </section>
 
-        <p style={{ margin: "18px 0 0", fontSize: 13, lineHeight: "18px", color: muted }}>
+        <p data-mobile-desk-end style={{ margin: "18px 0 0", fontSize: 13, lineHeight: "18px", color: muted }}>
           {checkoutReady
             ? "Billing is handled by Stripe. Manage or cancel anytime from "
             : "Billing by Stripe when checkout opens. Manage or cancel anytime from "}
