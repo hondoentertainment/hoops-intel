@@ -1,4 +1,6 @@
 import { editionNumber as chromeEditionNumber, mobileMastheadKicker as chromeMastheadKicker, parseEditionDisplayDate } from "./editionChrome";
+import { parseWinnerFromPrediction } from "./editionPredictionStats";
+import { makeGameId } from "./gameCenter";
 import { playerSlug, teamName } from "./identity";
 import { playerHasSubstantiveDeskCard } from "./playerRosterStatus";
 import {
@@ -469,7 +471,200 @@ export function phonePulseCard(
   };
 }
 
-/** First sentence as the deck headline. A clipped sentence keeps its tail in the body. */
+export function ordinal(n: number): string {
+  const mod100 = Math.abs(n) % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
+  switch (Math.abs(n) % 10) {
+    case 1:
+      return `${n}st`;
+    case 2:
+      return `${n}nd`;
+    case 3:
+      return `${n}rd`;
+    default:
+      return `${n}th`;
+  }
+}
+
+export interface PhoneStandingSlice {
+  team: string;
+  conf: "east" | "west";
+  rank: number;
+  wins: number;
+  losses: number;
+  pct: string;
+  gb: string;
+  streak: string;
+  last10: string;
+  home?: string;
+  away?: string;
+}
+
+export function phoneRecord(row: Pick<PhoneStandingSlice, "wins" | "losses">): string {
+  return `${row.wins}-${row.losses}`;
+}
+
+/** Home/road splits are not on the edition table. A blank cell stays a dash. */
+export function phoneSplitOrDash(value?: string): string {
+  const clean = (value ?? "").trim();
+  return clean || "—";
+}
+
+export function phoneConferencePlace(row: Pick<PhoneStandingSlice, "conf" | "rank">): string {
+  const conference = row.conf === "east" ? "Eastern" : "Western";
+  return `${conference} Conference · ${ordinal(row.rank)}`;
+}
+
+export interface PhoneRaceRow {
+  rank: number;
+  abbr: string;
+  name: string;
+  record: string;
+  pct: string;
+  gb: string;
+  streak: string;
+  href: string;
+  current: boolean;
+}
+
+/** Top of one conference, seed order. The team is appended only when it is already in the table. */
+export function phoneConferenceRace(
+  rows: readonly PhoneStandingSlice[],
+  team: string,
+  limit = 4,
+): PhoneRaceRow[] {
+  const wanted = team.toUpperCase();
+  const sorted = [...rows]
+    .filter((row) => row.team && row.rank > 0)
+    .sort((a, b) => a.rank - b.rank || a.team.localeCompare(b.team));
+  const top = sorted.slice(0, limit);
+  const self = sorted.find((row) => row.team.toUpperCase() === wanted);
+  const shown = self && !top.some((row) => row.team.toUpperCase() === wanted) ? [...top, self] : top;
+  return shown.map((row) => ({
+    rank: row.rank,
+    abbr: row.team,
+    name: teamNickname(row.team),
+    record: phoneRecord(row),
+    pct: row.pct || "—",
+    gb: row.gb || "—",
+    streak: row.streak || "—",
+    href: `/team/${row.team.toLowerCase()}`,
+    current: row.team.toUpperCase() === wanted,
+  }));
+}
+
+export function phoneGameHref(game: { gameId?: string; awayTeam: string; homeTeam: string }): string {
+  const id = game.gameId?.trim() || makeGameId(game.awayTeam, game.homeTeam);
+  return `/game/${id}`;
+}
+
+function slateLabelFromGameId(gameId?: string): string {
+  const stamp = gameId?.match(/(\d{4})(\d{2})(\d{2})$/);
+  if (!stamp) return "";
+  const when = new Date(Number(stamp[1]), Number(stamp[2]) - 1, Number(stamp[3]), 12);
+  if (Number.isNaN(when.getTime())) return "";
+  const weekday = when.toLocaleDateString("en-US", { weekday: "short" });
+  const month = when.toLocaleDateString("en-US", { month: "short" });
+  return `${weekday}, ${month} ${when.getDate()}`;
+}
+
+export interface PhoneTeamResult {
+  href: string;
+  result: "W" | "L" | "T";
+  scoreLine: string;
+  when: string;
+  leader: string;
+  recap: string;
+}
+
+export interface PhoneTeamGameInput {
+  gameId?: string;
+  awayTeam: string;
+  homeTeam: string;
+  awayScore?: number;
+  homeScore?: number;
+  topPerformer?: string;
+  topLine?: string;
+  recap?: string;
+  time?: string;
+  tv?: string;
+  storyline?: string;
+  keyMatchup?: string;
+}
+
+/** Profile team first. Returns null when this game is not theirs or the score is missing. */
+export function phoneTeamResult(team: string, game: PhoneTeamGameInput): PhoneTeamResult | null {
+  const abbr = team.toUpperCase();
+  if (game.awayTeam !== abbr && game.homeTeam !== abbr) return null;
+  if (typeof game.awayScore !== "number" || typeof game.homeScore !== "number") return null;
+  const teamScore = game.homeTeam === abbr ? game.homeScore : game.awayScore;
+  const opp = game.homeTeam === abbr ? game.awayTeam : game.homeTeam;
+  const oppScore = game.homeTeam === abbr ? game.awayScore : game.homeScore;
+  const result = teamScore === oppScore ? "T" : teamScore > oppScore ? "W" : "L";
+  const leaderName = game.topPerformer?.trim() ?? "";
+  const leaderLine = compactCountingLine(game.topLine ?? "", 4);
+  const split = splitRecap(game.recap ?? "");
+  const second = split.body.split(/(?<=[.!?])\s+/).find(Boolean) ?? "";
+  return {
+    href: phoneGameHref(game),
+    result,
+    scoreLine: `${abbr} ${teamScore}, ${opp} ${oppScore}`,
+    when: slateLabelFromGameId(game.gameId),
+    leader: leaderLine ? `${leaderName} · ${leaderLine}` : leaderName,
+    recap: [split.headline, second].filter(Boolean).join(" "),
+  };
+}
+
+export interface PhoneArchiveItem {
+  id: string;
+  when: string;
+  title: string;
+  href: string;
+}
+
+function archiveWhen(display: string, id: string): string {
+  const parsed =
+    parseEditionDisplayDate(display) ??
+    (/^\d{4}-\d{2}-\d{2}$/.test(id) ? new Date(`${id}T12:00:00`) : null);
+  if (!parsed || Number.isNaN(parsed.getTime())) return display.toUpperCase();
+  const month = parsed.toLocaleDateString("en-US", { month: "short" }).toUpperCase();
+  return `${month} ${parsed.getDate()}, ${parsed.getFullYear()}`;
+}
+
+export function phoneArchiveItems(
+  editions: readonly { id: string; displayDate?: string; headline?: string }[],
+  limit?: number,
+): PhoneArchiveItem[] {
+  const items = editions
+    .filter((edition) => edition.id && edition.headline?.trim())
+    .map((edition) => ({
+      id: edition.id,
+      when: archiveWhen(edition.displayDate ?? "", edition.id),
+      title: edition.headline!.replace(/\s+/g, " ").trim(),
+      href: "/archive",
+    }));
+  return typeof limit === "number" ? items.slice(0, limit) : items;
+}
+
+export function phoneSlateCount(count: number): string {
+  return `${count} game${count === 1 ? "" : "s"} · picks lock at tip-off`;
+}
+
+export function phonePickProgress(picked: number, total: number): string {
+  return `${picked} of ${total} picked`;
+}
+
+/** Winner abbreviations already written as "XXX wins". Spreads are not picks. */
+export function phoneDeskPickLine(predictions: readonly (string | undefined)[]): string {
+  const picks = predictions
+    .map((prediction) => parseWinnerFromPrediction(prediction ?? ""))
+    .filter((pick): pick is string => Boolean(pick));
+  if (picks.length === 0) return "The desk has not posted winners on this slate. Lock yours and they settle after the games.";
+  const list = picks.length === 1 ? picks[0] : `${picks.slice(0, -1).join(", ")} and ${picks[picks.length - 1]}`;
+  return `The desk picked ${list}. Lock yours to compare.`;
+}
+
+/** First sentence as the desk headline. A clipped sentence keeps its tail in the body. */
 export function splitRecap(text: string): { headline: string; body: string } {
   const clean = text.replace(/\s+/g, " ").trim();
   if (!clean) return { headline: "", body: "" };

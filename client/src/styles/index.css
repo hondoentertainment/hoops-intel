@@ -296,6 +296,34 @@ body {
   .has-mobile-tabbar:has(> main.hi-mobile-standings) > footer {
     display: none !important;
   }
+
+  /* Team and Pro use a back bar. Pick ’Em keeps the masthead. */
+  main.hi-mobile-team,
+  main.hi-mobile-pickem,
+  main.hi-mobile-pro {
+    padding: 0 !important;
+  }
+  main.hi-mobile-team > nav,
+  main.hi-mobile-pickem > nav,
+  main.hi-mobile-pro > nav,
+  main.hi-mobile-team > .mb-8,
+  main.hi-mobile-pickem > .mb-8,
+  main.hi-mobile-pro > .mb-8,
+  main.hi-mobile-team .desk-page-ask,
+  main.hi-mobile-pickem .desk-page-ask,
+  main.hi-mobile-pro .desk-page-ask,
+  main.hi-mobile-team aside,
+  main.hi-mobile-pickem aside,
+  main.hi-mobile-pro aside {
+    display: none !important;
+  }
+  .has-mobile-tabbar:has(> main.hi-mobile-team) > header,
+  .has-mobile-tabbar:has(> main.hi-mobile-team) > footer,
+  .has-mobile-tabbar:has(> main.hi-mobile-pro) > header,
+  .has-mobile-tabbar:has(> main.hi-mobile-pro) > footer,
+  .has-mobile-tabbar:has(> main.hi-mobile-pickem) > footer {
+    display: none !important;
+  }
 }
 
 /* The unlayered * reset beats Tailwind's layered margin and padding utilities.
