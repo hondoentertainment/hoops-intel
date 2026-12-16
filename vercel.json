@@ -195,6 +195,14 @@
       "destination": "/spa.html"
     },
     {
+      "source": "/tools/compare",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/tools/playoff-picture",
+      "destination": "/spa.html"
+    },
+    {
       "source": "/more",
       "destination": "/spa.html"
     },
@@ -733,6 +741,24 @@
     },
     {
       "source": "/tools",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/tools/compare",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/tools/playoff-picture",
       "headers": [
         {
           "key": "Cache-Control",

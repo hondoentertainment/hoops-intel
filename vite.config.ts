@@ -71,35 +71,48 @@ function previewLikeVercel() {
 // which the page can only see as a failed fetch. Dev and preview must serve
 // the same /api/standings proxy production uses. esbuild keeps this off
 // Vite's SSR loader, which the preview server does not expose.
-let standingsHandlerPromise: Promise<(req: Request) => Promise<Response>> | undefined;
-function loadStandingsHandler() {
-  standingsHandlerPromise ??= (async () => {
-    const outfile = path.join(mkdtempSync(path.join(tmpdir(), "hi-standings-")), "standings.mjs");
-    await build({
-      absWorkingDir: __dirname,
-      entryPoints: [path.resolve(__dirname, "api/_lib/standingsProxy.ts")],
-      bundle: true,
-      platform: "node",
-      format: "esm",
-      outfile,
-      logLevel: "silent",
-    });
-    const mod = await import(pathToFileURL(outfile).href);
-    return mod.handleStandingsRequest as (req: Request) => Promise<Response>;
-  })();
-  return standingsHandlerPromise;
+const DESK_APIS = {
+  "/api/standings": { entry: "api/_lib/standingsProxy.ts", exportName: "handleStandingsRequest" },
+  "/api/player-season": { entry: "api/_lib/playerSeasonProxy.ts", exportName: "handlePlayerSeasonRequest" },
+  "/api/season-schedule": { entry: "api/_lib/seasonScheduleProxy.ts", exportName: "handleSeasonScheduleRequest" },
+};
+
+const deskHandlerPromises = new Map();
+function loadDeskHandler(pathname) {
+  const spec = DESK_APIS[pathname];
+  if (!spec) return null;
+  let pending = deskHandlerPromises.get(pathname);
+  if (!pending) {
+    pending = (async () => {
+      const outfile = path.join(mkdtempSync(path.join(tmpdir(), "hi-desk-api-")), "handler.mjs");
+      await build({
+        absWorkingDir: __dirname,
+        entryPoints: [path.resolve(__dirname, spec.entry)],
+        bundle: true,
+        platform: "node",
+        format: "esm",
+        outfile,
+        logLevel: "silent",
+      });
+      const mod = await import(pathToFileURL(outfile).href);
+      return mod[spec.exportName];
+    })();
+    deskHandlerPromises.set(pathname, pending);
+  }
+  return pending;
 }
 
-function standingsDevApi() {
+function deskDevApi() {
   return async (req, res, next) => {
-    const pathOnly = (req.url || "").split("?")[0];
-    if (req.method !== "GET" || pathOnly !== "/api/standings") {
+    const raw = req.url || "";
+    const pathOnly = raw.split("?")[0];
+    if (req.method !== "GET" || !DESK_APIS[pathOnly]) {
       next();
       return;
     }
     try {
-      const handle = await loadStandingsHandler();
-      const response = await handle(new Request("http://127.0.0.1/api/standings"));
+      const handle = await loadDeskHandler(pathOnly);
+      const response = await handle(new Request(`http://127.0.0.1${raw}`));
       res.statusCode = response.status;
       response.headers.forEach((value, key) => {
         res.setHeader(key, value);
@@ -120,12 +133,12 @@ export default defineConfig({
       name: "rss-alias",
       configureServer(server) {
         server.middlewares.use(rewriteRssPath());
-        server.middlewares.use(standingsDevApi());
+        server.middlewares.use(deskDevApi());
       },
       configurePreviewServer(server) {
         server.middlewares.use(rewriteRssPath());
         server.middlewares.use(previewLikeVercel());
-        server.middlewares.use(standingsDevApi());
+        server.middlewares.use(deskDevApi());
       },
     },
   ],

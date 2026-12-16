@@ -525,6 +525,8 @@ export const STATIC_ROUTE_SOURCES = {
   "/refs": ["client/src/lib/refData.ts"],
   "/ask": ["client/src/pages/AskAI.tsx", "client/src/lib/archiveData.ts"],
   "/compare-players": ["client/src/pages/PlayerCompare.tsx", "client/src/lib/pulseData.ts"],
+  "/tools/compare": ["client/src/pages/SeasonCompare.tsx", "client/src/lib/playerSeasonStats.ts"],
+  "/tools/playoff-picture": ["client/src/pages/PlayoffPicture.tsx", "client/src/lib/playoffPicture.ts"],
   "/pulse-methodology": ["client/src/pages/PulseMethodology.tsx"],
   "/about": ["client/src/pages/TrustPages.tsx"],
   "/methodology": ["client/src/pages/TrustPages.tsx"],

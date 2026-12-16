@@ -47,6 +47,8 @@ const LOADERS: Record<string, () => Promise<PageModule>> = {
   account: () => import("./pages/Account"),
   embed: () => import("./pages/Embed"),
   tools: () => import("./pages/Tools"),
+  seasonCompare: () => import("./pages/SeasonCompare"),
+  playoffPicture: () => import("./pages/PlayoffPicture"),
   more: () => import("./pages/More"),
   unsubscribe: () => import("./pages/Unsubscribe"),
   compare: () => import("./pages/PlayerCompare"),
@@ -102,6 +104,8 @@ const EXACT: Record<string, string> = {
   "/pro": "pro",
   "/account": "account",
   "/tools": "tools",
+  "/tools/compare": "seasonCompare",
+  "/tools/playoff-picture": "playoffPicture",
   "/more": "more",
   "/unsubscribe": "unsubscribe",
   "/compare-players": "compare",
@@ -204,6 +208,8 @@ export const Pro = page("pro");
 export const Account = page("account");
 export const Embed = page("embed");
 export const Tools = page("tools");
+export const SeasonCompare = page("seasonCompare");
+export const PlayoffPicture = page("playoffPicture");
 export const More = page("more");
 export const Unsubscribe = page("unsubscribe");
 export const PlayerCompare = page("compare");
