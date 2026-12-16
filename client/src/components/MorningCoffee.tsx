@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useId, useState, type FormEvent } from "react";
 import { comingSoonCopy } from "../lib/comingSoon";
 import {
   buildMorningCoffee,
@@ -52,6 +52,10 @@ async function copyLink(url: string): Promise<boolean> {
 }
 
 export function MorningCoffeePanel({ model }: { model: MorningCoffeeModel }) {
+  const reactId = useId();
+  const titleId = `${reactId}-title`;
+  const emailId = `${reactId}-email`;
+  const digestHintId = `${reactId}-digest`;
   const [shareNote, setShareNote] = useState("");
   const [digestNote, setDigestNote] = useState("");
   const [email, setEmail] = useState("");
@@ -83,9 +87,9 @@ export function MorningCoffeePanel({ model }: { model: MorningCoffeeModel }) {
 
   return (
     <section
-      id="last-night"
+      id={`${reactId}-recap`}
       data-testid="morning-coffee"
-      aria-labelledby="last-night-title"
+      aria-labelledby={titleId}
       className="scroll-mt-24 border px-4 py-5 md:px-6 md:py-6"
       style={{ background: paper, borderColor: rule, color: ink }}
     >
@@ -94,7 +98,7 @@ export function MorningCoffeePanel({ model }: { model: MorningCoffeeModel }) {
       </p>
       <div className="mt-1 flex flex-wrap items-end justify-between gap-3">
         <p
-          id="last-night-title"
+          id={titleId}
           className="editorial-heading text-[1.65rem] leading-tight md:text-[2rem]"
           style={{ color: ink }}
         >
@@ -284,14 +288,14 @@ export function MorningCoffeePanel({ model }: { model: MorningCoffeeModel }) {
             Coming soon
           </span>
         </div>
-        <p id="digest-coming-soon" className="mt-1 text-sm leading-6" style={{ color: muted }}>
+        <p id={digestHintId} className="mt-1 text-sm leading-6" style={{ color: muted }}>
           The morning digest is coming soon. This form does not send or save an address.
         </p>
         <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-end">
-          <label className="flex-1 min-w-0 text-sm font-semibold" style={{ color: ink }} htmlFor="morning-digest-email">
+            <label className="flex-1 min-w-0 text-sm font-semibold" style={{ color: ink }} htmlFor={emailId}>
             Email address
             <input
-              id="morning-digest-email"
+              id={emailId}
               name="email"
               type="email"
               inputMode="email"
@@ -299,7 +303,7 @@ export function MorningCoffeePanel({ model }: { model: MorningCoffeeModel }) {
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="you@domain.com"
-              aria-describedby="digest-coming-soon"
+              aria-describedby={digestHintId}
               className={`mt-1 w-full min-h-11 px-3 text-base bg-white ${focusRing}`}
               style={{ border: `1px solid ${rule}`, color: ink }}
             />

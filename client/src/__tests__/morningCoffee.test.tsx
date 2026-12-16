@@ -120,6 +120,22 @@ describe("morning coffee panel", () => {
     expect(screen.queryByText("Link copied.")).not.toBeInTheDocument();
   });
 
+  it("gives each mounted digest field its own id", () => {
+    const { container } = render(
+      <>
+        <MorningCoffeePanel model={MODEL} />
+        <MorningCoffeePanel model={MODEL} />
+      </>,
+    );
+    const inputs = [...container.querySelectorAll("input[type='email']")];
+    const labels = [...container.querySelectorAll("label")];
+    expect(inputs).toHaveLength(2);
+    expect(new Set(inputs.map((input) => input.id)).size).toBe(2);
+    expect(labels[0]?.getAttribute("for")).toBe(inputs[0]?.id);
+    expect(labels[1]?.getAttribute("for")).toBe(inputs[1]?.id);
+    expect(labels[0]?.getAttribute("for")).not.toBe(labels[1]?.getAttribute("for"));
+  });
+
   it("does not send or store a digest address", async () => {
     const user = userEvent.setup();
     const fetchMock = vi.fn();

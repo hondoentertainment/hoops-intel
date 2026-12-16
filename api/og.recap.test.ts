@@ -1,31 +1,56 @@
 import { describe, expect, it } from "vitest";
 import handler from "./og";
-import { gamePreviews, gameResults, pulseIndex, statLeaders } from "../client/src/lib/pulseData";
+import { buildMorningCoffee } from "../client/src/lib/morningRecap";
+import { recapCardCopy, renderRecapCardPng } from "../client/src/lib/recapPng";
+import { gamePreviews, gameResults } from "../client/src/lib/pulseData";
+
+function pngSize(bytes: Uint8Array): { width: number; height: number } {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  return { width: view.getUint32(16), height: view.getUint32(20) };
+}
 
 describe("recap open graph image", () => {
-  it("draws the committed edition and leaves spreads off the card", async () => {
+  it("returns a 1200x630 PNG and keeps spreads off the painted lines", async () => {
     const res = await handler(new Request("https://hoopsintel.net/api/og?type=recap"));
     expect(res.status).toBe(200);
-    expect(res.headers.get("content-type")).toContain("image/svg+xml");
-    const svg = await res.text();
-    expect(svg).toContain("LAST NIGHT IN 90 SECONDS");
-    expect(svg).toContain('fill="#F6F4EF"');
-    expect(svg).not.toContain("<script");
-    if (gameResults.length === 0) {
-      expect(svg).toContain("No finals in this edition.");
-    } else {
-      const first = gameResults[0]!;
-      expect(svg).toContain(first.awayTeam);
-      expect(svg).toContain(String(first.awayScore));
-      expect(svg).toContain(String(first.homeScore));
-    }
-    const leader = pulseIndex[0];
-    if (gameResults.length > 0 && leader?.player) expect(svg).toContain(leader.player);
-    const stat = statLeaders[0];
-    if (gameResults.length > 0 && stat?.value) expect(svg).toContain(stat.value);
+    expect(res.headers.get("content-type")).toContain("image/png");
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    expect(Array.from(bytes.subarray(0, 8))).toEqual([137, 80, 78, 71, 13, 10, 26, 10]);
+    expect(pngSize(bytes)).toEqual({ width: 1200, height: 630 });
+
+    const copy = recapCardCopy(
+      buildMorningCoffee({
+        date: "December 16, 2026",
+        edition: "Vol. 2026 · No. 322",
+        results: gameResults,
+        previews: gamePreviews,
+        pulse: [],
+        leaders: [],
+      }),
+    );
+    const painted = Object.values(copy).join(" ");
     for (const preview of gamePreviews) {
-      if (preview.spread) expect(svg).not.toContain(preview.spread);
-      if (preview.overUnder) expect(svg).not.toContain(preview.overUnder);
+      if (preview.spread) expect(painted).not.toContain(preview.spread);
+      if (preview.overUnder) expect(painted).not.toContain(preview.overUnder);
     }
+    if (gameResults[0]) {
+      expect(painted).toContain(String(gameResults[0].awayScore));
+      expect(painted).toContain(gameResults[0].awayTeam);
+    }
+  });
+
+  it("changes the pixels when the finals change", async () => {
+    const empty = await renderRecapCardPng(buildMorningCoffee({ results: [], previews: [], pulse: [], leaders: [] }));
+    const filled = await renderRecapCardPng(
+      buildMorningCoffee({
+        results: [
+          { awayTeam: "SAS", homeTeam: "CLE", awayScore: 117, homeScore: 113, gameId: "SAS-CLE-20261215" },
+        ],
+        previews: [],
+        pulse: [{ player: "Victor Wembanyama", team: "SAS", keyStats: "39 PTS", rank: 1 }],
+        leaders: [{ category: "Points", player: "Victor Wembanyama", team: "SAS", value: "39" }],
+      }),
+    );
+    expect(empty).not.toEqual(filled);
   });
 });
