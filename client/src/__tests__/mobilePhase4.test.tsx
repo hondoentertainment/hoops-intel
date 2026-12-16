@@ -15,7 +15,6 @@ import {
   phoneTeamResult,
   type PhoneStandingSlice,
 } from "../lib/mobileDesk";
-import { gamePreviews, gameResults } from "../lib/pulseData";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 
@@ -53,12 +52,23 @@ describe("phone team helpers", () => {
     expect(
       phoneTeamResult("SAS", { awayTeam: "BOS", homeTeam: "LAL", awayScore: 100, homeScore: 90, gameId: "BOS-LAL-20261214" }),
     ).toBeNull();
-    const real = gameResults.find((game) => game.homeTeam === "MEM" || game.awayTeam === "MEM");
-    expect(real).toBeTruthy();
-    const card = phoneTeamResult("MEM", real!);
-    expect(card?.scoreLine.startsWith("MEM ")).toBe(true);
-    expect(card?.scoreLine).toContain(real!.awayTeam === "MEM" ? real!.homeTeam : real!.awayTeam);
-    expect(card?.href).toBe(`/game/${real!.gameId}`);
+    const fixture = {
+      gameId: "GSW-MEM-20261214",
+      awayTeam: "GSW",
+      homeTeam: "MEM",
+      awayScore: 129,
+      homeScore: 135,
+      topPerformer: "Cedric Coward",
+      topLine: "44 PTS · 6 REB",
+      recap: "Cedric Coward erupted for 44. Memphis held on.",
+    };
+    expect(phoneTeamResult("MEM", fixture)).toMatchObject({
+      result: "W",
+      scoreLine: "MEM 135, GSW 129",
+      href: "/game/GSW-MEM-20261214",
+      leader: "Cedric Coward · 44 PTS · 6 REB",
+    });
+    expect(phoneTeamResult("SAS", fixture)).toBeNull();
   });
 
   it("lists archive headlines that were passed in", () => {
@@ -167,15 +177,22 @@ describe("mobile team screen", () => {
   });
 
   it("shows tonight when the edition has a preview and no final", () => {
-    const preview = gamePreviews.find((game) => game.awayTeam === "SAS" || game.homeTeam === "SAS");
+    const preview = {
+      gameId: "SAS-TOR-20261216",
+      awayTeam: "SAS",
+      homeTeam: "TOR",
+      time: "7:30 PM ET",
+      tv: "DAZN SAS",
+      storyline: "Fixture preview. Not a final.",
+    };
     render(
       <MobileTeam
         abbr="SAS"
         fullName="San Antonio Spurs"
         standing={null}
         conference={[]}
-        recentGames={gameResults.filter((game) => game.awayTeam === "SAS" || game.homeTeam === "SAS")}
-        previews={preview ? [preview] : []}
+        recentGames={[]}
+        previews={[preview]}
         editions={[]}
         injuries={[]}
         pulsePlayers={[]}
@@ -184,12 +201,10 @@ describe("mobile team screen", () => {
         updatedLabel=""
       />,
     );
-    if (preview) {
-      expect(screen.getByRole("heading", { name: "Tonight" })).toBeInTheDocument();
-      expect(screen.getByRole("link", { name: new RegExp(`${preview.awayTeam} @ ${preview.homeTeam}`) })).toBeInTheDocument();
-    } else {
-      expect(screen.getByText(/No game for SAS/)).toBeInTheDocument();
-    }
+    expect(screen.getByRole("heading", { name: "Tonight" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Last night" })).toBeNull();
+    expect(screen.getByRole("link", { name: /SAS @ TOR/ })).toHaveAttribute("href", "/game/SAS-TOR-20261216");
+    expect(screen.getByText("Fixture preview. Not a final.")).toBeInTheDocument();
     expect(screen.queryByText(/SAS 123/)).toBeNull();
   });
 });
