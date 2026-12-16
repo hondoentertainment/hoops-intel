@@ -1,3 +1,4 @@
+import { straightUpSide } from "./deskRecordBadge";
 import { canonicalizeTeamCode, isCanonicalTeamCode, playerSlug } from "./identity";
 
 /**
@@ -55,6 +56,7 @@ export type PreviewInput = {
   tv?: string;
   storyline?: string;
   keyMatchup?: string;
+  prediction?: string;
   featured?: boolean;
   gameId?: string;
 };
@@ -98,6 +100,8 @@ export type WatchGame = {
   featured: boolean;
   national: boolean;
   reason: string;
+  /** Straight-up side named in the saved read, when it is one of the two teams. */
+  picked: string | null;
 };
 
 export type MorningCoffeeModel = {
@@ -292,6 +296,7 @@ export function tonightWatchList(
       featured,
       national,
       reason,
+      picked: straightUpSide(preview.prediction, idAway, idHome),
       score: (featured ? 2 : 0) + (national ? 1 : 0),
       index,
     });

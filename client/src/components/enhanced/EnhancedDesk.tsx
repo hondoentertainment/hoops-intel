@@ -41,6 +41,7 @@ import {
   StatCard,
   StatusPill,
 } from "./EnhancedUi";
+import { DeskCallRecord } from "../DeskRecordBadge";
 
 function PulseRow({
   rank,
@@ -200,6 +201,12 @@ export function TonightGamesEntry({ games }: { games: TonightGameLink[] }) {
                   </span>
                 ) : null}
               </DeskInset>
+              <DeskCallRecord
+                picked={game.picked}
+                homeTeam={game.homeTeam}
+                awayTeam={game.awayTeam}
+                featured={game.featured}
+              />
             </li>
           );
         })}

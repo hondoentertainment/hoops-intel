@@ -55,6 +55,7 @@ describe("tonight game links", () => {
         time: "7:30 PM ET",
         tv: "League Pass",
         featured: false,
+        picked: null,
       },
     ]);
   });

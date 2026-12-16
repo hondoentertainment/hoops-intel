@@ -1,4 +1,5 @@
 import { useId, useState, type FormEvent } from "react";
+import { DeskCallRecord } from "./DeskRecordBadge";
 import { comingSoonCopy } from "../lib/comingSoon";
 import {
   buildMorningCoffee,
@@ -218,8 +219,8 @@ export function MorningCoffeePanel({ model }: { model: MorningCoffeeModel }) {
               const records =
                 game.awayRecord && game.homeRecord ? `${game.awayRecord} · ${game.homeRecord}` : "";
               return (
-                <li key={game.gameId} data-testid="watch-list-game" className="border-t" style={{ borderColor: rule }}>
-                  <a href={game.href} className={`block py-3 min-h-11 ${focusRing}`}>
+                <li key={game.gameId} data-testid="watch-list-game" className="border-t py-3" style={{ borderColor: rule }}>
+                  <a href={game.href} className={`block min-h-11 ${focusRing}`}>
                     <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                       <span className="text-base font-semibold" style={{ color: ink }}>
                         {game.awayTeam} at {game.homeTeam}
@@ -244,6 +245,12 @@ export function MorningCoffeePanel({ model }: { model: MorningCoffeeModel }) {
                       {game.reason || "The edition lists this game without a desk note."}
                     </span>
                   </a>
+                  <DeskCallRecord
+                    picked={game.picked}
+                    homeTeam={game.homeTeam}
+                    awayTeam={game.awayTeam}
+                    featured={game.featured}
+                  />
                 </li>
               );
             })}
