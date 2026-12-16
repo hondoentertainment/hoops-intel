@@ -1,4 +1,20 @@
+import { buildMorningCoffee, renderRecapCardSvg } from "../client/src/lib/morningRecap.js";
+import { gamePreviews, gameResults, pulseEdition, pulseIndex, statLeaders } from "../client/src/lib/pulseData.js";
+
 export const config = { runtime: 'edge' };
+
+function recapSvg(): string {
+  return renderRecapCardSvg(
+    buildMorningCoffee({
+      date: pulseEdition.date,
+      edition: pulseEdition.edition,
+      results: gameResults,
+      pulse: pulseIndex,
+      leaders: statLeaders,
+      previews: gamePreviews,
+    }),
+  );
+}
 
 export default async function handler(req: Request) {
   const url = new URL(req.url);
@@ -7,6 +23,9 @@ export default async function handler(req: Request) {
   const gameId = url.searchParams.get('gameId');
   const team = url.searchParams.get('team');
 
+  if (type === 'recap') {
+    return new Response(recapSvg(), { headers: svgHeaders() });
+  }
   if (type === 'game' && gameId) {
     return new Response(gameSvg(gameId), { headers: svgHeaders() });
   }
