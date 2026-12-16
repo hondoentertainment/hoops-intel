@@ -114,17 +114,32 @@ function EmbedChrome({
   theme: WidgetTheme;
   children: ReactNode;
 }) {
-  const bg = theme === "dark" ? "#111111" : "#ffffff";
-  const foot = theme === "dark" ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.42)";
+  const light = theme === "light";
+  const bg = light ? "#F6F4EF" : "#14120B";
+  const ink = light ? "#686359" : "#F6F4EF";
+  const link = light ? "#C8102E" : "#F6F4EF";
   return (
     <div style={{ background: bg, minHeight: "100%", padding: 0, margin: 0 }}>
       {children}
-      <div className="text-[10px] py-1 px-2 text-right" style={{ color: foot }}>
-        Powered by{" "}
-        <a href="https://hoopsintel.net" target="_blank" rel="noopener noreferrer" style={{ color: "var(--hi-accent)", textDecoration: "none" }}>
-          Hoops Intel
-        </a>
-      </div>
+      <a
+        href="https://hoopsintel.net"
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "flex-end",
+          minHeight: 44,
+          padding: "0 12px",
+          color: link,
+          fontSize: 14,
+          fontFamily: '"Source Serif 4", Palatino, serif',
+          textDecoration: "underline",
+        }}
+      >
+        <span style={{ color: ink, textDecoration: "none", marginRight: 6 }}>Desk by</span>
+        Hoops Intel
+      </a>
     </div>
   );
 }

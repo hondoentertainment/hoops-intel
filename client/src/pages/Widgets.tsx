@@ -6,16 +6,24 @@ import { DeskPanel } from "../components/enhanced/EnhancedUi";
 import PulseWidget from "../components/widgets/PulseWidget";
 import TickerWidget from "../components/widgets/TickerWidget";
 import InjuryWidget from "../components/widgets/InjuryWidget";
+import {
+  EMBED_SIZES,
+  iframeEmbedSnippet,
+  scriptEmbedSnippet,
+  type EmbedSize,
+  type EmbedTheme,
+  type EmbedWidgetId,
+} from "../lib/embedSnippets";
 
 // ═══════════════════════════════════════════════════════════
 // TYPES
 // ═══════════════════════════════════════════════════════════
 
-type WidgetSize = "small" | "medium" | "large";
-type WidgetTheme = "dark" | "light";
+type WidgetSize = EmbedSize;
+type WidgetTheme = EmbedTheme;
 
 interface WidgetConfig {
-  id: string;
+  id: EmbedWidgetId;
   name: string;
   description: string;
   component: (props: { theme: WidgetTheme; size: WidgetSize }) => ReactElement;
@@ -32,21 +40,21 @@ const widgets: WidgetConfig[] = [
     name: "Pulse Index Widget",
     description: "Shows today's top 5 players from the Pulse Index in a compact card with scores and trends.",
     component: ({ theme, size }) => <PulseWidget theme={theme} size={size} />,
-    sizes: { small: { width: 280, height: 380 }, medium: { width: 360, height: 420 }, large: { width: 440, height: 460 } },
+    sizes: EMBED_SIZES.pulse,
   },
   {
     id: "ticker",
     name: "Live Ticker Widget",
     description: "Scrolling ticker showing today's scores, alerts, and breaking news in real time.",
     component: ({ theme, size }) => <TickerWidget theme={theme} size={size} />,
-    sizes: { small: { width: 300, height: 36 }, medium: { width: 480, height: 42 }, large: { width: 640, height: 48 } },
+    sizes: EMBED_SIZES.ticker,
   },
   {
     id: "injury",
     name: "Injury Wire Widget",
     description: "Compact injury updates with status badges, sorted by impact on team performance.",
     component: ({ theme, size }) => <InjuryWidget theme={theme} size={size} />,
-    sizes: { small: { width: 280, height: 400 }, medium: { width: 360, height: 460 }, large: { width: 440, height: 540 } },
+    sizes: EMBED_SIZES.injury,
   },
 ];
 
@@ -54,19 +62,24 @@ const widgets: WidgetConfig[] = [
 // COPY BUTTON
 // ═══════════════════════════════════════════════════════════
 
-function CopyButton({ text }: { text: string }) {
+function CopyButton({ text, label = "Copy embed" }: { text: string; label?: string }) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
-    await navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
   };
 
   return (
     <button
+      type="button"
       onClick={handleCopy}
-      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
+      className="flex items-center gap-1.5 px-3 min-h-11 min-w-11 rounded-lg text-xs font-semibold transition-all"
       style={
         copied
           ? { background: "rgba(16,185,129,0.15)", color: "#10B981", border: "1px solid rgba(16,185,129,0.3)" }
@@ -86,7 +99,7 @@ function CopyButton({ text }: { text: string }) {
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
             <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
           </svg>
-          Copy Code
+          {label}
         </>
       )}
     </button>
@@ -105,7 +118,7 @@ function SizePicker({ value, onChange }: { value: WidgetSize; onChange: (s: Widg
         <button
           key={s}
           onClick={() => onChange(s)}
-          className="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all capitalize"
+          className="px-3 min-h-11 min-w-11 rounded-lg text-xs font-semibold transition-all capitalize"
           style={
             value === s
               ? { background: "var(--hi-accent-text,#146a8c)", color: "var(--hi-text,#0a0a0a)" }
@@ -131,7 +144,7 @@ function ThemePicker({ value, onChange }: { value: WidgetTheme; onChange: (t: Wi
         <button
           key={t}
           onClick={() => onChange(t)}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all capitalize"
+          className="flex items-center gap-1.5 px-3 min-h-11 min-w-11 rounded-lg text-xs font-semibold transition-all capitalize"
           style={
             value === t
               ? { background: "var(--hi-accent-text,#146a8c)", color: "var(--hi-text,#0a0a0a)" }
@@ -161,26 +174,17 @@ function ThemePicker({ value, onChange }: { value: WidgetTheme; onChange: (t: Wi
 
 function WidgetSection({ widget }: { widget: WidgetConfig }) {
   const [size, setSize] = useState<WidgetSize>("medium");
-  const [theme, setTheme] = useState<WidgetTheme>("dark");
+  const [theme, setTheme] = useState<WidgetTheme>("light");
 
-  const dims = widget.sizes[size];
-  const embedCode = `<iframe
-  src="https://hoopsintel.net/embed/${widget.id}?theme=${theme}&size=${size}"
-  width="${dims.width}"
-  height="${dims.height}"
-  frameborder="0"
-  style="border:none;border-radius:12px;"
-  title="Hoops Intel ${widget.name}"
-></iframe>`;
-  const scriptEmbedCode = `<div data-hoops-intel="${widget.id}" data-theme="${theme}" data-size="${size}"></div>
-<script async src="https://hoopsintel.net/embed.js"></script>`;
+  const scriptEmbedCode = scriptEmbedSnippet(widget.id, theme, size);
+  const embedCode = iframeEmbedSnippet(widget.id, theme, size, `Hoops Intel ${widget.name}`);
 
   return (
     <div
       className="rounded-xl overflow-hidden"
       style={{
-        background: "rgba(255,255,255,0.03)",
-        border: "1px solid rgba(255,255,255,0.08)",
+        background: "#FFFFFF",
+        border: "1px solid #827C70",
       }}
     >
       {/* Widget header */}
@@ -190,7 +194,7 @@ function WidgetSection({ widget }: { widget: WidgetConfig }) {
       >
         <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
           <div>
-            <h2 className="text-lg font-bold text-white mb-1">{widget.name}</h2>
+            <h2 className="text-lg font-bold mb-1" style={{ fontFamily: "var(--hi-font-display)", color: "var(--hi-text,#14120B)" }}>{widget.name}</h2>
             <p className="text-sm" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
               {widget.description}
             </p>
@@ -246,8 +250,8 @@ function WidgetSection({ widget }: { widget: WidgetConfig }) {
           <pre
             className="rounded-lg p-4 text-xs overflow-x-auto"
             style={{
-              background: "rgba(0,0,0,0.3)",
-              color: "var(--hi-muted,#5c5c58)",
+              background: "#14120B",
+              color: "#F6F4EF",
               border: "1px solid rgba(255,255,255,0.06)",
               fontFamily: "'JetBrains Mono', 'Fira Code', monospace",
               lineHeight: 1.6,
@@ -263,13 +267,13 @@ function WidgetSection({ widget }: { widget: WidgetConfig }) {
             <div className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
               iframe Fallback (fixed size)
             </div>
-            <CopyButton text={embedCode} />
+            <CopyButton text={embedCode} label="Copy iframe" />
           </div>
           <pre
             className="rounded-lg p-4 text-xs overflow-x-auto"
             style={{
-              background: "rgba(0,0,0,0.3)",
-              color: "var(--hi-muted,#5c5c58)",
+              background: "#14120B",
+              color: "#F6F4EF",
               border: "1px solid rgba(255,255,255,0.06)",
               fontFamily: "'JetBrains Mono', 'Fira Code', monospace",
               lineHeight: 1.6,
@@ -370,8 +374,8 @@ export default function Widgets() {
               className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium"
               style={{
                 background: "rgba(142,200,240,0.06)",
-                color: "rgba(142,200,240,0.8)",
-                border: "1px solid rgba(142,200,240,0.12)",
+                color: "#14120B",
+                border: "1px solid #827C70",
               }}
             >
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -386,9 +390,10 @@ export default function Widgets() {
           <p className="text-sm mb-4" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
             Hoops Intel serves embeds over HTTPS only. Prefer the script loader (<code className="mono-data text-[11px]" style={{ color: "var(--hi-accent-text,#146a8c)" }}>embed.js</code>) so iframe
             height tracks content via <code className="mono-data text-[11px]" style={{ color: "var(--hi-accent-text,#146a8c)" }}>postMessage</code>; fall back to the static iframe if your CMS sanitizes scripts.
+            Keep the Hoops Intel link under the snippet so readers can open the desk.
           </p>
-          <div className="overflow-x-auto text-xs mono-data rounded-lg mb-4" style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(255,255,255,0.06)" }}>
-            <table className="w-full text-left [&_td]:border-b [&_td]:border-white/5 [&_td]:py-2 [&_td]:px-3" style={{ color: "var(--hi-muted,#5c5c58)" }}>
+          <div className="overflow-x-auto text-xs mono-data rounded-lg mb-4" style={{ background: "#14120B", border: "1px solid #827C70" }}>
+            <table className="w-full text-left [&_td]:border-b [&_td]:border-white/5 [&_td]:py-2 [&_td]:px-3" style={{ color: "#F6F4EF" }}>
               <thead style={{ color: "var(--hi-accent-text,#146a8c)" }}>
                 <tr>
                   <td className="font-bold">Widget ID</td>
@@ -418,9 +423,9 @@ export default function Widgets() {
           <pre
             className="rounded-lg p-4 text-xs overflow-x-auto mb-4 whitespace-pre-wrap"
             style={{
-              background: "rgba(0,0,0,0.35)",
-              border: "1px solid rgba(255,255,255,0.06)",
-              color: "var(--hi-muted,#5c5c58)",
+              background: "#14120B",
+              border: "1px solid #827C70",
+              color: "#F6F4EF",
               fontFamily: "'JetBrains Mono','Fira Code',monospace",
             }}
           >
@@ -450,11 +455,11 @@ window.HoopsIntel && HoopsIntel.mount();`}
         <div
           className="mt-10 rounded-xl p-6"
           style={{
-            background: "rgba(255,255,255,0.03)",
-            border: "1px solid rgba(255,255,255,0.08)",
+            background: "#FFFFFF",
+            border: "1px solid #827C70",
           }}
         >
-          <h3 className="text-sm font-bold text-white mb-3">Integration Guide</h3>
+          <h3 className="text-sm font-bold mb-3" style={{ color: "var(--hi-text,#14120B)" }}>Integration Guide</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
@@ -481,7 +486,7 @@ window.HoopsIntel && HoopsIntel.mount();`}
                   {item.step}
                 </div>
                 <div>
-                  <div className="text-sm font-semibold text-white mb-1">{item.title}</div>
+                  <div className="text-sm font-semibold mb-1" style={{ color: "var(--hi-text,#14120B)" }}>{item.title}</div>
                   <div className="text-xs leading-relaxed" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
                     {item.desc}
                   </div>

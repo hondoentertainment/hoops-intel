@@ -27,9 +27,21 @@ export function compareMentionedNames(a: string, b: string): number {
   return b.length - a.length || a.localeCompare(b);
 }
 
-function mentionsName(blob: string, name: string): boolean {
+function mentionsName(blob: string, blobLower: string, name: string): boolean {
+  if (!blobLower.includes(name.toLowerCase())) return false;
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return new RegExp(`(?:^|[^A-Za-z])${escaped}(?=$|[^A-Za-z])`, "i").test(blob);
+}
+
+let mentionNamesCache: string[] | null = null;
+
+function mentionNames(): string[] {
+  if (!mentionNamesCache) {
+    mentionNamesCache = listBrowsePlayers()
+      .map((player) => player.name)
+      .sort(compareMentionedNames);
+  }
+  return mentionNamesCache;
 }
 
 /**
@@ -74,11 +86,9 @@ export function tonightPlayerLinks(game: TonightSlateGame, limit = LINK_CAP): To
 
   const blob = `${game.keyMatchup ?? ""} ${game.storyline ?? ""}`.trim();
   if (blob) {
-    const names = listBrowsePlayers()
-      .map((player) => player.name)
-      .sort(compareMentionedNames);
-    for (const name of names) {
-      if (mentionsName(blob, name)) push(name);
+    const blobLower = blob.toLowerCase();
+    for (const name of mentionNames()) {
+      if (mentionsName(blob, blobLower, name)) push(name);
     }
   }
 

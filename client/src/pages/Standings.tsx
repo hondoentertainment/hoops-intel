@@ -20,6 +20,14 @@ export default function Standings() {
       maxWidth="full"
       shellClassName="hi-mobile-standings"
     >
+      <nav aria-label="Related indexes" className="flex flex-wrap gap-x-4 gap-y-1 mb-4">
+        <a href="/tools/playoff-picture" className="text-sm min-h-11 inline-flex items-center underline" style={{ color: "#C8102E" }}>
+          Playoff picture
+        </a>
+        <a href="/league-leaders" className="text-sm min-h-11 inline-flex items-center underline" style={{ color: "#C8102E" }}>
+          League leaders
+        </a>
+      </nav>
       <div className="hi-narrow-only">
         <MobileStandings data={data} loading={loading} error={error} onRetry={() => void refresh()} />
       </div>

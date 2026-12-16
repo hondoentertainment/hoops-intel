@@ -67,6 +67,7 @@ export const SITEMAP_STATIC_ROUTES = [
   { loc: "/standings", priority: "0.85", changefreq: "daily" },
   { loc: "/power-rankings", priority: "0.8", changefreq: "weekly" },
   { loc: "/awards", priority: "0.8", changefreq: "daily" },
+  { loc: "/league-leaders", priority: "0.85", changefreq: "daily" },
   { loc: "/tonight", priority: "0.85", changefreq: "daily" },
   { loc: "/players", priority: "0.65", changefreq: "daily" },
   { loc: "/betting-intel", priority: "0.7", changefreq: "daily" },

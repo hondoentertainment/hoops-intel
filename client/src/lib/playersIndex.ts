@@ -20,7 +20,11 @@ export interface BrowsePlayer {
   injuryNote?: string;
 }
 
+let browseCache: BrowsePlayer[] | null = null;
+
+/** Archive walk is expensive. Scores calls this once per game on the slate. */
 export function listBrowsePlayers(): BrowsePlayer[] {
+  if (browseCache) return browseCache;
   const pulseByName = new Map(
     (pulseIndex as Array<{ player: string; rank: number; indexScore: number; keyStats: string }>).map((row) => [
       canonicalizePlayerName(row.player),
@@ -28,12 +32,18 @@ export function listBrowsePlayers(): BrowsePlayer[] {
     ]),
   );
 
-  return getAllPlayers()
+  const injuryByName = new Map(
+    (injuryUpdates as Array<{ player: string; status: string; injury: string }>).map((row) => [
+      canonicalizePlayerName(row.player),
+      row,
+    ]),
+  );
+
+  browseCache = getAllPlayers()
     .map((player) => {
-      const pulse = pulseByName.get(canonicalizePlayerName(player.name));
-      const injury = injuryUpdates.find(
-        (row) => canonicalizePlayerName(row.player) === canonicalizePlayerName(player.name),
-      );
+      const key = canonicalizePlayerName(player.name);
+      const pulse = pulseByName.get(key);
+      const injury = injuryByName.get(key);
       const roster = getPlayerRosterStatus(player.name, {
         inPulse: Boolean(pulse),
         hasCurrentTeam: Boolean(pulse || injury),
@@ -62,6 +72,7 @@ export function listBrowsePlayers(): BrowsePlayer[] {
       if (b.pulseRank != null) return 1;
       return a.name.localeCompare(b.name);
     });
+  return browseCache;
 }
 
 let hrefByCanonical: Map<string, string> | null = null;

@@ -95,6 +95,10 @@
       "destination": "/spa.html"
     },
     {
+      "source": "/league-leaders",
+      "destination": "/spa.html"
+    },
+    {
       "source": "/tonight",
       "destination": "/spa.html"
     },
@@ -524,6 +528,15 @@
     },
     {
       "source": "/awards",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/league-leaders",
       "headers": [
         {
           "key": "Cache-Control",
@@ -973,6 +986,9 @@
     },
     "api/award-races.ts": {
       "maxDuration": 30
+    },
+    "api/leaders.ts": {
+      "maxDuration": 15
     },
     "api/push-alert-history.ts": {
       "maxDuration": 10

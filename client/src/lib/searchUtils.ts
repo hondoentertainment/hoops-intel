@@ -189,7 +189,10 @@ export function slugify(name: string): string {
 // Collect all unique players and teams from archive + current edition.
 // Key by slug so "Porziņģis" and "Porzingis" are one profile. Two rows with
 // the same slug collide as React keys and a filtered list keeps a stale card.
+let allPlayersCache: { name: string; teams: string[]; mentions: number }[] | null = null;
+
 export function getAllPlayers(): { name: string; teams: string[]; mentions: number }[] {
+  if (allPlayersCache) return allPlayersCache;
   const playerMap = new Map<string, { name: string; teams: Set<string>; mentions: number }>();
 
   const addPlayer = (name: string, team?: string) => {
@@ -224,13 +227,14 @@ export function getAllPlayers(): { name: string; teams: string[]; mentions: numb
     }
   }
 
-  return Array.from(playerMap.values())
+  allPlayersCache = Array.from(playerMap.values())
     .map((data) => ({
       name: data.name,
       teams: Array.from(data.teams),
       mentions: data.mentions,
     }))
     .sort((a, b) => b.mentions - a.mentions);
+  return allPlayersCache;
 }
 
 function hasCombiningMarks(value: string): boolean {
