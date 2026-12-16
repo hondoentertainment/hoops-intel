@@ -26,8 +26,10 @@ export function useTeamDesk(input: {
   const [arc, setArc] = useState<TeamResultsPayload | null>(null);
   const [slateStatus, setSlateStatus] = useState<FeedStatus | "incomplete">(abbr ? "loading" : "error");
   const [slate, setSlate] = useState<SeasonSchedule | null>(null);
+  const [slateStamp, setSlateStamp] = useState(0);
   const [picture, setPicture] = useState<SeedShare | null>(null);
   const [pictureKey, setPictureKey] = useState("");
+  const standingsStamp = standings.data?.fetchedAt ?? 0;
 
   if (tracked !== abbr) {
     setTracked(abbr);
@@ -37,6 +39,14 @@ export function useTeamDesk(input: {
     setPictureKey("");
     setArcStatus(abbr ? "loading" : "error");
     setSlateStatus(abbr ? "loading" : "error");
+  }
+
+  if (slateStamp !== standingsStamp) {
+    setSlateStamp(standingsStamp);
+    setSlate(null);
+    setPicture(null);
+    setPictureKey("");
+    if (standingsStamp) setSlateStatus(abbr ? "loading" : "error");
   }
 
   useEffect(() => {
@@ -60,6 +70,22 @@ export function useTeamDesk(input: {
         setArc(null);
         setArcStatus("error");
       });
+    return () => {
+      active = false;
+    };
+  }, [abbr, name]);
+
+  useEffect(() => {
+    if (!abbr || !name) return;
+    if (!standingsStamp) {
+      if (!standings.loading) setSlateStatus("error");
+      return;
+    }
+    let active = true;
+    // Drop the previous slate before the new one arrives. A fresh standings
+    // table already includes games that finished while this tab was hidden.
+    setSlate(null);
+    setSlateStatus("loading");
     fetchSeasonSchedule()
       .then((schedule) => {
         if (!active) return;
@@ -74,7 +100,7 @@ export function useTeamDesk(input: {
     return () => {
       active = false;
     };
-  }, [abbr, name]);
+  }, [abbr, name, standingsStamp, standings.loading]);
 
   const boardStatus: FeedStatus = !abbr ? "error" : standings.loading ? "loading" : standings.data ? "ready" : "error";
   const arcReady = arcStatus === "ready" && arc?.team === abbr;
