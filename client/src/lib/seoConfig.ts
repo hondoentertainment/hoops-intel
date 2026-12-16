@@ -395,7 +395,7 @@ function homePageSeo(): PageSeo {
     description,
     canonicalPath: "/",
     ogType: "article",
-    ogImage: DEFAULT_OG_IMAGE,
+    ogImage: `${SITE_ORIGIN}/api/og?type=recap`,
     jsonLd: homeEditionJsonLd(finalsDesk ? `NBA Finals — ${narrative.headline}` : narrative.headline, description, published),
   };
 }
@@ -414,7 +414,7 @@ function homeEditionJsonLd(headline: string, description: string, published: str
         author: { "@id": `${SITE_ORIGIN}/#organization` },
         publisher: { "@id": `${SITE_ORIGIN}/#organization` },
         mainEntityOfPage: { "@type": "WebPage", "@id": SITE_ORIGIN },
-        image: [DEFAULT_OG_IMAGE],
+        image: [`${SITE_ORIGIN}/api/og?type=recap`],
       },
     ],
   };

@@ -1,3 +1,4 @@
+import MorningCoffee from "../MorningCoffee";
 import { gamePreviews, pulseEdition, pulseIndex, injuryUpdates, narrative, statLeaders } from "../../lib/pulseData";
 import { slugify } from "../../lib/searchUtils";
 import { AskInFlowCta } from "../AskHoopsIntel";
@@ -242,6 +243,7 @@ export default function EnhancedDesk({ showMyPulse }: { showMyPulse: boolean }) 
   return (
     <div className="hi-desk-pad-x py-6">
       <div className="flex flex-col gap-[22px]">
+        <MorningCoffee />
         <div id="today-desk" className="flex flex-col gap-2.5 max-w-[980px] min-w-0">
           <p className="enhanced-kicker">
             {deskKickerLine()}

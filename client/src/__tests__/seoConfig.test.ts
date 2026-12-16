@@ -117,7 +117,7 @@ describe("soft-launch and desk SEO", () => {
     expect(graph.map((node) => node["@type"])).toEqual(expect.arrayContaining(["Organization", "WebSite", "NewsArticle"]));
     const print = resolveRouteSeo("/print-edition");
     expect(print?.jsonLd?.["@type"]).toBe("NewsArticle");
-    expect(toMetaTags(home!).ogImage).toBe("https://hoopsintel.net/og/desk.png");
+    expect(toMetaTags(home!).ogImage).toBe("https://hoopsintel.net/api/og?type=recap");
   });
 
   it("gives games and players unique titles and descriptions", () => {

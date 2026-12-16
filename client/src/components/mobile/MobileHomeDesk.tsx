@@ -1,4 +1,5 @@
 import { useState } from "react";
+import MorningCoffee from "../MorningCoffee";
 import { deskKickerLine } from "../../lib/enhancedDesk";
 import { playerSlug } from "../../lib/identity";
 import {
@@ -153,6 +154,10 @@ export default function MobileHomeDesk({
           </p>
         )}
       </section>
+
+      <div className="px-4 pt-4">
+        <MorningCoffee />
+      </div>
 
       <section className="px-4 pt-5 flex flex-col gap-2.5">
         <p className="text-xs font-bold uppercase tracking-[0.08em]" style={{ color: "var(--hi-brand,#C8102E)" }}>

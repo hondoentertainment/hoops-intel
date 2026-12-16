@@ -1,4 +1,19 @@
+import { buildMorningCoffee } from "../client/src/lib/morningRecap.js";
+import { renderRecapCardPng } from "../client/src/lib/recapPng.js";
+import { gamePreviews, gameResults, pulseEdition, pulseIndex, statLeaders } from "../client/src/lib/pulseData.js";
+
 export const config = { runtime: 'edge' };
+
+function recapModel() {
+  return buildMorningCoffee({
+    date: pulseEdition.date,
+    edition: pulseEdition.edition,
+    results: gameResults,
+    pulse: pulseIndex,
+    leaders: statLeaders,
+    previews: gamePreviews,
+  });
+}
 
 export default async function handler(req: Request) {
   const url = new URL(req.url);
@@ -7,6 +22,10 @@ export default async function handler(req: Request) {
   const gameId = url.searchParams.get('gameId');
   const team = url.searchParams.get('team');
 
+  if (type === 'recap') {
+    const png = await renderRecapCardPng(recapModel());
+    return new Response(png.buffer, { headers: pngHeaders() });
+  }
   if (type === 'game' && gameId) {
     return new Response(gameSvg(gameId), { headers: svgHeaders() });
   }
@@ -60,6 +79,13 @@ function svgHeaders(): HeadersInit {
   return {
     'Content-Type': 'image/svg+xml',
     'Cache-Control': 'public, max-age=3600, s-maxage=86400',
+  };
+}
+
+function pngHeaders(): HeadersInit {
+  return {
+    'Content-Type': 'image/png',
+    'Cache-Control': 'public, max-age=300, s-maxage=3600',
   };
 }
 
