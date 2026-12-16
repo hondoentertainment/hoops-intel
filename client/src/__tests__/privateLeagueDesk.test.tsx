@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import PrivateLeagueDesk from "../components/PrivateLeagueDesk";
-import { encodeSlip } from "../lib/privateLeague";
+import { encodeSlip, slipShareText } from "../lib/privateLeague";
 import type { PickWinLoss } from "../lib/pickEmEngagement";
 
 const localRecord: PickWinLoss = { wins: 0, losses: 0, streak: 0, source: "local" };
@@ -38,6 +38,14 @@ describe("PrivateLeagueDesk", () => {
     expect(screen.getByText("Bea")).toBeInTheDocument();
     expect(screen.getByText("3–1")).toBeInTheDocument();
     expect(screen.getByText("75%")).toBeInTheDocument();
+
+    const shared = slipShareText(
+      { name: "Cy", wins: 1, losses: 1, streak: 0, asOf: "2026-12-16" },
+      encodeSlip({ name: "Cy", wins: 1, losses: 1, streak: 0, asOf: "2026-12-16" }),
+    );
+    fireEvent.change(screen.getByLabelText("Friend slip"), { target: { value: shared } });
+    fireEvent.click(screen.getByRole("button", { name: "Add to board" }));
+    expect(screen.getByText("Cy")).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText("Friend slip"), { target: { value: "not a slip" } });
     fireEvent.click(screen.getByRole("button", { name: "Add to board" }));

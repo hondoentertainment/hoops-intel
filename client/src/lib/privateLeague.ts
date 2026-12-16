@@ -92,10 +92,31 @@ export function encodeInvite(invite: LeagueInvite): string {
   return INVITE_PREFIX + encodeJson({ id: invite.id, name: invite.name });
 }
 
+function prefixedToken(text: string, prefix: string): string | null {
+  const escaped = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const match = text.match(new RegExp(`${escaped}[A-Za-z0-9_-]+`));
+  return match ? match[0] : null;
+}
+
+/** Pull an invite code out of a bare token or a copied share message. */
+export function inviteToken(text: string): string | null {
+  const query = text.match(/[?&]league=([^&\s#]+)/);
+  if (query) {
+    try {
+      const decoded = decodeURIComponent(query[1]);
+      if (decoded.startsWith(INVITE_PREFIX)) return decoded;
+    } catch {
+      // A broken escape falls through to a bare token.
+    }
+  }
+  return prefixedToken(text, INVITE_PREFIX);
+}
+
 export function decodeInvite(code: string): LeagueInvite | null {
-  if (!code.startsWith(INVITE_PREFIX)) return null;
+  const token = inviteToken(code);
+  if (!token) return null;
   try {
-    const parsed = decodeJson(code.slice(INVITE_PREFIX.length)) as Partial<LeagueInvite>;
+    const parsed = decodeJson(token.slice(INVITE_PREFIX.length)) as Partial<LeagueInvite>;
     if (typeof parsed.id !== "string" || !/^[A-Z2-9]{8}$/.test(parsed.id)) return null;
     const name = typeof parsed.name === "string" ? deskName(parsed.name, 40) : null;
     if (!name) return null;
@@ -116,10 +137,10 @@ export function encodeSlip(slip: LeagueSlip): string {
 }
 
 export function decodeSlip(code: string): LeagueSlip | null {
-  const trimmed = code.trim();
-  if (!trimmed.startsWith(SLIP_PREFIX)) return null;
+  const token = prefixedToken(code, SLIP_PREFIX);
+  if (!token) return null;
   try {
-    const parsed = decodeJson(trimmed.slice(SLIP_PREFIX.length)) as Partial<LeagueSlip>;
+    const parsed = decodeJson(token.slice(SLIP_PREFIX.length)) as Partial<LeagueSlip>;
     const name = typeof parsed.name === "string" ? deskName(parsed.name, 24) : null;
     const wins = whole(parsed.wins);
     const losses = whole(parsed.losses);
@@ -316,22 +337,27 @@ export function selectLeague(book: LeagueBook, id: string): LeagueBook {
 }
 
 export function refreshSelf(book: LeagueBook, record: SeasonRecord, asOf: string): LeagueBook {
-  const league = activeLeague(book);
-  if (!league) return book;
-  const self = league.members.find((member) => member.self);
-  if (!self) return book;
-  const nextSelf = memberFromRecord(self.name, record, asOf, true);
-  if (self.wins === nextSelf.wins && self.losses === nextSelf.losses && self.streak === nextSelf.streak && self.asOf === nextSelf.asOf) {
-    return book;
-  }
-  return {
-    ...book,
-    leagues: book.leagues.map((item) => (
-      item.id === league.id
-        ? { ...item, members: item.members.map((member) => (member.self ? nextSelf : member)) }
-        : item
-    )),
-  };
+  let changed = false;
+  const leagues = book.leagues.map((league) => {
+    const self = league.members.find((member) => member.self);
+    if (!self) return league;
+    const nextSelf = memberFromRecord(self.name, record, asOf, true);
+    if (
+      self.wins === nextSelf.wins
+      && self.losses === nextSelf.losses
+      && self.streak === nextSelf.streak
+      && self.asOf === nextSelf.asOf
+    ) {
+      return league;
+    }
+    changed = true;
+    return {
+      ...league,
+      members: league.members.map((member) => (member.self ? nextSelf : member)),
+    };
+  });
+  if (!changed) return book;
+  return { ...book, leagues };
 }
 
 export function updateBookLeague(book: LeagueBook, league: PrivateLeague): LeagueBook {

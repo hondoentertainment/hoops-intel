@@ -9,6 +9,7 @@ import {
   encodeSlip,
   formatSeasonRecord,
   inviteCodeFromSearch,
+  inviteLink,
   inviteShareText,
   joinLeague,
   loadLeagueBook,
@@ -16,6 +17,7 @@ import {
   refreshSelf,
   saveLeagueBook,
   seasonAccuracy,
+  slipShareText,
   type LeagueMember,
 } from "../lib/privateLeague";
 
@@ -50,6 +52,8 @@ describe("private league board", () => {
     expect(decodeInvite(code)).toEqual({ id: "ABCD2345", name: "Tuesday desk" });
     expect(inviteCodeFromSearch(`?league=${encodeURIComponent(code)}`)).toBe(code);
     expect(inviteShareText("Tuesday desk", "https://hoopsintel.net/pick-em?league=x")).toContain("for fun");
+    const sharedInvite = inviteShareText("Tuesday desk", inviteLink(code));
+    expect(decodeInvite(sharedInvite)).toEqual({ id: "ABCD2345", name: "Tuesday desk" });
     expect(decodeInvite("not-a-code")).toBeNull();
   });
 
@@ -81,6 +85,14 @@ describe("private league board", () => {
     const own = addSlip(league, encodeSlip({ name: "Ada", wins: 20, losses: 0, streak: 9, asOf: "2026-12-16" }));
     expect(own.error).toMatch(/your row/i);
     expect(decodeSlip("HIS1.not-valid")).toBeNull();
+
+    const shared = slipShareText(
+      { name: "Bea", wins: 9, losses: 2, streak: 4, asOf: "2026-12-16" },
+      encodeSlip({ name: "Bea", wins: 9, losses: 2, streak: 4, asOf: "2026-12-16" }),
+    );
+    const fromShare = addSlip(league, shared);
+    expect(fromShare.error).toBeUndefined();
+    expect(fromShare.league.members.find((member) => member.name === "Bea")?.wins).toBe(9);
   });
 
   it("ranks settled rows by accuracy and leaves 0–0 at the bottom", () => {
@@ -95,7 +107,7 @@ describe("private league board", () => {
     expect(rankLeagueMembers(members).map((member) => member.name)).toEqual(["Bea", "Cy", "Ada"]);
   });
 
-  it("refreshes only your row from the season record", () => {
+  it("refreshes your row in every saved league and leaves friends alone", () => {
     const created = createLeague(emptyLeagueBook(), {
       leagueName: "Desk",
       youName: "Ada",
@@ -103,21 +115,34 @@ describe("private league board", () => {
       asOf: "2026-12-15",
       id: "ABCD2345",
     });
+    const second = createLeague(created.book, {
+      leagueName: "Other desk",
+      youName: "Ada",
+      record: { wins: 1, losses: 0, streak: 1 },
+      asOf: "2026-12-15",
+      id: "ZYXW9876",
+    });
     const withFriend = {
-      ...created.book,
-      leagues: created.book.leagues.map((league) => ({
-        ...league,
-        members: [
-          ...league.members,
-          { name: "Bea", wins: 2, losses: 2, streak: 0, asOf: "2026-12-15", self: false },
-        ],
-      })),
+      ...second.book,
+      activeId: "ZYXW9876",
+      leagues: second.book.leagues.map((league) => (
+        league.id === "ABCD2345"
+          ? {
+              ...league,
+              members: [
+                ...league.members,
+                { name: "Bea", wins: 2, losses: 2, streak: 0, asOf: "2026-12-15", self: false },
+              ],
+            }
+          : league
+      )),
     };
     const next = refreshSelf(withFriend, { wins: 5, losses: 1, streak: 2 }, "2026-12-16");
-    const self = next.leagues[0]?.members.find((member) => member.self);
-    const friend = next.leagues[0]?.members.find((member) => member.name === "Bea");
-    expect(self).toMatchObject({ wins: 5, losses: 1, streak: 2, asOf: "2026-12-16" });
-    expect(friend?.wins).toBe(2);
+    const first = next.leagues.find((league) => league.id === "ABCD2345");
+    const other = next.leagues.find((league) => league.id === "ZYXW9876");
+    expect(first?.members.find((member) => member.self)).toMatchObject({ wins: 5, losses: 1, streak: 2, asOf: "2026-12-16" });
+    expect(other?.members.find((member) => member.self)).toMatchObject({ wins: 5, losses: 1, streak: 2, asOf: "2026-12-16" });
+    expect(first?.members.find((member) => member.name === "Bea")?.wins).toBe(2);
     expect(refreshSelf(next, { wins: 5, losses: 1, streak: 2 }, "2026-12-16")).toBe(next);
   });
 
