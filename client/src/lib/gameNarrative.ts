@@ -397,37 +397,58 @@ interface OpenRun {
   startHome: number;
 }
 
+function teamScore(play: NormPlay, team: "away" | "home"): number {
+  return team === "away" ? play.awayScore : play.homeScore;
+}
+
+/** A downward revision takes points back. Any run that still counts those points is withheld. */
+function withholdCorrected(closed: OpenRun[], play: NormPlay, prev: NormPlay | null): OpenRun[] {
+  return closed.filter((run) => {
+    const before = prev ? teamScore(prev, run.team) : 0;
+    const after = teamScore(play, run.team);
+    if (after >= before) return true;
+    return teamScore(run.end, run.team) <= after;
+  });
+}
+
 function collectRuns(norm: NormPlay[]): OpenRun[] {
-  const closed: OpenRun[] = [];
+  let closed: OpenRun[] = [];
   let open: OpenRun | null = null;
-  const close = () => {
+  let prev: NormPlay | null = null;
+  const keep = () => {
     if (open) closed.push(open);
     open = null;
   };
   for (const play of norm) {
     if (play.dirty) {
-      close();
+      const openRevisedDown = open != null && teamScore(play, open.team) < teamScore(open.end, open.team);
+      if (openRevisedDown) open = null;
+      else keep();
+      closed = withholdCorrected(closed, play, prev);
+      prev = play;
       continue;
     }
-    if (!play.side || play.points <= 0) continue;
-    if (open && open.team === play.side) {
-      open.points += play.points;
-      if (play.text) open.texts.push(play.text);
-      open.end = play;
-      continue;
+    if (play.side && play.points > 0) {
+      if (open && open.team === play.side) {
+        open.points += play.points;
+        if (play.text) open.texts.push(play.text);
+        open.end = play;
+      } else {
+        keep();
+        open = {
+          team: play.side,
+          points: play.points,
+          texts: play.text ? [play.text] : [],
+          start: play,
+          end: play,
+          startAway: play.awayScore - (play.side === "away" ? play.points : 0),
+          startHome: play.homeScore - (play.side === "home" ? play.points : 0),
+        };
+      }
     }
-    close();
-    open = {
-      team: play.side,
-      points: play.points,
-      texts: play.text ? [play.text] : [],
-      start: play,
-      end: play,
-      startAway: play.awayScore - (play.side === "away" ? play.points : 0),
-      startHome: play.homeScore - (play.side === "home" ? play.points : 0),
-    };
+    prev = play;
   }
-  close();
+  keep();
   return closed;
 }
 

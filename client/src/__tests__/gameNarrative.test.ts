@@ -125,6 +125,41 @@ describe("buildGameStory", () => {
     ]);
   });
 
+  it("withholds a run when a later correction takes its points back", () => {
+    const story = buildGameStory({
+      away: "SAS",
+      home: "CLE",
+      winProbFieldPresent: false,
+      periods: [],
+      plays: [
+        play({ id: "1", period: 1, clock: "11:00", awayScore: 2, homeScore: 0, text: "First basket" }),
+        play({ id: "2", period: 1, clock: "10:40", awayScore: 4, homeScore: 0, text: "Second basket" }),
+        play({ id: "3", period: 1, clock: "10:20", awayScore: 7, homeScore: 0, text: "Third basket" }),
+        play({ id: "4", period: 1, clock: "10:10", awayScore: 6, homeScore: 0, text: "Score correction" }),
+        play({ id: "5", period: 1, clock: "10:00", awayScore: 8, homeScore: 0, text: "Fourth basket" }),
+      ],
+    });
+    expect(story!.runs.map((run) => run.points)).not.toContain(7);
+    expect(story!.runsNote).toBe("No unanswered stretch of 4 or more is on the play-by-play.");
+  });
+
+  it("keeps an earlier run when a correction is above the score that run reached", () => {
+    const story = buildGameStory({
+      away: "SAS",
+      home: "CLE",
+      winProbFieldPresent: false,
+      periods: [],
+      plays: [
+        play({ id: "1", period: 1, clock: "11:00", awayScore: 3, homeScore: 0, text: "Three" }),
+        play({ id: "2", period: 1, clock: "10:30", awayScore: 6, homeScore: 0, text: "Another three" }),
+        play({ id: "3", period: 1, clock: "10:00", awayScore: 6, homeScore: 2, text: "Home basket" }),
+        play({ id: "4", period: 2, clock: "8:00", awayScore: 20, homeScore: 12, text: "Later basket" }),
+        play({ id: "5", period: 2, clock: "7:50", awayScore: 19, homeScore: 12, text: "Later correction" }),
+      ],
+    });
+    expect(story!.runs.map((run) => run.points)).toContain(6);
+  });
+
   it("does not turn a scoreboard jump above 4 points into a run", () => {
     const story = buildGameStory({
       away: "SAS",

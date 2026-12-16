@@ -1,7 +1,4 @@
-import { mkdirSync } from "node:fs";
 import { test, expect, type Page } from "@playwright/test";
-
-mkdirSync("/opt/cursor/artifacts", { recursive: true });
 
 function collectPageErrors(page: Page): string[] {
   const errors: string[] = [];
@@ -35,7 +32,7 @@ test("preview game story at 390px waits for tip", async ({ page }) => {
   const box = await story.boundingBox();
   expect(box?.width ?? 0).toBeLessThanOrEqual(390);
   await noHorizontalOverflow(page);
-  await story.screenshot({ path: "/opt/cursor/artifacts/game-story-phone-390-upcoming.png" });
+  await story.screenshot({ path: test.info().outputPath("game-story-phone-390-upcoming.png") });
   expect(errors, errors.join("\n")).toHaveLength(0);
 });
 
@@ -59,8 +56,8 @@ test("final game story at 390px uses ESPN or an honest empty state", async ({ pa
   }
   await noHorizontalOverflow(page);
   await story.scrollIntoViewIfNeeded();
-  await page.screenshot({ path: "/opt/cursor/artifacts/game-story-phone-390.png" });
-  await story.screenshot({ path: "/opt/cursor/artifacts/game-story-phone-390-section.png" });
+  await page.screenshot({ path: test.info().outputPath("game-story-phone-390.png") });
+  await story.screenshot({ path: test.info().outputPath("game-story-phone-390-section.png") });
   expect(errors, errors.join("\n")).toHaveLength(0);
 });
 
@@ -74,7 +71,7 @@ test("final game story on desktop is in the wide layout", async ({ page }) => {
   await expect(page.getByTestId("mobile-game")).toBeHidden();
   await noHorizontalOverflow(page);
   await story.scrollIntoViewIfNeeded();
-  await page.screenshot({ path: "/opt/cursor/artifacts/game-story-desktop.png" });
-  await story.screenshot({ path: "/opt/cursor/artifacts/game-story-desktop-section.png" });
+  await page.screenshot({ path: test.info().outputPath("game-story-desktop.png") });
+  await story.screenshot({ path: test.info().outputPath("game-story-desktop-section.png") });
   expect(errors, errors.join("\n")).toHaveLength(0);
 });
