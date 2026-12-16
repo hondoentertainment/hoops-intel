@@ -32,6 +32,8 @@ import { lastUpdatedStamp } from "../lib/dataTrust";
 import { liveWireMonthGateClosed } from "../lib/deskMode";
 import { SAMPLE_LOCKS } from "../lib/enhancedDesk";
 import { hasLocalAuthToken } from "../lib/guestAuth";
+import MobilePickEm from "../components/mobile/MobilePickEm";
+import AuthModal from "../components/AuthModal";
 
 // ═══════════════════════════════════════════════════════════
 // TYPES
@@ -503,13 +505,37 @@ function HowItWorksSection() {
 // PICK'EM PAGE
 // ═══════════════════════════════════════════════════════════
 
-function ClosedBoardPickEm({ pickStats }: { pickStats: PickWinLoss }) {
+function ClosedBoardPickEm({
+  pickStats,
+  signedIn,
+  onSignIn,
+}: {
+  pickStats: PickWinLoss;
+  signedIn: boolean;
+  onSignIn: () => void;
+}) {
   const record =
     pickStats.wins + pickStats.losses > 0 ? `${pickStats.wins}–${pickStats.losses}` : "0–0";
   const streak = pickStats.streak > 0 ? String(pickStats.streak) : "—";
+  const closedBody = liveWireMonthGateClosed()
+    ? "Nothing on tonight’s ESPN slate, so Pick ’Em stays locked. Scores return ~Oct 1 — we never invent tip-offs. Desk, tools, archive, and Ask stay live."
+    : "Nothing on tonight’s ESPN slate, so Pick ’Em stays locked. The scores wire is in season — we still never invent tip-offs.";
 
   return (
-    <EditorialShell mainClassName="desk-page-stack">
+    <EditorialShell mainClassName="desk-page-stack hi-mobile-pickem">
+        <div className="hi-narrow-only">
+          <MobilePickEm
+            games={[]}
+            editionDate=""
+            signedIn={signedIn}
+            onSignIn={onSignIn}
+            authEpoch={0}
+            closed
+            closedBody={closedBody}
+            pickStats={pickStats}
+          />
+        </div>
+        <div className="hi-wide-only">
         <SectionHeader
           eyebrow="PICK 'EM"
           title="Lock tonight’s slate"
@@ -563,6 +589,7 @@ function ClosedBoardPickEm({ pickStats }: { pickStats: PickWinLoss }) {
         <div id="how-it-works" className="pt-2">
           <HowItWorksSection />
         </div>
+        </div>
     </EditorialShell>
   );
 }
@@ -575,6 +602,9 @@ function parseEditionDate(dateStr: string): string {
 export default function PickEmPage() {
   const editionDate = parseEditionDate(pulseEdition.date);
   const [pickStats, setPickStats] = useState<PickWinLoss>(() => localPickWinLoss());
+  const [showAuth, setShowAuth] = useState(false);
+  const [authEpoch, setAuthEpoch] = useState(0);
+  const signedIn = hasLocalAuthToken();
   const beatDesk = computeBeatTheDesk(gamePreviews, editionDate, gameResults);
   const slateSettled = beatDesk.userWins + beatDesk.userLosses;
   const playoffSnap = isPlayoffsActive()
@@ -592,8 +622,23 @@ export default function PickEmPage() {
     };
   }, []);
 
+  const authModal = showAuth ? (
+    <AuthModal
+      onClose={() => setShowAuth(false)}
+      onAuth={() => {
+        setShowAuth(false);
+        setAuthEpoch((epoch) => epoch + 1);
+      }}
+    />
+  ) : null;
+
   if (boardClosed) {
-    return <ClosedBoardPickEm pickStats={pickStats} />;
+    return (
+      <>
+        <ClosedBoardPickEm pickStats={pickStats} signedIn={signedIn} onSignIn={() => setShowAuth(true)} />
+        {authModal}
+      </>
+    );
   }
 
   return (
@@ -603,7 +648,39 @@ export default function PickEmPage() {
       title="Daily Pick 'Em"
       description={`${gamePreviews.length} games on the slate tonight. Pick your winners before tip-off.`}
       heroMeta={lastUpdatedStamp()}
+      shellClassName="hi-mobile-pickem"
     >
+        <div className="hi-narrow-only">
+          <MobilePickEm
+            games={gamePreviews}
+            editionDate={editionDate}
+            signedIn={signedIn}
+            onSignIn={() => setShowAuth(true)}
+            authEpoch={authEpoch}
+            closed={false}
+            closedBody=""
+            pickStats={pickStats}
+            bracket={
+              isPlayoffsActive() ? (
+                <section style={{ minWidth: 0 }}>
+                  <h2
+                    style={{
+                      margin: "22px 0 12px",
+                      fontFamily: "var(--hi-font-display)",
+                      fontSize: 22,
+                      lineHeight: "26px",
+                      color: "var(--hi-text,#14120B)",
+                    }}
+                  >
+                    Playoff bracket
+                  </h2>
+                  <BracketPicker />
+                </section>
+              ) : undefined
+            }
+          />
+        </div>
+        <div className="hi-wide-only">
         {!hasLocalAuthToken() ? (
           <GuestNotice page="pick-em" />
         ) : (
@@ -710,6 +787,8 @@ export default function PickEmPage() {
 
         {/* How It Works */}
         <HowItWorksSection />
+        </div>
+        {authModal}
     </ToolPageLayout>
   );
 }

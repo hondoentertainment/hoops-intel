@@ -12,7 +12,7 @@ async function settle(page: Page) {
 
 async function scrollDocumentEnd(page: Page) {
   const end = page
-    .locator("footer, .print-edition-shell article > :last-child, [data-ask-inflow-cta]")
+    .locator("footer, .print-edition-shell article > :last-child, [data-ask-inflow-cta], [data-mobile-desk-end]")
     .filter({ visible: true })
     .last();
   await expect(end).toBeAttached({ timeout: 10_000 });
@@ -34,6 +34,7 @@ async function chromeMetrics(page: Page) {
     const ask = [...document.querySelectorAll("[data-ask-inflow-cta]")].filter(shown).at(-1) ?? null;
     const lastCard = [...document.querySelectorAll(".enhanced-card")].at(-1) ?? null;
     const packetEnd = document.querySelector(".print-edition-shell article > :last-child");
+    const deskEnd = [...document.querySelectorAll("[data-mobile-desk-end]")].filter(shown).at(-1) ?? null;
     const askInput = document.querySelector(".ask-page-composer input, .ask-page-composer textarea, .ask-page-composer button");
     const navTop = nav?.getBoundingClientRect().top ?? null;
 
@@ -63,6 +64,7 @@ async function chromeMetrics(page: Page) {
       ask: pick(ask),
       lastCard: pick(lastCard),
       packet: pick(packetEnd),
+      deskEnd: pick(deskEnd),
       composer: pick(askInput),
       clipped,
       chromeless: Boolean(document.querySelector(".hi-app-shell--chromeless")),
@@ -83,7 +85,7 @@ test.describe("tab-bar clearance @ 390px", () => {
       expect(m.navTop, `${path} missing tab bar`).toBeTruthy();
       expect(m.scrollerOverflow, `${path} missing safe-stack scroller`).toMatch(/auto|scroll/);
 
-      const bottoms = [m.footer?.bottom, m.ask?.bottom, m.packet?.bottom].filter(
+      const bottoms = [m.footer?.bottom, m.ask?.bottom, m.packet?.bottom, m.deskEnd?.bottom].filter(
         (n): n is number => typeof n === "number" && n > 0,
       );
       expect(bottoms.length, `${path} had no measurable last content`).toBeGreaterThan(0);

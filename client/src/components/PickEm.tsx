@@ -1,7 +1,7 @@
 // PickEm Component — Daily Pick'em widget
 // Self-contained: inlines Supabase REST fetch, handles auth, localStorage fallback
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, type ReactNode } from "react";
 
 // ═══════════════════════════════════════════════════════════
 // TYPES
@@ -27,6 +27,9 @@ export interface GamePreview {
 export interface PickEmProps {
   games: GamePreview[];
   editionDate: string; // "2026-03-18"
+  variant?: "desk" | "phone";
+  authEpoch?: number;
+  children?: ReactNode;
 }
 
 type SubmitState = "idle" | "loading" | "locked" | "error";
@@ -413,7 +416,114 @@ function AccuracyDisplay({ userId }: AccuracyDisplayProps) {
 // MAIN PICKEM COMPONENT
 // ═══════════════════════════════════════════════════════════
 
-export default function PickEm({ games, editionDate }: PickEmProps) {
+const phoneFocus =
+  "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--hi-focus,#1D4E89)]";
+
+function PhoneGameCard({ game, gameId, pickedTeam, locked, onPick }: GameCardProps) {
+  const blurb = (game.keyMatchup || game.storyline || "").replace(/\s+/g, " ").trim();
+  const when = [game.time, game.tv].filter(Boolean).join(" · ");
+  const sides = [
+    { team: game.awayTeam, record: game.awayRecord, picked: pickedTeam === game.awayTeam },
+    { team: game.homeTeam, record: game.homeRecord, picked: pickedTeam === game.homeTeam },
+  ] as const;
+
+  return (
+    <article
+      data-testid="mobile-pick-card"
+      style={{
+        border: "1px solid var(--hi-hairline,#E4E0D6)",
+        borderRadius: 16,
+        background: "var(--hi-surface,#fff)",
+        padding: 15,
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 24, minWidth: 0 }}>
+        {game.featured ? (
+          <span
+            style={{
+              flex: "0 0 auto",
+              padding: "4px 8px",
+              borderRadius: 999,
+              background: "var(--hi-text,#14120B)",
+              color: "#fff",
+              fontSize: 11,
+              fontWeight: 700,
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+            }}
+          >
+            Featured
+          </span>
+        ) : null}
+        <p style={{ margin: 0, minWidth: 0, fontSize: 13, lineHeight: "18px", color: "var(--hi-muted,#686359)" }}>{when}</p>
+      </div>
+      <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 12 }}>
+        {sides.map((side, index) => (
+          <button
+            key={side.team}
+            type="button"
+            disabled={locked}
+            aria-pressed={side.picked}
+            className={phoneFocus}
+            onClick={() => !locked && onPick(gameId, side.team)}
+            style={{
+              order: index === 0 ? 0 : 2,
+              flex: "1 1 0",
+              display: "flex",
+              alignItems: "center",
+              gap: 8,
+              minHeight: 56,
+              minWidth: 0,
+              padding: "8px 12px",
+              borderRadius: 12,
+              border: `2px solid ${side.picked ? "var(--hi-text,#14120B)" : "var(--hi-control-border,#827C70)"}`,
+              background: "var(--hi-surface,#fff)",
+              color: "var(--hi-text,#14120B)",
+              cursor: locked ? "default" : "pointer",
+            }}
+          >
+            <span aria-hidden style={{ width: 18, height: 18, flex: "0 0 18px" }}>
+              {side.picked ? (
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <circle cx="9" cy="9" r="9" fill="var(--hi-text,#14120B)" />
+                  <path d="M5 9.2 7.6 12 13 6.5" stroke="#fff" strokeWidth="1.7" />
+                </svg>
+              ) : null}
+            </span>
+            <span style={{ fontFamily: "var(--hi-font-display)", fontSize: 18, fontWeight: 700, letterSpacing: "0.02em" }}>
+              {side.team}
+            </span>
+            {side.record ? (
+              <span style={{ marginLeft: "auto", fontSize: 13, color: "var(--hi-muted,#686359)" }}>{side.record}</span>
+            ) : null}
+            <span className="sr-only">{side.picked ? `Selected ${side.team}` : `Pick ${side.team}`}</span>
+          </button>
+        ))}
+        <span aria-hidden style={{ order: 1, flex: "0 0 auto", color: "var(--hi-muted,#686359)", fontSize: 14 }}>
+          @
+        </span>
+      </div>
+      {blurb ? (
+        <p
+          style={{
+            margin: "12px 0 0",
+            fontSize: 14,
+            lineHeight: "20px",
+            color: "var(--hi-ink-secondary,#3F3C36)",
+            display: "-webkit-box",
+            WebkitLineClamp: 3,
+            WebkitBoxOrient: "vertical",
+            overflow: "hidden",
+          }}
+        >
+          {blurb}
+        </p>
+      ) : null}
+    </article>
+  );
+}
+
+export default function PickEm({ games, editionDate, variant = "desk", authEpoch = 0, children }: PickEmProps) {
   const [picks, setPicks] = useState<Record<string, string>>(() =>
     loadLocalPicks(editionDate)
   );
@@ -440,7 +550,7 @@ export default function PickEm({ games, editionDate }: PickEmProps) {
     getCurrentUser()
       .then((u) => setUserId(u?.id ?? null))
       .finally(() => setAuthChecked(true));
-  }, []);
+  }, [authEpoch]);
 
   const handlePick = useCallback(
     (gameId: string, team: string) => {
@@ -499,6 +609,85 @@ export default function PickEm({ games, editionDate }: PickEmProps) {
 
   const isLocked = submitState === "locked";
   const isLoading = submitState === "loading";
+
+  if (variant === "phone") {
+    return (
+      <div data-testid="mobile-pickem-slate">
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          {games.map((game) => {
+            const gameId = getGameId(game);
+            return (
+              <PhoneGameCard
+                key={gameId}
+                game={game}
+                gameId={gameId}
+                pickedTeam={picks[gameId] ?? null}
+                locked={isLocked}
+                onPick={handlePick}
+              />
+            );
+          })}
+        </div>
+        {children}
+        {submitState === "error" ? (
+          <p role="alert" style={{ margin: "12px 0 0", fontSize: 14, lineHeight: "20px", color: "var(--hi-danger,#9B2C2C)" }}>
+            {errorMsg || "Failed to save picks. Please try again."}
+          </p>
+        ) : null}
+        {isLocked ? (
+          <p role="status" style={{ margin: "16px 0 0", fontSize: 15, lineHeight: "22px", color: "var(--hi-success,#1B7A45)" }}>
+            Locked in — {pickedCount} of {totalGames} picks submitted.
+            {userId ? " Accuracy updates after games conclude." : " Sign in to track them across the season."}
+          </p>
+        ) : (
+          <div
+            data-testid="mobile-pick-lock"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 12,
+              marginTop: 16,
+              padding: "12px 14px",
+              borderRadius: 18,
+              background: "var(--hi-text,#14120B)",
+              color: "#fff",
+            }}
+          >
+            <div style={{ minWidth: 0 }}>
+              <p style={{ margin: 0, fontSize: 15, lineHeight: "20px", fontWeight: 700 }}>
+                {pickedCount} of {totalGames} picked
+              </p>
+              <p style={{ margin: 0, fontSize: 12, lineHeight: "16px", color: "#F6F4EF" }}>
+                Locks at each tip-off
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => void handleSubmit()}
+              disabled={isLoading || pickedCount === 0}
+              className={phoneFocus}
+              style={{
+                flex: "0 0 auto",
+                minHeight: 44,
+                padding: "0 16px",
+                border: 0,
+                borderRadius: 999,
+                background: "#fff",
+                color: "var(--hi-text,#14120B)",
+                fontSize: 15,
+                fontWeight: 700,
+                cursor: pickedCount === 0 || isLoading ? "not-allowed" : "pointer",
+              }}
+            >
+              {isLoading ? "Locking…" : "Lock picks"}
+            </button>
+          </div>
+        )}
+        {isLocked && userId ? <AccuracyDisplay userId={userId} /> : null}
+      </div>
+    );
+  }
 
   return (
     <div>

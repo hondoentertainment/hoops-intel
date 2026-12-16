@@ -15,7 +15,23 @@ import { TeamPageSkeleton } from "../components/PageSkeletons";
 import { getTeamIntelByAbbr, type TeamIntelResponse } from "../lib/teamIntel";
 import { isoToDisplayDate, lastUpdatedStamp } from "../lib/dataTrust";
 import { makeGameId } from "../lib/gameCenter";
-import { pulseEdition } from "../lib/pulseData";
+import { eastStandings, pulseEdition, westStandings } from "../lib/pulseData";
+import MobileTeam from "../components/mobile/MobileTeam";
+import type { PhoneStandingSlice } from "../lib/mobileDesk";
+
+function editionStanding(row: (typeof eastStandings)[number]): PhoneStandingSlice {
+  return {
+    team: row.team,
+    conf: row.conf === "east" ? "east" : "west",
+    rank: row.rank,
+    wins: row.wins,
+    losses: row.losses,
+    pct: row.pct,
+    gb: row.gb,
+    streak: row.streak,
+    last10: row.last10,
+  };
+}
 
 function gameCenterPath(game: { gameId?: string; awayTeam: string; homeTeam: string }) {
   const id = game.gameId?.trim() || makeGameId(game.awayTeam, game.homeTeam, pulseEdition.date);
@@ -123,7 +139,39 @@ export default function Team() {
       subtitle={`TEAM · ${abbr}`}
       showRelated={false}
       breadcrumbs={[{ label: "Today's desk", href: "/" }, { label: "Standings", href: "/standings" }, { label: abbr }]}
+      shellClassName="hi-mobile-team"
     >
+        <div className="hi-narrow-only">
+          <MobileTeam
+            abbr={abbr}
+            fullName={fullName}
+            standing={standing ? editionStanding(standing) : null}
+            conference={(standing?.conf === "east" ? eastStandings : westStandings).map(editionStanding)}
+            recentGames={teamGames}
+            previews={teamPreviews}
+            editions={teamEditions}
+            injuries={teamInjuries}
+            pulsePlayers={teamPlayers}
+            unavailable={intelUnavailable}
+            updatedLabel={updatedDisplay ? `Last updated: ${updatedDisplay}` : ""}
+            playoff={
+              playoffRow
+                ? {
+                    summary: playoffRow.summary,
+                    opponentName: playoffOppName,
+                    opponentHref: `/team/${playoffOppAbbr.toLowerCase()}`,
+                    seriesHref: `/playoffs#series-card-${playoffRow.seriesId}`,
+                    nextLabel: playoffNext
+                      ? `Next: ${playoffNext.awayTeam} @ ${playoffNext.homeTeam}${playoffNext.time ? ` · ${playoffNext.time}` : ""}${playoffNext.tv ? ` · ${playoffNext.tv}` : ""}`
+                      : playoffRow.status === "complete"
+                        ? "Series complete."
+                        : "",
+                  }
+                : null
+            }
+          />
+        </div>
+        <div className="hi-wide-only">
         {intelUnavailable && (
           <div className="mb-4">
             <ErrorBlock
@@ -470,6 +518,7 @@ export default function Team() {
               </div>
             )}
           </div>
+        </div>
         </div>
     </ToolPageLayout>
   );

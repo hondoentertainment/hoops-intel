@@ -11,6 +11,7 @@ import { GuestNotice, SignedInNextNotice } from "../components/GuestNotice";
 import { lastUpdatedStamp } from "../lib/dataTrust";
 import { hasLocalAuthToken } from "../lib/guestAuth";
 import { comingSoonCopy, publicFeatureError } from "../lib/comingSoon";
+import MobilePro from "../components/mobile/MobilePro";
 
 type OpsStripe = { checkoutReady?: boolean; webhookReady?: boolean };
 
@@ -171,7 +172,42 @@ export default function Pro() {
       heroMeta={lastUpdatedStamp()}
       maxWidth="xl"
       showRelated={false}
+      shellClassName="hi-mobile-pro"
     >
+        <div className="hi-narrow-only">
+          <MobilePro
+            features={FEATURES.map((feature) => ({
+              title:
+                feature.title === "My Pulse alerts"
+                  ? "My Pulse alerts for favorite teams and players"
+                  : feature.title === "Print & export packet"
+                    ? "Print & export packet (CSV / JSON)"
+                    : feature.title === "Pick ’Em accountability"
+                      ? "Pick ’Em accountability stats"
+                      : feature.title,
+            }))}
+            annualPrice="$40"
+            monthlyPrice="$5"
+            checkoutReady={checkoutReady}
+            opsLoaded={opsLoaded}
+            isPro={sub.isPro}
+            planLabel={sub.plan === "annual" ? "Annual plan" : "Monthly plan"}
+            renewsLabel={
+              sub.renewsAt
+                ? `${sub.cancelAtPeriodEnd ? "Access ends " : "Renews "}${sub.renewsAt.toLocaleDateString(undefined, { dateStyle: "medium" })}${sub.cancelAtPeriodEnd ? " (cancel at period end)" : ""}`
+                : ""
+            }
+            signedIn={hasLocalAuthToken()}
+            error={error}
+            portalError={portalError}
+            checkoutLoading={checkoutLoading}
+            portalLoading={portalLoading}
+            onCheckout={(plan) => void handleCheckout(plan)}
+            onPortal={() => void handlePortal()}
+            onSignIn={() => setShowAuth(true)}
+          />
+        </div>
+        <div className="hi-wide-only">
         {!sub.isPro && checkoutReady && !hasLocalAuthToken() ? (
           <GuestNotice page="pro" />
         ) : null}
@@ -315,6 +351,7 @@ export default function Pro() {
             your account
           </a>
           .
+        </div>
         </div>
 
       {showAuth && (
