@@ -17,6 +17,8 @@ import { isoToDisplayDate, lastUpdatedStamp } from "../lib/dataTrust";
 import { makeGameId } from "../lib/gameCenter";
 import { eastStandings, pulseEdition, westStandings } from "../lib/pulseData";
 import MobileTeam from "../components/mobile/MobileTeam";
+import { TeamDeskView, useTeamDesk } from "../components/TeamDeskPanel";
+import type { EditionRecord } from "../lib/teamDesk";
 import type { PhoneStandingSlice } from "../lib/mobileDesk";
 
 function editionStanding(row: (typeof eastStandings)[number]): PhoneStandingSlice {
@@ -88,6 +90,27 @@ export default function Team() {
           url: `https://hoopsintel.net/team/${abbr.toLowerCase()}`,
         }
       : undefined,
+  });
+
+  const edition: EditionRecord | null = teamIntel?.standing
+    ? {
+        wins: teamIntel.standing.wins,
+        losses: teamIntel.standing.losses,
+        rank: teamIntel.standing.rank,
+        conf: teamIntel.standing.conf === "west" ? "west" : "east",
+        streak: teamIntel.standing.streak,
+        last10: teamIntel.standing.last10,
+      }
+    : null;
+  const desk = useTeamDesk({
+    abbr: fullName ? abbr : "",
+    name: fullName ?? "",
+    edition,
+    injuries: (teamIntel?.injuries ?? []).map((row) => ({
+      player: row.player,
+      status: row.status,
+      injury: row.injury,
+    })),
   });
 
   if (!fullName) {
@@ -169,6 +192,7 @@ export default function Team() {
                   }
                 : null
             }
+            desk={<TeamDeskView model={desk} testId="team-desk-take-phone" />}
           />
         </div>
         <div className="hi-wide-only">
@@ -230,6 +254,10 @@ export default function Team() {
               </div>
             )}
           </div>
+        </div>
+
+        <div className="mb-6">
+          <TeamDeskView model={desk} testId="team-desk-take-wide" />
         </div>
 
         {playoffRow && (

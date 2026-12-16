@@ -197,7 +197,7 @@ export function playerCoverageEmptyState(
   return {
     kicker: "Archive only",
     title: `No current NBA stats for ${name}`,
-    body: "This page is built from archive mentions only. Hoops Intel is not publishing a current roster card, Pulse line, or live counting stats here.",
+    body: "This page has no Pulse card and no roster line from the desk. Hoops Intel is not inventing either. An ESPN season line, when the feed has one, is labeled in the desk take.",
     pill: "ARCHIVE ONLY",
   };
 }

@@ -74,7 +74,9 @@ function previewLikeVercel() {
 const DESK_APIS = {
   "/api/standings": { entry: "api/_lib/standingsProxy.ts", exportName: "handleStandingsRequest" },
   "/api/player-season": { entry: "api/_lib/playerSeasonProxy.ts", exportName: "handlePlayerSeasonRequest" },
+  "/api/player-form": { entry: "api/_lib/playerFormProxy.ts", exportName: "handlePlayerFormRequest" },
   "/api/season-schedule": { entry: "api/_lib/seasonScheduleProxy.ts", exportName: "handleSeasonScheduleRequest" },
+  "/api/team-results": { entry: "api/_lib/teamResultsProxy.ts", exportName: "handleTeamResultsRequest" },
 };
 
 const deskHandlerPromises = new Map();
