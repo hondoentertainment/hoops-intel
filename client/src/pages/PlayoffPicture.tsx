@@ -8,6 +8,7 @@ import {
   PLAYOFF_PICTURE_METHOD,
   PLAYOFF_PICTURE_RUNS,
   decodePins,
+  encodePins,
   encodePictureSearch,
   formatMeanWins,
   formatShare,
@@ -121,8 +122,18 @@ export default function PlayoffPicture() {
   const [showAll, setShowAll] = useState(false);
   const [copied, setCopied] = useState(false);
 
+  const standingsStamp = standings.data?.fetchedAt ?? 0;
+
   useEffect(() => {
+    if (!standingsStamp) {
+      if (!standings.loading) setScheduleLoading(false);
+      return;
+    }
     let active = true;
+    // Drop the previous slate before the new one arrives. A fresh standings
+    // table already includes games that finished while this tab was hidden.
+    setSchedule(null);
+    setScheduleError(null);
     setScheduleLoading(true);
     fetchSeasonSchedule()
       .then((next) => {
@@ -141,7 +152,17 @@ export default function PlayoffPicture() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [standingsStamp, standings.loading]);
+
+  useEffect(() => {
+    if (!schedule?.complete) return;
+    const raw = readPicturePinParam(params.toString());
+    const kept = decodePins(raw, schedule.games);
+    const requested = raw.split(",").map((part) => part.trim()).filter(Boolean);
+    if (requested.length === Object.keys(kept).length && encodePins(kept) === requested.sort().join(",")) return;
+    const teamCode = readPictureTeam(params.toString()) || "";
+    setParams(new URLSearchParams(encodePictureSearch(teamCode, kept).replace(/^\?/, "")));
+  }, [schedule, params, setParams]);
 
   const teams = standings.data ? teamsFromStandings(standings.data) : null;
   const games = schedule?.complete ? schedule.games : [];

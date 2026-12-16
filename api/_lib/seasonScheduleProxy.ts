@@ -8,11 +8,11 @@ import {
 } from "../../client/src/lib/seasonSchedule.js";
 
 const SCHEDULE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams";
-const FRESH_MS = 15 * 60 * 1000;
+const FRESH_MS = 60 * 1000;
 const POOL = 4;
 
 export const SEASON_SCHEDULE_CACHE_CONTROL =
-  "public, max-age=60, s-maxage=300, stale-while-revalidate=1800";
+  "public, max-age=30, s-maxage=60, stale-while-revalidate=300";
 
 export interface SeasonScheduleDeps {
   fetchImpl?: typeof fetch;

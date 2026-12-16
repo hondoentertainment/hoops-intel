@@ -6,7 +6,7 @@ export const PLAYOFF_PICTURE_RUNS = 2000;
 
 export const PLAYOFF_PICTURE_METHOD = [
   "Current wins and losses are the ESPN standings table: 15 teams in each conference.",
-  "Remaining games are regular-season events ESPN still lists as not final. Each game is kept once. The date is the Eastern Time tip date.",
+  "Remaining games are regular-season events ESPN still lists as not final. Each game is kept once. The date is the Eastern Time tip date. The NBA Cup championship is left out, because that game does not count in the standings.",
   "A pin forces that game’s winner. Every unpinned game is an independent draw.",
   "The home team’s win probability is Bill James’ log5 of the two clubs’ current winning percentages. When both clubs have a home record and a road record on the standings feed, the home club uses its home percentage and the road club uses its road percentage. Otherwise both use their overall percentage. A club with no games played is treated as .500.",
   "Each run adds those results to the standings record. Conferences are seeded separately by winning percentage, then wins, then team abbreviation. The abbreviation is only a stable sort. It is not the NBA tiebreaker. Head-to-head, division title, and conference record are not in this feed, so they are not applied.",

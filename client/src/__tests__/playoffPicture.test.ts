@@ -15,7 +15,13 @@ import {
   type PictureTeam,
   type RemainingGame,
 } from "../lib/playoffPicture";
-import { dedupeRemainingGames, easternTipDate, espnScheduleTargets, remainingGamesFromTeamSchedule } from "../lib/seasonSchedule";
+import {
+  dedupeRemainingGames,
+  easternTipDate,
+  espnScheduleTargets,
+  isNbaCupChampionship,
+  remainingGamesFromTeamSchedule,
+} from "../lib/seasonSchedule";
 
 const CODES = Object.keys(TEAM_NAMES);
 
@@ -150,6 +156,42 @@ describe("playoff picture", () => {
     expect(games).toEqual([{ id: "SAS-TOR-20261216", date: "2026-12-16", away: "SAS", home: "TOR" }]);
     expect(dedupeRemainingGames([...games, ...games])).toHaveLength(1);
     expect(espnScheduleTargets()).toHaveLength(30);
+    const cupFinal = {
+      date: "2026-12-17T02:00:00Z",
+      competitions: [
+        {
+          date: "2026-12-17T02:00:00Z",
+          type: { id: "39", abbreviation: "CC" },
+          notes: [{ headline: "NBA Cup Championship" }],
+          status: { type: { state: "pre", completed: false } },
+          competitors: [
+            { homeAway: "home", team: { abbreviation: "NY" } },
+            { homeAway: "away", team: { abbreviation: "SA" } },
+          ],
+        },
+      ],
+    };
+    expect(isNbaCupChampionship(cupFinal.competitions[0])).toBe(true);
+    const withCup = remainingGamesFromTeamSchedule({
+      status: "success",
+      events: [
+        {
+          date: "2026-12-17T00:30:00Z",
+          competitions: [
+            {
+              date: "2026-12-17T00:30:00Z",
+              status: { type: { state: "pre", completed: false } },
+              competitors: [
+                { homeAway: "home", team: { abbreviation: "TOR" } },
+                { homeAway: "away", team: { abbreviation: "SA" } },
+              ],
+            },
+          ],
+        },
+        cupFinal,
+      ],
+    });
+    expect(withCup.map((game) => game.id)).toEqual(["SAS-TOR-20261216"]);
     expect(remainingGamesFromTeamSchedule({ status: "error", events: [] })).toEqual([]);
   });
 });

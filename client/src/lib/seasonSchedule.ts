@@ -39,6 +39,22 @@ export function seasonLabelFromSchedule(data: unknown): string | null {
   return label || null;
 }
 
+/**
+ * ESPN marks the Cup title game CC/39 and still files it on the regular-season
+ * schedule. That game does not count in the standings. Same rule as
+ * scripts/lib/cup-standings.mjs.
+ */
+export function isNbaCupChampionship(competition: unknown): boolean {
+  if (!isRecord(competition)) return false;
+  const type = isRecord(competition.type) ? competition.type : {};
+  if (type.abbreviation === "CC" || String(type.id ?? "") === "39") return true;
+  const notes = Array.isArray(competition.notes) ? competition.notes : [];
+  return notes.some((note) => {
+    const headline = isRecord(note) ? String(note.headline ?? "").trim() : "";
+    return /^(?:emirates\s+)?nba cup\s*(?:[-–—]\s*)?(?:championship|final)$/i.test(headline);
+  });
+}
+
 /** Games ESPN has not marked final. Completed results stay in the standings table instead. */
 export function remainingGamesFromTeamSchedule(data: unknown): RemainingGame[] {
   if (!scheduleDocumentOk(data) || !isRecord(data)) return [];
@@ -46,7 +62,7 @@ export function remainingGamesFromTeamSchedule(data: unknown): RemainingGame[] {
   for (const event of data.events as unknown[]) {
     if (!isRecord(event)) continue;
     const competition = Array.isArray(event.competitions) ? event.competitions[0] : null;
-    if (!isRecord(competition)) continue;
+    if (!isRecord(competition) || isNbaCupChampionship(competition)) continue;
     const status = isRecord(competition.status) ? competition.status : {};
     const type = isRecord(status.type) ? status.type : {};
     const state = String(type.state ?? "");
