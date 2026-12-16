@@ -578,6 +578,8 @@ export function lastmodForLoc(loc, ctx) {
   const deskTied = new Set([
     "/injuries",
     "/standings",
+    "/power-rankings",
+    "/awards",
     "/tonight",
     "/playoffs",
     "/watch-guide",

@@ -87,6 +87,14 @@
       "destination": "/spa.html"
     },
     {
+      "source": "/power-rankings",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/awards",
+      "destination": "/spa.html"
+    },
+    {
       "source": "/tonight",
       "destination": "/spa.html"
     },
@@ -498,6 +506,24 @@
     },
     {
       "source": "/standings",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/power-rankings",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/awards",
       "headers": [
         {
           "key": "Cache-Control",
@@ -941,6 +967,12 @@
     },
     "api/standings.ts": {
       "maxDuration": 15
+    },
+    "api/power-rankings.ts": {
+      "maxDuration": 15
+    },
+    "api/award-races.ts": {
+      "maxDuration": 30
     },
     "api/push-alert-history.ts": {
       "maxDuration": 10

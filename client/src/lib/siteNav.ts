@@ -192,6 +192,8 @@ export const TOOLS_DIRECTORY: ToolLink[] = [
   { label: "Desk", href: "/", description: "Daily briefing and Pulse Index. During July–September camp, an empty slate points at camp intel.", category: "desk" },
   { label: "Tonight", href: "/tonight", description: "Tonight's ESPN slate — empty when the league is dark, with a pointer to the desk", category: "desk" },
   { label: "Standings", href: "/standings", description: "Full NBA standings for all 30 teams, both conferences, from ESPN", category: "desk" },
+  { label: "Power rankings", href: "/power-rankings", description: "All 30 teams, ranked from ESPN record, point differential, and last 10", category: "desk" },
+  { label: "Award races", href: "/awards", description: "MVP and Rookie of the Year boards from ESPN season stats and roster experience", category: "desk" },
   { label: "Betting intel", href: "/betting-intel", description: "Line movement and market context for tonight's slate", category: "desk" },
   { label: "Players", href: "/players", description: "Active ESPN rosters and the all-time NBA directory back to 1946", category: "desk" },
   { label: "Archive", href: "/archive", description: "Past morning editions", category: "desk" },
