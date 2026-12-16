@@ -156,7 +156,7 @@ const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
   },
   "/performance": {
     title: "Season Performance Tracker | Hoops Intel",
-    description: "AI-assisted season performance tracking and trend analysis for NBA players.",
+    description: "Graded straight-up record of the desk’s published game reads for the 2026–27 season, plus the 2025–26 archive.",
     canonicalPath: "/performance",
   },
   "/momentum": {

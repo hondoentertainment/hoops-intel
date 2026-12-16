@@ -202,7 +202,7 @@ export const TOOLS_DIRECTORY: ToolLink[] = [
   { label: "Picks", href: "/pick-em", description: "Regular-season Pick 'Em — straight-up winners when ESPN posts a slate", category: "play" },
   { label: "Injuries", href: "/injuries", description: "Last-known injury report", category: "postseason" },
   { label: "Rival alerts", href: "/rivals", description: "Headline banners for grudge games", category: "postseason" },
-  { label: "Performance", href: "/performance", description: "AI season tracker", category: "analysis" },
+  { label: "Performance", href: "/performance", description: "Graded desk straight-up record", category: "analysis" },
   { label: "Momentum", href: "/momentum", description: "Game momentum swings", category: "analysis" },
   { label: "Lineups", href: "/lineups", description: "Lineup intel", category: "analysis" },
   { label: "Trade value", href: "/trade-value", description: "Trade value charts", category: "analysis" },

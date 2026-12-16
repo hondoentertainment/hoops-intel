@@ -157,6 +157,19 @@ async function main() {
     process.exit(1);
   }
 
+  // Snapshot published reads before generate-edition overwrites pulseData.
+  // Settlement after a successful edition pairs those reads with the new finals.
+  // No new cron: this runner is already the daily job. Backfill regenerates old
+  // dates and must not re-grade the open slate against them.
+  if (!backfill) {
+    try {
+      const { captureOpenReads } = await import("./grade-desk-record.mjs");
+      captureOpenReads();
+    } catch (err) {
+      console.warn(`⚠ Desk record capture: ${err.message}`);
+    }
+  }
+
   console.log("");
   console.log(`   Running ${scripts.length} scripts...\n`);
 
@@ -199,6 +212,16 @@ async function main() {
       failed++;
       if (critical) criticalFailed = true;
       console.error(`❌ ${name} — FAILED: ${err.message}\n`);
+    }
+  }
+
+  const editionOk = results.some((r) => r.name === "Edition" && r.status === "success");
+  if (editionOk && !backfill) {
+    try {
+      const { settleOpenReads } = await import("./grade-desk-record.mjs");
+      settleOpenReads();
+    } catch (err) {
+      console.warn(`⚠ Desk record settle: ${err.message}`);
     }
   }
 
