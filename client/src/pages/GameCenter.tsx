@@ -20,6 +20,7 @@ import { useMetaTags } from "../lib/useMetaTags";
 import { gamePageMeta } from "../lib/seoConfig";
 import { useLiveScores } from "../lib/useLiveScores";
 import { liveScoresTrustLabel } from "../lib/dataTrust";
+import { GameNarrativeView, useGameNarrative } from "../components/GameNarrative";
 
 function useGameCenter(gameId: string) {
   const fallback = useMemo(() => getGameCenterById(gameId), [gameId]);
@@ -98,6 +99,15 @@ export default function GameCenter() {
     const live = matchLiveScoreboardGame(baseGame.away.abbr, baseGame.home.abbr, liveData?.games);
     return mergeLiveIntoGameCenter(baseGame, live);
   }, [baseGame, liveData?.games]);
+
+  const narrative = useGameNarrative(game ? {
+    gameId: game.gameId,
+    espnGameId: game.espnGameId,
+    status: game.status,
+    away: game.away.abbr,
+    home: game.home.abbr,
+    time: game.time,
+  } : null);
 
   const share = game ? gameCenterShareMeta(game) : null;
   const lineMove = game ? gameCenterLineMovement(game.away.abbr, game.home.abbr, game.betting) : null;
@@ -249,6 +259,12 @@ export default function GameCenter() {
             <a href="/watch-guide" className="hi-arrow-link text-sm min-h-11 inline-flex items-center">Watch guide</a>
           </nav>
         </section>
+
+        {narrative.phase !== "idle" ? (
+          <section className="enhanced-card p-5 md:p-6 mb-6">
+            <GameNarrativeView state={narrative} />
+          </section>
+        ) : null}
 
         {activePlayoffSeries && playoffIntel && (
           <section
@@ -424,6 +440,7 @@ export default function GameCenter() {
           game={game}
           leaders={leaders}
           notice={error ? "Live Game Center API unavailable. Showing cached edition data." : undefined}
+          narrative={narrative}
         />
       </div>
     </ToolPageLayout>
