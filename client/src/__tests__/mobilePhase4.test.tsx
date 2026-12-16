@@ -15,7 +15,6 @@ import {
   phoneTeamResult,
   type PhoneStandingSlice,
 } from "../lib/mobileDesk";
-import { gamePreviews, gameResults } from "../lib/pulseData";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 
@@ -53,12 +52,20 @@ describe("phone team helpers", () => {
     expect(
       phoneTeamResult("SAS", { awayTeam: "BOS", homeTeam: "LAL", awayScore: 100, homeScore: 90, gameId: "BOS-LAL-20261214" }),
     ).toBeNull();
-    const real = gameResults.find((game) => game.homeTeam === "MEM" || game.awayTeam === "MEM");
-    expect(real).toBeTruthy();
-    const card = phoneTeamResult("MEM", real!);
+    const memFinal = {
+      awayTeam: "MEM",
+      homeTeam: "LAL",
+      awayScore: 112,
+      homeScore: 108,
+      gameId: "MEM-LAL-20261214",
+      topPerformer: "Ja Morant",
+      topLine: "28 PTS · 8 AST",
+      recap: "Morant led Memphis past Los Angeles.",
+    };
+    const card = phoneTeamResult("MEM", memFinal);
     expect(card?.scoreLine.startsWith("MEM ")).toBe(true);
-    expect(card?.scoreLine).toContain(real!.awayTeam === "MEM" ? real!.homeTeam : real!.awayTeam);
-    expect(card?.href).toBe(`/game/${real!.gameId}`);
+    expect(card?.scoreLine).toContain("LAL");
+    expect(card?.href).toBe(`/game/${memFinal.gameId}`);
   });
 
   it("lists archive headlines that were passed in", () => {
@@ -167,15 +174,22 @@ describe("mobile team screen", () => {
   });
 
   it("shows tonight when the edition has a preview and no final", () => {
-    const preview = gamePreviews.find((game) => game.awayTeam === "SAS" || game.homeTeam === "SAS");
+    const preview = {
+      awayTeam: "SAS",
+      homeTeam: "TOR",
+      time: "7:30 PM ET",
+      tv: "DAZN SAS",
+      gameId: "SAS-TOR-20261216",
+      storyline: "Fixture preview that is not a final.",
+    };
     render(
       <MobileTeam
         abbr="SAS"
         fullName="San Antonio Spurs"
         standing={null}
         conference={[]}
-        recentGames={gameResults.filter((game) => game.awayTeam === "SAS" || game.homeTeam === "SAS")}
-        previews={preview ? [preview] : []}
+        recentGames={[]}
+        previews={[preview]}
         editions={[]}
         injuries={[]}
         pulsePlayers={[]}
@@ -184,12 +198,8 @@ describe("mobile team screen", () => {
         updatedLabel=""
       />,
     );
-    if (preview) {
-      expect(screen.getByRole("heading", { name: "Tonight" })).toBeInTheDocument();
-      expect(screen.getByRole("link", { name: new RegExp(`${preview.awayTeam} @ ${preview.homeTeam}`) })).toBeInTheDocument();
-    } else {
-      expect(screen.getByText(/No game for SAS/)).toBeInTheDocument();
-    }
+    expect(screen.getByRole("heading", { name: "Tonight" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /SAS @ TOR/ })).toBeInTheDocument();
     expect(screen.queryByText(/SAS 123/)).toBeNull();
   });
 });
