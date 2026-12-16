@@ -4,6 +4,7 @@
  */
 
 import { readPickStreak } from "./pickEmEngagement";
+import { loadTriviaStreak, triviaAceProgress, triviaMasterProgress } from "./triviaStreak";
 import { readVisitCount } from "./visitCount";
 import { playoffSeries, type PlayoffRound } from "./playoffData";
 
@@ -11,7 +12,11 @@ export const ENGAGEMENT_BADGE_IDS = {
   pickemStreak7: "pickem-streak-7",
   visitSeven: "visit-seven",
   bracketRoundPerfect: "bracket-round-perfect",
+  triviaAce: "trivia-ace",
+  triviaMaster: "trivia-master",
 } as const;
+
+export { triviaAceProgress, triviaMasterProgress };
 
 interface BracketPick {
   series_id: string;
@@ -114,6 +119,9 @@ export function evaluateEngagementBadgeIds(): string[] {
   if (hasPickEmStreak7()) earned.push(ENGAGEMENT_BADGE_IDS.pickemStreak7);
   if (hasVisitSeven()) earned.push(ENGAGEMENT_BADGE_IDS.visitSeven);
   if (hasBracketRoundPerfect()) earned.push(ENGAGEMENT_BADGE_IDS.bracketRoundPerfect);
+  const trivia = loadTriviaStreak();
+  if (trivia.streak >= 5) earned.push(ENGAGEMENT_BADGE_IDS.triviaAce);
+  if (trivia.totalCorrect >= 50) earned.push(ENGAGEMENT_BADGE_IDS.triviaMaster);
   return earned;
 }
 

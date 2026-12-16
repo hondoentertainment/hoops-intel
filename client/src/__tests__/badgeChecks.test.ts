@@ -6,6 +6,7 @@ import {
   hasVisitSeven,
   pickEmStreakProgress,
   syncEngagementBadges,
+  triviaAceProgress,
   visitSevenProgress,
 } from "../lib/badgeChecks";
 
@@ -42,10 +43,29 @@ describe("badgeChecks", () => {
     expect(ids).toContain(ENGAGEMENT_BADGE_IDS.visitSeven);
     expect(ids).toContain(ENGAGEMENT_BADGE_IDS.pickemStreak7);
 
+    localStorage.setItem("hoops-iq-streak", JSON.stringify({
+      lastDate: "2026-12-16",
+      streak: 5,
+      longest: 5,
+      totalCorrect: 50,
+      totalAnswered: 60,
+      history: [],
+    }));
+    expect(evaluateEngagementBadgeIds()).toEqual(expect.arrayContaining([
+      ENGAGEMENT_BADGE_IDS.triviaAce,
+      ENGAGEMENT_BADGE_IDS.triviaMaster,
+    ]));
+    expect(triviaAceProgress()).toBe(100);
+
     syncEngagementBadges();
     const stored = JSON.parse(localStorage.getItem("hoops-intel-badges")!);
     expect(stored.earnedBadges.map((b: { id: string }) => b.id)).toEqual(
-      expect.arrayContaining([ENGAGEMENT_BADGE_IDS.visitSeven, ENGAGEMENT_BADGE_IDS.pickemStreak7]),
+      expect.arrayContaining([
+        ENGAGEMENT_BADGE_IDS.visitSeven,
+        ENGAGEMENT_BADGE_IDS.pickemStreak7,
+        ENGAGEMENT_BADGE_IDS.triviaAce,
+        ENGAGEMENT_BADGE_IDS.triviaMaster,
+      ]),
     );
   });
 });

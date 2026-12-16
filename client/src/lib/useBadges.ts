@@ -6,6 +6,8 @@ import {
   bracketRoundPerfectProgress,
   evaluateEngagementBadgeIds,
   pickEmStreakProgress,
+  triviaAceProgress,
+  triviaMasterProgress,
   visitSevenProgress,
 } from "./badgeChecks";
 import { allBadges, type Badge } from "./badgesData";
@@ -175,6 +177,12 @@ export function useBadges() {
       }
       if (!earned && badge.id === "bracket-round-perfect") {
         progress = bracketRoundPerfectProgress();
+      }
+      if (!earned && badge.id === "trivia-ace") {
+        progress = triviaAceProgress();
+      }
+      if (!earned && badge.id === "trivia-master") {
+        progress = triviaMasterProgress();
       }
       return {
         ...badge,
