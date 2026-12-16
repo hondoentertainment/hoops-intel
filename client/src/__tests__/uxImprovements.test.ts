@@ -32,6 +32,7 @@ describe("player tool cross-links", () => {
     const links = buildPlayerToolLinks("Victor Wembanyama", "SAS");
     expect(links.map((l) => l.href)).toEqual([
       "/compare-players?a=Victor%20Wembanyama",
+      "/tools/compare?a=victor-wembanyama",
       "/trade-value?player=Victor%20Wembanyama",
       "/projections?team=SAS",
       "/injuries?player=Victor%20Wembanyama",

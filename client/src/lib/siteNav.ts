@@ -217,6 +217,8 @@ export const TOOLS_DIRECTORY: ToolLink[] = [
   { label: "Ref reports", href: "/refs", description: "Crew tendencies", category: "analysis" },
   { label: "Ask Hoops Intel", href: "/ask", description: "Full-page assistant", category: "analysis" },
   { label: "Player compare", href: "/compare-players", description: "Pulse Index side-by-side", category: "analysis" },
+  { label: "Season compare", href: "/tools/compare", description: "ESPN regular-season averages, two players", category: "analysis" },
+  { label: "Playoff picture", href: "/tools/playoff-picture", description: "Standings, remaining games, and seeding shares", category: "analysis" },
   { label: "Pulse methodology", href: "/pulse-methodology", description: "How Pulse rankings are judged", category: "analysis" },
   { label: "82-0 Challenge", href: "/82-0", description: "Spin eras, draft a five, chase the perfect season", category: "play" },
   { label: "Community pulse", href: "/community-pulse", description: "Community trends", category: "community" },

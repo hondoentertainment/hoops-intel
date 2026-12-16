@@ -64,6 +64,8 @@ describe("siteNav", () => {
     const hrefs = publicToolsDirectory().map((t) => t.href);
     for (const path of [
       "/compare-players",
+      "/tools/compare",
+      "/tools/playoff-picture",
       "/trade-simulator",
       "/clutch",
       "/refs",

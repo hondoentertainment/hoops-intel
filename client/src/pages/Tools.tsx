@@ -21,6 +21,18 @@ import { TeamPageLinks } from "../components/TeamPageLinks";
 
 const PUBLIC_TOOLS = publicToolsDirectory();
 const FEATURED_TOOLS = deskRailTools();
+const RETURN_TOOLS = [
+  {
+    href: "/tools/compare",
+    title: "Season compare",
+    description: "Any two roster players, side by side on ESPN regular-season averages.",
+  },
+  {
+    href: "/tools/playoff-picture",
+    title: "Playoff picture",
+    description: "ESPN standings and the remaining schedule, with pins or a seeding simulation.",
+  },
+];
 
 const bySection = TOOL_CATEGORY_ORDER.reduce<Record<ToolCategory, typeof PUBLIC_TOOLS>>(
   (acc, cat) => {
@@ -66,6 +78,21 @@ export default function Tools() {
       maxWidth="xl"
       showRelated={false}
     >
+      {category === "all" && !query.trim() ? (
+        <section className="mb-8" aria-labelledby="tools-return" data-testid="tools-return">
+          <h2 id="tools-return" className="enhanced-kicker mb-4">
+            Start here
+          </h2>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {RETURN_TOOLS.map((tool) => (
+              <li key={tool.href}>
+                <DeskLinkCard href={tool.href} title={tool.title} description={tool.description} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
       {category === "all" && !query.trim() ? (
         <section className="mb-8" aria-labelledby="tools-featured">
           <h2 id="tools-featured" className="enhanced-kicker mb-4">

@@ -67,6 +67,8 @@ import {
   Terms,
   Tonight,
   Tools,
+  SeasonCompare,
+  PlayoffPicture,
   TradeSimulator,
   TradeValue,
   Trivia,
@@ -224,6 +226,8 @@ export default function App() {
             <Route path="/my-pulse" component={MyPulse} />
             <Route path="/pro" component={Pro} />
             <Route path="/account" component={Account} />
+            <Route path="/tools/compare" component={SeasonCompare} />
+            <Route path="/tools/playoff-picture" component={PlayoffPicture} />
             <Route path="/tools" component={Tools} />
             <Route path="/more" component={More} />
             <Route path="/embed/:id" component={Embed} />

@@ -35,8 +35,12 @@ const ESPN_LOGO_SLUGS: Record<string, string> = {
   POR: "por", SAC: "sac", SAS: "sa", TOR: "tor", UTA: "utah", WAS: "wsh",
 };
 
+export function espnTeamSlug(team: string): string | null {
+  return ESPN_LOGO_SLUGS[normalizeTeam(team)] ?? null;
+}
+
 export function teamLogoUrl(team: string): string | null {
-  const slug = ESPN_LOGO_SLUGS[normalizeTeam(team)];
+  const slug = espnTeamSlug(team);
   return slug ? `https://a.espncdn.com/i/teamlogos/nba/500/${slug}.png` : null;
 }
 

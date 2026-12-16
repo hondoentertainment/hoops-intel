@@ -75,6 +75,18 @@ const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
       "Explore every Hoops Intel tool — injuries, trade value, lineups, sentiment, refs, watch guide, and more.",
     canonicalPath: "/tools",
   },
+  "/tools/compare": {
+    title: "Compare NBA Season Stats | Hoops Intel",
+    description:
+      "Compare any two current NBA players on ESPN regular-season averages, with a shareable link for the pairing.",
+    canonicalPath: "/tools/compare",
+  },
+  "/tools/playoff-picture": {
+    title: "NBA Playoff Picture | Hoops Intel",
+    description:
+      "ESPN standings and the remaining regular-season schedule, with pinned results or a simple seeding simulation. Not a betting line.",
+    canonicalPath: "/tools/playoff-picture",
+  },
   "/more": {
     title: "More | Hoops Intel",
     description: "Search players, teams, and editions, and open the rest of the Hoops Intel desk.",
@@ -336,6 +348,8 @@ export const STATIC_SITEMAP_PATHS: string[] = [
   "/pulse-history",
   "/playoffs",
   "/tools",
+  "/tools/compare",
+  "/tools/playoff-picture",
   "/injuries",
   "/standings",
   "/tonight",
