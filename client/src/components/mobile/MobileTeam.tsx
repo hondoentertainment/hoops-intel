@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import ErrorBlock from "../ErrorBlock";
 import { slugify } from "../../lib/searchUtils";
 import { addFavoriteTeam, getPreferences, removeFavoriteTeam } from "../../lib/userPreferences";
@@ -89,6 +89,7 @@ export default function MobileTeam({
   playoff,
   unavailable,
   updatedLabel,
+  desk,
 }: {
   abbr: string;
   fullName: string;
@@ -102,6 +103,7 @@ export default function MobileTeam({
   playoff: MobileTeamPlayoff | null;
   unavailable: boolean;
   updatedLabel: string;
+  desk?: ReactNode;
 }) {
   const [tab, setTab] = useState<TabId>("overview");
   const [following, setFollowing] = useState(() =>
@@ -437,6 +439,7 @@ export default function MobileTeam({
 
       {tab === "overview" ? (
         <div style={{ display: "flex", flexDirection: "column", gap: 22, padding: "22px 16px 0" }}>
+          {desk}
           {playoff ? (
             <section>
               <SectionHead title="Playoffs" />

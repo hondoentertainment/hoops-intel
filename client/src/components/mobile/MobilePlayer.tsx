@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import PlayerAvatar from "../PlayerAvatar";
 import { PlayerToolLinks } from "../PlayerToolLinks";
 import ErrorBlock from "../ErrorBlock";
@@ -72,6 +72,7 @@ export default function MobilePlayer({
   updatedLabel,
   intelUnavailable,
   topAwards,
+  desk,
 }: {
   name: string;
   slug: string;
@@ -95,6 +96,7 @@ export default function MobilePlayer({
   updatedLabel: string;
   intelUnavailable: boolean;
   topAwards: number;
+  desk?: ReactNode;
 }) {
   const card = frame?.live ? phonePulseCard(pulse) : null;
   const relatedGames = recentGames.filter((game) => game.href && game.href !== lastGame?.href);
@@ -366,6 +368,8 @@ export default function MobilePlayer({
           <ThinNext />
         </div>
       ) : null}
+
+      {desk ? <div style={{ padding: "16px 16px 0" }}>{desk}</div> : null}
 
       <div data-testid="mobile-player-stats" style={{ display: "flex", flexDirection: "column", gap: 16, padding: "16px 16px 0" }}>
         {card && card.stats.length > 0 ? <StatGrid heading="Counting line" stats={card.stats} /> : null}

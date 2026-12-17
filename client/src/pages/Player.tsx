@@ -23,6 +23,7 @@ import ErrorBlock from "../components/ErrorBlock";
 import { PlayerPageSkeleton } from "../components/PageSkeletons";
 import ShareButton from "../components/ShareButton";
 import MobilePlayer from "../components/mobile/MobilePlayer";
+import { PlayerDeskView, usePlayerDesk } from "../components/PlayerDeskPanel";
 
 function findPlayer(slug: string) {
   const all = getAllPlayers();
@@ -123,6 +124,22 @@ export default function Player() {
           dateModified: pulseEdition.date,
         }
       : undefined,
+  });
+
+  const desk = usePlayerDesk({
+    slug,
+    name: player?.name ?? "",
+    pulse: currentPulse
+      ? {
+          rank: currentPulse.rank,
+          trend: currentPulse.trend,
+          keyStats: currentPulse.keyStats,
+          note: currentPulse.note,
+        }
+      : null,
+    injury: currentInjuryPreview
+      ? { status: currentInjuryPreview.status, injury: currentInjuryPreview.injury }
+      : null,
   });
 
   if (!player) {
@@ -257,6 +274,7 @@ export default function Player() {
           updatedLabel={pulseEdition.date}
           intelUnavailable={intelUnavailable}
           topAwards={editions.filter((ed: { topPlayer?: string }) => ed.topPlayer === player.name).length}
+          desk={<PlayerDeskView model={desk} testId="player-desk-take-phone" />}
         />
       </div>
       <div className="hi-wide-only">
@@ -441,6 +459,7 @@ export default function Player() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Main Column */}
           <div className="lg:col-span-2 space-y-4">
+            <PlayerDeskView model={desk} testId="player-desk-take-wide" />
             {!frame?.live && (
               <div data-testid={thinShell ? "player-thin-state" : undefined}>
                 <EmptyState
