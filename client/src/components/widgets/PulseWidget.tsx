@@ -19,17 +19,17 @@ export default function PulseWidget({ theme = "dark", size = "medium" }: PulseWi
   const cfg = sizeConfig[size];
   const top5 = pulseIndex.slice(0, 5);
 
-  const bg = isDark ? "#111111" : "#FFFFFF";
-  const cardBg = isDark ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.03)";
-  const textPrimary = isDark ? "#FFFFFF" : "#1A1A2E";
-  const textSecondary = isDark ? "rgba(255,255,255,0.5)" : "rgba(0,0,0,0.5)";
-  const accent = "var(--hi-accent)";
-  const border = isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)";
+  const bg = isDark ? "#14120B" : "#F6F4EF";
+  const cardBg = isDark ? "rgba(246,244,239,0.06)" : "#FFFFFF";
+  const textPrimary = isDark ? "#F6F4EF" : "#14120B";
+  const textSecondary = isDark ? "#C8C2B4" : "#686359";
+  const accent = "#C8102E";
+  const border = "#827C70";
 
   const trendColor = (trend: string) => {
     if (trend === "up") return "#10B981";
     if (trend === "down") return "#F43F5E";
-    return "rgba(255,255,255,0.3)";
+    return isDark ? "#C8C2B4" : "#686359";
   };
 
   const trendArrow = (trend: string) => {

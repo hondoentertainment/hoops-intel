@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { gamePageMeta, isPageLevelSeoRoute, NOINDEX_PATHS, playerPageMeta, playerProfileCanonicalUrl, resolveRouteSeo, toMetaTags } from "../lib/seoConfig";
+import { gamePageMeta, isPageLevelSeoRoute, NOINDEX_PATHS, playerPageMeta, playerProfileCanonicalUrl, resolveRouteSeo, STATIC_SITEMAP_PATHS, toMetaTags } from "../lib/seoConfig";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 
@@ -156,6 +156,23 @@ describe("soft-launch and desk SEO", () => {
     expect(html).toContain('rel="canonical"');
     expect(html).toContain('meta[property="og:url"]');
     expect(html).toContain("/player/");
+  });
+
+  it("indexes the playoff picture and league leaders, and keeps embed analytics noindex", () => {
+    for (const path of ["/tools/playoff-picture", "/league-leaders", "/power-rankings", "/awards"]) {
+      const seo = resolveRouteSeo(path);
+      expect(seo?.noindex).toBeUndefined();
+      expect(seo?.canonicalPath).toBe(path);
+      expect(seo?.title).toMatch(/Hoops Intel/);
+      expect(seo?.description.length).toBeGreaterThan(110);
+      expect(STATIC_SITEMAP_PATHS).toContain(path);
+      expect(toMetaTags(seo!).canonicalUrl).toBe(`https://hoopsintel.net${path}`);
+    }
+    expect(resolveRouteSeo("/league-leaders")?.jsonLd?.["@type"]).toBe("WebPage");
+    expect(NOINDEX_PATHS.has("/widgets/analytics")).toBe(true);
+    expect(NOINDEX_PATHS.has("/embed-stats")).toBe(true);
+    expect(STATIC_SITEMAP_PATHS).not.toContain("/widgets/analytics");
+    expect(STATIC_SITEMAP_PATHS).not.toContain("/embed-stats");
   });
 
   it("indexes the draft board (populated weekly, not a stub)", () => {

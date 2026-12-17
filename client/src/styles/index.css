@@ -19,7 +19,7 @@ html {
   --hi-tabbar-height: 4rem;
   --hi-tabbar-clearance: calc(var(--hi-tabbar-height) + 1.5rem + env(safe-area-inset-bottom, 0px));
   --hi-header-offset: calc(3.5rem + env(safe-area-inset-top, 0px));
-  --hi-font-display: "Source Serif 4", "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+  --hi-font-display: "Source Serif 4", "Source Serif 4 Fallback", "Iowan Old Style", Palatino, "Palatino Linotype", serif;
   --hi-font-body: "Inter", "Geist", system-ui, sans-serif;
   --hi-font-mono: "Geist Mono", ui-monospace, monospace;
   --hi-space-1: 4px;

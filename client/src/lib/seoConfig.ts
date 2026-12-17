@@ -2,6 +2,7 @@ import activePlayerItemList from "../data/nba-directory/active-itemlist.json";
 import { narrative, pulseEdition } from "./pulseEditionMeta";
 import { isoToDisplayDate } from "./dataTrust";
 import { isFinalsActive, isPlayoffsActive, playoffSeries, type PlayoffRound } from "./playoffData";
+import { LEAGUE_LEADERS_JSON_LD } from "./leagueLeaders";
 
 export const SITE_ORIGIN = "https://hoopsintel.net";
 export const SITE_NAME = "Hoops Intel";
@@ -133,6 +134,13 @@ const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
     description:
       "Season-long MVP and Rookie of the Year boards ranked from ESPN counting stats, team win percentage, and roster experience.",
     canonicalPath: "/awards",
+  },
+  "/league-leaders": {
+    title: "NBA League Leaders | Hoops Intel",
+    description:
+      "Qualified NBA per-game leaders for points, rebounds, assists, steals, and blocks, taken from ESPN's public statistics feed for the current season.",
+    canonicalPath: "/league-leaders",
+    jsonLd: LEAGUE_LEADERS_JSON_LD,
   },
   "/tonight": {
     title: "Tonight's NBA Slate | Hoops Intel",
@@ -366,6 +374,7 @@ export const STATIC_SITEMAP_PATHS: string[] = [
   "/standings",
   "/power-rankings",
   "/awards",
+  "/league-leaders",
   "/tonight",
   "/players",
   "/watch-guide",

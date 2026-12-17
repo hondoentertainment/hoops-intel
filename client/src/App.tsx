@@ -38,6 +38,7 @@ import {
   HistoryEngine,
   Home,
   InjuryReport,
+  LeagueLeaders,
   LineupIntel,
   Methodology,
   Momentum,
@@ -109,6 +110,8 @@ function pageLoaderLabel(path: string): string {
   if (path.startsWith("/standings")) return "Loading standings";
   if (path.startsWith("/power-rankings")) return "Loading power rankings";
   if (path.startsWith("/awards")) return "Loading award races";
+  if (path.startsWith("/playoff-picture") || path.startsWith("/tools/playoff-picture")) return "Loading playoff picture";
+  if (path.startsWith("/league-leaders")) return "Loading league leaders";
   if (path.startsWith("/tonight")) return "Loading tonight's slate";
   if (path.startsWith("/players") || path.startsWith("/player/")) return "Loading players";
   if (path.startsWith("/archive")) return "Loading archive";
@@ -205,6 +208,7 @@ export default function App() {
             <Route path="/standings" component={Standings} />
             <Route path="/power-rankings" component={PowerRankings} />
             <Route path="/awards" component={AwardRaces} />
+            <Route path="/league-leaders" component={LeagueLeaders} />
             <Route path="/tonight" component={Tonight} />
             <Route path="/players" component={Players} />
             <Route path="/card/:player" component={PlayerCard} />

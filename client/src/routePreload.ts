@@ -20,6 +20,7 @@ const LOADERS: Record<string, () => Promise<PageModule>> = {
   standings: () => import("./pages/Standings"),
   powerRankings: () => import("./pages/PowerRankings"),
   awards: () => import("./pages/AwardRaces"),
+  leagueLeaders: () => import("./pages/LeagueLeaders"),
   tonight: () => import("./pages/Tonight"),
   scores: () => import("./pages/Tonight"),
   players: () => import("./pages/Players"),
@@ -81,6 +82,7 @@ const EXACT: Record<string, string> = {
   "/standings": "standings",
   "/power-rankings": "powerRankings",
   "/awards": "awards",
+  "/league-leaders": "leagueLeaders",
   "/tonight": "tonight",
   "/scores": "scores",
   "/players": "players",
@@ -185,6 +187,7 @@ export const InjuryReport = page("injuries");
 export const Standings = page("standings");
 export const PowerRankings = page("powerRankings");
 export const AwardRaces = page("awards");
+export const LeagueLeaders = page("leagueLeaders");
 export const Tonight = page("tonight");
 export const Scores = page("scores");
 export const Players = page("players");

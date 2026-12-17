@@ -9,6 +9,7 @@ import { profileSeoIndexable } from "../lib/playerRosterStatus";
 describe("playersIndex", () => {
   it("lists Pulse players first and keeps emerging archive names searchable", () => {
     const rows = listBrowsePlayers();
+    expect(listBrowsePlayers()).toBe(rows);
     expect(rows.length).toBeGreaterThan(20);
     const leader = pulseIndex[0];
     expect(rows[0]?.name).toBe(leader?.player);
