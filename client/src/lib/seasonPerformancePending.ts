@@ -653,5 +653,32 @@ export const seasonPerformancePending: OpenDeskReads = [
     "read": "BOS wins — the Celtics' home court and Tatum's current form make this an expected outcome against a Wizards team that has struggled against top-three Eastern opponents all season.",
     "spread": "BOS -10.5",
     "featured": false
+  },
+  {
+    "gameId": "ATL-DEN-20261217",
+    "date": "2026-12-17",
+    "homeTeam": "DEN",
+    "awayTeam": "ATL",
+    "read": "DEN wins 115-109 — Jokic's interior dominance and Denver's home court advantage give the Nuggets the edge over an Atlanta team that has not established a road defensive identity against elite Western centers.",
+    "spread": "DEN -2.0",
+    "featured": false
+  },
+  {
+    "gameId": "DAL-PHI-20261217",
+    "date": "2026-12-17",
+    "homeTeam": "PHI",
+    "awayTeam": "DAL",
+    "read": "PHI wins 118-113 — Philadelphia's home efficiency and depth advantage across all five positions give the Sixers the edge over a Mavericks team on a back-to-back without full rotational rest.",
+    "spread": "PHI -3.0",
+    "featured": true
+  },
+  {
+    "gameId": "POR-IND-20261217",
+    "date": "2026-12-17",
+    "homeTeam": "IND",
+    "awayTeam": "POR",
+    "read": "POR wins 116-112 — Portland's superior record and road conditioning give the Trail Blazers the edge in an Indiana building that can be inconsistent against organized Western opponents.",
+    "spread": "POR -1.5",
+    "featured": false
   }
 ];

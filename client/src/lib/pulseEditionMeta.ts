@@ -1,13 +1,13 @@
 // Generated from pulseData.ts by scripts/generate-sitemap.mjs.
 // The shell imports this stamp so the morning edition is not in the entry bundle.
 export const pulseEdition = {
-  "date": "December 16, 2026",
-  "edition": "Vol. 2026 · No. 322",
-  "subtitle": "Wembanyama Drops 39 as Spurs Stay Hot at 22-5 · Castle's 14 Assists Power San Antonio Past Cleveland · Jokic 30-Point Masterclass Leads Denver Past Portland",
+  "date": "December 17, 2026",
+  "edition": "Vol. 2026 · No. 323",
+  "subtitle": "Luka Drops 42 as Lakers Win at Minnesota in West's Top Clash · Wembanyama 26-16-8 BLK as Spurs Roll in Toronto · Cooper Flagg's 35-13 Triple-Double Powers Dallas Past Brooklyn",
   "editionContext": "regular"
 } as const;
 
 export const narrative = {
-  "headline": "Wembanyama's 39-Point Outburst Keeps Spurs Rolling, Castle Dishes 14 as San Antonio Stays the West's Best at 22-5",
-  "subhead": "Victor Wembanyama erupted for 39 points and 12 rebounds as San Antonio escaped Cleveland 117-113, with Stephon Castle adding 23 points and a slate-high 14 assists. In the late window, Nikola Jokic posted 30 points and 6 assists as Denver topped Portland 120-111 behind a balanced effort that exposed the Trail Blazers' defensive limitations."
+  "headline": "Luka's 42-Point Masterpiece Delivers Lakers a Road Win at Minnesota in the West's Top Clash, While Wembanyama's Shot-Blocking Clinic Keeps Spurs Humming",
+  "subhead": "Luka Doncic poured in 42 points on 8-of-16 from three and Austin Reaves added 35 as the Lakers topped the Timberwolves 121-118 at Target Center — a matchup of the West's top two records that went down to the wire. Victor Wembanyama authored a 26-point, 16-rebound, 8-block masterpiece as San Antonio beat Toronto 106-93, while Cooper Flagg's 35-point, 13-assist performance carried Dallas past Brooklyn 124-118."
 } as const;
