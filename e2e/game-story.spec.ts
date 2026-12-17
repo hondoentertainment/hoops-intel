@@ -1,4 +1,8 @@
 import { test, expect, type Page } from "@playwright/test";
+import { gamePreviews, gameResults } from "../client/src/lib/pulseData";
+
+// Game ids come from the morning edition, not a pinned night. A later edition
+// commit must not send these tests to a matchup that is no longer on the desk.
 
 function collectPageErrors(page: Page): string[] {
   const errors: string[] = [];
@@ -21,13 +25,17 @@ async function visibleStory(page: Page) {
   return story;
 }
 
+const preview = gamePreviews.find((game) => Boolean(game.gameId));
+const finalGame = gameResults.find((game) => game.gameId && game.status === "final");
+
 test("preview game story at 390px waits for tip", async ({ page }) => {
+  test.skip(!preview?.gameId, "This edition has no upcoming game");
   const errors = collectPageErrors(page);
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/game/LAL-MIN-20261216", { waitUntil: "domcontentloaded" });
+  await page.goto(`/game/${preview!.gameId}`, { waitUntil: "domcontentloaded" });
   const story = await visibleStory(page);
   await expect(story).toContainText("Nothing is charted before a play is posted.");
-  await expect(story).toContainText("9:30 PM ET");
+  if (preview!.time) await expect(story).toContainText(preview!.time);
   await expect(story).not.toContainText("%");
   const box = await story.boundingBox();
   expect(box?.width ?? 0).toBeLessThanOrEqual(390);
@@ -37,9 +45,10 @@ test("preview game story at 390px waits for tip", async ({ page }) => {
 });
 
 test("final game story at 390px uses ESPN or an honest empty state", async ({ page }) => {
+  test.skip(!finalGame?.gameId, "This edition has no final");
   const errors = collectPageErrors(page);
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/game/SAS-CLE-20261215", { waitUntil: "domcontentloaded" });
+  await page.goto(`/game/${finalGame!.gameId}`, { waitUntil: "domcontentloaded" });
   const story = await visibleStory(page);
   await expect(story).toContainText("ESPN");
   await expect(story.getByText("Reading ESPN's play-by-play.")).toHaveCount(0, { timeout: 20_000 });
@@ -62,9 +71,10 @@ test("final game story at 390px uses ESPN or an honest empty state", async ({ pa
 });
 
 test("final game story on desktop is in the wide layout", async ({ page }) => {
+  test.skip(!finalGame?.gameId, "This edition has no final");
   const errors = collectPageErrors(page);
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/game/SAS-CLE-20261215", { waitUntil: "domcontentloaded" });
+  await page.goto(`/game/${finalGame!.gameId}`, { waitUntil: "domcontentloaded" });
   const story = await visibleStory(page);
   await expect(story.getByRole("heading", { name: "How the game turned" })).toBeVisible();
   await expect(story.getByText("Reading ESPN's play-by-play.")).toHaveCount(0, { timeout: 20_000 });
