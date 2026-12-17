@@ -17,6 +17,7 @@ import {
   type PulseBoardSource,
 } from "../../lib/mobileDesk";
 import { pulseEdition } from "../../lib/pulseData";
+import { GameNarrativeView, type NarrativeViewState } from "../GameNarrative";
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--hi-focus,#1D4E89)]";
@@ -237,10 +238,12 @@ export default function MobileGame({
   game,
   leaders,
   notice,
+  narrative,
 }: {
   game: GameCenterResponse;
   leaders: MobileGameLeader[];
   notice?: string;
+  narrative?: NarrativeViewState | null;
 }) {
   const [tab, setTab] = useState<GameTab>("recap");
   const [recapOpen, setRecapOpen] = useState(false);
@@ -329,6 +332,11 @@ export default function MobileGame({
               <p className="mt-3 text-[13px] leading-[18px] font-medium" style={{ color: "var(--hi-ink-secondary,#4A4740)" }}>
                 {game.series.summary}
               </p>
+            ) : null}
+            {narrative && narrative.phase !== "idle" ? (
+              <div className="pt-6">
+                <GameNarrativeView state={narrative} />
+              </div>
             ) : null}
             <section className="pt-6">
               <SectionRule title="Leaders" aside={leaders.length > 0 ? "From the ESPN box" : undefined} />
