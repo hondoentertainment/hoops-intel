@@ -2,6 +2,7 @@
 // Self-contained: inlines Supabase REST fetch, handles auth, localStorage fallback
 
 import { useState, useEffect, useCallback, type ReactNode } from "react";
+import { DeskCallRecord } from "./DeskRecordBadge";
 
 // ═══════════════════════════════════════════════════════════
 // TYPES
@@ -316,6 +317,12 @@ function GameCard({ game, gameId, pickedTeam, locked, onPick }: GameCardProps) {
           {game.keyMatchup}
         </div>
       )}
+      <DeskCallRecord
+        prediction={game.prediction}
+        homeTeam={game.homeTeam}
+        awayTeam={game.awayTeam}
+        featured={Boolean(game.featured)}
+      />
     </div>
   );
 }
@@ -519,6 +526,12 @@ function PhoneGameCard({ game, gameId, pickedTeam, locked, onPick }: GameCardPro
           {blurb}
         </p>
       ) : null}
+      <DeskCallRecord
+        prediction={game.prediction}
+        homeTeam={game.homeTeam}
+        awayTeam={game.awayTeam}
+        featured={Boolean(game.featured)}
+      />
     </article>
   );
 }

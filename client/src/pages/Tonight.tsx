@@ -1,3 +1,4 @@
+import { DeskCallRecord } from "../components/DeskRecordBadge";
 import EditorialShell from "../components/EditorialShell";
 import SiteFooter from "../components/SiteFooter";
 import { AskInFlowCta } from "../components/AskHoopsIntel";
@@ -87,6 +88,7 @@ export default function Tonight() {
                 featured?: boolean;
                 storyline?: string;
                 keyMatchup?: string;
+                prediction?: string;
               }>).map((preview) => (
                 <div
                   key={preview.gameId || `${preview.awayTeam}-${preview.homeTeam}`}
@@ -103,6 +105,12 @@ export default function Tonight() {
                       note={preview.storyline || preview.keyMatchup || ""}
                     />
                   </a>
+                  <DeskCallRecord
+                    prediction={preview.prediction}
+                    homeTeam={preview.homeTeam}
+                    awayTeam={preview.awayTeam}
+                    featured={Boolean(preview.featured)}
+                  />
                   <TonightPlayerLinks game={preview} />
                   <div className="flex flex-wrap items-center gap-1.5 px-1" data-testid="tonight-team-links">
                     <span className="enhanced-kicker">Teams</span>

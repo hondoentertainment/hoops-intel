@@ -1,3 +1,4 @@
+import { DeskRecordBadge } from "./DeskRecordBadge";
 import { computeBeatTheDesk, type BeatTheDeskSummary, type GamePreviewPickLike } from "../lib/beatTheDesk";
 import type { FinalGameLite } from "../lib/pickSettlement";
 
@@ -50,20 +51,25 @@ export default function BeatTheDeskPanel({ games, editionDate, results = [], com
   const deskSettled = summary.deskWins + summary.deskLosses;
   const deskPct = deskSettled > 0 ? Math.round((summary.deskWins / deskSettled) * 100) : null;
 
+  const seasonBadge = summary.rows.some((row) => row.deskPick) ? <DeskRecordBadge /> : null;
+
   if (compact) {
     return (
-      <div className="text-xs text-white/55 leading-relaxed">
-        {headlineForSummary(summary)}
-        {settled > 0 ? (
-          <span className="mono-data text-emerald-300/90">
-            {" "}
-            You {summary.userWins}-{summary.userLosses}
-            {userPct !== null ? ` (${userPct}%)` : ""}
-            {summary.deskWins + summary.deskLosses > 0
-              ? ` · Desk ${summary.deskWins}-${summary.deskLosses}${deskPct !== null ? ` (${deskPct}%)` : ""}`
-              : ""}
-          </span>
-        ) : null}
+      <div>
+        <div className="text-xs text-white/55 leading-relaxed">
+          {headlineForSummary(summary)}
+          {settled > 0 ? (
+            <span className="mono-data text-emerald-300/90">
+              {" "}
+              You {summary.userWins}-{summary.userLosses}
+              {userPct !== null ? ` (${userPct}%)` : ""}
+              {summary.deskWins + summary.deskLosses > 0
+                ? ` · Desk ${summary.deskWins}-${summary.deskLosses}${deskPct !== null ? ` (${deskPct}%)` : ""}`
+                : ""}
+            </span>
+          ) : null}
+        </div>
+        {seasonBadge}
       </div>
     );
   }
@@ -91,6 +97,7 @@ export default function BeatTheDeskPanel({ games, editionDate, results = [], com
         <p className="text-xs mt-2 leading-relaxed" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
           {headlineForSummary(summary)}
         </p>
+        {seasonBadge}
       </div>
 
       <div className="flex flex-wrap gap-2 mb-4">

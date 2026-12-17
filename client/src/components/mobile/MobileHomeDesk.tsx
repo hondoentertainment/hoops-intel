@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { DeskCallRecord } from "../DeskRecordBadge";
 import MorningCoffee from "../MorningCoffee";
 import { deskKickerLine } from "../../lib/enhancedDesk";
 import { playerSlug } from "../../lib/identity";
@@ -335,6 +336,12 @@ export default function MobileHomeDesk({
                     </span>
                   ))}
                 </div>
+                <DeskCallRecord
+                  prediction={game.prediction}
+                  homeTeam={game.homeTeam}
+                  awayTeam={game.awayTeam}
+                  featured={Boolean(game.featured)}
+                />
               </li>
             ))}
           </ul>
