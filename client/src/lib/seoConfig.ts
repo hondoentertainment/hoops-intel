@@ -122,6 +122,18 @@ const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
       "Complete NBA standings for all 30 teams. Wins, losses, winning percentage, games behind, streak, last 10, and home and road records from ESPN, with playoff and play-in cutoffs.",
     canonicalPath: "/standings",
   },
+  "/power-rankings": {
+    title: "NBA Power Rankings | Hoops Intel",
+    description:
+      "Weekly power rankings for all 30 NBA teams from ESPN record, point differential, and last-10 form, with a desk note written from those numbers.",
+    canonicalPath: "/power-rankings",
+  },
+  "/awards": {
+    title: "MVP and Rookie of the Year Races | Hoops Intel",
+    description:
+      "Season-long MVP and Rookie of the Year boards ranked from ESPN counting stats, team win percentage, and roster experience.",
+    canonicalPath: "/awards",
+  },
   "/tonight": {
     title: "Tonight's NBA Slate | Hoops Intel",
     description: "Tonight's ESPN slate. When the league is dark, an honest empty board that points to camp intel on the desk.",
@@ -352,6 +364,8 @@ export const STATIC_SITEMAP_PATHS: string[] = [
   "/tools/playoff-picture",
   "/injuries",
   "/standings",
+  "/power-rankings",
+  "/awards",
   "/tonight",
   "/players",
   "/watch-guide",

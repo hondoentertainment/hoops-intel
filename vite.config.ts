@@ -77,6 +77,8 @@ const DESK_APIS = {
   "/api/player-form": { entry: "api/_lib/playerFormProxy.ts", exportName: "handlePlayerFormRequest" },
   "/api/season-schedule": { entry: "api/_lib/seasonScheduleProxy.ts", exportName: "handleSeasonScheduleRequest" },
   "/api/team-results": { entry: "api/_lib/teamResultsProxy.ts", exportName: "handleTeamResultsRequest" },
+  "/api/power-rankings": { entry: "api/_lib/powerRankingsProxy.ts", exportName: "handlePowerRankingsRequest" },
+  "/api/award-races": { entry: "api/_lib/awardRacesProxy.ts", exportName: "handleAwardRacesRequest" },
 };
 
 const deskHandlerPromises = new Map();

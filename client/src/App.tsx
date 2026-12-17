@@ -63,6 +63,8 @@ import {
   SeasonPerformance,
   SentimentPulse,
   Standings,
+  PowerRankings,
+  AwardRaces,
   Team,
   Terms,
   Tonight,
@@ -105,6 +107,8 @@ function pageLoaderLabel(path: string): string {
   if (path.startsWith("/ask")) return "Loading Ask Hoops Intel";
   if (path.startsWith("/injuries")) return "Loading injury report";
   if (path.startsWith("/standings")) return "Loading standings";
+  if (path.startsWith("/power-rankings")) return "Loading power rankings";
+  if (path.startsWith("/awards")) return "Loading award races";
   if (path.startsWith("/tonight")) return "Loading tonight's slate";
   if (path.startsWith("/players") || path.startsWith("/player/")) return "Loading players";
   if (path.startsWith("/archive")) return "Loading archive";
@@ -199,6 +203,8 @@ export default function App() {
             <Route path="/trade-value" component={TradeValue} />
             <Route path="/injuries" component={InjuryReport} />
             <Route path="/standings" component={Standings} />
+            <Route path="/power-rankings" component={PowerRankings} />
+            <Route path="/awards" component={AwardRaces} />
             <Route path="/tonight" component={Tonight} />
             <Route path="/players" component={Players} />
             <Route path="/card/:player" component={PlayerCard} />
