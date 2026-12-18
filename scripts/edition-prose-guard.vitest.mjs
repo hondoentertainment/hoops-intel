@@ -340,8 +340,8 @@ export const gameResults = [
 
   it("generate-edition corrects prose before the aborting box guard and logs the change", () => {
     const src = readFileSync("scripts/generate-edition.mjs", "utf8");
-    const correctAt = src.indexOf("correctEditionProse");
-    const abortAt = src.indexOf("collectEditionBoxErrors(scope, finalGames)");
+    const correctAt = src.indexOf("correctEditionProse(newPulseContent, finalGames)");
+    const abortAt = src.indexOf("collectEditionBoxErrors(scope, finalGames, yesterdayESPN)");
     expect(correctAt).toBeGreaterThan(0);
     expect(abortAt).toBeGreaterThan(correctAt);
     expect(src).toMatch(/prose \$\{change\.action\}/);
