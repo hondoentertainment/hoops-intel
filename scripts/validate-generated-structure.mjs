@@ -12,6 +12,7 @@ import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 import { validateOutput } from "./lib/validate-output.mjs";
 import { GAME_ID_PATTERN, isEspnSyncedTeamAbbrev } from "./lib/content-quality-constants.mjs";
+import { collectCommittedEditionGameErrors } from "./lib/edition-results-integrity.mjs";
 import { collectCommittedEditionDateErrors } from "./lib/edition-date-alignment.mjs";
 import { substantivePulseNames } from "./generate-sitemap.mjs";
 import { THIN_PLAYER_SHELLS, thinShellViolation } from "./lib/thin-player-shells.mjs";
@@ -145,6 +146,9 @@ export function validateWorldClassRoutes() {
   assertCond(app.includes('path="/game/:gameId"'), "App.tsx missing /game/:gameId route");
 
   const pulse = readFileSync(join(ROOT, "client/src/lib/pulseData.ts"), "utf8");
+  const archive = readFileSync(join(ROOT, "client/src/lib/archiveData.ts"), "utf8");
+  const gameErrors = collectCommittedEditionGameErrors({ pulseSource: pulse, archiveSource: archive });
+  assertCond(gameErrors.length === 0, gameErrors.join("; "));
   const gameIds = [...pulse.matchAll(/gameId:\s*"([^"]+)"/g)].map((m) => m[1]);
   for (const id of gameIds) {
     assertCond(GAME_ID_PATTERN.test(id), `invalid canonical gameId for Game Center: ${id}`);
@@ -262,7 +266,6 @@ export function validateWorldClassRoutes() {
         ruleFailure(loc, "sitemap-player-entry", "write a complete <url> block (loc, lastmod, changefreq, priority)"),
       );
     }
-    const archive = readFileSync(join(ROOT, "client/src/lib/archiveData.ts"), "utf8");
     const dateErrors = collectCommittedEditionDateErrors({
       pulseSource: pulse,
       archiveSource: archive,

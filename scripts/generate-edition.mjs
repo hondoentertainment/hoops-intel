@@ -11,10 +11,11 @@ import { toESPNDate, toISODate, toDisplayDate } from "./lib/daily-dates.mjs";
 import { seasonMode, editionContextForMode, stampEditionContext, REGULAR_SEASON_OPEN_DAY } from "./lib/season-mode.mjs";
 import { collectPulsePublicationErrors, stampPreviewGameIds } from "./lib/edition-date-alignment.mjs";
 import { collectParseErrors, extractExportLiteral, repairPulseSource } from "./lib/pulse-export-parse.mjs";
-import { resolveArchiveEntry } from "./lib/archive-entry.mjs";
+import { resolveArchiveEntry, upsertArchiveEntry } from "./lib/archive-entry.mjs";
 import { canonicalNbaAbbrev, dropNonNbaMatchupObjects, isNbaFranchiseAbbrev, stampCanonicalTeamAbbrevs } from "./lib/content-quality-constants.mjs";
-import { attachOfficialBoxLines, collectEditionBoxErrors, promptPlayerLine, slateStatLeaders, stampMissingGameResults, stampStatLeadersSource } from "./lib/edition-box-guard.mjs";
+import { attachOfficialBoxLines, collectEditionBoxErrors, gameResultBoxErrors, promptPlayerLine, slateStatLeaders, stampMissingGameResults, stampStatLeadersSource } from "./lib/edition-box-guard.mjs";
 import { cupFinalTeamStandings, isNbaCupChampionship, regularSeasonCompetition, stampCupFinalStandings } from "./lib/cup-standings.mjs";
+import { collectCommittedEditionGameErrors, gameRowsStructureErrors } from "./lib/edition-results-integrity.mjs";
 import { correctEditionProse } from "./lib/edition-prose-guard.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -52,11 +53,11 @@ function parseGames(espnData) {
       homeTeam: canonicalNbaAbbrev(home?.team?.abbreviation ?? ""),
       homeTeamFull: home?.team?.displayName ?? "",
       homeRecord: home?.records?.[0]?.summary ?? "",
-      homeScore: done ? parseInt(home?.score ?? "0") : null,
+      homeScore: done && home?.score != null && String(home.score).trim() !== "" ? Number(home.score) : null,
       awayTeam: canonicalNbaAbbrev(away?.team?.abbreviation ?? ""),
       awayTeamFull: away?.team?.displayName ?? "",
       awayRecord: away?.records?.[0]?.summary ?? "",
-      awayScore: done ? parseInt(away?.score ?? "0") : null,
+      awayScore: done && away?.score != null && String(away.score).trim() !== "" ? Number(away.score) : null,
       time: comp.status?.type?.shortDetail ?? "",
       venue: comp.venue?.fullName ?? "",
       tv: (comp.broadcasts || []).map((b) => b.names?.join(", ")).filter(Boolean).join(" / ") || "Local",
@@ -126,6 +127,7 @@ async function main() {
   }
   const promptFinals = finalGames.map((game) => ({
     ...game,
+    gameId: `${game.awayTeam}-${game.homeTeam}-${yesterdayESPN}`,
     playerLines: (game.playerLines ?? []).map(promptPlayerLine),
   }));
   const boxLines = finalGames.flatMap((game) => game.playerLines ?? []);
@@ -273,7 +275,7 @@ ${currentPulse}
 ${playoffInstructions}${seasonWindowInstructions}
 ## Instructions
 1. Pick the night's best narrative — lead with the most dramatic/important game
-2. gameResults MUST include every final game in Yesterday's Game Results, one object per final, most significant first. Do not publish a short list. topPerformer must be a player in that game's playerLines, and every PTS/REB/AST/STL/BLK/3PM number in topLine must equal that player's box line. Do not invent a counting stat, and do not name a scorer who is absent from playerLines. In recap and ticker text, points, rebounds, assists, threes made and attempted, who led the team or the game, and the final score must match that game's playerLines and ESPN score. Do not invent a made-attempt pair.
+2. gameResults MUST include every final game in Yesterday's Game Results, exactly one object per final, most significant first. Copy homeTeam, awayTeam, homeScore, awayScore, status and gameId from the official final orientation; NEVER reverse teams, repeat a matchup or provide any extra game. Do not publish a short list. topPerformer must be a player in that game's playerLines, and every PTS/REB/AST/STL/BLK/3PM number in topLine must equal that player's box line. Do not invent a counting stat, and do not name a scorer who is absent from playerLines. In recap and ticker text, points, rebounds, assists, threes made and attempted, who led the team or the game, and the final score must match that game's playerLines and ESPN score. Do not invent a made-attempt pair.
 3. Write crisp, sharp copy — not a box score recitation; actual insights
 4. Pulse Index: rank the top 10 performers editorially, not just by points. Players must be unique — never repeat a name to fill a rank. keyStats must be that player's own playerLines row. The note and rationale must be about that player, not a different one. For each player, add a \`rationale\` field: a single sentence explaining specifically why this player deserves their exact rank position relative to the players ranked just above and below them. statLeaders must be the slate high in playerLines for that category; a tie may name either player, and the value must equal the box.
 5. Report spreads and totals for tonight's games when the snapshot has them. If a number is missing, a reasonable estimate is allowed and marketThesis must say it is an estimate. For each gamePreviews row include **openingSpread** (morning opener, e.g. "NYK -4.5") and **spread** (current board number). When movement is expected, opener and spread should differ by roughly 0.5–1.5 points — never omit openingSpread on playoff or featured slates. Add **marketThesis** (1–2 sentences of market context: what moved or held, and the injury, rest, pace, or rotation fact the number is responding to). Hoops Intel never gives betting picks. marketThesis explains the number. It must not tell the reader to bet a side, a total, or a prop. Do not write "sharp money", "sharps", "fade", "best bet", "lock", "take the over", "take the under", "lay the number", "cover", or "backing". **prediction** is a straight-up game read for the desk and Pick 'Em: who is likely to win the game, and why. It is a basketball projection, not a point spread.
@@ -326,7 +328,7 @@ Output ONLY the complete TypeScript file. Start with the comment header. No mark
     if (pulseMsg.stop_reason === "max_tokens") {
       console.warn("⚠ Claude output was truncated (hit max_tokens)");
     }
-    newPulseContent = repairPulseSource(pulseMsg.content?.[0]?.text ?? "");
+    newPulseContent = stampCanonicalTeamAbbrevs(repairPulseSource(pulseMsg.content?.[0]?.text ?? ""));
     const previewStamped = stampPreviewGameIds(newPulseContent, todayESPN);
     if (previewStamped !== newPulseContent) {
       newPulseContent = previewStamped;
@@ -380,7 +382,13 @@ Output ONLY the complete TypeScript file. Start with the comment header. No mark
           parseErrors = [err.message];
         }
       }
-      if (parseErrors.length === 0) parseErrors = collectEditionBoxErrors(scope, finalGames);
+      if (parseErrors.length === 0) parseErrors = collectEditionBoxErrors(scope, finalGames, yesterdayESPN);
+    }
+    if (parseErrors.length === 0 && offDayResults) {
+      parseErrors = gameResultBoxErrors(scope.gameResults, finalGames, yesterdayESPN);
+    }
+    if (parseErrors.length === 0) {
+      parseErrors = gameRowsStructureErrors(scope.gamePreviews, { name: "gamePreviews", dateEspn: todayESPN });
     }
     if (parseErrors.length === 0) break;
     console.error("❌ pulseData.ts failed parse validation:");
@@ -428,8 +436,14 @@ Output ONLY the complete TypeScript file. Start with the comment header. No mark
     console.log("✓ injected off-day GAME RESULTS marker");
   }
 
-  writeFileSync(join(ROOT, "client/src/lib/pulseData.ts"), contentToWrite, "utf8");
-  console.log("✓ pulseData.ts written");
+  // Revalidate the actual content after all source rewrites and before any write.
+  const writtenResults = extractExportLiteral(contentToWrite, "gameResults");
+  const writtenPreviews = extractExportLiteral(contentToWrite, "gamePreviews");
+  const finalErrors = [
+    ...gameResultBoxErrors(writtenResults, finalGames, yesterdayESPN),
+    ...gameRowsStructureErrors(writtenPreviews, { name: "gamePreviews", dateEspn: todayESPN }),
+  ];
+  if (finalErrors.length) throw new Error(finalErrors.join("; "));
 
   // ── Generate archive entry ───────────────────────────────
   console.log("📦 Generating archive entry...");
@@ -438,8 +452,8 @@ Output ONLY the complete TypeScript file. Start with the comment header. No mark
 
 ${contentToWrite}
 
-Required format — output ONLY this object literal (no export, no variable declaration, just the raw object):
-{id:"${editionISO}",date:"${editionISO}",displayDate:"${editionDate}",headline:"...",subheadline:"...",gamesCount:N,topStory:"...",topPlayer:"...",topStatLine:"...",tags:[...5-7 keywords...],players:[...all full player names mentioned...],teams:[...alternating "ABB","Full Team Name" pairs...]}
+Required format — output ONLY a valid JSON object (double-quoted keys and string values, no export or variable declaration):
+{"id":"${editionISO}","date":"${editionISO}","displayDate":"${editionDate}","headline":"...","subheadline":"...","gamesCount":${writtenResults.length || writtenPreviews.length},"topStory":"...","topPlayer":"...","topStatLine":"...","tags":[...5-7 keywords...],"players":[...all full player names mentioned...],"teams":[...alternating "ABB","Full Team Name" pairs...]}
 
 Keep it to one line, valid JSON-compatible syntax (strings in double quotes, no trailing commas).`;
 
@@ -471,33 +485,18 @@ Keep it to one line, valid JSON-compatible syntax (strings in double quotes, no 
   const archivePath = join(ROOT, "client/src/lib/archiveData.ts");
   const archiveBefore = readFileSync(archivePath, "utf8");
 
-  // Skip if we've already prepended an entry for this date this run (or
-  // earlier today). Avoids duplicate entries when the daily workflow
-  // retries — that's how 2026-04-21 ended up with five entries.
-  const dupRe = new RegExp(`["']?id["']?\\s*:\\s*["']${editionISO}["']`);
-  if (dupRe.test(archiveBefore.split("\n").slice(0, 30).join("\n"))) {
-    console.log(`ℹ archiveData.ts already has an entry for ${editionISO} — skipping prepend.`);
-    return;
-  }
-
-  const archiveContent = archiveBefore.replace(
-    "export const archiveEditions = [",
-    `export const archiveEditions = [\n  ${archiveEntry},`
-  );
+  const archiveContent = upsertArchiveEntry(archiveBefore, archiveEntry, editionISO);
+  const committedErrors = collectCommittedEditionGameErrors({
+    pulseSource: contentToWrite, archiveSource: archiveContent,
+  });
+  if (committedErrors.length) throw new Error(committedErrors.join("; "));
+  // Validate both files before writing either; a failed archive generation
+  // must not leave a new Pulse file paired with yesterday's archive.
+  await transform(contentToWrite, { loader: "ts", format: "esm" });
+  await transform(archiveContent, { loader: "ts", format: "esm" });
+  writeFileSync(join(ROOT, "client/src/lib/pulseData.ts"), contentToWrite, "utf8");
   writeFileSync(archivePath, archiveContent, "utf8");
-
-  // Final safety net: parse the whole file. If something we missed broke
-  // it, roll back.
-  try {
-    await transform(readFileSync(archivePath, "utf8"), { loader: "ts", format: "esm" });
-    console.log("✓ archiveData.ts updated");
-  } catch (err) {
-    writeFileSync(archivePath, archiveBefore, "utf8");
-    const first = (err.errors?.[0]?.text || err.message || String(err)).split("\n")[0];
-    console.error(`❌ archiveData.ts post-write parse failed: ${first}`);
-    console.error("   Rolled back to previous archive content.");
-    process.exit(1);
-  }
+  console.log("✓ pulseData.ts and archiveData.ts updated");
 
   console.log(`\n✅ Done! Vol. 2026 · No. ${editionNo} — ${editionDate}`);
 }

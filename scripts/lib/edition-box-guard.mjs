@@ -8,7 +8,9 @@
  * endpoint; these checks refuse a draft that disagrees with them.
  */
 
-import { canonicalNbaAbbrev } from "./content-quality-constants.mjs";
+import { canonicalNbaAbbrev, TEAM_ABBR_SET } from "./content-quality-constants.mjs";
+import { gameRowsStructureErrors, matchupKey, validFinalScores } from "./edition-results-integrity.mjs";
+import { exportLiteralBounds, extractExportLiteral } from "./pulse-export-parse.mjs";
 
 const SUFFIX = /^(jr|sr|ii|iii|iv|v)$/i;
 
@@ -200,22 +202,50 @@ function findLine(lines, name) {
   return (lines ?? []).find((row) => normPlayerName(row.player) === key);
 }
 
-export function gameResultBoxErrors(gameResults, finals) {
-  const errors = [];
-  if (!finals?.length) return errors;
-  if ((gameResults?.length ?? 0) < finals.length) {
-    errors.push(`gameResults has ${gameResults?.length ?? 0} rows; ESPN finals has ${finals.length}`);
+export function gameResultBoxErrors(gameResults, finals, dateEspn) {
+  const errors = gameRowsStructureErrors(gameResults, { dateEspn });
+  if (!Array.isArray(finals)) return [...errors, "ESPN finals must be an array"];
+  if (!Array.isArray(gameResults)) return errors;
+  if (gameResults.length !== finals.length) {
+    errors.push(`gameResults has ${gameResults.length} rows; ESPN finals has ${finals.length}`);
   }
+  const official = new Map();
+  const eventIds = new Set();
   for (const game of finals) {
-    const away = canonicalNbaAbbrev(game.awayTeam);
-    const home = canonicalNbaAbbrev(game.homeTeam);
-    const row = (gameResults ?? []).find((result) => result.awayTeam === away && result.homeTeam === home);
-    if (!row) {
-      errors.push(`missing gameResults for ${away} @ ${home}`);
+    const away = canonicalNbaAbbrev(game?.awayTeam);
+    const home = canonicalNbaAbbrev(game?.homeTeam);
+    const key = matchupKey(game);
+    if (!TEAM_ABBR_SET.has(away) || !TEAM_ABBR_SET.has(home) || away === home || !validFinalScores(game)) {
+      errors.push(`invalid ESPN final ${away} @ ${home}`);
       continue;
     }
+    if (official.has(key) || (game.eventId && eventIds.has(game.eventId))) {
+      errors.push(`duplicate ESPN final ${away} @ ${home} (event ${game.eventId ?? "unknown"})`);
+      continue;
+    }
+    official.set(key, { game, away, home });
+    if (game.eventId) eventIds.add(game.eventId);
+  }
+
+  const covered = new Set();
+  // Validate every row, including extras and duplicates, not just the first
+  // row that happens to match an official final.
+  for (const row of gameResults) {
+    if (!row || typeof row !== "object") continue;
+    const key = matchupKey(row);
+    const match = official.get(key);
+    if (!match) {
+      errors.push(`unexpected gameResults for ${row.awayTeam} @ ${row.homeTeam} (not an ESPN final)`);
+      continue;
+    }
+    const { game, away, home } = match;
+    if (row.awayTeam !== away || row.homeTeam !== home) {
+      errors.push(`home/away orientation mismatch ${row.awayTeam} @ ${row.homeTeam}; ESPN final is ${away} @ ${home}`);
+      continue;
+    }
+    covered.add(key);
     if (row.awayScore !== game.awayScore || row.homeScore !== game.homeScore) {
-      errors.push(`score mismatch ${away} @ ${home}`);
+      errors.push(`score mismatch ${away} @ ${home}: got ${row.awayScore}-${row.homeScore}, expected ${game.awayScore}-${game.homeScore}`);
     }
     const line = findLine(game.playerLines, row.topPerformer);
     if (!line) {
@@ -223,6 +253,9 @@ export function gameResultBoxErrors(gameResults, finals) {
       continue;
     }
     errors.push(...countingMismatches(`${row.topPerformer} topLine`, row.topLine, line));
+  }
+  for (const [key, { away, home }] of official) {
+    if (!covered.has(key)) errors.push(`missing gameResults for ${away} @ ${home}`);
   }
   return errors;
 }
@@ -343,27 +376,30 @@ function resultLiteral(row) {
  */
 export function stampMissingGameResults(source, finals, dateEspn) {
   if (!finals?.length || !dateEspn) return source;
-  const match = String(source).match(/export const gameResults\s*=\s*\[[\s\S]*?\];/);
-  if (!match) return source;
-  const listed = new Set();
-  for (const obj of match[0].matchAll(/\{[^{}]*\}/g)) {
-    const away = canonicalNbaAbbrev(obj[0].match(/\bawayTeam:\s*"([A-Z]{3})"/)?.[1] ?? "");
-    const home = canonicalNbaAbbrev(obj[0].match(/\bhomeTeam:\s*"([A-Z]{3})"/)?.[1] ?? "");
-    if (away && home) listed.add(`${away}@${home}`);
+  let bounds, rows;
+  try {
+    bounds = exportLiteralBounds(source, "gameResults");
+    rows = extractExportLiteral(source, "gameResults");
+  } catch {
+    return source; // the normal parse gate reports the invalid export
   }
+  if (!Array.isArray(rows)) return source;
+  // A reversed editorial row is NOT a missing matchup. Leave it for the
+  // exact guard to reject and retry, rather than appending a second copy.
+  const listed = new Set(rows.map(matchupKey));
   const extras = [];
   for (const game of finals) {
-    const away = canonicalNbaAbbrev(game.awayTeam);
-    const home = canonicalNbaAbbrev(game.homeTeam);
-    if (!away || !home || listed.has(`${away}@${home}`)) continue;
+    const key = matchupKey(game);
+    if (listed.has(key)) continue;
     extras.push(resultLiteral(gameResultFromBox(game, dateEspn)));
+    listed.add(key);
   }
   if (!extras.length) return source;
-  const empty = /export const gameResults\s*=\s*\[\s*\]\s*;/.test(match[0]);
-  const next = empty
-    ? `export const gameResults = [\n  ${extras.join(",\n  ")}\n];`
-    : match[0].replace(/,?\s*\]\s*;\s*$/, `,\n  ${extras.join(",\n  ")}\n];`);
-  return source.replace(match[0], next);
+  const literal = source.slice(bounds.start, bounds.end).trimEnd();
+  if (!literal.endsWith("]")) return source;
+  const body = literal.slice(0, -1).trimEnd().replace(/,$/, "");
+  const next = `${body}${rows.length ? "," : ""}\n  ${extras.join(",\n  ")}\n]`;
+  return source.slice(0, bounds.start) + next + source.slice(bounds.end);
 }
 
 /** Rewrite `export const statLeaders` from ESPN slate highs. Keep Claude's context when player+value already match. */
@@ -383,12 +419,12 @@ export function stampStatLeadersSource(source, lines) {
   return source.replace(match[0], `export const statLeaders = [\n  ${rows.join(",\n  ")}\n];`);
 }
 
-export function collectEditionBoxErrors(scope, finals) {
+export function collectEditionBoxErrors(scope, finals, dateEspn) {
   const lines = (finals ?? []).flatMap((game) => game.playerLines ?? []);
   return [
     ...pulseIndexConsistencyErrors(scope?.pulseIndex),
     ...tickerFinalCoverageErrors(scope?.gameResults, scope?.tickerItems),
-    ...gameResultBoxErrors(scope?.gameResults, finals),
+    ...gameResultBoxErrors(scope?.gameResults, finals, dateEspn),
     ...pulseStatBoxErrors(scope?.pulseIndex, lines),
     ...statLeaderBoxErrors(scope?.statLeaders, lines),
   ];
