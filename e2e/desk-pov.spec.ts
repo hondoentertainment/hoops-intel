@@ -1,7 +1,12 @@
 import { expect, test } from "@playwright/test";
+import { pulseIndex } from "../client/src/lib/pulseData";
+import { playerSlug } from "../client/src/lib/identity";
 
 test("a player page states the card and does not invent a form line", async ({ page }) => {
-  await page.goto("/player/victor-wembanyama", { waitUntil: "domcontentloaded" });
+  // The desk changes daily; exercise a real card from the current edition.
+  const card = pulseIndex[0];
+  expect(card?.player, "the current edition must publish a Pulse Index card").toBeTruthy();
+  await page.goto(`/player/${playerSlug(card.player)}`, { waitUntil: "domcontentloaded" });
   const take = page.getByTestId("player-desk-take-wide");
   await expect(take.getByRole("heading", { name: "Desk take" })).toBeVisible();
   await expect(take).toContainText("Today's card says:");
