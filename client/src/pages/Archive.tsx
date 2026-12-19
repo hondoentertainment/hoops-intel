@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import ToolPageLayout from "../components/ToolPageLayout";
 import { DeskFilterChip, DeskSearchField, EmptyState, EnhancedButton } from "../components/enhanced/EnhancedUi";
 import { archiveEditions } from "../lib/archiveData";
-import { editionSearchHaystack } from "../lib/archiveSearch";
+import { archiveMonthOptions, editionMatchesMonth, editionSearchHaystack } from "../lib/archiveSearch";
 import { slugify } from "../lib/searchUtils";
 
 function matchesSearch(edition: Record<string, unknown>, query: string): boolean {
@@ -17,8 +17,7 @@ function matchesTag(edition: any, tag: string): boolean {
 }
 
 function matchesMonth(edition: any, month: string): boolean {
-  if (!month) return true;
-  return String(edition.date || "").startsWith(month);
+  return editionMatchesMonth(edition, month);
 }
 
 function ArchiveCard({ edition }: { edition: any }) {
@@ -74,9 +73,7 @@ const ALL_TAGS = Array.from(
   new Set(archiveEditions.flatMap((e: any) => e.tags || [])),
 ).slice(0, 12);
 
-const ALL_MONTHS = Array.from(
-  new Set(archiveEditions.map((e: any) => String(e.date || "").slice(0, 7)).filter(Boolean)),
-).sort().reverse();
+const ALL_MONTHS = archiveMonthOptions(archiveEditions);
 
 export default function Archive() {
   const [search, setSearch] = useState("");
@@ -139,7 +136,7 @@ export default function Archive() {
             >
               <option value="">All months</option>
               {ALL_MONTHS.map((m) => (
-                <option key={m} value={m}>{m}</option>
+                <option key={m.key} value={m.key}>{m.label}</option>
               ))}
             </select>
           </div>

@@ -14,7 +14,7 @@ const lists = {
   nonPlayers: new Set(["Gregg Popovich"]),
 };
 
-const CONTROLS = ["Joel Embiid", "Chris Paul", "Victor Wembanyama", "Amen Thompson", "Michael Jordan"];
+const CONTROLS = ["Joel Embiid", "Victor Wembanyama", "Amen Thompson", "Michael Jordan"];
 
 function slugify(name) {
   return String(name)
@@ -65,12 +65,22 @@ export const gamePreviews = [];
 
 describe("thin-shell exclusion cannot drift", () => {
   it("generator and validator block the same players unless the Pulse card is substantive", () => {
-    const candidates = [...THIN_PLAYER_SHELLS.map((row) => row.name), ...CONTROLS];
-    const fromGenerate = candidates.filter(blockedByGenerate).sort();
-    const fromValidator = candidates.filter(blockedByValidator).sort();
+    const shells = THIN_PLAYER_SHELLS.map((row) => row.name);
+    const fromGenerate = shells.filter(blockedByGenerate).sort();
+    const fromValidator = shells.filter(blockedByValidator).sort();
     expect(fromGenerate).toEqual(fromValidator);
-    expect(fromGenerate).toEqual(THIN_PLAYER_SHELLS.map((row) => row.name).sort());
+    expect(fromGenerate).toEqual([...shells].sort());
     expect(fromGenerate).not.toContain("Joel Embiid");
+    for (const name of CONTROLS) {
+      if (name === "Michael Jordan") {
+        expect(isSitemapIndexablePlayer(name, { mentions: 8, substantive: true }, lists)).toBe(false);
+        continue;
+      }
+      expect(isSitemapIndexablePlayer(name, { mentions: 8, substantive: false }, lists)).toBe(false);
+      expect(isSitemapIndexablePlayer(name, { mentions: 8, substantive: true }, lists)).toBe(true);
+    }
+    expect(isSitemapIndexablePlayer("Chris Paul", { mentions: 8, substantive: false }, lists)).toBe(false);
+    expect(isSitemapIndexablePlayer("Chris Paul", { mentions: 8, substantive: true }, lists)).toBe(true);
   });
 
   it("generate() output agrees with the validator for bare shells and for full cards", () => {

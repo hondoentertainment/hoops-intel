@@ -444,9 +444,9 @@ test("historical comparison names are not sitemap-indexable", () => {
   assert.equal(isSitemapIndexablePlayer("Kobe Bryant", { inPulse: false, mentions: 3 }, lists), false);
 });
 
-test("retired Chris Paul stays indexable when archive coverage exists", () => {
-  assert.equal(isSitemapIndexablePlayer("Chris Paul", { mentions: 2 }, lists), true);
-  assert.equal(isSitemapIndexablePlayer("Chris Paul", { mentions: 0 }, lists), false);
+test("retired Chris Paul stays off the sitemap without a substantive Pulse card", () => {
+  assert.equal(isSitemapIndexablePlayer("Chris Paul", { mentions: 2 }, lists), false);
+  assert.equal(isSitemapIndexablePlayer("Chris Paul", { mentions: 2, substantive: true }, lists), true);
 });
 
 test("thin archive and prospect names stay out of the sitemap until the Pulse card is substantive", () => {
@@ -464,16 +464,21 @@ test("thin archive and prospect names stay out of the sitemap until the Pulse ca
     true,
   );
   assert.equal(isSitemapIndexablePlayer("Keyonte George", { substantive: true, mentions: 1 }, lists), true);
-  assert.equal(isSitemapIndexablePlayer("Amen Thompson", { inPulse: true, mentions: 1 }, lists), true);
+  assert.equal(isSitemapIndexablePlayer("Amen Thompson", { inPulse: true, mentions: 1 }, lists), false);
+  assert.equal(isSitemapIndexablePlayer("Amen Thompson", { substantive: true, mentions: 1 }, lists), true);
 });
 
 test("thin one-mention archive names are dropped", () => {
   assert.equal(isSitemapIndexablePlayer("Random Bench Player", { mentions: 1 }, lists), false);
 });
 
-test("Pulse Index players stay indexable", () => {
+test("Pulse Index players stay indexable only with a substantive card", () => {
   assert.equal(
     isSitemapIndexablePlayer("Victor Wembanyama", { inPulse: true, mentions: 1 }, lists),
+    false,
+  );
+  assert.equal(
+    isSitemapIndexablePlayer("Victor Wembanyama", { inPulse: true, substantive: true, mentions: 1 }, lists),
     true,
   );
 });
@@ -869,14 +874,11 @@ test("generated team and player lastmods follow that page's content date", () =>
     ? readFileSync(join(ROOT, "client/src/lib/tradeValueData.ts"), "utf8")
     : "";
   const paul = urls.find((u) => u.loc === "/player/chris-paul");
-  if (paul && !substantive.has("Chris Paul")) {
+  if (!substantive.has("Chris Paul")) {
+    assert.equal(paul, undefined, "thin /player/chris-paul stays off the sitemap without a Pulse card");
+  } else {
+    assert.ok(paul, "Chris Paul has a substantive Pulse card and should be indexed");
     assert.match(paul.lastmod, /^\d{4}-\d{2}-\d{2}$/);
-    assert.ok(paul.lastmod <= editionIso, `Chris Paul lastmod ${paul.lastmod} is after edition ${editionIso}`);
-    // The May 7 archive stamp is the floor only while the trade board still lists him.
-    if (tradeValueFile.includes('player: "Chris Paul"')) {
-      assert.notEqual(paul.lastmod, "2026-05-07");
-      assert.ok(paul.lastmod > "2026-05-07", `Chris Paul lastmod ${paul.lastmod} is still the May archive stamp`);
-    }
   }
   const playerUrls = urls.filter((u) => u.loc.startsWith("/player/"));
   const playerDates = playerContentLastmods({ archiveFile, pulseFile, editionIso, tradeValueFile });

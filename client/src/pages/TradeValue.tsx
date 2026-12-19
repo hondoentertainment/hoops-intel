@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import ToolPageLayout from "../components/ToolPageLayout";
 import { DeskPanel, SeasonChip } from "../components/enhanced/EnhancedUi";
 import TeamLogo from "../components/TeamLogo";
@@ -8,6 +8,8 @@ import { PlayerNameLink } from "../components/PlayerNameLink";
 import { slugify } from "../lib/searchUtils";
 import { tradeValueData, type TVIPlayer } from "../lib/tradeValueData";
 import { useSubscription } from "../lib/useSubscription";
+import { useStandings } from "../lib/useStandings";
+import { displayedTeamRecord, hydrateRecordCopy, teamRecordMap, weeklyStaleRecords } from "../lib/teamRecords";
 // Trade Value Index — data from `generate-trade-value.mjs` → tradeValueData.ts
 
 /** Free preview: 6 ranks by default; 10 once the weekly file lists a full board (see NEXT-STEPS.md). */
@@ -108,7 +110,17 @@ function TradeValueBar({ value }: { value: number }) {
 // PLAYER CARD
 // ═══════════════════════════════════════════════════════════
 
-function PlayerCard({ p, highlight }: { p: TVIPlayer; highlight?: boolean }) {
+function PlayerCard({
+  p,
+  highlight,
+  teamRecord,
+  rationale,
+}: {
+  p: TVIPlayer;
+  highlight?: boolean;
+  teamRecord?: string;
+  rationale: string;
+}) {
   const rankImproved = p.rank < p.prevRank;
   const rankWorsened = p.rank > p.prevRank;
   const accentColor = rankImproved ? "#10B981" : rankWorsened ? "#F43F5E" : "rgba(255,255,255,0.08)";
@@ -151,6 +163,7 @@ function PlayerCard({ p, highlight }: { p: TVIPlayer; highlight?: boolean }) {
             >
               <TeamLogo team={p.team} size={18} />
               {p.team}
+              {teamRecord ? ` ${teamRecord}` : ""}
             </span>
             <RankChangeBadge rank={p.rank} prevRank={p.prevRank} />
           </div>
@@ -183,7 +196,7 @@ function PlayerCard({ p, highlight }: { p: TVIPlayer; highlight?: boolean }) {
             className="text-sm leading-relaxed"
             style={{ color: "var(--hi-muted,#5c5c58)", fontFamily: "var(--hi-font-body)" }}
           >
-            {p.rationale}
+            {rationale}
           </p>
         </div>
       </div>
@@ -198,6 +211,9 @@ function PlayerCard({ p, highlight }: { p: TVIPlayer; highlight?: boolean }) {
 export default function TradeValue() {
   const sub = useSubscription();
   const { generatedDate, weekLabel, players } = tradeValueData;
+  const { data: standings } = useStandings();
+  const liveRecords = useMemo(() => teamRecordMap(standings), [standings]);
+  const staleRecords = useMemo(() => weeklyStaleRecords(), []);
   const gated = sub.loading ? false : !sub.isPro;
   const previewCount = Math.min(freePreviewRankCount(players.length), players.length);
   const preview =
@@ -264,9 +280,18 @@ export default function TradeValue() {
 
         {/* Player list */}
         <div className="space-y-3 mb-10">
-          {preview.map((p) => (
-            <PlayerCard key={p.player} p={p} highlight={Boolean(focusPlayer && matchesPlayerQuery(focusPlayer, p.player))} />
-          ))}
+          {preview.map((p) => {
+            const live = liveRecords.get(p.team);
+            return (
+              <PlayerCard
+                key={p.player}
+                p={p}
+                highlight={Boolean(focusPlayer && matchesPlayerQuery(focusPlayer, p.player))}
+                teamRecord={live ? displayedTeamRecord(p.team, live, liveRecords) : undefined}
+                rationale={hydrateRecordCopy(p.rationale, p.team, live, staleRecords.get(p.team))}
+              />
+            );
+          })}
         </div>
 
         {gated && players.length > previewCount && (

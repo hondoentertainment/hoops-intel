@@ -304,13 +304,14 @@ describe("mobile player screen", () => {
 });
 
 describe("thin player shells stay off the sitemap", () => {
-  it("does not list Kawhi, VJ Edgecombe, Ja Morant, or Murray without a Pulse card", () => {
+  it("does not list Kawhi, VJ Edgecombe, Ja Morant, Murray, or Chris Paul without a Pulse card", () => {
     const sitemap = readFileSync(join(repoRoot, "public/sitemap.xml"), "utf8");
     for (const [slug, name] of [
       ["kawhi-leonard", "Kawhi Leonard"],
       ["vj-edgecombe", "VJ Edgecombe"],
       ["ja-morant", "Ja Morant"],
       ["jamal-murray", "Jamal Murray"],
+      ["chris-paul", "Chris Paul"],
     ] as const) {
       const card = pulseIndex.find((row) => row.player === name);
       if (playerHasSubstantiveDeskCard(card)) continue;

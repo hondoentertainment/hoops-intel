@@ -14,7 +14,7 @@ import { validateOutput } from "./lib/validate-output.mjs";
 import { GAME_ID_PATTERN, isEspnSyncedTeamAbbrev } from "./lib/content-quality-constants.mjs";
 import { collectCommittedEditionGameErrors } from "./lib/edition-results-integrity.mjs";
 import { collectCommittedEditionDateErrors } from "./lib/edition-date-alignment.mjs";
-import { substantivePulseNames } from "./generate-sitemap.mjs";
+import { slugify, substantivePulseNames } from "./generate-sitemap.mjs";
 import { THIN_PLAYER_SHELLS, thinShellViolation } from "./lib/thin-player-shells.mjs";
 
 export { THIN_PLAYER_SHELLS };
@@ -245,10 +245,38 @@ export function validateWorldClassRoutes() {
       ruleFailure(account ?? "/account", "private-route", "remove the account hub from the sitemap"),
     );
     assertThinPlayerShells(locs, pulse);
-    assertCond(
-      locs.some((loc) => loc.includes("/player/chris-paul")),
-      "retired Chris Paul should stay in the sitemap with roster-status context",
-    );
+    const pulseIndexBlock = String(pulse).match(/export const pulseIndex\s*=\s*\[([\s\S]*?)\]/)?.[1] ?? "";
+    const substantive = substantivePulseNames(pulseIndexBlock);
+    const paulOnSitemap = locs.some((loc) => loc.includes("/player/chris-paul"));
+    if (substantive.has("Chris Paul")) {
+      assertCond(
+        paulOnSitemap,
+        "Chris Paul has a substantive Pulse card and should be indexed",
+      );
+    } else {
+      assertCond(
+        !paulOnSitemap,
+        ruleFailure(
+          "https://hoopsintel.net/player/chris-paul",
+          "thin-player-shell",
+          "remove this URL from the sitemap, or add a substantive Pulse card (keyStats, note, and indexScore) for Chris Paul before indexing",
+        ),
+      );
+    }
+    const substantiveSlugs = new Set([...substantive].map((name) => slugify(name)));
+    for (const loc of locs) {
+      if (!String(loc).includes("/player/")) continue;
+      const slug = String(loc).split("/player/")[1]?.replace(/\/$/, "");
+      if (!slug) continue;
+      assertCond(
+        substantiveSlugs.has(slug),
+        ruleFailure(
+          String(loc).startsWith("http") ? String(loc) : `https://hoopsintel.net/player/${slug}`,
+          "thin-player-shell",
+          "keep only substantive Pulse Index player pages in the sitemap",
+        ),
+      );
+    }
     const urlOpens = (sitemap.match(/<url>/g) || []).length;
     const urlCloses = (sitemap.match(/<\/url>/g) || []).length;
     assertCond(urlOpens === urlCloses, `sitemap url tags truncated (${urlOpens} open / ${urlCloses} close)`);
