@@ -8,91 +8,35 @@ export interface LineMovementRow {
   updatedAt: string;
 }
 
-export const lineMovementEditionDate = "December 18, 2026";
+export const lineMovementEditionDate = "December 19, 2026";
 
 export const lineMovementRows: LineMovementRow[] = [
   {
     awayTeam: "LAL",
-    homeTeam: "MIN",
-    openingSpread: "MIN -1.5",
-    closingSpread: "MIN -1.0",
-    updatedAt: "2026-12-19T08:11:46.726Z",
+    homeTeam: "DEN",
+    openingSpread: "LAL -2.0",
+    closingSpread: "LAL -2.5",
+    updatedAt: "2026-12-19T13:08:16.558Z",
   },
   {
     awayTeam: "CHI",
-    homeTeam: "SAS",
-    openingSpread: "SAS -9.0",
-    closingSpread: "SAS -9.5",
-    updatedAt: "2026-12-19T08:11:46.726Z",
-  },
-  {
-    awayTeam: "HOU",
-    homeTeam: "MEM",
-    openingSpread: "EVEN",
-    closingSpread: "HOU -1.0",
-    updatedAt: "2026-12-19T08:11:46.726Z",
-  },
-  {
-    awayTeam: "UTA",
-    homeTeam: "BOS",
-    openingSpread: "BOS -13.5",
-    closingSpread: "BOS -14.0",
-    updatedAt: "2026-12-19T08:11:46.726Z",
-  },
-  {
-    awayTeam: "LAC",
-    homeTeam: "MIA",
-    openingSpread: "MIA -11.5",
-    closingSpread: "MIA -12.0",
-    updatedAt: "2026-12-19T08:11:46.726Z",
-  },
-  {
-    awayTeam: "CLE",
-    homeTeam: "DET",
-    openingSpread: "DET -3.0",
-    closingSpread: "DET -3.5",
-    updatedAt: "2026-12-19T08:11:46.726Z",
-  },
-  {
-    awayTeam: "OKC",
-    homeTeam: "CHA",
-    openingSpread: "OKC -5.0",
-    closingSpread: "OKC -5.5",
-    updatedAt: "2026-12-19T08:11:46.726Z",
-  },
-  {
-    awayTeam: "NYK",
-    homeTeam: "WAS",
-    openingSpread: "NYK -3.5",
-    closingSpread: "NYK -4.0",
-    updatedAt: "2026-12-19T08:11:46.726Z",
-  },
-  {
-    awayTeam: "GSW",
-    homeTeam: "TOR",
-    openingSpread: "GSW -2.0",
-    closingSpread: "GSW -2.5",
-    updatedAt: "2026-12-19T08:11:46.726Z",
+    homeTeam: "DAL",
+    openingSpread: "DAL -4.0",
+    closingSpread: "DAL -4.5",
+    updatedAt: "2026-12-19T13:08:16.558Z",
   },
   {
     awayTeam: "ORL",
-    homeTeam: "BRK",
-    openingSpread: "ORL -2.0",
-    closingSpread: "ORL -2.5",
-    updatedAt: "2026-12-19T08:11:46.726Z",
+    homeTeam: "ATL",
+    openingSpread: "ATL -2.5",
+    closingSpread: "ATL -3.0",
+    updatedAt: "2026-12-19T13:08:16.558Z",
   },
   {
-    awayTeam: "PHX",
-    homeTeam: "MIL",
-    openingSpread: "PHX -4.0",
-    closingSpread: "PHX -4.5",
-    updatedAt: "2026-12-19T08:11:46.726Z",
-  },
-  {
-    awayTeam: "SAC",
-    homeTeam: "NOP",
-    openingSpread: "NOP -5.5",
-    closingSpread: "NOP -6.0",
-    updatedAt: "2026-12-19T08:11:46.726Z",
+    awayTeam: "POR",
+    homeTeam: "CHA",
+    openingSpread: "POR -3.0",
+    closingSpread: "POR -3.5",
+    updatedAt: "2026-12-19T13:08:16.558Z",
   }
 ];
