@@ -1,7 +1,7 @@
 // Lineup Intelligence Page — Weekly lineup analysis and team breakdowns
 // Sortable league-wide rankings + team cards with best/worst/death lineups
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { lineupData } from "../lib/lineupData";
 import type { LineupUnit, TeamLineupIntel } from "../lib/lineupData";
 import ToolPageLayout from "../components/ToolPageLayout";
@@ -9,6 +9,8 @@ import { DeskPanel, SeasonChip } from "../components/enhanced/EnhancedUi";
 import TeamLogo from "../components/TeamLogo";
 import { PlayerNameLink } from "../components/PlayerNameLink";
 import { TeamPageLinks } from "../components/TeamPageLinks";
+import { useStandings } from "../lib/useStandings";
+import { displayedTeamRecord, hydrateRecordCopy, teamRecordMap, weeklyStaleRecords } from "../lib/teamRecords";
 
 // ═══════════════════════════════════════════════════════════
 // NET RATING BAR
@@ -190,7 +192,15 @@ function LineupSection({
 // TEAM CARD
 // ═══════════════════════════════════════════════════════════
 
-function TeamCard({ team }: { team: TeamLineupIntel }) {
+function TeamCard({
+  team,
+  teamRecord,
+  narrative,
+}: {
+  team: TeamLineupIntel;
+  teamRecord: string;
+  narrative: string;
+}) {
   const [expanded, setExpanded] = useState(false);
 
   return (
@@ -217,7 +227,7 @@ function TeamCard({ team }: { team: TeamLineupIntel }) {
               className="text-sm font-semibold"
               style={{ color: "var(--hi-accent-text,#146a8c)", fontFamily: "var(--hi-font-display)" }}
             >
-              {team.teamRecord}
+              {teamRecord}
             </span>
           </div>
           <span
@@ -295,7 +305,7 @@ function TeamCard({ team }: { team: TeamLineupIntel }) {
               className="text-sm leading-relaxed"
               style={{ color: "var(--hi-muted,#5c5c58)", fontFamily: "var(--hi-font-body)" }}
             >
-              {team.narrative}
+              {narrative}
             </p>
           </div>
         )}
@@ -492,6 +502,15 @@ function LeagueTable() {
 
 export default function LineupIntel() {
   const { generatedDate, weekLabel, teams, biggestSurprise } = lineupData;
+  const { data: standings } = useStandings();
+  const liveRecords = useMemo(() => teamRecordMap(standings), [standings]);
+  const staleRecords = useMemo(() => weeklyStaleRecords(), []);
+  const surpriseCopy = hydrateRecordCopy(
+    biggestSurprise.description,
+    biggestSurprise.team,
+    liveRecords.get(biggestSurprise.team),
+    staleRecords.get(biggestSurprise.team),
+  );
 
   return (
     <ToolPageLayout
@@ -558,7 +577,7 @@ export default function LineupIntel() {
             className="text-sm leading-relaxed"
             style={{ color: "var(--hi-muted,#5c5c58)", fontFamily: "var(--hi-font-body)" }}
           >
-            {biggestSurprise.description}
+            {surpriseCopy}
           </p>
         </div>
 
@@ -574,9 +593,17 @@ export default function LineupIntel() {
           TEAM BREAKDOWNS
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-10">
-          {teams.map((team) => (
-            <TeamCard key={team.team} team={team} />
-          ))}
+          {teams.map((team) => {
+            const live = liveRecords.get(team.team);
+            return (
+              <TeamCard
+                key={team.team}
+                team={team}
+                teamRecord={displayedTeamRecord(team.team, team.teamRecord, liveRecords)}
+                narrative={hydrateRecordCopy(team.narrative, team.team, live, staleRecords.get(team.team))}
+              />
+            );
+          })}
         </div>
 
         {/* Divider */}

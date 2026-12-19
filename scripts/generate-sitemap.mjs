@@ -126,17 +126,16 @@ export function substantivePulseNames(pulseIndexSource) {
 }
 
 /**
- * Mirror `profileSeoIndexable`: retired archive stays, thin name-drops do not.
- * `substantive` means a rich Pulse card (keyStats + note + indexScore).
- * A bare `player:` string is not enough for thin shells — that mismatch put
- * /player/kawhi-leonard in the sitemap while the validator rejected it.
+ * Sitemap player pages stay limited to substantive Pulse cards
+ * (keyStats + note + indexScore). Retired archive shells such as
+ * /player/chris-paul and thin name-drops such as Kawhi Leonard stay out
+ * until that card exists.
  */
 export function isSitemapIndexablePlayer(name, context, lists) {
   const canonical = canonicalPlayerName(name);
   if (lists.nonPlayers.has(canonical) || lists.historical.has(canonical)) return false;
   if (isThinPlayerShellName(canonical) && !context.substantive) return false;
-  if (lists.retired.has(canonical)) return (context.mentions ?? 0) > 0;
-  return Boolean(context.substantive || context.inPulse);
+  return Boolean(context.substantive);
 }
 
 const ALLOWED_CHANGEFREQ = new Set([
