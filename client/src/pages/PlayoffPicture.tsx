@@ -356,6 +356,9 @@ export default function PlayoffPicture() {
                 east: picture.east,
                 west: picture.west,
                 seasonLabel: standings.data?.seasonLabel,
+                pins,
+                games,
+                team,
               })}
               heading="Share this picture"
             />

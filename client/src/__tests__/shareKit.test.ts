@@ -133,6 +133,20 @@ describe("share kit formatters", () => {
     expect(picture).toContain("| Team | Record | Seed | Top 6 | Play-in | Out | Avg wins |");
     expect(picture).toContain("91%");
     expect(picture).toContain("https://hoopsintel.net/tools/playoff-picture");
+    const pinned = playoffPictureShare({
+      east: [share("BOS", 0.97)],
+      west: [{ ...share("OKC", 0.88), conf: "west" }],
+      seasonLabel: "2026-27",
+      team: "BOS",
+      pins: { "BOS-NYK-20261221": "BOS" },
+      games: [{ id: "BOS-NYK-20261221", date: "2026-12-21", away: "NYK", home: "BOS" }],
+    });
+    const pinnedMarkdown = formatRedditShare(pinned);
+    expect(pinnedMarkdown).toContain("1 pinned");
+    expect(pinnedMarkdown).toContain("| BOS | NYK at BOS |");
+    expect(pinnedMarkdown).toContain("https://hoopsintel.net/tools/playoff-picture?team=BOS&pin=BOS-NYK-20261221%3ABOS");
+    expect(formatXShare(pinned)).toContain("Pinned: BOS wins over NYK");
+    expect(formatXShare(pinned)).toContain("pin=BOS-NYK-20261221%3ABOS");
 
     const series: PlayoffSeries = {
       seriesId: "E1-BOS-NYK",
@@ -212,5 +226,8 @@ describe("share kit formatters", () => {
     expect(classifyOgPayload("text/html", new TextEncoder().encode("<html></html>"), "<html></html>")).toBe("other");
     expect(shareFilename("Power Rankings")).toBe("hoops-intel-power-rankings.png");
     expect(canonicalShareUrl("playoffs/")).toBe("https://hoopsintel.net/playoffs");
+    expect(canonicalShareUrl("/tools/playoff-picture?team=BOS&pin=abc")).toBe(
+      "https://hoopsintel.net/tools/playoff-picture?team=BOS&pin=abc",
+    );
   });
 });

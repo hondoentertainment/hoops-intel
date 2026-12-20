@@ -2,7 +2,13 @@ import type { RaceCandidate } from "./awardRaces";
 import type { GameStory } from "./gameNarrative";
 import type { LeaderBoard } from "./leagueLeaders";
 import type { PlayoffSeries } from "./playoffData";
-import { formatMeanWins, formatShare, type SeedShare } from "./playoffPicture";
+import {
+  encodePictureSearch,
+  formatMeanWins,
+  formatShare,
+  type RemainingGame,
+  type SeedShare,
+} from "./playoffPicture";
 import type { PowerRankRow } from "./powerRankings";
 import type { NbaStandings, StandingRow } from "./standings";
 
@@ -31,9 +37,12 @@ const PNG_MAGIC = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 export function normalizeShareRoute(route: string): string {
   const trimmed = String(route ?? "").trim() || "/";
   const withSlash = trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
-  const path = withSlash.split("?")[0]?.split("#")[0] ?? "/";
-  if (path.length > 1 && path.endsWith("/")) return path.slice(0, -1);
-  return path || "/";
+  const withoutHash = withSlash.split("#")[0] ?? "/";
+  const queryIndex = withoutHash.indexOf("?");
+  const rawPath = queryIndex >= 0 ? withoutHash.slice(0, queryIndex) : withoutHash;
+  const query = queryIndex >= 0 ? withoutHash.slice(queryIndex + 1) : "";
+  const path = rawPath.length > 1 && rawPath.endsWith("/") ? rawPath.slice(0, -1) : rawPath || "/";
+  return query ? `${path}?${query}` : path;
 }
 
 export function canonicalShareUrl(route: string): string {
@@ -212,24 +221,62 @@ function pictureTable(caption: string, rows: SeedShare[]): ShareTable {
   };
 }
 
+function pinnedResultLines(pins: Record<string, string>, games: RemainingGame[]): string[] {
+  return Object.entries(pins)
+    .filter(([, winner]) => winner)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([id, winner]) => {
+      const game = games.find((row) => row.id === id);
+      if (!game) return `${winner} wins ${id}`;
+      const loser = winner === game.home ? game.away : game.home;
+      return `${winner} wins over ${loser}`;
+    });
+}
+
 export function playoffPictureShare(input: {
   east: SeedShare[];
   west: SeedShare[];
   seasonLabel?: string;
+  pins?: Record<string, string>;
+  games?: RemainingGame[];
+  team?: string;
 }): ShareKitPayload {
+  const pins = input.pins ?? {};
+  const games = input.games ?? [];
+  const pinned = pinnedResultLines(pins, games);
   const season = input.seasonLabel ? ` · ${input.seasonLabel}` : "";
-  const title = `Hoops Intel playoff picture${season}`;
+  const pinNote = pinned.length ? ` · ${pinned.length} pinned` : "";
+  const title = `Hoops Intel playoff picture${season}${pinNote}`;
+  const search = encodePictureSearch(input.team ?? "", pins);
   const top = (rows: SeedShare[]) =>
     [...rows]
       .sort((a, b) => b.playoff - a.playoff || a.modalSeed - b.modalSeed)
       .slice(0, 4)
       .map((row) => `${row.team} ${formatShare(row.playoff)} top 6`);
+  const tables = [pictureTable("East", input.east), pictureTable("West", input.west)];
+  if (pinned.length) {
+    tables.unshift({
+      caption: "Pinned results",
+      headers: ["Forced winner", "Game"],
+      rows: Object.entries(pins)
+        .filter(([, winner]) => winner)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([id, winner]) => {
+          const game = games.find((row) => row.id === id);
+          return [winner, game ? `${game.away} at ${game.home}` : id];
+        }),
+    });
+  }
   return {
     title,
-    route: "/tools/playoff-picture",
-    tables: [pictureTable("East", input.east), pictureTable("West", input.west)],
+    route: `/tools/playoff-picture${search}`,
+    tables,
     xHeadline: `${title} (shares, not odds)`,
-    xLines: [`East: ${top(input.east).join(", ")}`, `West: ${top(input.west).join(", ")}`],
+    xLines: [
+      ...(pinned.length ? [`Pinned: ${pinned.join(", ")}`] : []),
+      `East: ${top(input.east).join(", ")}`,
+      `West: ${top(input.west).join(", ")}`,
+    ],
     filename: shareFilename("playoff-picture"),
     ogPath: "/api/og?type=edition",
   };
