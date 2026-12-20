@@ -17,6 +17,7 @@ import {
   leagueLeadersShare,
   playoffPictureShare,
   playoffSeriesShare,
+  playerHealthShare,
   powerRankingsShare,
   redditAttribution,
   shareFilename,
@@ -231,5 +232,95 @@ describe("share kit formatters", () => {
     expect(canonicalShareUrl("/tools/playoff-picture?team=BOS&pin=abc")).toBe(
       "https://hoopsintel.net/tools/playoff-picture?team=BOS&pin=abc",
     );
+  });
+
+  it("builds a player-health Reddit table and X slate summary from live counts", () => {
+    const payload = playerHealthShare({
+      updatedAt: "2026-12-20T18:00:00.000Z",
+      requestedDate: "20261220",
+      slateDate: "20261220",
+      slateNotice: null,
+      warnings: [],
+      summary: {
+        totalActive: 4,
+        healthy: 2,
+        listed: 2,
+        out: 1,
+        dayToDay: 1,
+        statusCounts: { Healthy: 2, Out: 1, "Day-to-Day": 1 },
+        injuryTypeCounts: { Knee: 1, Ankle: 1 },
+      },
+      teams: [],
+      players: [],
+      games: [
+        {
+          id: "ATL-BOS-20261220",
+          espnId: "401",
+          status: "7:00 PM ET",
+          tipoff: "2026-12-20T20:00:00.000Z",
+          broadcast: "ESPN",
+          away: {
+            abbr: "ATL",
+            name: "Atlanta Hawks",
+            conference: "East",
+            healthyCount: 1,
+            injuredCount: 1,
+            outCount: 1,
+            dtdCount: 0,
+            listedPlayers: [
+              {
+                id: "101",
+                name: "Trae Young",
+                slug: "trae-young",
+                teamAbbr: "ATL",
+                teamName: "Atlanta Hawks",
+                conference: "East",
+                position: "G",
+                status: "Out",
+                injuryType: "Knee",
+                shortComment: "Young is out.",
+                returnDate: "2026-12-28",
+              },
+            ],
+            healthyPlayers: [],
+          },
+          home: {
+            abbr: "BOS",
+            name: "Boston Celtics",
+            conference: "East",
+            healthyCount: 1,
+            injuredCount: 1,
+            outCount: 0,
+            dtdCount: 1,
+            listedPlayers: [
+              {
+                id: "202",
+                name: "Jayson Tatum",
+                slug: "jayson-tatum",
+                teamAbbr: "BOS",
+                teamName: "Boston Celtics",
+                conference: "East",
+                position: "F",
+                status: "Day-to-Day",
+                injuryType: "Ankle",
+                shortComment: "Tatum is questionable.",
+                returnDate: "2026-12-21",
+              },
+            ],
+            healthyPlayers: [],
+          },
+        },
+      ],
+    });
+    const markdown = formatRedditShare(payload);
+    expect(markdown).toContain("| Game | Team | Out | Day-to-Day | Listed | Healthy |");
+    expect(markdown).toContain("| ATL @ BOS | ATL | 1 | 0 | 1 | 1 |");
+    expect(markdown).toContain("| Trae Young | ATL | Out | Knee |");
+    expect(markdown).toContain("https://hoopsintel.net/player-health?date=2026-12-20&view=games");
+    expect(payload.ogPath).toBe("/api/og?type=player-health&date=2026-12-20");
+    const tweet = formatXShare(payload);
+    expect(tweet).toContain("4 active · 2 listed · 1 out · 1 day-to-day");
+    expect(tweet).toContain("ATL @ BOS: ATL 1 out/0 DTD, BOS 0 out/1 DTD");
+    expect(xWeightedLength(tweet)).toBeLessThanOrEqual(280);
   });
 });

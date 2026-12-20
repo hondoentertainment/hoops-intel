@@ -114,8 +114,9 @@ const PAYLOAD: PlayerHealthPayload = {
   ],
 };
 
-function renderPage() {
-  const { hook } = memoryLocation({ path: "/player-health", static: true });
+function renderPage(path = "/player-health") {
+  window.history.replaceState({}, "", path);
+  const { hook } = memoryLocation({ path, static: true });
   return render(
     <ToastProvider>
       <Router hook={hook}>
@@ -144,8 +145,7 @@ describe("PlayerHealth page", () => {
   });
 
   it("opens the By Game view when both team and game query params are present", async () => {
-    window.history.replaceState({}, "", "/player-health?team=BOS&game=ATL-BOS-20261220");
-    renderPage();
+    renderPage("/player-health?team=BOS&game=ATL-BOS-20261220");
     expect(await screen.findByTestId("player-health-by-game")).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "By Game" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByText("ATL @ BOS")).toBeInTheDocument();
@@ -159,6 +159,9 @@ describe("PlayerHealth page", () => {
     expect(screen.getByText("Active Players")).toBeInTheDocument();
     expect(screen.getByText("ATL @ BOS")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Trae Young" })).toHaveAttribute("href", "/player/trae-young");
+    expect(screen.getByTestId("share-kit")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Copy Reddit table" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Embed this" })).toHaveAttribute("href", "/widgets?widget=player-health");
     expect(screen.queryByRole("link", { name: "Game Center" })).toBeNull();
     expect(screen.getByRole("link", { name: "Tonight's slate" })).toHaveAttribute("href", "/tonight");
     expect(screen.getByText("Out")).toBeInTheDocument();
@@ -271,5 +274,18 @@ describe("PlayerHealth page", () => {
     await Promise.resolve();
     expect(screen.getByText("ATL @ BOS")).toBeInTheDocument();
     expect(screen.queryByText("NYK @ BOS")).toBeNull();
+  });
+
+  it("opens the tab named in view= and keeps date plus view in the URL", async () => {
+    renderPage("/player-health?date=20261220&view=teams");
+    expect(await screen.findByTestId("player-health-by-team")).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "By Team" })).toHaveAttribute("aria-selected", "true");
+    fireEvent.click(screen.getByRole("tab", { name: "All Active Players" }));
+    expect(await screen.findByTestId("player-health-players")).toBeInTheDocument();
+    expect(window.location.search).toContain("view=players");
+    expect(window.location.search).toContain("date=20261220");
+    fireEvent.click(screen.getByRole("tab", { name: "By Game" }));
+    expect(await screen.findByTestId("player-health-by-game")).toBeInTheDocument();
+    expect(window.location.search).toContain("view=games");
   });
 });

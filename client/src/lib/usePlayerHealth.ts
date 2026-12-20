@@ -89,9 +89,14 @@ export function usePlayerHealth(date?: string) {
       if (Date.now() - fetchedAt.current >= REFRESH_MS) void refresh(true);
     };
     document.addEventListener("visibilitychange", onVisible);
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "hidden") return;
+      void refresh();
+    }, REFRESH_MS);
     return () => {
       requestId.current += 1;
       document.removeEventListener("visibilitychange", onVisible);
+      window.clearInterval(timer);
     };
   }, [date, refresh]);
 

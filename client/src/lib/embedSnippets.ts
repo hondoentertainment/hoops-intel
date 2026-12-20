@@ -49,6 +49,11 @@ export const EMBED_WIDGETS = [
     name: "Playoff Picture",
     description: "Live East and West seeds with the Play-In line.",
   },
+  {
+    id: "player-health",
+    name: "Player Health",
+    description: "Tonight's slate with each club's Out and Day-to-Day counts from ESPN.",
+  },
 ] as const;
 
 export type EmbedWidgetId = (typeof EMBED_WIDGETS)[number]["id"];
@@ -64,6 +69,7 @@ export const EMBED_SIZES: Record<EmbedWidgetId, Record<EmbedSize, { width: numbe
   "league-leaders": { small: { width: 280, height: 460 }, medium: { width: 360, height: 540 }, large: { width: 520, height: 680 } },
   "conference-standings": { small: { width: 300, height: 520 }, medium: { width: 420, height: 640 }, large: { width: 680, height: 720 } },
   "playoff-picture": { small: { width: 300, height: 560 }, medium: { width: 440, height: 680 }, large: { width: 680, height: 760 } },
+  "player-health": { small: { width: 300, height: 520 }, medium: { width: 400, height: 620 }, large: { width: 560, height: 720 } },
 };
 
 export const EMBED_WIDGET_IDS = EMBED_WIDGETS.map((widget) => widget.id);
@@ -74,6 +80,7 @@ export function isEmbedWidgetId(value: string | undefined): value is EmbedWidget
 
 export function flagshipHref(id: EmbedWidgetId): string {
   if (isSeasonWidgetId(id)) return `${EMBED_ORIGIN}${SEASON_WIDGET_FLAGSHIP[id]}`;
+  if (id === "player-health") return `${EMBED_ORIGIN}/player-health`;
   return EMBED_ORIGIN;
 }
 
@@ -83,8 +90,12 @@ export function embedPageUrl(id: EmbedWidgetId, theme: EmbedTheme, size: EmbedSi
   return `${EMBED_ORIGIN}/embed/${id}?${params.toString()}`;
 }
 
+export function hasDeskBacklink(id: string | undefined): boolean {
+  return Boolean(id && (isSeasonWidgetId(id) || id === "player-health"));
+}
+
 export function attributionHtml(id?: EmbedWidgetId): string {
-  if (id && isSeasonWidgetId(id)) {
+  if (id && hasDeskBacklink(id)) {
     return `<p><a href="${flagshipHref(id)}">Powered by Hoops Intel</a></p>`;
   }
   return `<p><a href="${EMBED_ORIGIN}">Hoops Intel</a></p>`;

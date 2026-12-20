@@ -11,6 +11,7 @@ import AwardsLadderWidget from "../components/widgets/AwardsLadderWidget";
 import LeagueLeadersWidget from "../components/widgets/LeagueLeadersWidget";
 import ConferenceStandingsWidget from "../components/widgets/ConferenceStandingsWidget";
 import PlayoffPictureWidget from "../components/widgets/PlayoffPictureWidget";
+import PlayerHealthWidget from "../components/widgets/PlayerHealthWidget";
 import {
   EMBED_SIZES,
   EMBED_WIDGETS,
@@ -146,6 +147,13 @@ const widgets: WidgetConfig[] = [
     description: "Live East and West seeds 1–10 with the Play-In line after the 6-seed.",
     component: ({ theme, size }) => <PlayoffPictureWidget theme={theme} size={size} />,
     sizes: EMBED_SIZES["playoff-picture"],
+  },
+  {
+    id: "player-health",
+    name: "Player Health Widget",
+    description: "Tonight's ESPN slate with each club's Out and Day-to-Day counts, refreshed from the live injury feed.",
+    component: ({ theme, size }) => <PlayerHealthWidget theme={theme} size={size} />,
+    sizes: EMBED_SIZES["player-health"],
   },
 ];
 
@@ -550,10 +558,15 @@ export default function Widgets() {
     const raw = new URLSearchParams(window.location.search).get("widget") ?? "";
     if (!isEmbedWidgetId(raw)) return;
     setFeatured(raw);
-    const node = document.getElementById(`widget-${raw}`);
-    if (node && typeof node.scrollIntoView === "function") {
-      node.scrollIntoView({ block: "start" });
-    }
+    const scrollToWidget = () => {
+      const node = document.getElementById(`widget-${raw}`);
+      if (node && typeof node.scrollIntoView === "function") {
+        node.scrollIntoView({ block: "start" });
+      }
+    };
+    scrollToWidget();
+    const timer = window.setTimeout(scrollToWidget, 250);
+    return () => window.clearTimeout(timer);
   }, []);
 
   return (
@@ -644,6 +657,11 @@ export default function Widgets() {
                   <td><code>playoff-picture</code></td>
                   <td>440 px</td>
                   <td>East and West seeds with the Play-In line</td>
+                </tr>
+                <tr>
+                  <td><code>player-health</code></td>
+                  <td>400 px</td>
+                  <td>Tonight's slate with Out and Day-to-Day counts</td>
                 </tr>
               </tbody>
             </table>

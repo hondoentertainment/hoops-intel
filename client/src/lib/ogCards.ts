@@ -34,6 +34,14 @@ import {
 } from "./ogRaster";
 import { loadOgTypefaces, type OgTypefaces } from "./ogTypefaces";
 import { parseEspnPowerStandings, rankPowerTeams } from "./powerRankings";
+import {
+  displayDateFromYyyymmdd,
+  nbaTodayYyyymmdd,
+  parseDateQuery,
+  type PlayerHealthGame,
+  type PlayerHealthPayload,
+  type PlayerHealthTeamSide,
+} from "./playerHealth";
 import { parseEspnStandings, STANDINGS_SOURCE_URL } from "./standings";
 import {
   ESPN_STATISTICS_URL,
@@ -68,6 +76,7 @@ export type OgCardModel = {
   lines: OgLine[];
   footer: string;
   teams: string[];
+  dense?: boolean;
 };
 
 const SAFE_LEFT = 80;
@@ -425,6 +434,76 @@ export function playerCardModel(slug: string): OgCardModel {
   };
 }
 
+function sideHealthBit(side: PlayerHealthTeamSide): string {
+  return `${side.abbr} ${side.outCount} out · ${side.dtdCount} DTD`;
+}
+
+function gameHealthLine(game: PlayerHealthGame): OgLine {
+  return {
+    text: `${game.away.abbr} at ${game.home.abbr}  ·  ${sideHealthBit(game.away)}  ·  ${sideHealthBit(game.home)}`,
+  };
+}
+
+export function isPlayerHealthPayload(value: unknown): value is PlayerHealthPayload {
+  if (typeof value !== "object" || value === null) return false;
+  const body = value as Partial<PlayerHealthPayload>;
+  return Boolean(body.summary && Array.isArray(body.games) && Array.isArray(body.players));
+}
+
+export function playerHealthCardModel(payload: PlayerHealthPayload): OgCardModel {
+  const dateLabel = displayDateFromYyyymmdd(payload.slateDate || payload.requestedDate);
+  const games = payload.games;
+  const featured = games[0];
+  const title = featured
+    ? `${featured.away.abbr} at ${featured.home.abbr}`
+    : "No games on this ESPN slate";
+  const summary = payload.summary;
+  return {
+    kicker: "PLAYER HEALTH",
+    title,
+    meta: `${dateLabel} · ${summary.totalActive} active · ${summary.listed} listed · ${summary.out} out · ${summary.dayToDay} day-to-day`,
+    lines: games.length
+      ? games.slice(0, 10).map(gameHealthLine)
+      : [{ text: payload.slateNotice || "ESPN has no games on this date. Availability still comes from the live rosters." }],
+    footer: "hoopsintel.net/player-health",
+    teams: featured ? [featured.away.abbr, featured.home.abbr] : [],
+    dense: true,
+  };
+}
+
+function repoTeamCounts(abbr: string): { outCount: number; dtdCount: number } {
+  const rows = injuryUpdates.filter((row) => canonicalizeTeamCode(row.team) === abbr);
+  return {
+    outCount: rows.filter((row) => row.status === "Out").length,
+    dtdCount: rows.filter((row) => row.status !== "Out").length,
+  };
+}
+
+export function repoPlayerHealthCardModel(date = nbaTodayYyyymmdd()): OgCardModel {
+  const requested = parseDateQuery(date) ?? nbaTodayYyyymmdd();
+  const games = gamePreviews;
+  const featured = games[0];
+  const listed = injuryUpdates.length;
+  const out = injuryUpdates.filter((row) => row.status === "Out").length;
+  const dayToDay = injuryUpdates.filter((row) => row.status !== "Out").length;
+  const lines = games.slice(0, 10).map((game) => {
+    const away = repoTeamCounts(game.awayTeam);
+    const home = repoTeamCounts(game.homeTeam);
+    return {
+      text: `${game.awayTeam} at ${game.homeTeam}  ·  ${game.awayTeam} ${away.outCount} out · ${away.dtdCount} DTD  ·  ${game.homeTeam} ${home.outCount} out · ${home.dtdCount} DTD`,
+    };
+  });
+  return {
+    kicker: "PLAYER HEALTH",
+    title: featured ? `${featured.awayTeam} at ${featured.homeTeam}` : "Tonight's slate health",
+    meta: `${displayDateFromYyyymmdd(requested)} · ${listed} listed on the desk injury wire · ${out} out · ${dayToDay} day-to-day`,
+    lines: lines.length ? lines : [{ text: "The published edition has no games on tonight's slate." }],
+    footer: "hoopsintel.net/player-health",
+    teams: featured ? [featured.awayTeam, featured.homeTeam] : [],
+    dense: true,
+  };
+}
+
 async function loadLogo(team: string, fetchImpl: typeof fetch): Promise<Raster | null> {
   const url = teamLogoUrlSized(team, 128);
   if (!url) return null;
@@ -489,14 +568,18 @@ export async function paintOgCard(
   fillRect(raster, SAFE_LEFT, y, 120, 4, RED);
   y += 36;
 
-  for (const line of model.lines.slice(0, 5)) {
-    if (y > 540) break;
+  const maxLines = model.dense ? 10 : 5;
+  const lineSize = model.dense ? 18 : 24;
+  const lineGap = model.dense ? 20 : 30;
+  const cutoff = model.dense ? 548 : 540;
+  for (const line of model.lines.slice(0, maxLines)) {
+    if (y > cutoff) break;
     if (line.label) {
       drawText(raster, faces.semibold, line.label, SAFE_LEFT, y, 16, MUTED);
       y += 26;
     }
-    y = drawWrapped(raster, faces.regular, line.text, SAFE_LEFT, y, 24, INK, CONTENT_WIDTH, 2, 30);
-    y += 10;
+    y = drawWrapped(raster, faces.regular, line.text, SAFE_LEFT, y, lineSize, INK, CONTENT_WIDTH, model.dense ? 1 : 2, lineGap);
+    y += model.dense ? 4 : 10;
   }
 
   drawText(raster, faces.regular, model.footer, SAFE_LEFT, 560, 20, INK);

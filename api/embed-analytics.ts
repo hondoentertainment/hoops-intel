@@ -10,6 +10,7 @@ const ALLOWED_WIDGETS = new Set([
   "league-leaders",
   "conference-standings",
   "playoff-picture",
+  "player-health",
 ]);
 const BODY_LIMIT = 2048;
 

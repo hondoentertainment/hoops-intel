@@ -154,6 +154,23 @@ export function espnScoreboardUrl(dateYyyymmdd?: string): string {
     : `${ESPN_NBA_BASE}/scoreboard`;
 }
 
+export const PLAYER_HEALTH_VIEWS = ["games", "teams", "players"] as const;
+export type PlayerHealthView = (typeof PLAYER_HEALTH_VIEWS)[number];
+
+export function parsePlayerHealthView(raw: string | null | undefined): PlayerHealthView {
+  const value = String(raw ?? "").trim().toLowerCase();
+  if (value === "teams" || value === "team") return "teams";
+  if (value === "players" || value === "player") return "players";
+  return "games";
+}
+
+export function playerHealthSearch(date: string, view: PlayerHealthView): string {
+  const params = new URLSearchParams();
+  params.set("date", date);
+  params.set("view", view);
+  return `?${params.toString()}`;
+}
+
 export function parseDateQuery(raw: string | null | undefined): string | null {
   const value = String(raw ?? "").trim();
   if (/^\d{8}$/.test(value)) return value;

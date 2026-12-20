@@ -1,6 +1,8 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import ToolPageLayout from "../components/ToolPageLayout";
 import TeamLogo from "../components/TeamLogo";
+import ShareKit from "../components/ShareKit";
+import EmbedThisLink from "../components/EmbedThisLink";
 import {
   canonicalTeam,
   displayDateFromYyyymmdd,
@@ -9,6 +11,7 @@ import {
   isListedStatus,
   nbaTodayYyyymmdd,
   parseDateQuery,
+  parsePlayerHealthView,
   playerMatchesQuery,
   shiftYyyymmdd,
   type PlayerHealthGame,
@@ -17,14 +20,16 @@ import {
   type PlayerHealthStatus,
   type PlayerHealthTeamRow,
   type PlayerHealthTeamSide,
+  type PlayerHealthView,
 } from "../lib/playerHealth";
 import { getGameCenterById } from "../lib/gameCenter";
+import { playerHealthShare } from "../lib/shareKit";
 import { usePlayerHealth } from "../lib/usePlayerHealth";
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--hi-focus,#1D4E89)]";
 
-type ViewId = "game" | "team" | "players";
+type ViewId = PlayerHealthView;
 type GameFilter = "all" | "key";
 type TeamSort = "availability" | "injured";
 type ConferenceFilter = "all" | "East" | "West";
@@ -39,27 +44,38 @@ const CARD = "#FFFFFF";
 const cardPad = { padding: "14px 16px" } as const;
 const controlPad = { padding: "0 14px" } as const;
 
+function readSearch(): URLSearchParams {
+  if (typeof window === "undefined") return new URLSearchParams();
+  return new URLSearchParams(window.location.search);
+}
+
 function readInitialDate(): string {
-  if (typeof window === "undefined") return nbaTodayYyyymmdd();
-  return parseDateQuery(new URLSearchParams(window.location.search).get("date")) ?? nbaTodayYyyymmdd();
+  return parseDateQuery(readSearch().get("date")) ?? nbaTodayYyyymmdd();
 }
 
 function readInitialTeam(): string {
-  if (typeof window === "undefined") return "all";
-  const team = canonicalTeam(new URLSearchParams(window.location.search).get("team") || "");
+  const team = canonicalTeam(readSearch().get("team") || "");
   return team || "all";
 }
 
 function readInitialGame(): string {
-  if (typeof window === "undefined") return "";
-  return (new URLSearchParams(window.location.search).get("game") || "").trim();
+  return (readSearch().get("game") || "").trim();
 }
 
 function readInitialView(): ViewId {
-  if (typeof window === "undefined") return "game";
-  if (readInitialGame()) return "game";
+  const explicit = readSearch().get("view");
+  if (explicit) return parsePlayerHealthView(explicit);
+  if (readInitialGame()) return "games";
   if (readInitialTeam() !== "all") return "players";
-  return "game";
+  return "games";
+}
+
+function writePlayerHealthUrl(date: string, view: ViewId) {
+  if (typeof window === "undefined") return;
+  const params = readSearch();
+  params.set("date", date);
+  params.set("view", view);
+  window.history.replaceState({}, "", `${window.location.pathname}?${params.toString()}`);
 }
 
 function localStamp(iso: string): string {
@@ -258,8 +274,8 @@ function Kpi({ label, value }: { label: string; value: number | string }) {
 
 function ViewSwitcher({ view, onChange }: { view: ViewId; onChange: (view: ViewId) => void }) {
   const items: { id: ViewId; label: string }[] = [
-    { id: "game", label: "By Game" },
-    { id: "team", label: "By Team" },
+    { id: "games", label: "By Game" },
+    { id: "teams", label: "By Team" },
     { id: "players", label: "All Active Players" },
   ];
   return (
@@ -382,6 +398,7 @@ function ByGameView({
           ESPN slate for {displayDateFromYyyymmdd(data.slateDate)}
         </p>
       )}
+      <ShareKit payload={playerHealthShare(data)} heading="Share tonight's slate" />
       {games.length === 0 ? (
         <p className="text-sm" style={{ color: MUTED }}>
           No games match this filter.
@@ -629,12 +646,22 @@ export default function PlayerHealth() {
 
   const changeDate = (next: string) => {
     setDate(next);
-    if (typeof window !== "undefined") {
-      const url = new URL(window.location.href);
-      url.searchParams.set("date", next);
-      window.history.replaceState({}, "", url);
-    }
+    writePlayerHealthUrl(next, view);
   };
+
+  const changeView = (next: ViewId) => {
+    setView(next);
+    writePlayerHealthUrl(date, next);
+  };
+
+  useEffect(() => {
+    const syncFromUrl = () => {
+      setDate(readInitialDate());
+      setView(readInitialView());
+    };
+    window.addEventListener("popstate", syncFromUrl);
+    return () => window.removeEventListener("popstate", syncFromUrl);
+  }, []);
 
   return (
     <ToolPageLayout
@@ -667,7 +694,10 @@ export default function PlayerHealth() {
           </div>
         ) : null}
 
-        <ViewSwitcher view={view} onChange={setView} />
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <ViewSwitcher view={view} onChange={changeView} />
+          <EmbedThisLink widget="player-health" />
+        </div>
 
         {loading ? (
           <p className="text-sm" role="status" style={{ color: MUTED }}>
@@ -690,13 +720,13 @@ export default function PlayerHealth() {
           </div>
         ) : null}
 
-        {data && view === "game" ? <ByGameView data={data} date={date} onDate={changeDate} gameId={gameId} /> : null}
-        {data && view === "team" ? (
+        {data && view === "games" ? <ByGameView data={data} date={date} onDate={changeDate} gameId={gameId} /> : null}
+        {data && view === "teams" ? (
           <ByTeamView
             teams={data.teams}
             onOpenTeam={(abbr) => {
               setTeamFilter(abbr);
-              setView("players");
+              changeView("players");
             }}
           />
         ) : null}

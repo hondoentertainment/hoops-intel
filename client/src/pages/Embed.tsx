@@ -18,8 +18,8 @@ import AwardsLadderWidget from "../components/widgets/AwardsLadderWidget";
 import LeagueLeadersWidget from "../components/widgets/LeagueLeadersWidget";
 import ConferenceStandingsWidget from "../components/widgets/ConferenceStandingsWidget";
 import PlayoffPictureWidget from "../components/widgets/PlayoffPictureWidget";
-import { flagshipHref, isEmbedWidgetId, type EmbedWidgetId } from "../lib/embedSnippets";
-import { isSeasonWidgetId } from "../lib/seasonWidgetOptions";
+import PlayerHealthWidget from "../components/widgets/PlayerHealthWidget";
+import { flagshipHref, hasDeskBacklink, isEmbedWidgetId, type EmbedWidgetId } from "../lib/embedSnippets";
 
 type WidgetSize = "small" | "medium" | "large";
 type WidgetTheme = "dark" | "light";
@@ -98,6 +98,8 @@ function renderWidget(widgetId: string | undefined, theme: WidgetTheme, size: Wi
       return <ConferenceStandingsWidget theme={theme} size={size} />;
     case "playoff-picture":
       return <PlayoffPictureWidget theme={theme} size={size} />;
+    case "player-health":
+      return <PlayerHealthWidget theme={theme} size={size} />;
     default:
       return (
         <div
@@ -138,7 +140,7 @@ function EmbedChrome({
   const ink = light ? "#686359" : "#F6F4EF";
   const link = light ? "#C8102E" : "#F6F4EF";
   const href = widgetId && isEmbedWidgetId(widgetId) ? flagshipHref(widgetId) : "https://hoopsintel.net";
-  const season = Boolean(widgetId && isSeasonWidgetId(widgetId));
+  const season = Boolean(widgetId && hasDeskBacklink(widgetId));
   return (
     <div style={{ background: bg, minHeight: "100%", padding: season ? 8 : 0, margin: 0, boxSizing: "border-box" }}>
       {children}

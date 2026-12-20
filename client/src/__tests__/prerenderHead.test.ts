@@ -12,6 +12,9 @@ describe("prerender head", () => {
     expect(standings.canonicalUrl).toBe("https://hoopsintel.net/standings");
     expect(standings.ogImage).toBe("https://hoopsintel.net/api/og?type=standings");
     expect(standings.noindex).toBe(false);
+    const health = headForRoute("/player-health");
+    expect(health.ogImage).toBe("https://hoopsintel.net/api/og?type=player-health");
+    expect(health.canonicalUrl).toBe("https://hoopsintel.net/player-health");
   });
 
   it("indexes a thin-shell player only with a substantive Pulse card", () => {

@@ -186,6 +186,7 @@ describe("soft-launch and desk SEO", () => {
     expect(toMetaTags(resolveRouteSeo("/standings")!).ogImage).toBe("https://hoopsintel.net/api/og?type=standings");
     expect(toMetaTags(resolveRouteSeo("/playoffs")!).ogImage).toBe("https://hoopsintel.net/api/og?type=playoffs");
     expect(toMetaTags(resolveRouteSeo("/injuries")!).ogImage).toBe("https://hoopsintel.net/api/og?type=injuries");
+    expect(toMetaTags(resolveRouteSeo("/player-health")!).ogImage).toBe("https://hoopsintel.net/api/og?type=player-health");
     expect(toMetaTags(resolveRouteSeo("/tonight")!).ogImage).toBe("https://hoopsintel.net/api/og?type=tonight");
     expect(toMetaTags(resolveRouteSeo("/scores")!).ogImage).toBe("https://hoopsintel.net/api/og?type=scores");
     expect(toMetaTags(resolveRouteSeo("/archive")!).ogImage).toBe("https://hoopsintel.net/api/og?type=archive");

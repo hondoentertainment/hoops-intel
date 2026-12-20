@@ -129,6 +129,7 @@ const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
     description:
       "Live NBA player availability by game, team, and full active roster. Healthy counts, listed injuries, and ESPN slate health for all 30 teams.",
     canonicalPath: "/player-health",
+    ogImage: `${SITE_ORIGIN}/api/og?type=player-health`,
   },
   "/standings": {
     title: "NBA Standings | Hoops Intel",
