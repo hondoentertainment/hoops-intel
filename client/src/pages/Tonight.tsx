@@ -117,7 +117,12 @@ export default function Tonight() {
                       note={preview.storyline || preview.keyMatchup || ""}
                     />
                   </a>
-                  <RestContextBadges context={rest.byGameId.get(gameId) ?? null} health={health.data} />
+                  <RestContextBadges
+                    context={rest.byGameId.get(gameId) ?? null}
+                    health={health.data}
+                    away={preview.awayTeam}
+                    home={preview.homeTeam}
+                  />
                   <DeskCallRecord
                     prediction={preview.prediction}
                     homeTeam={preview.homeTeam}

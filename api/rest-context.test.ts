@@ -51,6 +51,7 @@ describe("handleRestContextRequest", () => {
         fetchImpl: async (input) => {
           const url = String(input);
           calls.push(url);
+          if (url.includes("seasontype=3")) return schedule([]);
           if (url.includes("/okc/schedule")) {
             return schedule([
               game("2026-11-02", "OKC", "ATL", true, 120, 110),
@@ -70,7 +71,7 @@ describe("handleRestContextRequest", () => {
       },
     );
     expect(res.status).toBe(200);
-    expect(calls).toHaveLength(2);
+    expect(calls).toHaveLength(4);
     const body = await res.json();
     expect(body.complete).toBe(true);
     expect(body.games).toHaveLength(1);
@@ -84,5 +85,57 @@ describe("handleRestContextRequest", () => {
   it("rejects a missing games query", async () => {
     const res = await handleRestContextRequest(new Request("https://hoopsintel.net/api/rest-context"));
     expect(res.status).toBe(400);
+  });
+
+  it("uses a postseason game for rest without counting it in the regular-season series", async () => {
+    const res = await handleRestContextRequest(
+      new Request("https://hoopsintel.net/api/rest-context?games=OKC-ATL-20260510"),
+      {
+        now: () => 1_700_000_000_000,
+        fetchImpl: async (input) => {
+          const url = String(input);
+          const postseason = url.includes("seasontype=3");
+          if (url.includes("/okc/schedule") || url.includes("/atl/schedule")) {
+            if (postseason) {
+              return schedule([
+                game("2026-05-08", "OKC", "ATL", true, 110, 100),
+                game("2026-05-10", "ATL", "OKC", false),
+              ]);
+            }
+            return schedule([game("2026-04-12", url.includes("/okc/") ? "OKC" : "ATL", "DEN", true, 120, 100)]);
+          }
+          return new Response("missing", { status: 404 });
+        },
+      },
+    );
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.games[0].away.restLabel).toBe("1d");
+    expect(body.games[0].home.restLabel).toBe("1d");
+    expect(body.games[0].seasonSeries).toBe("First meeting");
+  });
+
+  it("still returns the matchups whose schedules loaded", async () => {
+    const res = await handleRestContextRequest(
+      new Request("https://hoopsintel.net/api/rest-context?games=OKC-ATL-20261220,SAS-NOP-20261220"),
+      {
+        now: () => 1_700_000_000_000,
+        fetchImpl: async (input) => {
+          const url = String(input);
+          if (url.includes("/sas/schedule") || url.includes("/nop/schedule")) {
+            return new Response("missing", { status: 404 });
+          }
+          if (url.includes("seasontype=3")) return schedule([]);
+          if (url.includes("/okc/schedule") || url.includes("/atl/schedule")) {
+            return schedule([game("2026-12-18", "OKC", "DEN", true, 110, 100)]);
+          }
+          return new Response("missing", { status: 404 });
+        },
+      },
+    );
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.complete).toBe(false);
+    expect(body.games.map((row: { gameId: string }) => row.gameId)).toEqual(["OKC-ATL-20261220"]);
   });
 });

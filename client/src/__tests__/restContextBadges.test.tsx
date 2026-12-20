@@ -35,4 +35,11 @@ describe("RestContextBadges", () => {
     expect(screen.getByRole("link", { name: "OKC 1 Out · 1 DTD" })).toHaveAttribute("href", "/player-health");
     expect(screen.getByRole("link", { name: "ATL 2 Out · 1 DTD" })).toHaveAttribute("href", "/player-health");
   });
+
+  it("still renders availability when schedule context is missing", () => {
+    render(<RestContextBadges context={null} health={health} away="OKC" home="ATL" />);
+    expect(screen.queryByText("OKC 2d")).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "OKC 1 Out · 1 DTD" })).toHaveAttribute("href", "/player-health");
+    expect(screen.getByRole("link", { name: "ATL 2 Out · 1 DTD" })).toHaveAttribute("href", "/player-health");
+  });
 });

@@ -207,11 +207,35 @@ function postponed(competition: Record<string, unknown>): boolean {
   return name.includes("postpone") || name.includes("cancel");
 }
 
-/** Regular-season ESPN schedule rows for one club, including games still to play. */
-export function parseTeamRestLog(data: unknown, rawTeam: string): TeamRestLog | null {
+export function mergeTeamRestLogs(...logs: Array<TeamRestLog | null | undefined>): TeamRestLog | null {
+  const present = logs.filter((log): log is TeamRestLog => Boolean(log));
+  if (present.length === 0) return null;
+  const team = present[0]!.team;
+  const games: TeamRestGame[] = [];
+  const seen = new Set<string>();
+  for (const log of present) {
+    if (log.team !== team) continue;
+    for (const game of log.games) {
+      const key = `${game.date}:${game.opponent}:${game.home ? "H" : "A"}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      games.push(game);
+    }
+  }
+  games.sort((a, b) => a.date.localeCompare(b.date) || a.opponent.localeCompare(b.opponent));
+  return { team, games };
+}
+
+/** ESPN schedule rows for one club, including games still to play. */
+export function parseTeamRestLog(
+  data: unknown,
+  rawTeam: string,
+  options: { countsInSeries?: boolean } = {},
+): TeamRestLog | null {
   const team = teamCode(rawTeam);
   if (!team) return null;
   if (!scheduleDocumentOk(data) || !isRecord(data)) return null;
+  const seriesEligible = options.countsInSeries !== false;
   const games: TeamRestGame[] = [];
   for (const event of data.events as unknown[]) {
     if (!isRecord(event)) continue;
@@ -249,7 +273,7 @@ export function parseTeamRestLog(data: unknown, rawTeam: string): TeamRestLog | 
       home: us.competitor.homeAway === "home",
       completed,
       win,
-      countsInSeries: completed && !cupFinal && win != null,
+      countsInSeries: seriesEligible && completed && !cupFinal && win != null,
     });
   }
   games.sort((a, b) => a.date.localeCompare(b.date) || a.opponent.localeCompare(b.opponent));
@@ -391,7 +415,7 @@ export async function fetchRestContext(
   });
   const data: unknown = await res.json().catch(() => null);
   const payload = readRestContextPayload(data);
-  if (!res.ok || !payload) {
+  if (!payload || (!res.ok && payload.games.length === 0)) {
     throw new Error("Rest context is unavailable");
   }
   return payload;

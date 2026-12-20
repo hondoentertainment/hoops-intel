@@ -39,14 +39,20 @@ function sideChips(side: MatchupRestContext["away"]): string[] {
 export default function RestContextBadges({
   context,
   health,
+  away,
+  home,
   compact = false,
 }: {
   context: MatchupRestContext | null;
   health?: PlayerHealthPayload | null;
+  away?: string;
+  home?: string;
   compact?: boolean;
 }) {
-  const awayHealth = context ? availabilityFromHealth(health, context.away.abbr) : null;
-  const homeHealth = context ? availabilityFromHealth(health, context.home.abbr) : null;
+  const awayAbbr = context?.away.abbr ?? away ?? "";
+  const homeAbbr = context?.home.abbr ?? home ?? "";
+  const awayHealth = availabilityFromHealth(health, awayAbbr);
+  const homeHealth = availabilityFromHealth(health, homeAbbr);
   if (!context && !awayHealth && !homeHealth) return null;
 
   const restChips = context ? [...sideChips(context.away), ...sideChips(context.home)] : [];

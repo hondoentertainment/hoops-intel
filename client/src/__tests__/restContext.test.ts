@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildMatchupRestContext,
   denseScheduleFlags,
+  mergeTeamRestLogs,
   parseGameId,
   parseTeamRestLog,
   restDaysBefore,
@@ -149,5 +150,62 @@ describe("restContext", () => {
       away: "OKC",
       home: "ATL",
     });
+  });
+
+  it("merges postseason dates into rest without adding them to the season series", () => {
+    const regular = parseTeamRestLog(
+      {
+        status: "success",
+        events: [
+          {
+            date: "2026-04-12T23:00:00Z",
+            competitions: [
+              {
+                date: "2026-04-12T23:00:00Z",
+                status: { type: { state: "post", completed: true } },
+                competitors: [
+                  { homeAway: "home", winner: true, score: { value: 110 }, team: { abbreviation: "OKC" } },
+                  { homeAway: "away", winner: false, score: { value: 99 }, team: { abbreviation: "DEN" } },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      "OKC",
+    );
+    const postseason = parseTeamRestLog(
+      {
+        status: "success",
+        events: [
+          {
+            date: "2026-05-08T23:00:00Z",
+            competitions: [
+              {
+                date: "2026-05-08T23:00:00Z",
+                status: { type: { state: "post", completed: true } },
+                competitors: [
+                  { homeAway: "home", winner: true, score: { value: 108 }, team: { abbreviation: "OKC" } },
+                  { homeAway: "away", winner: false, score: { value: 101 }, team: { abbreviation: "ATL" } },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      "OKC",
+      { countsInSeries: false },
+    );
+    const merged = mergeTeamRestLogs(regular, postseason);
+    expect(merged?.games.map((game) => game.date)).toEqual(["2026-04-12", "2026-05-08"]);
+    const context = buildMatchupRestContext(
+      { gameId: "OKC-ATL-20260510", date: "2026-05-10", away: "OKC", home: "ATL" },
+      new Map([
+        ["OKC", merged!],
+        ["ATL", { team: "ATL", games: postseason!.games.map((game) => ({ ...game, opponent: "OKC", home: false, win: false })) }],
+      ]),
+    );
+    expect(context.away.restLabel).toBe("1d");
+    expect(context.seasonSeries).toBe("First meeting");
   });
 });

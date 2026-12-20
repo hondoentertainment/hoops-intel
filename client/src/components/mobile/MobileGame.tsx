@@ -296,7 +296,12 @@ export default function MobileGame({
           <span className="shrink-0 text-[13px] font-bold" style={{ color: "var(--hi-muted,#686359)" }}>at</span>
           <SideScore abbr={game.home.abbr} record={game.home.record} score={game.home.score} won={homeWon} align="right" />
         </div>
-        <RestContextBadges context={restContext ?? null} health={health} />
+        <RestContextBadges
+          context={restContext ?? null}
+          health={health}
+          away={game.away.abbr}
+          home={game.home.abbr}
+        />
       </section>
 
       {notice ? (

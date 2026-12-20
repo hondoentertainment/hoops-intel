@@ -1,6 +1,7 @@
 import { espnTeamSlug } from "../../client/src/lib/teamColors.js";
 import {
   buildRestContextPayload,
+  mergeTeamRestLogs,
   parseGameId,
   parseTeamRestLog,
   type RestGameRef,
@@ -87,16 +88,32 @@ async function loadTeamLog(
   if (!slug) return null;
   const fetchImpl = deps.fetchImpl ?? fetch;
   try {
-    const response = await fetchImpl(`${SCHEDULE}/${slug}/schedule?seasontype=2`, {
+    const [regular, postseason] = await Promise.all([
+      readSchedule(fetchImpl, slug, 2),
+      readSchedule(fetchImpl, slug, 3),
+    ]);
+    if (!regular) return null;
+    const log = mergeTeamRestLogs(
+      parseTeamRestLog(regular, team),
+      postseason ? parseTeamRestLog(postseason, team, { countsInSeries: false }) : null,
+    );
+    if (!log) return null;
+    teamCache.set(team, { at: now, log });
+    return log;
+  } catch (err) {
+    console.warn("[rest-context]", err instanceof Error ? err.message : err);
+    return null;
+  }
+}
+
+async function readSchedule(fetchImpl: typeof fetch, slug: string, seasonType: 2 | 3): Promise<unknown | null> {
+  try {
+    const response = await fetchImpl(`${SCHEDULE}/${slug}/schedule?seasontype=${seasonType}`, {
       headers: { Accept: "application/json" },
       signal: AbortSignal.timeout(12_000),
     });
     if (!response.ok) return null;
-    const body: unknown = await response.json();
-    const log = parseTeamRestLog(body, team);
-    if (!log) return null;
-    teamCache.set(team, { at: now, log });
-    return log;
+    return await response.json();
   } catch (err) {
     console.warn("[rest-context]", err instanceof Error ? err.message : err);
     return null;
@@ -116,8 +133,9 @@ export async function handleRestContextRequest(req: Request, deps: RestContextDe
     if (row.log) logs.set(row.team, row.log);
   }
   const complete = logs.size === teams.length;
-  const payload = buildRestContextPayload(games, logs, now, complete);
-  if (!complete) {
+  const ready = games.filter((game) => logs.has(game.away) && logs.has(game.home));
+  const payload = buildRestContextPayload(ready, logs, now, complete);
+  if (ready.length === 0) {
     return json({ error: "rest_context_unavailable", ...payload }, 503);
   }
   return json(payload, 200, REST_CONTEXT_CACHE_CONTROL);

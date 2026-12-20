@@ -195,6 +195,8 @@ export default function MobileScores({
                       <RestContextBadges
                         context={rest.byGameId.get(gameId) ?? null}
                         health={health.data}
+                        away={preview.awayTeam}
+                        home={preview.homeTeam}
                         compact
                       />
                     </li>
@@ -238,6 +240,8 @@ export default function MobileScores({
                       <RestContextBadges
                         context={rest.byGameId.get(game.gameId) ?? null}
                         health={health.data}
+                        away={game.awayTeam}
+                        home={game.homeTeam}
                         compact
                       />
                     </div>

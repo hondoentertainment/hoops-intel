@@ -259,7 +259,12 @@ export default function GameCenter() {
             <ScoreBlock abbr={game.home.abbr} score={game.home.score} align="right" />
           </div>
           <div className="mt-4">
-            <RestContextBadges context={rest.byGameId.get(game.gameId) ?? null} health={health.data} />
+            <RestContextBadges
+              context={rest.byGameId.get(game.gameId) ?? null}
+              health={health.data}
+              away={game.away.abbr}
+              home={game.home.abbr}
+            />
           </div>
           <div className="mt-4 flex flex-wrap gap-2 text-xs" style={{ color: "var(--hi-muted,#5c5c58)" }}>
             <span className="rounded-full bg-white/[0.06] px-3 py-1.5">Source: {game.meta.sourceLabel}</span>
