@@ -17,6 +17,7 @@ import {
   type PlayerHealthTeamRow,
   type PlayerHealthTeamSide,
 } from "../lib/playerHealth";
+import { getGameCenterById } from "../lib/gameCenter";
 import { usePlayerHealth } from "../lib/usePlayerHealth";
 
 const focusRing =
@@ -180,6 +181,7 @@ function TeamHealthColumn({
 function GameCard({ game }: { game: PlayerHealthGame }) {
   const [openAway, setOpenAway] = useState(false);
   const [openHome, setOpenHome] = useState(false);
+  const gameCenter = getGameCenterById(game.id);
   return (
     <article
       className="rounded-2xl min-w-0 overflow-hidden"
@@ -196,13 +198,23 @@ function GameCard({ game }: { game: PlayerHealthGame }) {
             {game.broadcast ? ` · ${game.broadcast}` : ""}
           </p>
         </div>
-        <a
-          href={`/game/${game.id}`}
-          className={`min-h-11 inline-flex items-center text-sm font-semibold underline ${focusRing}`}
-          style={{ color: ACCENT }}
-        >
-          Game Center
-        </a>
+        {gameCenter ? (
+          <a
+            href={`/game/${game.id}`}
+            className={`min-h-11 inline-flex items-center text-sm font-semibold underline ${focusRing}`}
+            style={{ color: ACCENT }}
+          >
+            Game Center
+          </a>
+        ) : (
+          <a
+            href="/tonight"
+            className={`min-h-11 inline-flex items-center text-sm font-semibold underline ${focusRing}`}
+            style={{ color: ACCENT }}
+          >
+            Tonight's slate
+          </a>
+        )}
       </div>
       <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3 min-w-0">
         <TeamHealthColumn side={game.away} expanded={openAway} onToggle={() => setOpenAway((value) => !value)} />
@@ -612,6 +624,17 @@ export default function PlayerHealth() {
       maxWidth="full"
     >
       <div className="flex flex-col gap-4 min-w-0 overflow-x-hidden" data-testid="player-health-page">
+        {data?.warnings?.length ? (
+          <p
+            className="text-sm rounded-xl"
+            role="status"
+            data-testid="player-health-warnings"
+            style={{ background: "#F8EBD9", color: "#7C2D12", border: `1px solid ${BORDER}`, ...cardPad }}
+          >
+            Incomplete ESPN data: {data.warnings.join(" · ")}. Availability counts may be short until the missing feed returns.
+          </p>
+        ) : null}
+
         {data ? (
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
             <Kpi label="Active Players" value={data.summary.totalActive} />
@@ -623,9 +646,9 @@ export default function PlayerHealth() {
 
         <ViewSwitcher view={view} onChange={setView} />
 
-        {loading && !data ? (
+        {loading ? (
           <p className="text-sm" role="status" style={{ color: MUTED }}>
-            Loading live ESPN availability…
+            {data ? "Updating live ESPN availability…" : "Loading live ESPN availability…"}
           </p>
         ) : null}
         {error ? (

@@ -147,7 +147,8 @@ describe("PlayerHealth page", () => {
     expect(screen.getByText("Active Players")).toBeInTheDocument();
     expect(screen.getByText("ATL @ BOS")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Trae Young" })).toHaveAttribute("href", "/player/trae-young");
-    expect(screen.getByRole("link", { name: "Game Center" })).toHaveAttribute("href", "/game/ATL-BOS-20261220");
+    expect(screen.queryByRole("link", { name: "Game Center" })).toBeNull();
+    expect(screen.getByRole("link", { name: "Tonight's slate" })).toHaveAttribute("href", "/tonight");
     expect(screen.getByText("Out")).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole("button", { name: /Show 1 healthy players/ })[0]!);
     expect(screen.getByRole("link", { name: "Dyson Daniels" })).toHaveAttribute("href", "/player/dyson-daniels");
@@ -194,5 +195,69 @@ describe("PlayerHealth page", () => {
     fireEvent.change(within(directory).getByPlaceholderText("Search by name or injury"), { target: { value: "Knee" } });
     expect(within(directory).getByRole("link", { name: "Trae Young" })).toBeInTheDocument();
     expect(within(directory).queryByRole("link", { name: "Jayson Tatum" })).toBeNull();
+  });
+
+  it("links Game Center only when the generated desk has that game", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          ...PAYLOAD,
+          games: [{ ...PAYLOAD.games[0]!, id: "WAS-BRK-20261220", away: { ...PAYLOAD.games[0]!.away, abbr: "WAS" }, home: { ...PAYLOAD.games[0]!.home, abbr: "BRK" } }],
+        }),
+      }),
+    );
+    renderPage();
+    expect(await screen.findByRole("link", { name: "Game Center" })).toHaveAttribute("href", "/game/WAS-BRK-20261220");
+  });
+
+  it("surfaces incomplete ESPN warnings above the KPI strip", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ ...PAYLOAD, warnings: ["Injury feed unavailable"] }),
+      }),
+    );
+    renderPage();
+    expect(await screen.findByTestId("player-health-warnings")).toHaveTextContent("Injury feed unavailable");
+  });
+
+  it("ignores a slower response after the selected date changes", async () => {
+    let resolveTomorrow: ((value: unknown) => void) | undefined;
+    const todayPayload = { ...PAYLOAD, requestedDate: "20261220" };
+    const tomorrowPayload = {
+      ...PAYLOAD,
+      requestedDate: "20261221",
+      slateDate: "20261221",
+      games: [
+        {
+          ...PAYLOAD.games[0]!,
+          id: "NYK-BOS-20261221",
+          away: { ...PAYLOAD.games[0]!.away, abbr: "NYK", name: "New York Knicks" },
+        },
+      ],
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockImplementation((url: string) => {
+        if (String(url).includes("date=20261221")) {
+          return new Promise((resolve) => {
+            resolveTomorrow = resolve;
+          });
+        }
+        return Promise.resolve({ ok: true, json: async () => todayPayload });
+      }),
+    );
+    renderPage();
+    expect(await screen.findByText("ATL @ BOS")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Tomorrow" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Today" }));
+    expect(await screen.findByText("ATL @ BOS")).toBeInTheDocument();
+    resolveTomorrow?.({ ok: true, json: async () => tomorrowPayload });
+    await Promise.resolve();
+    expect(screen.getByText("ATL @ BOS")).toBeInTheDocument();
+    expect(screen.queryByText("NYK @ BOS")).toBeNull();
   });
 });

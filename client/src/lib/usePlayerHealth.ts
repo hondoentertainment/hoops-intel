@@ -8,39 +8,44 @@ export function usePlayerHealth(date?: string) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const fetchedAt = useRef(0);
-  const mounted = useRef(true);
+  const requestId = useRef(0);
+  const abortRef = useRef<AbortController | null>(null);
 
   const refresh = useCallback(async () => {
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const id = ++requestId.current;
     try {
       const query = date ? `?date=${encodeURIComponent(date)}` : "";
-      const response = await fetch(`/api/player-health${query}`);
+      const response = await fetch(`/api/player-health${query}`, { signal: controller.signal });
       const body = (await response.json()) as PlayerHealthPayload & { error?: string; message?: string };
       if (!response.ok || !body?.summary || !Array.isArray(body.players)) {
         throw new Error(body?.message || "Live player health is unavailable");
       }
-      if (!mounted.current) return;
+      if (id !== requestId.current) return;
       fetchedAt.current = Date.now();
       setData(body);
       setError(null);
     } catch (err: unknown) {
-      if (!mounted.current) return;
+      if (controller.signal.aborted || id !== requestId.current) return;
       setError(err instanceof Error ? err.message : "Live player health is unavailable");
     } finally {
-      if (mounted.current) setLoading(false);
+      if (id === requestId.current) setLoading(false);
     }
   }, [date]);
 
   useEffect(() => {
-    mounted.current = true;
     setLoading(true);
+    setError(null);
     void refresh();
     const onVisible = () => {
-      if (!mounted.current || document.visibilityState === "hidden") return;
+      if (document.visibilityState === "hidden") return;
       if (Date.now() - fetchedAt.current >= REFRESH_MS) void refresh();
     };
     document.addEventListener("visibilitychange", onVisible);
     return () => {
-      mounted.current = false;
+      abortRef.current?.abort();
       document.removeEventListener("visibilitychange", onVisible);
     };
   }, [refresh]);
