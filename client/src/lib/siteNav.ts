@@ -30,6 +30,27 @@ export function headerNavLinks(_date = new Date()): MainNavLink[] {
   ];
 }
 
+/** Flagship season pages — More dropdown, footer, /more, homepage desk strip. */
+export const SEASON_NAV_LINKS: MainNavLink[] = [
+  { label: "Power rankings", href: "/power-rankings" },
+  { label: "Award races", href: "/awards" },
+  { label: "League leaders", href: "/league-leaders" },
+  { label: "Playoff picture", href: "/tools/playoff-picture" },
+  { label: "Season compare", href: "/tools/compare" },
+  { label: "Playoffs", href: PLAYOFFS_NAV_HREF },
+];
+
+/** Compact homepage strip — Awards is the short label used on the desk. */
+export const SEASON_DESK_LINKS: MainNavLink[] = [
+  { label: "Power rankings", href: "/power-rankings" },
+  { label: "Awards", href: "/awards" },
+  { label: "League leaders", href: "/league-leaders" },
+  { label: "Playoff picture", href: "/tools/playoff-picture" },
+  { label: "Season compare", href: "/tools/compare" },
+];
+
+const SEASON_NAV_HREFS = new Set(SEASON_NAV_LINKS.map((link) => link.href));
+
 /** Active state shared by the masthead and the mobile tab bar. */
 export function navItemActive(href: string, pathname: string): boolean {
   const path = (pathname.split("?")[0] ?? "/").split("#")[0] || "/";
@@ -39,6 +60,9 @@ export function navItemActive(href: string, pathname: string): boolean {
   if (href === "/standings" || href === "/#standings") return path === "/standings" || path.startsWith("/team/");
   if (href === "/pulse" || href === "/pulse-history") {
     return path === "/pulse" || path === "/pulse-history" || path.startsWith("/pulse-");
+  }
+  if (SEASON_NAV_HREFS.has(href) || href === "/compare-players") {
+    return path === href || path.startsWith(`${href}/`);
   }
   const base = href.split("#")[0] || "/";
   if (!base || base === "/") return false;
@@ -51,11 +75,16 @@ export function mainNavLinks(date = new Date()): MainNavLink[] {
   const extra = [
     { label: "Pulse", href: "/pulse" },
     { label: playoffsNavLabel(), href: PLAYOFFS_NAV_HREF },
+    { label: "Power rankings", href: "/power-rankings" },
+    { label: "Award races", href: "/awards" },
+    { label: "League leaders", href: "/league-leaders" },
+    { label: "Playoff picture", href: "/tools/playoff-picture" },
+    { label: "Season compare", href: "/tools/compare" },
     { label: "Watch guide", href: "/watch-guide" },
     { label: "Players", href: "/players" },
     { label: "Tools", href: "/tools" },
     { label: "Projections", href: offseasonPrimaryHref(date) },
-    { label: "Compare", href: "/compare-players" },
+    { label: "Pulse compare", href: "/compare-players" },
     { label: "Performance", href: "/performance" },
     { label: "Hoops IQ", href: "/trivia" },
     { label: "Badges", href: "/badges" },
@@ -84,6 +113,12 @@ export const FOOTER_QUICK_LINKS: MainNavLink[] = [
   { label: "Pulse", href: "/pulse" },
   { label: "Injuries", href: "/injuries" },
   { label: "Standings", href: "/standings" },
+  { label: "Power rankings", href: "/power-rankings" },
+  { label: "Award races", href: "/awards" },
+  { label: "League leaders", href: "/league-leaders" },
+  { label: "Playoff picture", href: "/tools/playoff-picture" },
+  { label: "Season compare", href: "/tools/compare" },
+  { label: "Playoffs", href: "/playoffs" },
   { label: "Tonight", href: "/tonight" },
   { label: "Pick 'Em", href: "/pick-em" },
   { label: "Badges", href: "/badges" },

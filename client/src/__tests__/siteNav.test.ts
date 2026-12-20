@@ -1,5 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { deskRailTools, deskSectionLinks, headerNavLinks, mobileBottomNavLinks, navItemActive, publicToolsDirectory, TOOLS_DIRECTORY } from "../lib/siteNav";
+import {
+  deskRailTools,
+  deskSectionLinks,
+  FOOTER_QUICK_LINKS,
+  headerNavLinks,
+  mainNavLinks,
+  mobileBottomNavLinks,
+  navItemActive,
+  publicToolsDirectory,
+  SEASON_DESK_LINKS,
+  SEASON_NAV_LINKS,
+  TOOLS_DIRECTORY,
+} from "../lib/siteNav";
 
 const ENHANCED_HEADER = ["Today", "Scores", "Pulse Index", "Teams", "Players", "Betting Intel", "Pick 'Em", "Tools", "Archive", "Ask"];
 const ENHANCED_MOBILE = ["Today", "Scores", "Pulse", "Pick 'Em", "More"];
@@ -125,5 +137,58 @@ describe("siteNav", () => {
     expect(navItemActive("/more", "/more")).toBe(true);
     expect(navItemActive("/more", "/")).toBe(false);
     expect(navItemActive("/archive", "/archive")).toBe(true);
+  });
+
+  it("lists flagship season pages in the More extras, footer, and desk strip", () => {
+    const extras = mainNavLinks().filter((link) => !headerNavLinks().some((header) => header.href === link.href));
+    const extraHrefs = extras.map((link) => link.href);
+    const playoffsAt = extraHrefs.indexOf("/playoffs");
+    expect(playoffsAt).toBeGreaterThanOrEqual(0);
+    expect(extraHrefs.slice(playoffsAt, playoffsAt + 6)).toEqual([
+      "/playoffs",
+      "/power-rankings",
+      "/awards",
+      "/league-leaders",
+      "/tools/playoff-picture",
+      "/tools/compare",
+    ]);
+    expect(extras.find((link) => link.href === "/compare-players")?.label).toBe("Pulse compare");
+    expect(extras.some((link) => link.label === "Compare")).toBe(false);
+    expect(SEASON_NAV_LINKS.map((link) => link.href)).toEqual([
+      "/power-rankings",
+      "/awards",
+      "/league-leaders",
+      "/tools/playoff-picture",
+      "/tools/compare",
+      "/playoffs",
+    ]);
+    expect(SEASON_DESK_LINKS.map((link) => link.label)).toEqual([
+      "Power rankings",
+      "Awards",
+      "League leaders",
+      "Playoff picture",
+      "Season compare",
+    ]);
+    for (const href of SEASON_NAV_LINKS.map((link) => link.href)) {
+      expect(FOOTER_QUICK_LINKS.map((link) => link.href)).toContain(href);
+    }
+    expect(headerNavLinks().map((link) => link.label)).toEqual(ENHANCED_HEADER);
+    expect(mobileBottomNavLinks().map((link) => link.label)).toEqual(ENHANCED_MOBILE);
+  });
+
+  it("lights season routes without confusing Pulse compare and Season compare", () => {
+    expect(navItemActive("/power-rankings", "/power-rankings")).toBe(true);
+    expect(navItemActive("/awards", "/awards")).toBe(true);
+    expect(navItemActive("/league-leaders", "/league-leaders")).toBe(true);
+    expect(navItemActive("/tools/playoff-picture", "/tools/playoff-picture")).toBe(true);
+    expect(navItemActive("/tools/compare", "/tools/compare")).toBe(true);
+    expect(navItemActive("/playoffs", "/playoffs")).toBe(true);
+    expect(navItemActive("/playoffs", "/playoffs/series/east-1")).toBe(true);
+    expect(navItemActive("/compare-players", "/compare-players")).toBe(true);
+    expect(navItemActive("/tools/compare", "/compare-players")).toBe(false);
+    expect(navItemActive("/compare-players", "/tools/compare")).toBe(false);
+    expect(navItemActive("/tools/playoff-picture", "/tools/compare")).toBe(false);
+    expect(navItemActive("/awards", "/power-rankings")).toBe(false);
+    expect(navItemActive("/power-rankings", "/")).toBe(false);
   });
 });

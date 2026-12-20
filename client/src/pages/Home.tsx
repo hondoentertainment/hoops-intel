@@ -64,6 +64,7 @@ import { lineMovementForMatchup, spreadMoved } from "../lib/lineMovement";
 import { formatLineMovementBadge } from "../lib/spreadMovement";
 import EnhancedDesk, { EnhancedTicker } from "../components/enhanced/EnhancedDesk";
 import MobileHomeDesk from "../components/mobile/MobileHomeDesk";
+import { SEASON_DESK_LINKS } from "../lib/siteNav";
 
 function shortenPulsePreview(text: string, max = 110) {
   const t = text.trim();
@@ -1441,6 +1442,38 @@ function RookieAndFantasySection() {
 // INTERACTIVE STANDINGS — Sortable with playoff line
 // ═══════════════════════════════════════════════════════════
 
+function SeasonDeskStrip() {
+  return (
+    <nav
+      aria-label="Season desk"
+      data-testid="season-desk"
+      className="py-6 border-t"
+      style={{ borderColor: "var(--hi-hairline, #E4E0D6)" }}
+    >
+      <div className="container">
+        <p
+          className="text-[12px] font-bold uppercase tracking-[0.08em] mb-2"
+          style={{ color: "var(--hi-muted,#686359)", fontFamily: "var(--hi-font-display)" }}
+        >
+          Season desk
+        </p>
+        <div className="flex flex-wrap gap-x-4">
+          {SEASON_DESK_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="min-h-11 inline-flex items-center text-sm font-semibold"
+              style={{ color: "var(--hi-text,#14120B)" }}
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </nav>
+  );
+}
+
 function StandingsSection() {
   const { data, loading, error, refresh } = useStandings();
   return (
@@ -1502,6 +1535,7 @@ export default function Home() {
               media={<MediaReactionsSection />}
               rookieFantasy={<RookieAndFantasySection />}
             />
+            <SeasonDeskStrip />
             <StandingsSection />
         </div>
       </main>

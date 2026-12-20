@@ -13,6 +13,7 @@ import {
 } from "../../lib/mobileDesk";
 import { editionPublishLabel } from "../../lib/pacificTime";
 import { gamePreviews, gameResults, narrative, pulseIndex, statLeaders } from "../../lib/pulseData";
+import { SEASON_DESK_LINKS } from "../../lib/siteNav";
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--hi-focus,#1D4E89)]";
@@ -377,6 +378,31 @@ export default function MobileHomeDesk({
           </ul>
         </section>
       ) : null}
+
+      <nav aria-label="Season desk" data-testid="season-desk" className="px-4 pt-6">
+        <p
+          className="text-[12px] font-bold uppercase tracking-[0.08em] pb-2 border-b-2"
+          style={{
+            borderColor: "var(--hi-text,#141414)",
+            color: "var(--hi-muted,#686359)",
+            fontFamily: "var(--hi-font-display)",
+          }}
+        >
+          Season desk
+        </p>
+        <div className="flex flex-wrap gap-x-4 pt-1">
+          {SEASON_DESK_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className={`min-h-11 inline-flex items-center text-sm font-semibold ${focusRing}`}
+              style={{ color: "var(--hi-text,#141414)" }}
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </nav>
 
       {west.length > 0 || east.length > 0 ? (
         <section className="px-4 pt-6">

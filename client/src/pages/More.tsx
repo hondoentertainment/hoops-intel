@@ -16,6 +16,18 @@ interface MoreItem {
 
 const SECTIONS: { id: string; label: string; items: MoreItem[] }[] = [
   {
+    id: "season",
+    label: "Season",
+    items: [
+      { label: "Power rankings", href: "/power-rankings" },
+      { label: "Award races", href: "/awards" },
+      { label: "League leaders", href: "/league-leaders" },
+      { label: "Playoff picture", href: "/tools/playoff-picture" },
+      { label: "Season compare", href: "/tools/compare" },
+      { label: "Playoffs", href: "/playoffs" },
+    ],
+  },
+  {
     id: "play",
     label: "Play",
     items: [

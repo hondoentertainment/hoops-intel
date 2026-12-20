@@ -687,7 +687,7 @@ export default function SiteHeader({
                 More
               </summary>
               <div
-                className="absolute right-0 top-full mt-2 min-w-[12rem] rounded-xl py-2 z-[60]"
+                className="absolute right-0 top-full mt-2 min-w-[12rem] max-h-[calc(100dvh-7.5rem)] overflow-y-auto overscroll-contain rounded-xl py-2 z-[60]"
                 style={{ background: "var(--hi-surface,#ffffff)", border: "1px solid var(--hi-hairline,#E4E0D6)", boxShadow: "0 8px 24px rgba(20,18,11,0.08)" }}
               >
                 {mainNavLinks().filter((l) => !headerNavLinks().some((h) => h.href === l.href)).map(({ label, href }) => (
