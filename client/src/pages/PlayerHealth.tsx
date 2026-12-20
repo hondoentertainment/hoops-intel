@@ -57,8 +57,8 @@ function readInitialGame(): string {
 
 function readInitialView(): ViewId {
   if (typeof window === "undefined") return "game";
-  if (readInitialTeam() !== "all") return "players";
   if (readInitialGame()) return "game";
+  if (readInitialTeam() !== "all") return "players";
   return "game";
 }
 

@@ -13,7 +13,7 @@ import ToolPageLayout from "../components/ToolPageLayout";
 import ErrorBlock from "../components/ErrorBlock";
 import { TeamPageSkeleton } from "../components/PageSkeletons";
 import { getTeamIntelByAbbr, type TeamIntelResponse } from "../lib/teamIntel";
-import { resolveTeamInjuries } from "../lib/playerAvailability";
+import { playerHealthInjuryFeedIncomplete, resolveTeamInjuries } from "../lib/playerAvailability";
 import { usePlayerHealth } from "../lib/usePlayerHealth";
 import { isoToDisplayDate, lastUpdatedStamp } from "../lib/dataTrust";
 import { makeGameId } from "../lib/gameCenter";
@@ -467,6 +467,7 @@ export default function Team() {
               <p className="text-xs mb-3" style={{ color: "var(--hi-muted,#686359)" }}>
                 {resolvedInjuries.sourceLabel}
                 {health.loading && !health.data ? " · checking live ESPN availability" : ""}
+                {playerHealthInjuryFeedIncomplete(health.data) ? " · Injury feed unavailable" : ""}
               </p>
               {teamInjuries.length === 0 ? (
                 <p className="text-sm" style={{ color: "var(--hi-muted,#686359)" }}>

@@ -377,7 +377,7 @@ export default function MobileGame({
                 </ul>
               ) : (
                 <p className="text-[14px] leading-5" style={{ color: "var(--hi-muted,#686359)" }}>
-                  {game.injurySourceLabel === "Live ESPN"
+                  {game.injurySourceLabel?.startsWith("Live ESPN")
                     ? "Live ESPN availability does not list anyone for this matchup."
                     : "Today's injury wire does not list anyone for this matchup."}
                 </p>

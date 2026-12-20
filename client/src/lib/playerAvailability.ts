@@ -14,6 +14,11 @@ export const CLEAR_AVAILABILITY_LABEL = "Healthy / no injury listed";
 export const LIVE_HEALTHY_LABEL = "Healthy";
 export const MORNING_WIRE_LABEL = "Morning wire";
 export const LIVE_AVAILABILITY_LABEL = "Live ESPN";
+export const INJURY_FEED_UNAVAILABLE = "Injury feed unavailable";
+
+export function playerHealthInjuryFeedIncomplete(payload: PlayerHealthPayload | null | undefined): boolean {
+  return Boolean(payload?.warnings?.some((warning) => /injury feed unavailable/i.test(warning)));
+}
 
 export type AvailabilitySource = "live" | "morning-wire";
 
@@ -183,9 +188,8 @@ export function resolvePlayerAvailability(input: {
   if (input.liveLoading && !input.live) return null;
   if (input.live && !input.liveFailed) {
     const hit = findLiveHealthPlayer(input.live, input);
-    if (hit) {
-      return isListedStatus(hit.status) ? listedFromLive(hit, input.live) : clearFromLive(hit, input.live);
-    }
+    if (hit && isListedStatus(hit.status)) return listedFromLive(hit, input.live);
+    if (hit && !playerHealthInjuryFeedIncomplete(input.live)) return clearFromLive(hit, input.live);
   }
   return fromMorningWire(input.name, input.onLiveDesk, input.team);
 }
@@ -221,12 +225,15 @@ export function resolveTeamInjuries(input: {
 }): { rows: ListedAvailabilityRow[]; source: AvailabilitySource; sourceLabel: string; healthHref: string } {
   const healthHref = playerHealthHref({ team: input.team });
   if (input.live && !input.liveFailed) {
-    return {
-      rows: listedPlayersFromHealth(input.live, input.team),
-      source: "live",
-      sourceLabel: LIVE_AVAILABILITY_LABEL,
-      healthHref,
-    };
+    const rows = listedPlayersFromHealth(input.live, input.team);
+    if (!playerHealthInjuryFeedIncomplete(input.live) || rows.length > 0) {
+      return {
+        rows,
+        source: "live",
+        sourceLabel: LIVE_AVAILABILITY_LABEL,
+        healthHref,
+      };
+    }
   }
   const team = canonicalizeTeamCode(input.team);
   return {
@@ -253,15 +260,18 @@ export function resolveGameInjuries(input: {
   live: PlayerHealthPayload | null;
   liveFailed?: boolean;
 }): { rows: ListedAvailabilityRow[]; source: AvailabilitySource; sourceLabel: string; healthHref: string } {
-  const healthHref = playerHealthHref({ game: input.gameId, team: input.home });
+  const healthHref = playerHealthHref({ game: input.gameId });
   if (input.live && !input.liveFailed) {
     const teams = new Set([canonicalTeam(input.away), canonicalTeam(input.home)]);
-    return {
-      rows: listedPlayersFromHealth(input.live).filter((row) => teams.has(canonicalTeam(row.team))),
-      source: "live",
-      sourceLabel: LIVE_AVAILABILITY_LABEL,
-      healthHref,
-    };
+    const rows = listedPlayersFromHealth(input.live).filter((row) => teams.has(canonicalTeam(row.team)));
+    if (!playerHealthInjuryFeedIncomplete(input.live) || rows.length > 0) {
+      return {
+        rows,
+        source: "live",
+        sourceLabel: LIVE_AVAILABILITY_LABEL,
+        healthHref,
+      };
+    }
   }
   const teams = new Set([canonicalizeTeamCode(input.away), canonicalizeTeamCode(input.home)]);
   return {

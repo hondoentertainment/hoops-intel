@@ -9,7 +9,7 @@ import { injuryCounts } from "../lib/enhancedDesk";
 import { injuryUpdates, fantasyAlerts, pulseEdition, pulseIndex } from "../lib/pulseData";
 import { slugify } from "../lib/searchUtils";
 import TeamLogo from "../components/TeamLogo";
-import { listedPlayersFromHealth, MORNING_WIRE_LABEL, playerHealthHref } from "../lib/playerAvailability";
+import { listedPlayersFromHealth, MORNING_WIRE_LABEL, playerHealthHref, playerHealthInjuryFeedIncomplete } from "../lib/playerAvailability";
 import { usePlayerHealth } from "../lib/usePlayerHealth";
 
 // ═══════════════════════════════════════════════════════════
@@ -304,11 +304,13 @@ function formatLiveStamp(iso: string): string {
 
 export default function InjuryReport() {
   const health = usePlayerHealth();
-  const liveReady = Boolean(health.data) && !health.error;
+  const incompleteFeed = playerHealthInjuryFeedIncomplete(health.data);
+  const liveListed = health.data && !health.error ? listedPlayersFromHealth(health.data) : [];
+  const liveReady = Boolean(health.data) && !health.error && (!incompleteFeed || liveListed.length > 0);
   const [club, setClub] = useState("all");
   const [statusFilter, setStatusFilter] = useState<"all" | "out" | "dtd">("all");
   const tallies = injuryCounts();
-  const liveRows = liveReady && health.data ? listedPlayersFromHealth(health.data) : [];
+  const liveRows = liveReady ? liveListed : [];
   const clubs = useMemo(() => {
     const source = liveReady ? liveRows.map((row) => row.team) : injuryUpdates.map((row) => row.team);
     return ["all", ...Array.from(new Set(source)).sort()];
@@ -344,7 +346,7 @@ export default function InjuryReport() {
   const stale = deskStaleNote();
   const wireHeld = liveWireMonthGateClosed();
   const lastKnown = !liveReady && !health.loading && ((wireHeld && isOffseasonDesk()) || Boolean(stale));
-  const morningFallback = !liveReady && Boolean(health.error);
+  const morningFallback = !liveReady && (Boolean(health.error) || incompleteFeed);
   const nextClub = () => {
     const idx = clubs.indexOf(club);
     setClub(clubs[(idx + 1) % clubs.length] ?? "all");
@@ -412,6 +414,11 @@ export default function InjuryReport() {
           {morningFallback ? (
             <p className="hi-notice-warn text-sm" role="status" data-testid="injuries-morning-wire-note">
               {MORNING_WIRE_LABEL}. Live ESPN availability is unavailable, so this page is showing this morning's editorial injury wire.
+            </p>
+          ) : null}
+          {incompleteFeed && liveReady ? (
+            <p className="hi-notice-warn text-sm" role="status" data-testid="injuries-incomplete-feed-note">
+              Injury feed unavailable. Listed players come from ESPN roster notes and may be incomplete.
             </p>
           ) : null}
           {health.loading && !health.data ? (

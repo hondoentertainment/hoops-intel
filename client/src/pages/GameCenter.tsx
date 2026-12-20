@@ -20,7 +20,7 @@ import { useMetaTags } from "../lib/useMetaTags";
 import { gamePageMeta } from "../lib/seoConfig";
 import { useLiveScores } from "../lib/useLiveScores";
 import { usePlayerHealth } from "../lib/usePlayerHealth";
-import { resolveGameInjuries } from "../lib/playerAvailability";
+import { playerHealthInjuryFeedIncomplete, resolveGameInjuries } from "../lib/playerAvailability";
 import { liveScoresTrustLabel } from "../lib/dataTrust";
 import { GameNarrativeView, useGameNarrative } from "../components/GameNarrative";
 
@@ -109,7 +109,13 @@ export default function GameCenter() {
       live: health.data,
       liveFailed: Boolean(health.error),
     });
-    return { ...merged, injuries: injuries.rows, injurySourceLabel: injuries.sourceLabel, injuryHealthHref: injuries.healthHref };
+    const incomplete = playerHealthInjuryFeedIncomplete(health.data);
+    return {
+      ...merged,
+      injuries: injuries.rows,
+      injurySourceLabel: incomplete ? `${injuries.sourceLabel} · Injury feed unavailable` : injuries.sourceLabel,
+      injuryHealthHref: injuries.healthHref,
+    };
   }, [baseGame, health.data, health.error, liveData?.games]);
 
   const narrative = useGameNarrative(game ? {
@@ -424,7 +430,7 @@ export default function GameCenter() {
               ) : null}
               {game.injuries.length === 0 ? (
                 <p className="text-sm" style={{ color: "var(--hi-muted,#686359)" }}>
-                  {game.injurySourceLabel === "Live ESPN"
+                  {game.injurySourceLabel?.startsWith("Live ESPN")
                     ? "Live ESPN availability does not list anyone for this matchup."
                     : "Today's injury wire does not list anyone for this matchup."}
                 </p>

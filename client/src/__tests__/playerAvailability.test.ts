@@ -220,8 +220,27 @@ describe("team and game injury resolution", () => {
       live: PAYLOAD,
     });
     expect(live.rows.map((row) => row.player).sort()).toEqual(["Anthony Edwards", "Luka Doncic", "Terrence Shannon Jr."]);
-    expect(live.healthHref).toContain("game=MIN-LAL-20261220");
+    expect(live.healthHref).toBe("/player-health?game=MIN-LAL-20261220");
     expect(playerHealthHref({ team: "min" })).toBe("/player-health?team=MIN");
+  });
+
+  it("does not treat an incomplete injury feed as a confirmed healthy override", () => {
+    const incomplete = { ...PAYLOAD, warnings: ["Injury feed unavailable"], players: PAYLOAD.players.map((player) => ({ ...player, status: "Healthy" as const, injuryType: null, shortComment: null, returnDate: null })) };
+    const flagg = resolvePlayerAvailability({
+      name: "Cooper Flagg",
+      onLiveDesk: true,
+      live: incomplete,
+    });
+    expect(flagg?.source).toBe("morning-wire");
+    expect(flagg?.label).toBe(injuryUpdates.find((row) => row.player === "Cooper Flagg")?.status ?? CLEAR_AVAILABILITY_LABEL);
+
+    const team = resolveTeamInjuries({
+      team: "DAL",
+      morning: injuryUpdates,
+      live: incomplete,
+    });
+    expect(team.sourceLabel).toBe(MORNING_WIRE_LABEL);
+    expect(team.rows.some((row) => row.player === "Cooper Flagg")).toBe(true);
   });
 });
 

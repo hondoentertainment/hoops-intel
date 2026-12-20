@@ -143,6 +143,15 @@ describe("PlayerHealth page", () => {
     vi.unstubAllGlobals();
   });
 
+  it("opens the By Game view when both team and game query params are present", async () => {
+    window.history.replaceState({}, "", "/player-health?team=BOS&game=ATL-BOS-20261220");
+    renderPage();
+    expect(await screen.findByTestId("player-health-by-game")).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "By Game" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByText("ATL @ BOS")).toBeInTheDocument();
+    window.history.replaceState({}, "", "/player-health");
+  });
+
   it("defaults to the By Game view with listed players and game links", async () => {
     renderPage();
     expect(await screen.findByTestId("player-health-by-game")).toBeInTheDocument();
