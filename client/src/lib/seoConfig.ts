@@ -643,6 +643,10 @@ export function playerPageMeta(input: {
   rosterLabel?: string;
   rosterDetail?: string;
   rosterActive?: boolean;
+  team?: string;
+  teamName?: string;
+  statLine?: string;
+  statDate?: string;
 }) {
   const canonicalUrl = playerProfileCanonicalUrl(input.slug);
   if (!input.found || !input.name) {
@@ -653,13 +657,21 @@ export function playerPageMeta(input: {
       canonicalUrl,
     };
   }
+  const teamBit = input.teamName || input.team;
   const title =
     input.rank != null
       ? `${input.name} — Pulse Index #${input.rank} | Hoops Intel`
-      : `${input.name} | Hoops Intel`;
+      : teamBit
+        ? `${input.name} — ${teamBit} | Hoops Intel`
+        : `${input.name} | Hoops Intel`;
   let description: string;
   if (input.keyStats && input.note) {
     description = `${input.name}: ${input.keyStats} — ${input.note}`;
+  } else if (input.statLine && teamBit) {
+    const when = input.statDate ? ` (${input.statDate})` : "";
+    description = `${input.name} of the ${teamBit}: ${input.statLine}${when}. Roster, stats, and desk coverage on Hoops Intel.`;
+  } else if (teamBit) {
+    description = `${input.name} of the ${teamBit}. Current roster, season stats, and Hoops Intel desk coverage.`;
   } else if (input.rosterLabel && input.rosterActive === false) {
     description = `${input.name} — ${input.rosterLabel}. ${input.rosterDetail ?? ""}`.trim();
   } else {
