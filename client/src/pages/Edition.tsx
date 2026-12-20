@@ -7,6 +7,7 @@ import {
   editionNewsArticleJsonLd,
   editionPageDescription,
   editionPageTitle,
+  editionOgImageUrl,
   editionsForDate,
   isEditionDate,
   liveEditionIso,
@@ -61,7 +62,7 @@ export default function Edition() {
     description: found
       ? editionPageDescription(iso, editions)
       : "That date is not in the Hoops Intel archive. Browse published morning editions.",
-    ogImage: DEFAULT_OG_IMAGE,
+    ogImage: found && valid ? editionOgImageUrl(iso) : DEFAULT_OG_IMAGE,
     ogUrl: canonicalUrl,
     canonicalUrl,
     ogType: "article",

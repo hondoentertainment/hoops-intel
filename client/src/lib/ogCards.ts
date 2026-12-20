@@ -1,6 +1,16 @@
 import { archiveEditions } from "./archiveData";
+import { isoToDisplayDate } from "./dataTrust";
+import {
+  archiveEditionHeadline,
+  editionsForDate,
+  isStrictIsoDate,
+  liveEditionIso,
+  uniqueEditionDatesNewestFirst,
+  type ArchiveEditionRecord,
+} from "./editionPermalinks";
 import { getGameCenterById } from "./gameCenter";
 import { TEAM_NAMES, canonicalizeTeamCode, playerSlug } from "./identity";
+import { clampLine } from "./morningRecap";
 import { findPlayerBySlug, getPlayerIntelBySlug } from "./playerIntel";
 import { playoffSeries } from "./playoffData";
 import {
@@ -243,6 +253,193 @@ export function flagshipCardModel(type: FlagshipOgType): OgCardModel {
     })),
     footer: "hoopsintel.net/archive",
     teams: [],
+  };
+}
+
+const TEAM_SCORE_TOKENS: Array<{ token: string; abbr: string }> = [
+  { token: "trail blazers", abbr: "POR" },
+  { token: "golden state", abbr: "GSW" },
+  { token: "oklahoma city", abbr: "OKC" },
+  { token: "san antonio", abbr: "SAS" },
+  { token: "new orleans", abbr: "NOP" },
+  { token: "timberwolves", abbr: "MIN" },
+  { token: "philadelphia", abbr: "PHI" },
+  { token: "sacramento", abbr: "SAC" },
+  { token: "washington", abbr: "WAS" },
+  { token: "charlotte", abbr: "CHA" },
+  { token: "cleveland", abbr: "CLE" },
+  { token: "minnesota", abbr: "MIN" },
+  { token: "mavericks", abbr: "DAL" },
+  { token: "cavaliers", abbr: "CLE" },
+  { token: "grizzlies", abbr: "MEM" },
+  { token: "pelicans", abbr: "NOP" },
+  { token: "clippers", abbr: "LAC" },
+  { token: "warriors", abbr: "GSW" },
+  { token: "blazers", abbr: "POR" },
+  { token: "rockets", abbr: "HOU" },
+  { token: "celtics", abbr: "BOS" },
+  { token: "pistons", abbr: "DET" },
+  { token: "nuggets", abbr: "DEN" },
+  { token: "raptors", abbr: "TOR" },
+  { token: "wizards", abbr: "WAS" },
+  { token: "hornets", abbr: "CHA" },
+  { token: "pacers", abbr: "IND" },
+  { token: "lakers", abbr: "LAL" },
+  { token: "knicks", abbr: "NYK" },
+  { token: "sixers", abbr: "PHI" },
+  { token: "76ers", abbr: "PHI" },
+  { token: "thunder", abbr: "OKC" },
+  { token: "hawks", abbr: "ATL" },
+  { token: "bulls", abbr: "CHI" },
+  { token: "spurs", abbr: "SAS" },
+  { token: "bucks", abbr: "MIL" },
+  { token: "wolves", abbr: "MIN" },
+  { token: "atlanta", abbr: "ATL" },
+  { token: "boston", abbr: "BOS" },
+  { token: "brooklyn", abbr: "BRK" },
+  { token: "chicago", abbr: "CHI" },
+  { token: "dallas", abbr: "DAL" },
+  { token: "denver", abbr: "DEN" },
+  { token: "detroit", abbr: "DET" },
+  { token: "houston", abbr: "HOU" },
+  { token: "indiana", abbr: "IND" },
+  { token: "memphis", abbr: "MEM" },
+  { token: "miami", abbr: "MIA" },
+  { token: "milwaukee", abbr: "MIL" },
+  { token: "orlando", abbr: "ORL" },
+  { token: "phoenix", abbr: "PHX" },
+  { token: "portland", abbr: "POR" },
+  { token: "toronto", abbr: "TOR" },
+  { token: "utah", abbr: "UTA" },
+  { token: "nets", abbr: "BRK" },
+  { token: "cavs", abbr: "CLE" },
+  { token: "mavs", abbr: "DAL" },
+  { token: "heat", abbr: "MIA" },
+  { token: "magic", abbr: "ORL" },
+  { token: "suns", abbr: "PHX" },
+  { token: "kings", abbr: "SAC" },
+  { token: "jazz", abbr: "UTA" },
+].sort((a, b) => b.token.length - a.token.length);
+
+function latestEditionIso(): string {
+  return liveEditionIso() || uniqueEditionDatesNewestFirst()[0] || "";
+}
+
+function editionExists(iso: string): boolean {
+  return editionsForDate(iso).length > 0 || liveEditionIso() === iso;
+}
+
+/** Resolve `date` for `/api/og?type=edition`. Invalid or unknown dates use the latest edition. */
+export function resolveEditionOgDate(dateParam: string | null | undefined): string {
+  const latest = latestEditionIso();
+  if (!dateParam) return latest;
+  if (!isStrictIsoDate(dateParam) || !editionExists(dateParam)) return latest;
+  return dateParam;
+}
+
+function teamsInText(text: string): string[] {
+  const lower = text.toLowerCase();
+  const found: Array<{ index: number; abbr: string }> = [];
+  const used = new Set<string>();
+  for (const { token, abbr } of TEAM_SCORE_TOKENS) {
+    if (used.has(abbr)) continue;
+    const re = new RegExp(`\\b${token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
+    const match = re.exec(lower);
+    if (!match) continue;
+    found.push({ index: match.index, abbr });
+    used.add(abbr);
+  }
+  return found.sort((a, b) => a.index - b.index).map((row) => row.abbr);
+}
+
+function isNbaScorePair(left: number, right: number): boolean {
+  return left >= 70 && left <= 180 && right >= 70 && right <= 180;
+}
+
+function archiveClauses(edition: ArchiveEditionRecord): string[] {
+  return [edition.headline, edition.subheadline, edition.topStory]
+    .filter(Boolean)
+    .join(". ")
+    .split(/(?<=[.;·])\s+/)
+    .map((clause) => clause.trim())
+    .filter(Boolean);
+}
+
+/** Pull published score lines from archive copy. Records such as 22-6 are ignored. */
+export function extractArchiveScoreLines(edition: ArchiveEditionRecord, limit = 3): string[] {
+  const lines: string[] = [];
+  const seen = new Set<string>();
+  const re = /\b(\d{2,3})\s*[-–]\s*(\d{2,3})\b/g;
+  for (const clause of archiveClauses(edition)) {
+    re.lastIndex = 0;
+    let match: RegExpExecArray | null;
+    while ((match = re.exec(clause)) && lines.length < limit) {
+      const left = Number(match[1]);
+      const right = Number(match[2]);
+      if (!isNbaScorePair(left, right)) continue;
+      const teams = teamsInText(clause);
+      if (teams.length < 2) continue;
+      const line = `${teams[0]} ${left}, ${teams[1]} ${right}`;
+      const key = `${[teams[0], teams[1]].sort().join("-")}-${Math.max(left, right)}-${Math.min(left, right)}`;
+      if (seen.has(key) || seen.has(line)) continue;
+      seen.add(key);
+      seen.add(line);
+      lines.push(line);
+    }
+    if (lines.length >= limit) break;
+  }
+  return lines;
+}
+
+function liveScoreLines(limit = 3): string[] {
+  return gameResults.slice(0, limit).map((game) => `${game.awayTeam} ${game.awayScore}, ${game.homeTeam} ${game.homeScore}`);
+}
+
+function editionRecordForDate(iso: string): ArchiveEditionRecord | undefined {
+  return editionsForDate(iso)[0];
+}
+
+export function editionCardModel(dateParam?: string | null): OgCardModel {
+  const iso = resolveEditionOgDate(dateParam);
+  const record = editionRecordForDate(iso);
+  const live = liveEditionIso() === iso;
+  const display = record?.displayDate || isoToDisplayDate(iso) || iso || pulseEdition.date;
+  const headline = record
+    ? archiveEditionHeadline(record)
+    : live
+      ? pulseEdition.subtitle || "Hoops Intel edition"
+      : "Hoops Intel edition";
+  const scores = live && gameResults.length > 0 ? liveScoreLines() : record ? extractArchiveScoreLines(record) : [];
+  const games = live ? gameResults.length : (record?.gamesCount ?? record?.gamesPlayed ?? scores.length);
+  const standoutPlayer = live ? pulseIndex[0]?.player || record?.topPlayer : record?.topPlayer;
+  const standoutLine = live ? pulseIndex[0]?.keyStats || record?.topStatLine : record?.topStatLine;
+  const highlight = record?.topStory || record?.subheadline || "";
+  const lines: OgLine[] = [];
+  if (scores.length > 0) {
+    for (const score of scores) lines.push({ label: lines.length === 0 ? "TOP RESULTS" : undefined, text: score });
+  } else {
+    lines.push({
+      label: "TOP RESULTS",
+      text: "No finals in this edition.",
+    });
+  }
+  if (standoutPlayer) {
+    lines.push({
+      label: "STANDOUT",
+      text: standoutLine ? `${standoutPlayer} · ${standoutLine}` : standoutPlayer,
+    });
+  }
+  if (highlight && scores.length < 2) lines.push({ label: "RECAP", text: clampLine(highlight, 96) });
+  const teams = scores
+    .flatMap((line) => line.split(/[^A-Z]+/).filter((token) => TEAM_NAMES[token]))
+    .slice(0, 2);
+  return {
+    kicker: "EDITION RECAP",
+    title: headline,
+    meta: [display, record?.edition, games ? `${games} games` : ""].filter(Boolean).join(" · "),
+    lines,
+    footer: iso ? `hoopsintel.net/edition/${iso}` : "hoopsintel.net/archive",
+    teams,
   };
 }
 
@@ -584,7 +781,7 @@ export async function paintOgCard(
   const maxLines = model.dense ? 10 : 5;
   const lineSize = model.dense ? 18 : 24;
   const lineGap = model.dense ? 20 : 30;
-  const cutoff = model.dense ? 548 : 540;
+  const cutoff = model.dense ? 548 : 500;
   for (const line of model.lines.slice(0, maxLines)) {
     if (y > cutoff) break;
     if (line.label) {

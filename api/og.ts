@@ -3,6 +3,7 @@ import { renderRecapCardPng } from "../client/src/lib/recapPng.js";
 import { handlePlayerHealthRequest } from "./_lib/playerHealthProxy.js";
 import {
   FLAGSHIP_OG_TYPES,
+  editionCardModel,
   liveFlagshipCardModel,
   gameCardModel,
   isPlayerHealthPayload,
@@ -63,14 +64,19 @@ export default async function handler(req: Request) {
   const type = url.searchParams.get("type");
   const gameId = url.searchParams.get("gameId");
   const team = url.searchParams.get("team");
+  const date = url.searchParams.get("date");
 
   try {
-    if (type === "recap" || type === "edition") {
+    if (type === "recap") {
       const png = await renderRecapCardPng(recapModel(), origin);
       return new Response(png, { headers: pngHeaders() });
     }
     if (type === "compare") {
       const png = await renderCompareOgFromRequest(url, origin);
+      return new Response(png, { headers: pngHeaders() });
+    }
+    if (type === "edition") {
+      const png = await renderOgCardPng(editionCardModel(date), origin);
       return new Response(png, { headers: pngHeaders() });
     }
     if (isFlagship(type)) {

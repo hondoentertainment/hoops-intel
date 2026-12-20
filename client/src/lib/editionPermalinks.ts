@@ -28,6 +28,20 @@ export function isEditionDate(value: string | null | undefined): value is string
   return Boolean(value && EDITION_DATE_RE.test(value));
 }
 
+/** Calendar-valid YYYY-MM-DD, rejecting impossible days such as 2026-02-31. */
+export function isStrictIsoDate(value: string | null | undefined): value is string {
+  if (!isEditionDate(value)) return false;
+  const year = Number(value.slice(0, 4));
+  const month = Number(value.slice(5, 7));
+  const day = Number(value.slice(8, 10));
+  const utc = new Date(Date.UTC(year, month - 1, day));
+  return utc.getUTCFullYear() === year && utc.getUTCMonth() === month - 1 && utc.getUTCDate() === day;
+}
+
+export function editionOgImageUrl(iso: string): string {
+  return `${SITE_ORIGIN}/api/og?type=edition&date=${iso}`;
+}
+
 export function editionPermalinkPath(iso: string): string {
   return `/edition/${iso}`;
 }
@@ -133,7 +147,7 @@ export function editionNewsArticleJsonLd(iso: string, editions: ArchiveEditionRe
     author: { "@id": `${SITE_ORIGIN}/#organization` },
     publisher: { "@id": `${SITE_ORIGIN}/#organization` },
     mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
-    image: [`${SITE_ORIGIN}/og/desk.png`],
+    image: [editionOgImageUrl(iso)],
     url: canonical,
   };
 }
