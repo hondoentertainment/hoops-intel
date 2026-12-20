@@ -41,6 +41,32 @@ describe("date-specific edition open graph cards", () => {
       expect(scores).toContain("POR 108, IND 100");
       expect(scores).not.toContain("ATL 108, DEN 100");
     }
+    const dec12 = editionsForDate("2026-12-12")[0];
+    if (dec12) {
+      const scores = extractArchiveScoreLines(dec12).join(" | ");
+      expect(scores).toContain("BOS 94, SAS 84");
+      expect(scores).not.toContain("SAS 94, BOS 84");
+    }
+    const dec13 = editionsForDate("2026-12-13")[0];
+    if (dec13) {
+      const scores = extractArchiveScoreLines(dec13).join(" | ");
+      expect(scores).toContain("GSW 116, CLE 106");
+      expect(scores).not.toContain("CLE 116, GSW 106");
+    }
+    const dec19 = editionsForDate("2026-12-19")[0];
+    if (dec19) {
+      const scores = extractArchiveScoreLines(dec19).join(" | ");
+      expect(scores).toContain("BOS 144, UTA 129");
+      expect(scores).toContain("ORL 101, BRK 97");
+      expect(scores).not.toContain("ORL 144, MIN 129");
+    }
+    const dec17 = editionsForDate("2026-12-17")[0];
+    if (dec17) {
+      const scores = extractArchiveScoreLines(dec17).join(" | ");
+      expect(scores).toContain("LAL 121, MIN 118");
+      expect(scores).toContain("SAS 106, TOR 93");
+      expect(scores).not.toContain("LAL 106, MIN 93");
+    }
 
     const { res, bytes } = await pngFrom(`https://hoopsintel.net/api/og?type=edition&date=${archiveDate}`);
     expect(res.status).toBe(200);

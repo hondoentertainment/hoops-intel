@@ -337,7 +337,7 @@ export function resolveEditionOgDate(dateParam: string | null | undefined): stri
   return dateParam;
 }
 
-function teamsInText(text: string): string[] {
+function teamMentions(text: string): Array<{ abbr: string; index: number }> {
   const lower = text.toLowerCase();
   const found: Array<{ index: number; abbr: string }> = [];
   const used = new Set<string>();
@@ -349,7 +349,66 @@ function teamsInText(text: string): string[] {
     found.push({ index: match.index, abbr });
     used.add(abbr);
   }
-  return found.sort((a, b) => a.index - b.index).map((row) => row.abbr);
+  return found.sort((a, b) => a.index - b.index);
+}
+
+function teamsInText(text: string): string[] {
+  return teamMentions(text).map((row) => row.abbr);
+}
+
+function nearestTeam(mentions: Array<{ abbr: string; index: number }>, index: number): string | null {
+  let best: { abbr: string; dist: number } | null = null;
+  for (const mention of mentions) {
+    const dist = Math.abs(mention.index - index);
+    if (!best || dist < best.dist) best = { abbr: mention.abbr, dist };
+  }
+  return best?.abbr ?? null;
+}
+
+function teamsNearestScore(text: string, scoreIndex: number): string[] {
+  const mentions = teamMentions(text);
+  if (mentions.length < 2) return [];
+  if (mentions.length === 2) return mentions.map((row) => row.abbr);
+  return [...mentions]
+    .sort((a, b) => Math.abs(a.index - scoreIndex) - Math.abs(b.index - scoreIndex) || a.index - b.index)
+    .slice(0, 2)
+    .sort((a, b) => a.index - b.index)
+    .map((row) => row.abbr);
+}
+
+const WIN_VERB =
+  /\b(win|wins|won|beat|beats|defeated|defeat|topped|tops|edged|edges|escaped|escapes|held off|holds off|routed|routs|stunned|stuns|blasted|sank|downed|handled|handles|cruised|survived|survives|past|over)\b/gi;
+const LOSS_WORD = /\b(loss|lost|fell)\b/i;
+
+/** Winner from published result wording. Null means the card should omit the score. */
+function winnerFromWording(segment: string, teams: string[]): string | null {
+  if (teams.length !== 2) return null;
+  const mentions = teamMentions(segment).filter((row) => teams.includes(row.abbr));
+  const lower = segment.toLowerCase();
+  const loss = LOSS_WORD.exec(lower);
+  if (loss) {
+    const loser = nearestTeam(mentions, loss.index);
+    if (loser) return teams.find((team) => team !== loser) ?? null;
+  }
+  const possessive = /([A-Za-z][A-Za-z .'-]{1,24})'s\s+\d{2,3}\s*[-–]\s*\d{2,3}/.exec(segment);
+  if (possessive) {
+    const owned = teamsInText(possessive[1] ?? "");
+    if (owned.length === 1 && teams.includes(owned[0]!)) return owned[0]!;
+  }
+  const scoreIndex = segment.search(/\d{2,3}\s*[-–]\s*\d{2,3}/);
+  let lastWin: { index: number } | null = null;
+  WIN_VERB.lastIndex = 0;
+  let verb: RegExpExecArray | null;
+  while ((verb = WIN_VERB.exec(segment))) {
+    if (scoreIndex >= 0 && verb.index > scoreIndex) break;
+    lastWin = { index: verb.index };
+  }
+  if (lastWin) {
+    const before = mentions.filter((row) => row.index < lastWin!.index);
+    const winner = before[before.length - 1]?.abbr;
+    if (winner && teams.includes(winner)) return winner;
+  }
+  return null;
 }
 
 function isNbaScorePair(left: number, right: number): boolean {
@@ -365,22 +424,41 @@ function archiveClauses(edition: ArchiveEditionRecord): string[] {
     .filter(Boolean);
 }
 
+function scoreSegment(clause: string, matchIndex: number, matchLen: number, prevEnd: number, nextStart: number): string {
+  const start = Math.max(prevEnd, matchIndex - 90);
+  const end = Math.min(nextStart, matchIndex + matchLen + 40);
+  return clause.slice(start, end);
+}
+
 /** Pull published score lines from archive copy. Records such as 22-6 are ignored. */
 export function extractArchiveScoreLines(edition: ArchiveEditionRecord, limit = 3): string[] {
   const lines: string[] = [];
   const seen = new Set<string>();
   const re = /\b(\d{2,3})\s*[-–]\s*(\d{2,3})\b/g;
   for (const clause of archiveClauses(edition)) {
-    re.lastIndex = 0;
-    let match: RegExpExecArray | null;
-    while ((match = re.exec(clause)) && lines.length < limit) {
+    const matches = [...clause.matchAll(re)].filter((match) => isNbaScorePair(Number(match[1]), Number(match[2])));
+    for (let i = 0; i < matches.length && lines.length < limit; i += 1) {
+      const match = matches[i]!;
       const left = Number(match[1]);
       const right = Number(match[2]);
-      if (!isNbaScorePair(left, right)) continue;
-      const teams = teamsInText(clause);
-      if (teams.length < 2) continue;
-      const line = `${teams[0]} ${left}, ${teams[1]} ${right}`;
-      const key = `${[teams[0], teams[1]].sort().join("-")}-${Math.max(left, right)}-${Math.min(left, right)}`;
+      const prevEnd = i === 0 ? 0 : (matches[i - 1]!.index ?? 0) + matches[i - 1]![0].length;
+      const nextStart = i === matches.length - 1 ? clause.length : (matches[i + 1]!.index ?? clause.length);
+      const local = scoreSegment(clause, match.index ?? 0, match[0].length, prevEnd, nextStart);
+      const partition = clause.slice(prevEnd, nextStart);
+      let teams = teamsNearestScore(local, Math.max(0, local.indexOf(match[0])));
+      let wording = local;
+      if (teams.length < 2 && teamsInText(partition).length === 2) {
+        teams = teamsInText(partition);
+        wording = partition;
+      }
+      const winner = winnerFromWording(wording, teams);
+      if (!winner) continue;
+      const loser = teams.find((team) => team !== winner);
+      if (!loser) continue;
+      const high = Math.max(left, right);
+      const low = Math.min(left, right);
+      const line = `${winner} ${high}, ${loser} ${low}`;
+      const key = `${[winner, loser].sort().join("-")}-${high}-${low}`;
       if (seen.has(key) || seen.has(line)) continue;
       seen.add(key);
       seen.add(line);
