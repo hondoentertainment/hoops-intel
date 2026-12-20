@@ -57,3 +57,14 @@ describe("pulse history mover direction", () => {
     expect(fallers.map((t) => t.player)).toEqual(["Sliding Guard"]);
   });
 });
+
+describe("pulse history mover delta label", () => {
+  it("signs falling movers and uses the singular rank label", async () => {
+    const { formatMoverDelta } = await import("../lib/pulseHistory");
+    expect(formatMoverDelta(-1)).toBe("+1 rank");
+    expect(formatMoverDelta(-8)).toBe("+8 ranks");
+    expect(formatMoverDelta(1)).toBe("-1 rank");
+    expect(formatMoverDelta(8)).toBe("-8 ranks");
+  });
+});
+
