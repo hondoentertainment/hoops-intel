@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useParams } from "wouter";
-import { slugify, getAllPlayers } from "../lib/searchUtils";
 import { archiveEditions } from "../lib/archiveData";
 import { pulseIndex, gameResults, pulseEdition } from "../lib/pulseData";
 import { getTeamColor } from "../lib/teamColors";
@@ -13,6 +12,7 @@ import { latestPlayerStatLine } from "../lib/playerStatLine";
 import { TEAM_NAMES, canonicalizeTeamCode } from "../lib/identity";
 import { playerAvailability } from "../lib/playerAvailability";
 import {
+  findPlayerBySlug,
   findPlayerInjury,
   getPlayerIntelBySlug,
   type PlayerIntelResponse,
@@ -29,8 +29,7 @@ import MobilePlayer from "../components/mobile/MobilePlayer";
 import { PlayerDeskView, usePlayerDesk } from "../components/PlayerDeskPanel";
 
 function findPlayer(slug: string) {
-  const all = getAllPlayers();
-  return all.find((p) => slugify(p.name) === slug);
+  return findPlayerBySlug(slug);
 }
 
 function getPlayerEditions(playerName: string) {

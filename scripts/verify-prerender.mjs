@@ -7,6 +7,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pulseCardThinShellLocs } from "./validate-generated-structure.mjs";
+import { substantivePulseNames } from "./generate-sitemap.mjs";
 import { THIN_PLAYER_SHELLS } from "./lib/thin-player-shells.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -144,15 +145,28 @@ for (const slug of starSlugs) {
   }
 }
 
+const pulseOnlyNames = {
+  "chris-paul": "Chris Paul",
+  "kawhi-leonard": "Kawhi Leonard",
+  "vj-edgecombe": "VJ Edgecombe",
+};
+const substantivePulse = substantivePulseNames(
+  pulseFile.match(/export const pulseIndex\s*=\s*\[([\s\S]*?)\]/)?.[1] ?? "",
+);
 for (const slug of ["chris-paul", "kawhi-leonard", "vj-edgecombe"]) {
   const page = pages.find((entry) => entry.route === `/player/${slug}`);
   if (!page) {
     fail(`/player/${slug} was not prerendered`);
     continue;
   }
-  if (!/noindex/i.test(page.robots)) fail(`/player/${slug} must stay noindex`);
-  if (sitemap.includes(`https://hoopsintel.net/player/${slug}</loc>`)) {
-    fail(`/player/${slug} is on the sitemap`);
+  const lifted = substantivePulse.has(pulseOnlyNames[slug]);
+  const onSitemap = sitemap.includes(`https://hoopsintel.net/player/${slug}</loc>`);
+  if (lifted) {
+    if (/noindex/i.test(page.robots)) fail(`/player/${slug} has a Pulse card and must be indexable`);
+    if (!onSitemap) fail(`/player/${slug} has a Pulse card and must be on the sitemap`);
+  } else {
+    if (!/noindex/i.test(page.robots)) fail(`/player/${slug} must stay noindex`);
+    if (onSitemap) fail(`/player/${slug} is on the sitemap`);
   }
 }
 

@@ -82,6 +82,14 @@ describe("prerender head", () => {
     }
   });
 
+  it("resolves linked ESPN roster players that are missing from the archive catalog", () => {
+    const head = headForRoute("/player/blake-wesley");
+    expect(head.title).not.toMatch(/not found/i);
+    expect(head.canonicalUrl).toBe("https://hoopsintel.net/player/blake-wesley");
+    expect(head.jsonLd?.["@type"]).toBe("Person");
+    expect(head.noindex).toBe(false);
+  });
+
   it("keeps chris-paul, kawhi-leonard, and vj-edgecombe noindex without a Pulse card", () => {
     for (const slug of ["chris-paul", "kawhi-leonard", "vj-edgecombe"]) {
       const head = headForRoute(`/player/${slug}`);
