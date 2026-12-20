@@ -1,44 +1,58 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import ToolPageLayout from "../components/ToolPageLayout";
 import TeamLogo from "../components/TeamLogo";
 import { DeskFilterChip } from "../components/enhanced/EnhancedUi";
+import { pulseCompareSeoFromNames } from "../lib/compareSeo";
 import { lastUpdatedStamp } from "../lib/dataTrust";
-import { matchesPlayerQuery, readQueryParam } from "../lib/playerToolLinks";
+import { readQueryParam } from "../lib/playerToolLinks";
+import {
+  PULSE_COMPARE_PRESETS,
+  availablePulseComparePresets,
+  defaultPulseCompareIndexes,
+  pulseIndexForName,
+} from "../lib/pulseCompare";
 import { pulseIndex } from "../lib/pulseData";
 import { slugify } from "../lib/searchUtils";
+import { toMetaTags } from "../lib/seoConfig";
+import { useMetaTags } from "../lib/useMetaTags";
 
-const PRESETS = [
-  { label: "Brunson vs Mitchell", a: "Jalen Brunson", b: "Donovan Mitchell" },
-  { label: "Wemby vs SGA", a: "Victor Wembanyama", b: "Shai Gilgeous-Alexander" },
-  { label: "Mobley vs Towns", a: "Evan Mobley", b: "Karl-Anthony Towns" },
-];
-
-function indexForName(name: string) {
-  return pulseIndex.findIndex((p) => p.player === name);
-}
-
-function indexForQuery(query: string) {
-  if (!query) return -1;
-  return pulseIndex.findIndex((p) => matchesPlayerQuery(query, p.player));
+function readCompareQuery() {
+  return {
+    a: readQueryParam("a") || readQueryParam("player"),
+    b: readQueryParam("b"),
+  };
 }
 
 export default function PlayerCompare() {
-  const [aIdx, setAIdx] = useState(() => Math.max(0, indexForName("Jalen Brunson")));
-  const [bIdx, setBIdx] = useState(() => Math.max(0, indexForName("Donovan Mitchell")));
+  const initialQuery = readCompareQuery();
+  const initialPair = defaultPulseCompareIndexes(pulseIndex, initialQuery.a, initialQuery.b);
+  const [aIdx, setAIdx] = useState(initialPair.aIdx);
+  const [bIdx, setBIdx] = useState(initialPair.bIdx);
+  const [queryPresent, setQueryPresent] = useState(() => Boolean(initialQuery.a || initialQuery.b));
   useEffect(() => {
-    const fromA = indexForQuery(readQueryParam("a") || readQueryParam("player"));
-    const fromB = indexForQuery(readQueryParam("b"));
-    if (fromA >= 0) setAIdx(fromA);
-    if (fromB >= 0) setBIdx(fromB);
+    const query = readCompareQuery();
+    if (!query.a && !query.b) return;
+    const next = defaultPulseCompareIndexes(pulseIndex, query.a, query.b);
+    setAIdx(next.aIdx);
+    setBIdx(next.bIdx);
+    setQueryPresent(true);
   }, []);
 
   const a = pulseIndex[aIdx];
   const b = pulseIndex[bIdx];
+  const seo = pulseCompareSeoFromNames(a?.player ?? "", b?.player ?? "", queryPresent);
+  const meta = toMetaTags(seo);
+  useMetaTags({
+    enabled: Boolean(a && b),
+    title: meta.title,
+    description: meta.description,
+    ogImage: meta.ogImage,
+    ogUrl: meta.ogUrl,
+    canonicalUrl: meta.canonicalUrl,
+    ogType: meta.ogType,
+  });
 
-  const availablePresets = useMemo(
-    () => PRESETS.filter((p) => indexForName(p.a) >= 0 && indexForName(p.b) >= 0),
-    [],
-  );
+  const availablePresets = availablePulseComparePresets(pulseIndex, PULSE_COMPARE_PRESETS);
 
   if (!pulseIndex.length) {
     return (
@@ -61,15 +75,15 @@ export default function PlayerCompare() {
       breadcrumbs={[{ label: "Today's desk", href: "/" }, { label: "Tools", href: "/tools" }, { label: "Player compare" }]}
     >
         {availablePresets.length > 0 && (
-          <div className="mb-8">
+          <div className="mb-8" data-testid="compare-presets">
             <p className="enhanced-kicker mb-2">Quick matchups</p>
             <div className="flex flex-wrap gap-2">
               {availablePresets.map((preset) => (
                 <DeskFilterChip
                   key={preset.label}
                   onClick={() => {
-                    setAIdx(indexForName(preset.a));
-                    setBIdx(indexForName(preset.b));
+                    setAIdx(pulseIndexForName(pulseIndex, preset.a));
+                    setBIdx(pulseIndexForName(pulseIndex, preset.b));
                   }}
                 >
                   {preset.label}

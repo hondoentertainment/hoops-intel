@@ -70,6 +70,10 @@ describe("prerender head", () => {
     expect(lakers.noindex).toBe(false);
     const flagg = headForRoute("/player/cooper-flagg");
     expect(flagg.ogImage).toBe("https://hoopsintel.net/api/og?player=cooper-flagg");
+    expect(headForRoute("/tools/compare").ogImage).toBe("https://hoopsintel.net/api/og?type=compare");
+    expect(headForRoute("/tools/compare?a=luka-doncic&b=shai-gilgeous-alexander").ogImage).toBe(
+      "https://hoopsintel.net/api/og?type=compare&a=luka-doncic&b=shai-gilgeous-alexander",
+    );
   });
 
   it("prerenders linked stars with a self-canonical and Person JSON-LD", () => {

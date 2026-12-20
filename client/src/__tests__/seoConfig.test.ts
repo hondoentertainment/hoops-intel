@@ -189,6 +189,8 @@ describe("soft-launch and desk SEO", () => {
     expect(toMetaTags(resolveRouteSeo("/tonight")!).ogImage).toBe("https://hoopsintel.net/api/og?type=tonight");
     expect(toMetaTags(resolveRouteSeo("/scores")!).ogImage).toBe("https://hoopsintel.net/api/og?type=scores");
     expect(toMetaTags(resolveRouteSeo("/archive")!).ogImage).toBe("https://hoopsintel.net/api/og?type=archive");
+    expect(toMetaTags(resolveRouteSeo("/tools/compare")!).ogImage).toBe("https://hoopsintel.net/api/og?type=compare");
+    expect(toMetaTags(resolveRouteSeo("/compare-players")!).ogImage).toBe("https://hoopsintel.net/api/og?type=compare");
     expect(NOINDEX_PATHS.has("/widgets/analytics")).toBe(true);
     expect(NOINDEX_PATHS.has("/embed-stats")).toBe(true);
     expect(STATIC_SITEMAP_PATHS).not.toContain("/widgets/analytics");
