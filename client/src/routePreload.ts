@@ -8,6 +8,8 @@ const inflight = new Map<string, Promise<PageModule>>();
 const LOADERS: Record<string, () => Promise<PageModule>> = {
   home: () => import("./pages/Home"),
   archive: () => import("./pages/Archive"),
+  edition: () => import("./pages/Edition"),
+  archiveDate: () => import("./pages/ArchiveDateRedirect"),
   player: () => import("./pages/Player"),
   team: () => import("./pages/Team"),
   game: () => import("./pages/GameCenter"),
@@ -140,6 +142,8 @@ export function routeKey(pathname: string): string | null {
   if (normalized.startsWith("/team/")) return "team";
   if (normalized.startsWith("/card/")) return "card";
   if (normalized.startsWith("/embed/")) return "embed";
+  if (normalized.startsWith("/edition/")) return "edition";
+  if (normalized.startsWith("/archive/")) return "archiveDate";
   return EXACT[normalized] ?? "notFound";
 }
 
@@ -175,6 +179,8 @@ export async function preloadPath(pathname: string): Promise<void> {
 
 export const Home = page("home");
 export const Archive = page("archive");
+export const Edition = page("edition");
+export const ArchiveDateRedirect = page("archiveDate");
 export const Player = page("player");
 export const Team = page("team");
 export const GameCenter = page("game");

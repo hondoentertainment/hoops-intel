@@ -115,8 +115,14 @@ describe("soft-launch and desk SEO", () => {
     const home = resolveRouteSeo("/");
     const graph = (home?.jsonLd?.["@graph"] ?? []) as { "@type"?: string }[];
     expect(graph.map((node) => node["@type"])).toEqual(expect.arrayContaining(["Organization", "WebSite", "NewsArticle"]));
+    const article = graph.find((node) => node["@type"] === "NewsArticle") as
+      | { datePublished?: string; dateModified?: string }
+      | undefined;
+    expect(article?.datePublished).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
+    expect(article?.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
     const print = resolveRouteSeo("/print-edition");
     expect(print?.jsonLd?.["@type"]).toBe("NewsArticle");
+    expect(String(print?.jsonLd?.datePublished)).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
     expect(toMetaTags(home!).ogImage).toBe("https://hoopsintel.net/api/og?type=recap");
   });
 
@@ -140,6 +146,7 @@ describe("soft-launch and desk SEO", () => {
   it("points robots.txt at the sitemap", () => {
     const robots = readFileSync(join(repoRoot, "public/robots.txt"), "utf8");
     expect(robots).toMatch(/Sitemap:\s+https:\/\/hoopsintel\.net\/sitemap\.xml/);
+    expect(robots).toMatch(/Sitemap:\s+https:\/\/hoopsintel\.net\/news-sitemap\.xml/);
     expect(robots).toMatch(/Disallow:\s+\/account/);
   });
 
@@ -168,7 +175,9 @@ describe("soft-launch and desk SEO", () => {
       expect(STATIC_SITEMAP_PATHS).toContain(path);
       expect(toMetaTags(seo!).canonicalUrl).toBe(`https://hoopsintel.net${path}`);
     }
-    expect(resolveRouteSeo("/league-leaders")?.jsonLd?.["@type"]).toBe("WebPage");
+    expect(resolveRouteSeo("/league-leaders")?.jsonLd?.["@type"]).toBe("ItemList");
+    expect(resolveRouteSeo("/power-rankings")?.jsonLd?.["@type"]).toBe("ItemList");
+    expect(resolveRouteSeo("/awards")?.jsonLd?.["@type"]).toBe("ItemList");
     expect(NOINDEX_PATHS.has("/widgets/analytics")).toBe(true);
     expect(NOINDEX_PATHS.has("/embed-stats")).toBe(true);
     expect(STATIC_SITEMAP_PATHS).not.toContain("/widgets/analytics");

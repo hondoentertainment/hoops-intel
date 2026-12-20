@@ -8,6 +8,16 @@ import {
   profileSeoIndexable,
 } from "./playerRosterStatus";
 import {
+  editionCanonicalUrl,
+  editionNewsArticleJsonLd,
+  editionPageDescription,
+  editionPageTitle,
+  editionsForDate,
+  isEditionDate,
+  liveEditionIso,
+  uniqueEditionDatesNewestFirst,
+} from "./editionPermalinks";
+import {
   DEFAULT_OG_IMAGE,
   gamePageMeta,
   playerPageMeta,
@@ -142,6 +152,39 @@ export function headForRoute(pathname: string): PrerenderHead {
   }
   const team = /^\/team\/([^/]+)$/i.exec(normalized);
   if (team) return teamHead(team[1] ?? "");
+  const edition = /^\/edition\/([^/]+)$/i.exec(normalized);
+  if (edition) {
+    const iso = edition[1] ?? "";
+    const editions = isEditionDate(iso) ? editionsForDate(iso) : [];
+    const found = editions.length > 0 || liveEditionIso() === iso;
+    return {
+      title: found ? editionPageTitle(iso, editions) : "Edition not found | Hoops Intel",
+      description: found
+        ? editionPageDescription(iso, editions)
+        : "That date is not in the Hoops Intel archive. Browse published morning editions.",
+      canonicalUrl: found ? editionCanonicalUrl(iso) : `https://hoopsintel.net/edition/${iso}`,
+      ogImage: DEFAULT_OG_IMAGE,
+      ogType: "article",
+      noindex: !found,
+      jsonLd: found ? editionNewsArticleJsonLd(iso, editions) : undefined,
+    };
+  }
+  const archiveDate = /^\/archive\/([^/]+)$/i.exec(normalized);
+  if (archiveDate) {
+    const iso = archiveDate[1] ?? "";
+    const found = isEditionDate(iso) && editionsForDate(iso).length > 0;
+    return {
+      title: found ? editionPageTitle(iso, editionsForDate(iso)) : "Edition not found | Hoops Intel",
+      description: found
+        ? editionPageDescription(iso, editionsForDate(iso))
+        : "That date is not in the Hoops Intel archive. Browse published morning editions.",
+      canonicalUrl: found ? editionCanonicalUrl(iso) : "https://hoopsintel.net/archive",
+      ogImage: DEFAULT_OG_IMAGE,
+      ogType: "article",
+      noindex: !found,
+      jsonLd: found ? editionNewsArticleJsonLd(iso, editionsForDate(iso)) : undefined,
+    };
+  }
   const game = /^\/game\/([^/]+)$/i.exec(normalized);
   if (game) {
     let gameId = game[1] ?? "";
@@ -172,6 +215,9 @@ export function dynamicPrerenderPaths(): string[] {
   for (const abbr of Object.keys(TEAM_NAMES)) paths.add(`/team/${abbr.toLowerCase()}`);
   for (const game of [...gameResults, ...gamePreviews]) {
     if (game.gameId) paths.add(`/game/${game.gameId}`);
+  }
+  for (const iso of uniqueEditionDatesNewestFirst()) {
+    paths.add(`/edition/${iso}`);
   }
   return [...paths];
 }

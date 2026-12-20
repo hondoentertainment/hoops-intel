@@ -18,6 +18,8 @@ import { pacificIsoDate } from "./lib/daily-dates.mjs";
 import { describePulseSlate } from "./lib/edition-date-alignment.mjs";
 import { isThinPlayerShellName } from "./lib/thin-player-shells.mjs";
 import { writePulseEditionMeta } from "./pulse-edition-meta-plugin.mjs";
+import { collectRssEditions } from "./generate-rss.mjs";
+import { buildNewsSitemapXml, recentNewsEditions } from "./lib/edition-permalinks.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -502,6 +504,8 @@ export const STATIC_ROUTE_SOURCES = {
   "/injuries": ["client/src/lib/pulseData.ts"],
   "/standings": ["client/src/pages/Standings.tsx", "client/src/lib/standings.ts"],
   "/tonight": ["client/src/lib/pulseData.ts", "client/src/pages/Tonight.tsx"],
+  "/scores": ["client/src/lib/pulseData.ts", "client/src/pages/Tonight.tsx"],
+  "/pulse": ["client/src/lib/pulseData.ts", "client/src/pages/PulseHistory.tsx"],
   "/players": ["client/src/lib/playerRosterStatus.ts", "client/src/lib/pulseData.ts"],
   "/pick-em": ["client/src/lib/playoffData.ts", "client/src/pages/PickEm.tsx"],
   "/trade-value": ["client/src/lib/tradeValueData.ts"],
@@ -551,6 +555,10 @@ export function lastmodForLoc(loc, ctx) {
   if (loc === "/" || loc === "/archive" || loc === "/pulse-history") {
     return maxIso(ctx.editionIso, loc === "/archive" ? ctx.latestArchiveIso : null) ?? ctx.buildDay;
   }
+  if (loc.startsWith("/edition/")) {
+    const iso = loc.slice("/edition/".length);
+    return /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso : ctx.buildDay;
+  }
   if (loc.startsWith("/playoffs/series/")) {
     return maxIso(ctx.playoffContentIso, ctx.editionIso) ?? ctx.buildDay;
   }
@@ -580,6 +588,9 @@ export function lastmodForLoc(loc, ctx) {
     "/power-rankings",
     "/awards",
     "/tonight",
+    "/scores",
+    "/pulse",
+    "/league-leaders",
     "/playoffs",
     "/watch-guide",
     "/trivia",
@@ -775,6 +786,14 @@ export function generate({ write = true, pulseSource = null, playoffSource = nul
       urls.push({ loc: `/game/${game}`, ...SITEMAP_GAME_META });
     }
   }
+  const editionRows = collectRssEditions(archiveFile, pulseFile);
+  for (const edition of editionRows) {
+    urls.push({
+      loc: `/edition/${edition.date}`,
+      priority: edition.date === editionIso ? "0.9" : "0.7",
+      changefreq: edition.date === editionIso ? "daily" : "weekly",
+    });
+  }
 
   const seenLocs = new Set();
   urls = urls.filter((u) => {
@@ -812,6 +831,8 @@ export function generate({ write = true, pulseSource = null, playoffSource = nul
   if (write) {
     if (!pulseSource) writePulseEditionMeta(ROOT);
     writeFileSync(join(ROOT, "public", "sitemap.xml"), xml, "utf8");
+    const newsXml = buildNewsSitemapXml(recentNewsEditions(editionRows, { newestDate: editionIso }));
+    writeFileSync(join(ROOT, "public", "news-sitemap.xml"), newsXml, "utf8");
     const distinctLastmods = new Set(written.map((u) => u.lastmod).filter(Boolean));
     console.log(`✓ Sitemap written with ${written.length} URLs (${distinctLastmods.size} distinct lastmod dates)`);
   }

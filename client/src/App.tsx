@@ -21,6 +21,7 @@ import {
   About,
   Account,
   Archive,
+  ArchiveDateRedirect,
   AskAI,
   Badges,
   BettingIntel,
@@ -31,6 +32,7 @@ import {
   CreatorQueue,
   DraftTracker,
   EightyTwoZero,
+  Edition,
   Embed,
   EmbedPublisherStats,
   GameCenter,
@@ -114,7 +116,7 @@ function pageLoaderLabel(path: string): string {
   if (path.startsWith("/league-leaders")) return "Loading league leaders";
   if (path.startsWith("/tonight")) return "Loading tonight's slate";
   if (path.startsWith("/players") || path.startsWith("/player/")) return "Loading players";
-  if (path.startsWith("/archive")) return "Loading archive";
+  if (path.startsWith("/edition/") || path.startsWith("/archive")) return "Loading edition";
   if (path.startsWith("/my-pulse")) return "Loading My Pulse";
   if (path.startsWith("/pro")) return "Loading Pro";
   if (path.startsWith("/about")) return "Loading about";
@@ -193,6 +195,8 @@ export default function App() {
             <Route path="/scores" component={Tonight} />
             <Route path="/pulse" component={PulseHistory} />
             <Route path="/archive" component={Archive} />
+            <Route path="/archive/:date" component={ArchiveDateRedirect} />
+            <Route path="/edition/:date" component={Edition} />
             <Route path="/game/:gameId" component={GameCenter} />
             <Route path="/player/:slug" component={Player} />
             <Route path="/team/:abbr" component={Team} />

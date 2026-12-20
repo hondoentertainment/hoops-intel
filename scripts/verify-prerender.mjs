@@ -8,6 +8,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pulseCardThinShellLocs } from "./validate-generated-structure.mjs";
 import { THIN_PLAYER_SHELLS } from "./lib/thin-player-shells.mjs";
+import { extractLiveEdition } from "./generate-rss.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -167,6 +168,31 @@ try {
   const home = await fetch(`http://127.0.0.1:${port}/`);
   const homeHtml = await home.text();
   if (homeHtml.includes("<title>NBA Standings | Hoops Intel</title>")) fail("home reused the standings title");
+  const published = homeHtml.match(/"datePublished":"([^"]+)"/)?.[1] || homeHtml.match(/"datePublished": "([^"]+)"/)?.[1];
+  if (!published || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(published)) {
+    fail(`homepage NewsArticle datePublished is not ISO 8601 (${published ?? "missing"})`);
+  }
+  const live = extractLiveEdition(readFileSync(join(ROOT, "client/src/lib/pulseData.ts"), "utf8"));
+  const editionPath = `/edition/${live?.date ?? ""}`;
+  const edition = await fetch(`http://127.0.0.1:${port}${editionPath}`);
+  const editionHtml = await edition.text();
+  if (edition.status !== 200) fail(`${editionPath} returned ${edition.status}`);
+  if (!editionHtml.includes('data-prerendered="1"')) fail(`${editionPath} was not prerendered`);
+  if (!editionHtml.includes(`https://hoopsintel.net${editionPath}`)) fail(`${editionPath} missing self canonical`);
+  if (!editionHtml.includes('"@type":"NewsArticle"') && !editionHtml.includes('"@type": "NewsArticle"')) {
+    fail(`${editionPath} missing NewsArticle JSON-LD`);
+  }
+  const editionDate = editionHtml.match(/"datePublished":"([^"]+)"/)?.[1] || editionHtml.match(/"datePublished": "([^"]+)"/)?.[1];
+  if (!editionDate || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(editionDate)) {
+    fail(`${editionPath} datePublished is not ISO 8601 (${editionDate ?? "missing"})`);
+  }
+  for (const path of ["/power-rankings", "/awards", "/league-leaders"]) {
+    const page = pages.find((row) => row.route === path);
+    if (!page) fail(`${path} was not prerendered`);
+    else if (!page.html.includes('"@type":"ItemList"') && !page.html.includes('"@type": "ItemList"')) {
+      fail(`${path} missing ItemList JSON-LD`);
+    }
+  }
 } finally {
   await new Promise((resolveClose) => server.close(resolveClose));
 }

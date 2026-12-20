@@ -560,8 +560,20 @@ test("committed sitemap includes publisher 200 routes and edition-stamped lastmo
       "Chris Paul lastmod should not stay on the May archive stamp while he is on the trade board",
     );
   }
-  const may7Count = [...xml.matchAll(/<lastmod>2026-05-07<\/lastmod>/g)].length;
-  assert.equal(may7Count, paulMay7 ? 1 : 0, "2026-05-07 lastmod is only Chris Paul's archive stamp");
+  const may7Locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>2026-05-07<\/lastmod>/g)].map((m) => m[1]);
+  for (const loc of may7Locs) {
+    assert.ok(
+      loc === "https://hoopsintel.net/edition/2026-05-07" || loc === "https://hoopsintel.net/player/chris-paul",
+      `2026-05-07 lastmod leaked onto ${loc}`,
+    );
+  }
+  if (!paulMay7) {
+    assert.equal(
+      may7Locs.includes("https://hoopsintel.net/player/chris-paul"),
+      false,
+      "Chris Paul stays off the May 7 lastmod set without a sitemap row",
+    );
+  }
 });
 
 test("every static sitemap source file exists (no silent build-day lastmod)", () => {
@@ -1087,6 +1099,7 @@ test("known routes rewrite to the SPA and unknown routes do not", () => {
     "/archive",
     "/scores",
     "/pulse",
+    "/edition/2026-12-20",
     "/game/OKC-MIL-20261128",
     "/player/kawhi-leonard",
     "/team/okc",

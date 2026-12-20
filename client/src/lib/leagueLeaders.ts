@@ -183,13 +183,18 @@ export function isLeagueLeadersPayload(value: unknown): value is LeagueLeadersPa
 
 export const LEAGUE_LEADERS_JSON_LD = {
   "@context": "https://schema.org",
-  "@type": "WebPage",
+  "@type": "ItemList",
   name: "NBA League Leaders",
   url: `${ORIGIN}/league-leaders`,
   description:
     "Qualified NBA per-game leaders for points, rebounds, assists, steals, and blocks from ESPN's public statistics feed. The top 25 in each category are listed.",
-  isPartOf: { "@id": `${ORIGIN}/#website` },
-  about: { "@type": "SportsOrganization", name: "National Basketball Association" },
+  numberOfItems: LEADER_QUERIES.length,
+  itemListElement: LEADER_QUERIES.map((query, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: query.label,
+    url: `${ORIGIN}/league-leaders`,
+  })),
 };
 
 export function leagueLeadersJsonLd(payload: LeagueLeadersPayload): Record<string, unknown> {
@@ -202,13 +207,12 @@ export function leagueLeadersJsonLd(payload: LeagueLeadersPayload): Record<strin
     })),
   );
   return {
-    ...LEAGUE_LEADERS_JSON_LD,
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `${payload.seasonLabel} qualified leaders`,
+    url: `${ORIGIN}/league-leaders`,
     description: `${payload.seasonLabel} ${payload.seasonType} qualified per-game leaders from ESPN.`,
-    mainEntity: {
-      "@type": "ItemList",
-      name: `${payload.seasonLabel} qualified leaders`,
-      numberOfItems: items.length,
-      itemListElement: items,
-    },
+    numberOfItems: items.length,
+    itemListElement: items,
   };
 }

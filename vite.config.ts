@@ -40,6 +40,13 @@ function previewLikeVercel() {
       next();
       return;
     }
+    const archiveDate = /^\/archive\/(\d{4}-\d{2}-\d{2})$/.exec(pathname);
+    if (archiveDate) {
+      res.statusCode = 308;
+      res.setHeader("location", `/edition/${archiveDate[1]}`);
+      res.end();
+      return;
+    }
     if (pathname !== "/" && !pathname.includes(".")) {
       const rel = pathname.replace(/^\/+/, "");
       const index = path.resolve(distRoot, rel, "index.html");

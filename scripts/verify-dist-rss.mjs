@@ -35,11 +35,20 @@ if (feed !== rss) {
 }
 
 const live = extractLiveEdition(readFileSync(join(root, "client/src/lib/pulseData.ts"), "utf8"));
-const guid = feed.match(/<guid>([^<]+)<\/guid>/)?.[1] ?? "";
+const guid = feed.match(/<guid[^>]*>([^<]+)<\/guid>/)?.[1] ?? "";
+const link = feed.match(/<item>[\s\S]*?<link>([^<]+)<\/link>/)?.[1] ?? "";
 if (!live?.date || !guid.endsWith(`/edition/${live.date}`)) {
   console.error(
     `Newest RSS item (${guid || "missing"}) does not match live edition ${live?.date || "unknown"}.`,
   );
+  process.exit(1);
+}
+if (!link.endsWith(`/edition/${live.date}`)) {
+  console.error(`Newest RSS link (${link || "missing"}) does not match live edition ${live.date}.`);
+  process.exit(1);
+}
+if (!/<guid isPermaLink="true">/.test(feed)) {
+  console.error("RSS guid is missing isPermaLink=\"true\".");
   process.exit(1);
 }
 

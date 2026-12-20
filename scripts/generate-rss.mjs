@@ -6,6 +6,11 @@ import { readFileSync, writeFileSync } from "fs";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
 import { displayDateToIso } from "./lib/edition-date-alignment.mjs";
+import {
+  editionPermalink,
+  rfc822PubDate,
+  uniqueEditionsByDate,
+} from "./lib/edition-permalinks.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -162,14 +167,7 @@ export function collectRssEditions(archiveSource, pulseSource) {
     if (a.date !== b.date) return b.date.localeCompare(a.date);
     return String(b.id).localeCompare(String(a.id));
   });
-  const seen = new Set();
-  const unique = [];
-  for (const ed of editions) {
-    if (seen.has(ed.id)) continue;
-    seen.add(ed.id);
-    unique.push(ed);
-  }
-  return unique;
+  return uniqueEditionsByDate(editions);
 }
 
 export function assertWellFormedRss(xml) {
@@ -198,13 +196,21 @@ export function assertWellFormedRss(xml) {
 }
 
 function itemXml(ed) {
-  const description = [ed.subheadline, ed.topStory].filter(Boolean).join(" — ");
+  const permalink = editionPermalink(ed.date);
+  const description = [
+    ed.subheadline,
+    ed.topStory,
+    ed.topPlayer ? `Top performer: ${ed.topPlayer}${ed.topStatLine ? ` (${ed.topStatLine})` : ""}.` : "",
+    ed.gamesCount ? `${ed.gamesCount} games on the slate.` : "",
+  ]
+    .filter(Boolean)
+    .join(" — ");
   return `    <item>
       <title>${escapeXml(ed.headline)}</title>
       <description>${escapeXml(description)}</description>
-      <link>${SITE}/archive</link>
-      <guid>${SITE}/edition/${escapeXml(ed.id)}</guid>
-      <pubDate>${new Date(`${ed.date}T12:00:00Z`).toUTCString()}</pubDate>
+      <link>${permalink}</link>
+      <guid isPermaLink="true">${permalink}</guid>
+      <pubDate>${rfc822PubDate(ed.date)}</pubDate>
     </item>`;
 }
 
