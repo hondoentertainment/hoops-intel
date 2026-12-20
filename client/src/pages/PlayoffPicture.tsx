@@ -3,7 +3,9 @@ import { useSearchParams } from "wouter";
 import ToolPageLayout from "../components/ToolPageLayout";
 import EmbedThisLink from "../components/EmbedThisLink";
 import TeamLogo from "../components/TeamLogo";
+import ShareKit from "../components/ShareKit";
 import { EmptyState } from "../components/enhanced/EnhancedUi";
+import { playoffPictureShare } from "../lib/shareKit";
 import { teamName } from "../lib/identity";
 import {
   PLAYOFF_PICTURE_METHOD,
@@ -351,6 +353,17 @@ export default function PlayoffPicture() {
               <span className="inline-flex items-center gap-2"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "var(--hi-border-soft,#E4E0D6)", border: "1px solid var(--hi-control-border,#827C70)" }} aria-hidden />Out</span>
             </div>
 
+            <ShareKit
+              payload={playoffPictureShare({
+                east: picture.east,
+                west: picture.west,
+                seasonLabel: standings.data?.seasonLabel,
+                pins,
+                games,
+                team,
+              })}
+              heading="Share this picture"
+            />
             <ConferenceResults title="East seeding share" rows={picture.east} />
             <ConferenceResults title="West seeding share" rows={picture.west} />
           </section>

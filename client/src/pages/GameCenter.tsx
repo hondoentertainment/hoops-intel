@@ -262,7 +262,7 @@ export default function GameCenter() {
 
         {narrative.phase !== "idle" ? (
           <section className="enhanced-card p-5 md:p-6 mb-6">
-            <GameNarrativeView state={narrative} />
+            <GameNarrativeView state={narrative} gameId={game.gameId} />
           </section>
         ) : null}
 

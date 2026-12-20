@@ -335,7 +335,7 @@ export default function MobileGame({
             ) : null}
             {narrative && narrative.phase !== "idle" ? (
               <div className="pt-6">
-                <GameNarrativeView state={narrative} />
+                <GameNarrativeView state={narrative} gameId={game.gameId} />
               </div>
             ) : null}
             <section className="pt-6">
