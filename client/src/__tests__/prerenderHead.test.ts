@@ -10,6 +10,7 @@ describe("prerender head", () => {
     expect(standings.title).toContain("Standings");
     expect(standings.title).not.toBe(home.title);
     expect(standings.canonicalUrl).toBe("https://hoopsintel.net/standings");
+    expect(standings.ogImage).toBe("https://hoopsintel.net/api/og?type=standings");
     expect(standings.noindex).toBe(false);
   });
 
@@ -53,6 +54,9 @@ describe("prerender head", () => {
     expect(paths.some((path) => path.startsWith("/player/"))).toBe(true);
     const lakers = headForRoute("/team/lal");
     expect(lakers.title).toContain("Lakers");
+    expect(lakers.ogImage).toBe("https://hoopsintel.net/api/og?type=team&team=LAL");
     expect(lakers.noindex).toBe(false);
+    const flagg = headForRoute("/player/cooper-flagg");
+    expect(flagg.ogImage).toBe("https://hoopsintel.net/api/og?player=cooper-flagg");
   });
 });

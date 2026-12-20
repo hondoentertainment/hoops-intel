@@ -103,7 +103,7 @@ export default function Player() {
     enabled: Boolean(slug),
     title: pageMeta.title,
     description: pageMeta.description,
-    ogImage: player ? `https://hoopsintel.net/api/og?player=${slug}` : "https://hoopsintel.net/og/desk.png",
+    ogImage: pageMeta.ogImage ?? (player ? `https://hoopsintel.net/api/og?player=${slug}` : "https://hoopsintel.net/og/desk.png"),
     ogUrl: profileCanonical,
     canonicalUrl: profileCanonical,
     noindex: !seoIndexable,

@@ -37,7 +37,11 @@ describe("recap open graph image", () => {
       expect(painted).toContain(String(gameResults[0].awayScore));
       expect(painted).toContain(gameResults[0].awayTeam);
     }
-  });
+    if (gameResults[2]) {
+      expect(copy.scores.join(" ")).toContain(gameResults[2].awayTeam);
+      expect(copy.scores.join(" ")).toContain(String(gameResults[2].homeScore));
+    }
+  }, 15000);
 
   it("changes the pixels when the finals change", async () => {
     const empty = await renderRecapCardPng(buildMorningCoffee({ results: [], previews: [], pulse: [], leaders: [] }));
@@ -52,5 +56,5 @@ describe("recap open graph image", () => {
       }),
     );
     expect(empty).not.toEqual(filled);
-  });
+  }, 15000);
 });

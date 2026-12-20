@@ -101,6 +101,7 @@ export function useMetaTags({
       setMeta("og:image:alt", title || SITE_NAME);
       setMeta("og:image:width", "1200");
       setMeta("og:image:height", "630");
+      setMeta("og:image:type", "image/png");
       setMeta("twitter:image", ogImage);
       setMeta("twitter:card", "summary_large_image");
     }
