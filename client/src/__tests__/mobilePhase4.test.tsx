@@ -80,7 +80,7 @@ describe("phone team helpers", () => {
       2,
     );
     expect(items).toEqual([
-      { id: "2026-12-01", when: "DEC 1, 2026", title: "A real headline", href: "/archive" },
+      { id: "2026-12-01", when: "DEC 1, 2026", title: "A real headline", href: "/edition/2026-12-01" },
     ]);
   });
 });
@@ -171,7 +171,7 @@ describe("mobile team screen", () => {
     expect(screen.getByRole("tab", { name: "Overview" })).toHaveAttribute("aria-selected", "true");
     fireEvent.click(screen.getByRole("tab", { name: /Editions/ }));
     expect(screen.getByRole("tab", { name: /Editions/ })).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByRole("link", { name: /Spurs rout the Warriors/ })).toHaveAttribute("href", "/archive");
+    expect(screen.getByRole("link", { name: /Spurs rout the Warriors/ })).toHaveAttribute("href", "/edition/2026-11-14");
     fireEvent.click(screen.getByRole("button", { name: "Follow team" }));
     expect(screen.getByRole("button", { name: "Following" })).toHaveAttribute("aria-pressed", "true");
   });

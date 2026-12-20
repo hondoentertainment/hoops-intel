@@ -19,6 +19,11 @@
       "source": "/picks",
       "destination": "/pick-em",
       "permanent": true
+    },
+    {
+      "source": "/archive/:date",
+      "destination": "/edition/:date",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -52,6 +57,14 @@
     },
     {
       "source": "/archive",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/edition/:date",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/archive/:date",
       "destination": "/spa.html"
     },
     {
@@ -286,6 +299,19 @@
       ]
     },
     {
+      "source": "/news-sitemap.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
       "source": "/feed.xml",
       "headers": [
         {
@@ -438,6 +464,24 @@
     },
     {
       "source": "/archive",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/edition/:date",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/archive/:date",
       "headers": [
         {
           "key": "Cache-Control",

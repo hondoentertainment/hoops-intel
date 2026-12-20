@@ -1,6 +1,7 @@
 import activePlayerItemList from "../data/nba-directory/active-itemlist.json";
 import { narrative, pulseEdition } from "./pulseEditionMeta";
-import { isoToDisplayDate } from "./dataTrust";
+import { displayDateToIso, isoToDisplayDate } from "./dataTrust";
+import { awardRacesItemListJsonLd, teamItemListJsonLd } from "./deskItemLists";
 import { isFinalsActive, isPlayoffsActive, playoffSeries, type PlayoffRound } from "./playoffData";
 import { LEAGUE_LEADERS_JSON_LD } from "./leagueLeaders";
 
@@ -20,7 +21,7 @@ export interface PageSeo {
 }
 
 /** Routes with page-level useMetaTags (player, team, game center). */
-const PAGE_LEVEL_SEO_PREFIXES = ["/player/", "/team/", "/game/"];
+const PAGE_LEVEL_SEO_PREFIXES = ["/player/", "/team/", "/game/", "/edition/"];
 
 /**
  * Self-canonical for one player profile.
@@ -134,6 +135,7 @@ const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
       "Weekly power rankings for all 30 NBA teams from ESPN record, point differential, and last-10 form, with a desk note written from those numbers.",
     canonicalPath: "/power-rankings",
     ogImage: `${SITE_ORIGIN}/api/og?type=power-rankings`,
+    jsonLd: teamItemListJsonLd("NBA Power Rankings", `${SITE_ORIGIN}/power-rankings`),
   },
   "/awards": {
     title: "MVP and Rookie of the Year Races | Hoops Intel",
@@ -141,6 +143,7 @@ const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
       "Season-long MVP and Rookie of the Year boards ranked from ESPN counting stats, team win percentage, and roster experience.",
     canonicalPath: "/awards",
     ogImage: `${SITE_ORIGIN}/api/og?type=awards`,
+    jsonLd: awardRacesItemListJsonLd(),
   },
   "/league-leaders": {
     title: "NBA League Leaders | Hoops Intel",
@@ -386,6 +389,8 @@ export const STATIC_SITEMAP_PATHS: string[] = [
   "/awards",
   "/league-leaders",
   "/tonight",
+  "/scores",
+  "/pulse",
   "/players",
   "/watch-guide",
   "/pick-em",
@@ -447,7 +452,13 @@ function homePageSeo(): PageSeo {
   };
 }
 
+export function editionJsonLdTimestamp(displayOrIso: string): string {
+  const iso = /^\d{4}-\d{2}-\d{2}$/.test(displayOrIso) ? displayOrIso : displayDateToIso(displayOrIso);
+  return iso ? `${iso}T12:00:00.000Z` : displayOrIso;
+}
+
 function homeEditionJsonLd(headline: string, description: string, published: string) {
+  const stamp = editionJsonLdTimestamp(published);
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -456,8 +467,8 @@ function homeEditionJsonLd(headline: string, description: string, published: str
         "@type": "NewsArticle",
         headline,
         description,
-        datePublished: published,
-        dateModified: published,
+        datePublished: stamp,
+        dateModified: stamp,
         author: { "@id": `${SITE_ORIGIN}/#organization` },
         publisher: { "@id": `${SITE_ORIGIN}/#organization` },
         mainEntityOfPage: { "@type": "WebPage", "@id": SITE_ORIGIN },
@@ -478,8 +489,8 @@ function printEditionSeo(): PageSeo {
       "@type": "NewsArticle",
       headline: narrative.headline,
       description: narrative.subhead || base.description,
-      datePublished: pulseEdition.date,
-      dateModified: pulseEdition.date,
+      datePublished: editionJsonLdTimestamp(pulseEdition.date),
+      dateModified: editionJsonLdTimestamp(pulseEdition.date),
       author: { "@type": "Organization", name: SITE_NAME, url: SITE_ORIGIN },
       publisher: { "@id": `${SITE_ORIGIN}/#organization` },
       mainEntityOfPage: `${SITE_ORIGIN}/print-edition`,
@@ -578,6 +589,14 @@ export function resolveRouteSeo(pathname: string): PageSeo | null {
 
   if (path === "/") return homePageSeo();
   if (path === "/print-edition") return printEditionSeo();
+  const archiveDate = /^\/archive\/(\d{4}-\d{2}-\d{2})$/.exec(path);
+  if (archiveDate) {
+    return {
+      title: `${archiveDate[1]} edition | Hoops Intel`,
+      description: "This archive date redirects to the Hoops Intel edition permalink.",
+      canonicalPath: `/edition/${archiveDate[1]}`,
+    };
+  }
   if (path === "/playoffs") return playoffsPageSeo("/playoffs");
   if (path === "/playoff-bracket") return playoffsPageSeo("/playoff-bracket");
 

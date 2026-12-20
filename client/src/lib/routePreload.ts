@@ -63,6 +63,8 @@ const PREFIX_IMPORTERS: [string, Importer][] = [
   ["/game/", () => import("../pages/GameCenter")],
   ["/card/", () => import("../pages/PlayerCard")],
   ["/playoffs/series/", () => import("../pages/PlayoffSeriesRedirect")],
+  ["/edition/", () => import("../pages/Edition")],
+  ["/archive/", () => import("../pages/ArchiveDateRedirect")],
 ];
 
 /** Most-travelled destinations, warmed during idle time after first paint. */

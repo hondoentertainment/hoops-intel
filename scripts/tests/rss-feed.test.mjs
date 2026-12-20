@@ -81,7 +81,9 @@ test("generate writes well-formed RSS whose newest item is the live edition", ()
   const live = extractLiveEdition(readFileSync(join(ROOT, "client/src/lib/pulseData.ts"), "utf8"));
   assert.ok(live?.date, "pulseEdition.date should parse");
   assert.equal(editions[0].date, live.date);
-  assert.match(xml, new RegExp(`<guid>https://hoopsintel\\.net/edition/${live.date}</guid>`));
+  assert.match(xml, new RegExp(`<link>https://hoopsintel\\.net/edition/${live.date}</link>`));
+  assert.match(xml, new RegExp(`<guid isPermaLink="true">https://hoopsintel\\.net/edition/${live.date}</guid>`));
+  assert.doesNotMatch(xml, /<link>https:\/\/hoopsintel\.net\/archive<\/link>/);
   assert.match(xml, /<atom:link href="https:\/\/hoopsintel\.net\/feed\.xml" rel="self"/);
   assert.equal(editions.length, 30);
   for (let i = 1; i < editions.length; i++) {
@@ -111,8 +113,9 @@ test("committed feed.xml and rss.xml are well-formed and not HTML", () => {
   assert.doesNotMatch(feed, /<html/i);
   assert.doesNotMatch(rss, /<html/i);
   const live = extractLiveEdition(readFileSync(join(ROOT, "client/src/lib/pulseData.ts"), "utf8"));
-  assert.match(feed, new RegExp(`<guid>https://hoopsintel\\.net/edition/${live.date}</guid>`));
-  assert.match(rss, new RegExp(`<guid>https://hoopsintel\\.net/edition/${live.date}</guid>`));
+  assert.match(feed, new RegExp(`<guid isPermaLink="true">https://hoopsintel\\.net/edition/${live.date}</guid>`));
+  assert.match(rss, new RegExp(`<guid isPermaLink="true">https://hoopsintel\\.net/edition/${live.date}</guid>`));
+  assert.match(feed, new RegExp(`<link>https://hoopsintel\\.net/edition/${live.date}</link>`));
   const firstPub = feed.match(/<pubDate>([^<]+)<\/pubDate>/);
   assert.ok(firstPub, "feed should have a pubDate");
   assert.equal(editionIso(new Date(firstPub[1]).toISOString().slice(0, 10)), live.date);
@@ -134,6 +137,7 @@ test("Vercel SPA fallback cannot swallow rss.xml, and /rss rewrites to XML", () 
   assert.equal(spaPatterns.some((re) => re.test("/rss.xml")), false);
   assert.equal(spaPatterns.some((re) => re.test("/feed.xml")), false);
   assert.equal(spaPatterns.some((re) => re.test("/sitemap.xml")), false);
+  assert.equal(spaPatterns.some((re) => re.test("/news-sitemap.xml")), false);
   assert.ok(
     (vercel.rewrites || []).some((r) => r.source === "/rss" && /rss\.xml|feed\.xml/.test(r.destination)),
     "/rss should rewrite to the RSS file",

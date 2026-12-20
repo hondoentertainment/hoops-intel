@@ -9,3 +9,4 @@ Disallow: /embed/
 Disallow: /card/
 
 Sitemap: https://hoopsintel.net/sitemap.xml
+Sitemap: https://hoopsintel.net/news-sitemap.xml

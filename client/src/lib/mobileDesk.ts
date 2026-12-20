@@ -641,7 +641,7 @@ export function phoneArchiveItems(
       id: edition.id,
       when: archiveWhen(edition.displayDate ?? "", edition.id),
       title: edition.headline!.replace(/\s+/g, " ").trim(),
-      href: "/archive",
+      href: /^\d{4}-\d{2}-\d{2}$/.test(edition.id) ? `/edition/${edition.id}` : "/archive",
     }));
   return typeof limit === "number" ? items.slice(0, limit) : items;
 }
