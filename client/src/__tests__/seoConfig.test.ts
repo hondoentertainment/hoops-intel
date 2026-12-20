@@ -169,6 +169,16 @@ describe("soft-launch and desk SEO", () => {
       expect(toMetaTags(seo!).canonicalUrl).toBe(`https://hoopsintel.net${path}`);
     }
     expect(resolveRouteSeo("/league-leaders")?.jsonLd?.["@type"]).toBe("WebPage");
+    expect(toMetaTags(resolveRouteSeo("/power-rankings")!).ogImage).toBe("https://hoopsintel.net/api/og?type=power-rankings");
+    expect(toMetaTags(resolveRouteSeo("/awards")!).ogImage).toBe("https://hoopsintel.net/api/og?type=awards");
+    expect(toMetaTags(resolveRouteSeo("/league-leaders")!).ogImage).toBe("https://hoopsintel.net/api/og?type=league-leaders");
+    expect(toMetaTags(resolveRouteSeo("/tools/playoff-picture")!).ogImage).toBe("https://hoopsintel.net/api/og?type=playoff-picture");
+    expect(toMetaTags(resolveRouteSeo("/standings")!).ogImage).toBe("https://hoopsintel.net/api/og?type=standings");
+    expect(toMetaTags(resolveRouteSeo("/playoffs")!).ogImage).toBe("https://hoopsintel.net/api/og?type=playoffs");
+    expect(toMetaTags(resolveRouteSeo("/injuries")!).ogImage).toBe("https://hoopsintel.net/api/og?type=injuries");
+    expect(toMetaTags(resolveRouteSeo("/tonight")!).ogImage).toBe("https://hoopsintel.net/api/og?type=tonight");
+    expect(toMetaTags(resolveRouteSeo("/scores")!).ogImage).toBe("https://hoopsintel.net/api/og?type=scores");
+    expect(toMetaTags(resolveRouteSeo("/archive")!).ogImage).toBe("https://hoopsintel.net/api/og?type=archive");
     expect(NOINDEX_PATHS.has("/widgets/analytics")).toBe(true);
     expect(NOINDEX_PATHS.has("/embed-stats")).toBe(true);
     expect(STATIC_SITEMAP_PATHS).not.toContain("/widgets/analytics");

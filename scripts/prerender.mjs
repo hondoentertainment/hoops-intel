@@ -119,6 +119,7 @@ function applyHead(template, head) {
   html = setMeta(html, "property", "og:url", head.canonicalUrl);
   html = setMeta(html, "property", "og:type", head.ogType || "website");
   html = setMeta(html, "property", "og:image", head.ogImage);
+  html = setMeta(html, "property", "og:image:type", "image/png");
   html = setMeta(html, "name", "twitter:title", head.title);
   html = setMeta(html, "name", "twitter:description", head.description);
   html = setMeta(html, "name", "twitter:image", head.ogImage);
