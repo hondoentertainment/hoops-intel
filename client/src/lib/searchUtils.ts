@@ -13,6 +13,7 @@ import { canonicalizePlayerName, canonicalizeTeamCode, playerSlug, slugifyName, 
 import { playoffSeries } from "./playoffData.js";
 import { getPlayerRosterStatus } from "./playerRosterStatus.js";
 import { playerQueryScore } from "./playerQueryRank.js";
+import { espnCurrentTeam } from "./espnRoster.js";
 
 export interface SearchResult {
   type: "player" | "team" | "game" | "story" | "injury";
@@ -228,11 +229,19 @@ export function getAllPlayers(): { name: string; teams: string[]; mentions: numb
   }
 
   allPlayersCache = Array.from(playerMap.values())
-    .map((data) => ({
-      name: data.name,
-      teams: Array.from(data.teams),
-      mentions: data.mentions,
-    }))
+    .map((data) => {
+      const teams = Array.from(data.teams);
+      const roster = getPlayerRosterStatus(data.name, { mentions: data.mentions });
+      const espnTeam = roster.status === "prospect" || roster.status === "retired" || roster.status === "historical"
+        ? ""
+        : espnCurrentTeam(data.name);
+      if (espnTeam && !teams.includes(espnTeam)) teams.push(espnTeam);
+      return {
+        name: data.name,
+        teams,
+        mentions: data.mentions,
+      };
+    })
     .sort((a, b) => b.mentions - a.mentions);
   return allPlayersCache;
 }

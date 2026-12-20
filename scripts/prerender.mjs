@@ -23,6 +23,11 @@ function staticPaths() {
     }
   }
   for (const shell of THIN_PLAYER_SHELLS) paths.add(shell.loc);
+  paths.add("/player/chris-paul");
+  const sitemap = readFileSync(join(ROOT, "public/sitemap.xml"), "utf8");
+  for (const match of sitemap.matchAll(/<loc>https:\/\/hoopsintel\.net(\/player\/[^<]+)<\/loc>/g)) {
+    paths.add(match[1]);
+  }
   return [...paths];
 }
 
@@ -119,6 +124,7 @@ function applyHead(template, head) {
   html = setMeta(html, "property", "og:url", head.canonicalUrl);
   html = setMeta(html, "property", "og:type", head.ogType || "website");
   html = setMeta(html, "property", "og:image", head.ogImage);
+  html = setMeta(html, "property", "og:image:type", "image/png");
   html = setMeta(html, "name", "twitter:title", head.title);
   html = setMeta(html, "name", "twitter:description", head.description);
   html = setMeta(html, "name", "twitter:image", head.ogImage);

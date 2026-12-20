@@ -168,7 +168,7 @@ export function powerRankingsShare(rows: PowerRankRow[], seasonLabel = ""): Shar
     xHeadline: title,
     xLines: rows.slice(0, 10).map((row) => `${row.rank}. ${row.team} ${record(row.wins, row.losses)} (${signedMargin(row.margin)})`),
     filename: shareFilename("power-rankings"),
-    ogPath: "/api/og?type=edition",
+    ogPath: "/api/og?type=power-rankings",
   };
 }
 
@@ -201,7 +201,7 @@ export function awardsShare(input: {
     xHeadline: title,
     xLines,
     filename: shareFilename("awards"),
-    ogPath: "/api/og?type=edition",
+    ogPath: "/api/og?type=awards",
   };
 }
 
@@ -278,7 +278,7 @@ export function playoffPictureShare(input: {
       `West: ${top(input.west).join(", ")}`,
     ],
     filename: shareFilename("playoff-picture"),
-    ogPath: "/api/og?type=edition",
+    ogPath: "/api/og?type=playoff-picture",
   };
 }
 
@@ -314,7 +314,7 @@ export function playoffSeedsShare(standings: NbaStandings): ShareKitPayload {
         .join(", ")}`,
     ],
     filename: shareFilename("playoffs"),
-    ogPath: "/api/og?type=edition",
+    ogPath: "/api/og?type=playoffs",
   };
 }
 
@@ -337,7 +337,7 @@ export function playoffSeriesShare(series: readonly PlayoffSeries[]): ShareKitPa
     xHeadline: title,
     xLines: series.slice(0, 8).map((row) => `${row.higherTeam} ${row.higherWins}-${row.lowerWins} ${row.lowerTeam} · ${row.status}`),
     filename: shareFilename("playoffs"),
-    ogPath: "/api/og?type=edition",
+    ogPath: "/api/og?type=playoffs",
   };
 }
 
@@ -366,7 +366,7 @@ export function leagueLeadersShare(input: {
       board.leaders.slice(0, selected ? 8 : 3).map((row) => `${board.label.split(" ")[0]} ${row.rank}. ${row.name} ${row.value}`),
     ),
     filename: shareFilename(selected ? `league-leaders-${selected.id}` : "league-leaders"),
-    ogPath: "/api/og?type=edition",
+    ogPath: "/api/og?type=league-leaders",
   };
 }
 

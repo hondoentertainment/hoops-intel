@@ -80,6 +80,7 @@ describe("rankings pages", () => {
     expect(within(board).getByText(/is No\. 1 at/)).toBeTruthy();
     expect(screen.getByTestId("share-kit")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Copy Reddit table" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Embed this" })).toHaveAttribute("href", "/widgets?widget=power-rankings");
     vi.unstubAllGlobals();
   });
 

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useSearchParams } from "wouter";
 import ToolPageLayout from "../components/ToolPageLayout";
+import EmbedThisLink from "../components/EmbedThisLink";
 import TeamLogo from "../components/TeamLogo";
 import ShareKit from "../components/ShareKit";
 import { EmptyState } from "../components/enhanced/EnhancedUi";
@@ -208,6 +209,7 @@ export default function PlayoffPicture() {
       breadcrumbs={[{ label: "Today's desk", href: "/" }, { label: "Tools", href: "/tools" }, { label: "Playoff picture" }]}
     >
       <div data-testid="playoff-picture" className="flex flex-col gap-8">
+        <EmbedThisLink widget="playoff-picture" />
         <section className="enhanced-card p-4 sm:p-6" aria-labelledby="playoff-method">
           <h2 id="playoff-method" className="text-xl font-bold mb-3" style={{ fontFamily: "var(--hi-font-display)", color: "var(--hi-text,#14120B)" }}>
             How this picture is built

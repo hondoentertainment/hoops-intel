@@ -82,6 +82,7 @@ describe("share kit formatters", () => {
     expect(markdown).toContain("New York Knicks \\| East");
     expect(markdown.trimEnd().endsWith("Source: [Hoops Intel](https://hoopsintel.net/power-rankings)")).toBe(true);
     expect(redditAttribution("/power-rankings")).toBe("Source: [Hoops Intel](https://hoopsintel.net/power-rankings)");
+    expect(payload.ogPath).toBe("/api/og?type=power-rankings");
   });
 
   it("keeps X copy under the character budget and counts the URL as 23", () => {
@@ -115,6 +116,7 @@ describe("share kit formatters", () => {
     expect(awards).toContain("Shai Gilgeous-Alexander");
     expect(awards).toContain("Cooper Flagg");
     expect(awards).toContain("https://hoopsintel.net/awards");
+    expect(awardsShare({ mvp: [raceRow()], rookie: [], seasonLabel: "2026-27" }).ogPath).toBe("/api/og?type=awards");
 
     const share = (team: string, playoff: number): SeedShare => ({
       team,

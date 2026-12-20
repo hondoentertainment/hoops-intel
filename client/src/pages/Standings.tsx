@@ -1,4 +1,5 @@
 import ToolPageLayout from "../components/ToolPageLayout";
+import EmbedThisLink from "../components/EmbedThisLink";
 import StandingsBoard from "../components/StandingsBoard";
 import MobileStandings from "../components/mobile/MobileStandings";
 import { useStandings } from "../lib/useStandings";
@@ -27,6 +28,7 @@ export default function Standings() {
         <a href="/league-leaders" className="text-sm min-h-11 inline-flex items-center underline" style={{ color: "#C8102E" }}>
           League leaders
         </a>
+        <EmbedThisLink widget="conference-standings" />
       </nav>
       <div className="hi-narrow-only">
         <MobileStandings data={data} loading={loading} error={error} onRetry={() => void refresh()} />

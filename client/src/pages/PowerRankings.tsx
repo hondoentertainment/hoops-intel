@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import ToolPageLayout from "../components/ToolPageLayout";
+import EmbedThisLink from "../components/EmbedThisLink";
 import TeamLogo from "../components/TeamLogo";
 import ShareKit from "../components/ShareKit";
 import { EmptyState } from "../components/enhanced/EnhancedUi";
@@ -184,13 +185,16 @@ export default function PowerRankings() {
       <p className="text-sm mb-4" style={{ color: "var(--hi-muted, #686359)" }}>
         Half the score is win percentage, 30 percent is point differential scaled across the league, and 20 percent is the last-10 win percentage. Ties break on point differential, then win percentage, then team code.
       </p>
-      <Link
-        href="/awards"
-        className="inline-flex items-center min-h-11 text-sm font-semibold mb-6"
-        style={{ color: "var(--hi-accent-text, #1D4E89)" }}
-      >
-        MVP and Rookie of the Year races
-      </Link>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-6">
+        <Link
+          href="/awards"
+          className="inline-flex items-center min-h-11 text-sm font-semibold"
+          style={{ color: "var(--hi-accent-text, #1D4E89)" }}
+        >
+          MVP and Rookie of the Year races
+        </Link>
+        <EmbedThisLink widget="power-rankings" />
+      </div>
 
       {loading ? (
         <p role="status" className="text-sm" style={{ color: "var(--hi-muted, #686359)" }}>

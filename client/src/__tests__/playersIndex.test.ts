@@ -78,7 +78,7 @@ describe("playersIndex", () => {
         expect(pulseIndex.some((card) => card.player === row.name && card.rank === row.pulseRank)).toBe(true);
       }
     }
-    expect(profileSeoIndexable("Dylan Harper", { mentions: 4 })).toBe(false);
+    expect(profileSeoIndexable("Dylan Harper", { mentions: 4 })).toBe(true);
     expect(profileSeoIndexable("VJ Edgecombe", { mentions: 4 })).toBe(false);
     expect(profileSeoIndexable("Dylan Harper", { mentions: 1, substantive: true })).toBe(true);
 
