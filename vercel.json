@@ -83,6 +83,10 @@
       "destination": "/spa.html"
     },
     {
+      "source": "/player-health",
+      "destination": "/spa.html"
+    },
+    {
       "source": "/standings",
       "destination": "/spa.html"
     },
@@ -501,6 +505,15 @@
     },
     {
       "source": "/injuries",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/player-health",
       "headers": [
         {
           "key": "Cache-Control",
@@ -989,6 +1002,9 @@
     },
     "api/leaders.ts": {
       "maxDuration": 15
+    },
+    "api/player-health.ts": {
+      "maxDuration": 30
     },
     "api/push-alert-history.ts": {
       "maxDuration": 10

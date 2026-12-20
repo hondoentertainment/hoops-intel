@@ -10,6 +10,7 @@ export const SITE_REVIEW_PATHS = [
   "/archive",
   "/playoffs",
   "/injuries",
+  "/player-health",
   "/standings",
   "/tonight",
   "/players",
@@ -64,6 +65,7 @@ export const SITE_REVIEW_PATHS = [
 export const SITEMAP_STATIC_ROUTES = [
   // Daily desk — crawl above interactive tools
   { loc: "/injuries", priority: "0.85", changefreq: "daily" },
+  { loc: "/player-health", priority: "0.85", changefreq: "daily" },
   { loc: "/standings", priority: "0.85", changefreq: "daily" },
   { loc: "/power-rankings", priority: "0.8", changefreq: "weekly" },
   { loc: "/awards", priority: "0.8", changefreq: "daily" },

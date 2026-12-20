@@ -1,0 +1,198 @@
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { Router } from "wouter";
+import { memoryLocation } from "wouter/memory-location";
+import { ToastProvider } from "../contexts/ToastContext";
+import PlayerHealth from "../pages/PlayerHealth";
+import type { PlayerHealthPayload, PlayerHealthPlayer } from "../lib/playerHealth";
+
+function player(partial: Partial<PlayerHealthPlayer> & Pick<PlayerHealthPlayer, "id" | "name" | "teamAbbr" | "status">): PlayerHealthPlayer {
+  return {
+    slug: partial.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+    teamName: partial.teamAbbr === "BOS" ? "Boston Celtics" : "Atlanta Hawks",
+    conference: partial.teamAbbr === "BOS" ? "East" : "East",
+    position: "G",
+    injuryType: null,
+    shortComment: null,
+    returnDate: null,
+    ...partial,
+  };
+}
+
+const trae = player({
+  id: "101",
+  name: "Trae Young",
+  teamAbbr: "ATL",
+  status: "Out",
+  injuryType: "Knee",
+  shortComment: "Young is out.",
+  returnDate: "2026-12-28",
+});
+const dyson = player({ id: "102", name: "Dyson Daniels", teamAbbr: "ATL", status: "Healthy" });
+const tatum = player({
+  id: "202",
+  name: "Jayson Tatum",
+  teamAbbr: "BOS",
+  status: "Day-to-Day",
+  injuryType: "Ankle",
+  shortComment: "Tatum is questionable.",
+  returnDate: "2026-12-21",
+});
+const brown = player({ id: "203", name: "Jaylen Brown", teamAbbr: "BOS", status: "Healthy" });
+
+const PAYLOAD: PlayerHealthPayload = {
+  updatedAt: "2026-12-20T18:00:00.000Z",
+  requestedDate: "20261220",
+  slateDate: "20261220",
+  slateNotice: null,
+  warnings: [],
+  summary: {
+    totalActive: 4,
+    healthy: 2,
+    listed: 2,
+    out: 1,
+    dayToDay: 1,
+    statusCounts: { Healthy: 2, Out: 1, "Day-to-Day": 1 },
+    injuryTypeCounts: { Knee: 1, Ankle: 1 },
+  },
+  teams: [
+    {
+      abbr: "ATL",
+      name: "Atlanta Hawks",
+      conference: "East",
+      availabilityPct: 50,
+      healthyCount: 1,
+      injuredCount: 1,
+      outCount: 1,
+      dtdCount: 0,
+      activeCount: 2,
+    },
+    {
+      abbr: "BOS",
+      name: "Boston Celtics",
+      conference: "East",
+      availabilityPct: 50,
+      healthyCount: 1,
+      injuredCount: 1,
+      outCount: 0,
+      dtdCount: 1,
+      activeCount: 2,
+    },
+  ],
+  players: [trae, tatum, dyson, brown],
+  games: [
+    {
+      id: "ATL-BOS-20261220",
+      espnId: "401",
+      status: "7:00 PM ET",
+      tipoff: "2026-12-20T20:00:00.000Z",
+      broadcast: "ESPN",
+      away: {
+        abbr: "ATL",
+        name: "Atlanta Hawks",
+        conference: "East",
+        healthyCount: 1,
+        injuredCount: 1,
+        outCount: 1,
+        dtdCount: 0,
+        listedPlayers: [trae],
+        healthyPlayers: [dyson],
+      },
+      home: {
+        abbr: "BOS",
+        name: "Boston Celtics",
+        conference: "East",
+        healthyCount: 1,
+        injuredCount: 1,
+        outCount: 0,
+        dtdCount: 1,
+        listedPlayers: [tatum],
+        healthyPlayers: [brown],
+      },
+    },
+  ],
+};
+
+function renderPage() {
+  const { hook } = memoryLocation({ path: "/player-health", static: true });
+  return render(
+    <ToastProvider>
+      <Router hook={hook}>
+        <PlayerHealth />
+      </Router>
+    </ToastProvider>,
+  );
+}
+
+describe("PlayerHealth page", () => {
+  beforeEach(() => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => PAYLOAD,
+      }),
+    );
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+  });
+
+  it("defaults to the By Game view with listed players and game links", async () => {
+    renderPage();
+    expect(await screen.findByTestId("player-health-by-game")).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "By Game" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByText("Active Players")).toBeInTheDocument();
+    expect(screen.getByText("ATL @ BOS")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Trae Young" })).toHaveAttribute("href", "/player/trae-young");
+    expect(screen.getByRole("link", { name: "Game Center" })).toHaveAttribute("href", "/game/ATL-BOS-20261220");
+    expect(screen.getByText("Out")).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole("button", { name: /Show 1 healthy players/ })[0]!);
+    expect(screen.getByRole("link", { name: "Dyson Daniels" })).toHaveAttribute("href", "/player/dyson-daniels");
+  });
+
+  it("filters the By Game view to key injuries and search", async () => {
+    renderPage();
+    await screen.findByTestId("player-health-by-game");
+    fireEvent.change(screen.getByPlaceholderText("Search team or player"), { target: { value: "Tatum" } });
+    expect(screen.getByText("ATL @ BOS")).toBeInTheDocument();
+    fireEvent.change(screen.getByPlaceholderText("Search team or player"), { target: { value: "Lakers" } });
+    expect(screen.getByText("No games match this filter.")).toBeInTheDocument();
+  });
+
+  it("renders the By Team view with conference filters and availability bars", async () => {
+    renderPage();
+    await screen.findByTestId("player-health-by-game");
+    fireEvent.click(screen.getByRole("tab", { name: "By Team" }));
+    const teamView = await screen.findByTestId("player-health-by-team");
+    expect(within(teamView).getByText("Atlanta Hawks")).toBeInTheDocument();
+    fireEvent.click(within(teamView).getByRole("button", { name: "West" }));
+    expect(within(teamView).queryByText("Atlanta Hawks")).toBeNull();
+    fireEvent.click(within(teamView).getByRole("button", { name: "East" }));
+    fireEvent.click(within(teamView).getByRole("button", { name: /Atlanta Hawks/ }));
+    fireEvent.click(within(teamView).getByRole("button", { name: "Open ATL roster" }));
+    expect(await screen.findByTestId("player-health-players")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Trae Young" })).toBeInTheDocument();
+  });
+
+  it("searches and filters the All Active Players directory", async () => {
+    renderPage();
+    await screen.findByTestId("player-health-by-game");
+    fireEvent.click(screen.getByRole("tab", { name: "All Active Players" }));
+    const directory = await screen.findByTestId("player-health-players");
+    const names = within(directory)
+      .getAllByRole("link")
+      .map((link) => link.textContent)
+      .filter((name) => name === "Trae Young" || name === "Dyson Daniels" || name === "Jayson Tatum" || name === "Jaylen Brown");
+    expect(names[0]).toBe("Jayson Tatum");
+    fireEvent.click(within(directory).getByRole("button", { name: "Healthy" }));
+    expect(within(directory).queryByRole("link", { name: "Trae Young" })).toBeNull();
+    expect(within(directory).getByRole("link", { name: "Jaylen Brown" })).toBeInTheDocument();
+    fireEvent.click(within(directory).getByRole("button", { name: "All" }));
+    fireEvent.change(within(directory).getByPlaceholderText("Search by name or injury"), { target: { value: "Knee" } });
+    expect(within(directory).getByRole("link", { name: "Trae Young" })).toBeInTheDocument();
+    expect(within(directory).queryByRole("link", { name: "Jayson Tatum" })).toBeNull();
+  });
+});

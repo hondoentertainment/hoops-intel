@@ -9,7 +9,7 @@ import { useToast } from "../contexts/ToastContext";
 
 const FOOTER_GROUPS: { title: string; hrefs: string[] }[] = [
   { title: "Daily", hrefs: ["/", "/tonight", "/archive", "/ask", "/feed.xml"] },
-  { title: "Data", hrefs: ["/pulse", "/standings", "/players", "/injuries", "/my-pulse", "/pulse-methodology"] },
+  { title: "Data", hrefs: ["/pulse", "/standings", "/players", "/injuries", "/player-health", "/my-pulse", "/pulse-methodology"] },
   {
     title: "Season",
     hrefs: ["/power-rankings", "/awards", "/league-leaders", "/tools/playoff-picture", "/tools/compare", "/playoffs"],

@@ -94,6 +94,7 @@ describe("siteNav", () => {
       "/betting-intel",
       "/tonight",
       "/players",
+      "/player-health",
     ]) {
       expect(hrefs).toContain(path);
     }

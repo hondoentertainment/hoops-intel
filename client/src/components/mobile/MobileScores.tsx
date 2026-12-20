@@ -95,6 +95,13 @@ export default function MobileScores({
             );
           })}
         </div>
+        <a
+          href="/player-health"
+          className={`min-h-11 inline-flex items-center text-sm font-semibold underline ${focusRing}`}
+          style={{ color: "var(--hi-brand,#C8102E)" }}
+        >
+          View full Player Health Dashboard by game →
+        </a>
         {view === "games" ? (
           <div
             className="flex items-center h-11 rounded-xl border"
