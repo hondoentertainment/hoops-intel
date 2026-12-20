@@ -409,7 +409,6 @@ export const playerHeadshotIds: Record<string, number> = {
   "og anunoby": 3934719,
   "olivier maxence prosper": 4595400,
   "onyeka okongwu": 4431680,
-  "orlando robinson": 4593049,
   "oscar tshiebwe": 4432827,
   "oso ighodaro": 4601023,
   "ousmane dieng": 4997526,

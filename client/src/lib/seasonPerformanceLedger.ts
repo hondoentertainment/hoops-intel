@@ -4672,6 +4672,54 @@ export const seasonPerformanceLedger: SeasonPerformanceLedger = {
       "spread": "BOS -14.0",
       "featured": false,
       "season": "regular"
+    },
+    {
+      "gameId": "CHI-DAL-20261219",
+      "date": "2026-12-19",
+      "homeTeam": "DAL",
+      "awayTeam": "CHI",
+      "homeScore": 128,
+      "awayScore": 107,
+      "read": "DAL wins 115-108 — Flagg's home floor advantage and Dallas's superior roster depth give the Mavericks the edge over a Bulls team playing its second road game in two nights.",
+      "spread": "DAL -4.5",
+      "featured": false,
+      "season": "regular"
+    },
+    {
+      "gameId": "LAL-DEN-20261219",
+      "date": "2026-12-19",
+      "homeTeam": "DEN",
+      "awayTeam": "LAL",
+      "homeScore": 106,
+      "awayScore": 114,
+      "read": "LAL wins 122-115 — Doncic's shooting form from Thursday and Los Angeles's road efficiency make the Lakers the edge team even in Denver's altitude, with their two-headed offense too dynamic for the Nuggets to contain.",
+      "spread": "LAL -2.5",
+      "featured": true,
+      "season": "regular"
+    },
+    {
+      "gameId": "ORL-ATL-20261219",
+      "date": "2026-12-19",
+      "homeTeam": "ATL",
+      "awayTeam": "ORL",
+      "homeScore": 99,
+      "awayScore": 91,
+      "read": "ATL wins 112-107 — Atlanta's home court advantage and Suggs's inevitably reduced shooting efficiency after a career-high output give the Hawks the edge in a game that should come down to the final five minutes.",
+      "spread": "ATL -3.0",
+      "featured": false,
+      "season": "regular"
+    },
+    {
+      "gameId": "POR-CHA-20261219",
+      "date": "2026-12-19",
+      "homeTeam": "CHA",
+      "awayTeam": "POR",
+      "homeScore": 108,
+      "awayScore": 119,
+      "read": "POR wins 113-108 — Portland's superior roster depth and experience give the Trail Blazers the edge over a Charlotte team that pulled off a surprise Thursday and may face a focus challenge in back-to-back home games.",
+      "spread": "POR -3.5",
+      "featured": false,
+      "season": "regular"
     }
   ],
   "excludedFinalIds": [
