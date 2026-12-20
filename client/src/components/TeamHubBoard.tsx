@@ -7,6 +7,7 @@ import {
   type TeamUpcomingGame,
 } from "../lib/teamSchedule";
 import type { FeedStatus } from "../lib/useTeamHubFeeds";
+import { getGameCenterById } from "../lib/gameCenter";
 
 const ink = "var(--hi-text,#14120B)";
 const muted = "var(--hi-muted,#686359)";
@@ -87,9 +88,10 @@ export function TeamHubBoard({
         ) : null}
         {scheduleStatus === "ready" && upcoming.length > 0 ? (
           <ol style={{ listStyle: "none", margin: "4px 0 0", padding: 0 }}>
-            {upcoming.map((game) => (
-              <li key={game.id}>
-                <a href={`/game/${game.id}`} className={focusRing} style={rowStyle} data-testid="team-upcoming-game">
+            {upcoming.map((game) => {
+              const href = getGameCenterById(game.id) ? `/game/${game.id}` : null;
+              const body = (
+                <>
                   <span style={{ minWidth: 0 }}>
                     <span style={{ display: "block", fontWeight: 650, fontSize: 15, lineHeight: "20px" }}>
                       {formatHomeAway(game.home, game.opponent)}
@@ -102,11 +104,24 @@ export function TeamHubBoard({
                     {formatRestOutlook(game.restDays)}
                   </span>
                   <span aria-hidden style={{ color: muted }}>
-                    ›
+                    {href ? "›" : ""}
                   </span>
-                </a>
-              </li>
-            ))}
+                </>
+              );
+              return (
+                <li key={game.id}>
+                  {href ? (
+                    <a href={href} className={focusRing} style={rowStyle} data-testid="team-upcoming-game">
+                      {body}
+                    </a>
+                  ) : (
+                    <div style={rowStyle} data-testid="team-upcoming-game">
+                      {body}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
           </ol>
         ) : null}
       </section>

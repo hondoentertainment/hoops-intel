@@ -44,7 +44,10 @@ function setMeta(property: string, content: string) {
 }
 
 function setRssAlternate(href: string | undefined, title: string | undefined) {
-  const existing = document.querySelector('link[rel="alternate"][type="application/rss+xml"][data-hi-team-rss]') as HTMLLinkElement | null;
+  const existing = (
+    document.querySelector('link[rel="alternate"][type="application/rss+xml"][data-hi-team-rss]') ||
+    document.querySelector('link[rel="alternate"][type="application/rss+xml"][href*="/team/"][href*="/feed.xml"]')
+  ) as HTMLLinkElement | null;
   if (!href) {
     existing?.remove();
     return;
