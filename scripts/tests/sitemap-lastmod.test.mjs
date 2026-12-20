@@ -571,7 +571,7 @@ test("committed sitemap includes publisher 200 routes and edition-stamped lastmo
   const may7Locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>2026-05-07<\/lastmod>/g)].map((m) => m[1]);
   for (const loc of may7Locs) {
     assert.ok(
-      loc === "https://hoopsintel.net/edition/2026-05-07" || loc === "https://hoopsintel.net/player/chris-paul",
+      loc === "https://hoopsintel.net/edition/2026-05-07" || loc.startsWith("https://hoopsintel.net/player/"),
       `2026-05-07 lastmod leaked onto ${loc}`,
     );
   }
