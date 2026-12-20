@@ -532,7 +532,7 @@ function PlayoffHoldingState() {
           The bracket unlocks at playoff seeding
         </h1>
         <p className="m-0 max-w-xl text-base leading-relaxed" style={{ color: MUTED }}>
-          No series or seeds are on file. The live board returns when the bracket is set.
+          No series or seeds are on file. The live board returns when the bracket is set in mid-April.
         </p>
         <div className="h-px w-full" style={{ background: RULE }} />
       </header>

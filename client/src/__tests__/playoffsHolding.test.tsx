@@ -161,7 +161,7 @@ describe("playoffs page states", () => {
     expect(holding).toHaveStyle({ backgroundColor: "#F6F4EF", color: "#14120B" });
     const title = screen.getByRole("heading", { name: "The bracket unlocks at playoff seeding" });
     expect(title).toHaveStyle({ color: "#14120B", fontFamily: '"Source Serif 4", "Iowan Old Style", Palatino, "Palatino Linotype", serif' });
-    expect(screen.getByText("No series or seeds are on file. The live board returns when the bracket is set.")).toHaveStyle({
+    expect(screen.getByText("No series or seeds are on file. The live board returns when the bracket is set in mid-April.")).toHaveStyle({
       color: "#686359",
     });
     expect(screen.getByTestId("playoff-holding-loading")).toBeInTheDocument();
@@ -169,7 +169,8 @@ describe("playoffs page states", () => {
     expect(screen.queryByText("LIVE BOARD")).not.toBeInTheDocument();
     expect(screen.queryByText(/0 teams/)).not.toBeInTheDocument();
     expect(screen.queryByText("0-0")).not.toBeInTheDocument();
-    expect(holding).not.toHaveTextContent(/\b(April|May|June|20\d{2})\b/);
+    expect(holding).toHaveTextContent(/mid-April/);
+    expect(holding).not.toHaveTextContent(/\b(May|June|20\d{2})\b/);
     expect(holding).not.toHaveTextContent(/odds/i);
 
     const picture = within(holding).getByRole("link", { name: /Playoff picture/ });
@@ -192,7 +193,8 @@ describe("playoffs page states", () => {
     expect(screen.queryByTestId("playoff-holding-loading")).not.toBeInTheDocument();
     expect(screen.queryByTestId("playoff-seeding-board")).not.toBeInTheDocument();
     expect(screen.queryByText("0-0")).not.toBeInTheDocument();
-    expect(holding).not.toHaveTextContent(/\b(April|May|June|20\d{2})\b/);
+    expect(holding).toHaveTextContent(/mid-April/);
+    expect(holding).not.toHaveTextContent(/\b(May|June|20\d{2})\b/);
     expect(screen.getByRole("button", { name: "Try standings again" })).toHaveStyle({ minHeight: "44px" });
     expect(vi.mocked(fetch).mock.calls[0]?.[0]).toBe("/api/standings");
   });
