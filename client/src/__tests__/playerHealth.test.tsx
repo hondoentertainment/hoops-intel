@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Router } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
 import { ToastProvider } from "../contexts/ToastContext";
+import RouteSeo from "../components/RouteSeo";
 import PlayerHealth from "../pages/PlayerHealth";
 import type { PlayerHealthPayload, PlayerHealthPlayer } from "../lib/playerHealth";
 import { resetPlayerHealthCache } from "../lib/usePlayerHealth";
@@ -120,6 +121,7 @@ function renderPage(path = "/player-health") {
   return render(
     <ToastProvider>
       <Router hook={hook}>
+        <RouteSeo />
         <PlayerHealth />
       </Router>
     </ToastProvider>,
@@ -287,5 +289,13 @@ describe("PlayerHealth page", () => {
     fireEvent.click(screen.getByRole("tab", { name: "By Game" }));
     expect(await screen.findByTestId("player-health-by-game")).toBeInTheDocument();
     expect(window.location.search).toContain("view=games");
+  });
+
+  it("points dated player-health pages at the matching OG card", async () => {
+    renderPage("/player-health?date=2026-12-25&view=games");
+    await screen.findByTestId("player-health-page");
+    expect(document.querySelector('meta[property="og:image"]')?.getAttribute("content")).toBe(
+      "https://hoopsintel.net/api/og?type=player-health&date=2026-12-25",
+    );
   });
 });

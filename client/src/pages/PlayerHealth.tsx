@@ -76,6 +76,7 @@ function writePlayerHealthUrl(date: string, view: ViewId) {
   params.set("date", date);
   params.set("view", view);
   window.history.replaceState({}, "", `${window.location.pathname}?${params.toString()}`);
+  window.dispatchEvent(new Event("popstate"));
 }
 
 function localStamp(iso: string): string {

@@ -28,6 +28,7 @@ import {
   gamePageMeta,
   playerPageMeta,
   playerProfileCanonicalUrl,
+  playerHealthOgImage,
   resolveRouteSeo,
   toMetaTags,
   type PageSeo,
@@ -239,7 +240,14 @@ export function headForRoute(pathname: string): PrerenderHead {
     return gameHead(gameId);
   }
   const seo = resolveRouteSeo(normalized);
-  if (seo) return fromPageSeo(seo);
+  if (seo) {
+    const head = fromPageSeo(seo);
+    if (normalized === "/player-health") {
+      const date = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search).get("date");
+      if (date) head.ogImage = playerHealthOgImage(date);
+    }
+    return head;
+  }
   return fromPageSeo({
     title: "Page Not Found | Hoops Intel",
     description: "This page is not part of Hoops Intel.",

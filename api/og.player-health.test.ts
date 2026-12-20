@@ -144,6 +144,16 @@ describe("player-health OG card", () => {
     }
   });
 
+  it("does not relabel the published fallback slate with a different requested date", () => {
+    const model = repoPlayerHealthCardModel("2026-12-25");
+    expect(model.meta).toContain("live data for");
+    expect(model.meta).toContain("unavailable");
+    expect(model.meta).not.toMatch(/^Fri, Dec 25, 2026/);
+    if (gamePreviews[0]) {
+      expect(model.lines[0]?.text).toContain(gamePreviews[0].awayTeam);
+    }
+  });
+
   it("renders a 1200x630 PNG from live ESPN player-health data", async () => {
     vi.stubGlobal(
       "fetch",

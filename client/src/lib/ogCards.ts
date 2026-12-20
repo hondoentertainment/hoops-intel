@@ -33,6 +33,7 @@ import {
   type Rgb,
 } from "./ogRaster";
 import { loadOgTypefaces, type OgTypefaces } from "./ogTypefaces";
+import { displayDateToIso } from "./dataTrust";
 import { parseEspnPowerStandings, rankPowerTeams } from "./powerRankings";
 import {
   displayDateFromYyyymmdd,
@@ -479,8 +480,15 @@ function repoTeamCounts(abbr: string): { outCount: number; dtdCount: number } {
   };
 }
 
+function publishedPlayerHealthDate(): string {
+  const fromGame = String(gamePreviews[0]?.gameId ?? "").slice(-8);
+  if (/^\d{8}$/.test(fromGame)) return fromGame;
+  return parseDateQuery(displayDateToIso(pulseEdition.date)) ?? nbaTodayYyyymmdd();
+}
+
 export function repoPlayerHealthCardModel(date = nbaTodayYyyymmdd()): OgCardModel {
   const requested = parseDateQuery(date) ?? nbaTodayYyyymmdd();
+  const published = publishedPlayerHealthDate();
   const games = gamePreviews;
   const featured = games[0];
   const listed = injuryUpdates.length;
@@ -493,10 +501,15 @@ export function repoPlayerHealthCardModel(date = nbaTodayYyyymmdd()): OgCardMode
       text: `${game.awayTeam} at ${game.homeTeam}  ·  ${game.awayTeam} ${away.outCount} out · ${away.dtdCount} DTD  ·  ${game.homeTeam} ${home.outCount} out · ${home.dtdCount} DTD`,
     };
   });
+  const publishedLabel = displayDateFromYyyymmdd(published);
+  const meta =
+    requested === published
+      ? `${publishedLabel} · ${listed} listed on the desk injury wire · ${out} out · ${dayToDay} day-to-day`
+      : `${publishedLabel} desk slate · live data for ${displayDateFromYyyymmdd(requested)} unavailable · ${listed} listed · ${out} out · ${dayToDay} day-to-day`;
   return {
     kicker: "PLAYER HEALTH",
     title: featured ? `${featured.awayTeam} at ${featured.homeTeam}` : "Tonight's slate health",
-    meta: `${displayDateFromYyyymmdd(requested)} · ${listed} listed on the desk injury wire · ${out} out · ${dayToDay} day-to-day`,
+    meta,
     lines: lines.length ? lines : [{ text: "The published edition has no games on tonight's slate." }],
     footer: "hoopsintel.net/player-health",
     teams: featured ? [featured.awayTeam, featured.homeTeam] : [],
