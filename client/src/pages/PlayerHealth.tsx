@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import ToolPageLayout from "../components/ToolPageLayout";
 import TeamLogo from "../components/TeamLogo";
 import {
+  canonicalTeam,
   displayDateFromYyyymmdd,
   gameHasKeyInjuries,
   gameMatchesQuery,
@@ -41,6 +42,24 @@ const controlPad = { padding: "0 14px" } as const;
 function readInitialDate(): string {
   if (typeof window === "undefined") return nbaTodayYyyymmdd();
   return parseDateQuery(new URLSearchParams(window.location.search).get("date")) ?? nbaTodayYyyymmdd();
+}
+
+function readInitialTeam(): string {
+  if (typeof window === "undefined") return "all";
+  const team = canonicalTeam(new URLSearchParams(window.location.search).get("team") || "");
+  return team || "all";
+}
+
+function readInitialGame(): string {
+  if (typeof window === "undefined") return "";
+  return (new URLSearchParams(window.location.search).get("game") || "").trim();
+}
+
+function readInitialView(): ViewId {
+  if (typeof window === "undefined") return "game";
+  if (readInitialTeam() !== "all") return "players";
+  if (readInitialGame()) return "game";
+  return "game";
 }
 
 function localStamp(iso: string): string {
@@ -274,16 +293,19 @@ function ByGameView({
   data,
   date,
   onDate,
+  gameId,
 }: {
   data: PlayerHealthPayload;
   date: string;
   onDate: (date: string) => void;
+  gameId?: string;
 }) {
   const today = nbaTodayYyyymmdd();
   const tomorrow = shiftYyyymmdd(today, 1);
   const [filter, setFilter] = useState<GameFilter>("all");
   const [query, setQuery] = useState("");
   const games = data.games.filter((game) => {
+    if (gameId && game.id !== gameId && `${game.away.abbr}-${game.home.abbr}` !== gameId) return false;
     if (filter === "key" && !gameHasKeyInjuries(game)) return false;
     return gameMatchesQuery(game, query);
   });
@@ -600,8 +622,9 @@ function PlayersView({
 
 export default function PlayerHealth() {
   const [date, setDate] = useState(readInitialDate);
-  const [view, setView] = useState<ViewId>("game");
-  const [teamFilter, setTeamFilter] = useState("all");
+  const [view, setView] = useState<ViewId>(readInitialView);
+  const [teamFilter, setTeamFilter] = useState(readInitialTeam);
+  const gameId = readInitialGame();
   const { data, loading, error, refresh } = usePlayerHealth(date);
 
   const changeDate = (next: string) => {
@@ -667,7 +690,7 @@ export default function PlayerHealth() {
           </div>
         ) : null}
 
-        {data && view === "game" ? <ByGameView data={data} date={date} onDate={changeDate} /> : null}
+        {data && view === "game" ? <ByGameView data={data} date={date} onDate={changeDate} gameId={gameId} /> : null}
         {data && view === "team" ? (
           <ByTeamView
             teams={data.teams}

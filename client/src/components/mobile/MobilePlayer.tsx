@@ -249,7 +249,7 @@ export default function MobilePlayer({
           {availability ? (
             <p style={{ margin: "8px 0 0", fontSize: 14, lineHeight: "20px", color: ink }}>
               <span style={{ fontWeight: 700 }}>{availability.label}</span>
-              <span style={{ color: muted }}>{` · as of ${availability.asOf}`}</span>
+              <span style={{ color: muted }}>{` · ${availability.sourceLabel} · as of ${availability.asOf}`}</span>
             </p>
           ) : null}
         </div>
@@ -454,15 +454,27 @@ export default function MobilePlayer({
               <p style={{ margin: "6px 0 0", fontSize: 15, lineHeight: "22px", color: ink }}>{availability.injury}</p>
             ) : (
               <p style={{ margin: "6px 0 0", fontSize: 14, lineHeight: "20px", color: muted }}>
-                Not on today’s injury wire. Hoops Intel is not assigning a status beyond that.
+                {availability.source === "live"
+                  ? "ESPN lists this player as healthy."
+                  : "Not on today’s injury wire. Hoops Intel is not assigning a status beyond that."}
               </p>
             )}
+            {availability.note ? (
+              <p style={{ margin: "6px 0 0", fontSize: 14, lineHeight: "20px", color: muted }}>{availability.note}</p>
+            ) : null}
             {availability.timeline ? (
               <p style={{ margin: "6px 0 0", fontSize: 14, lineHeight: "20px", color: muted }}>{availability.timeline}</p>
             ) : null}
             <p data-testid="mobile-player-updated" style={{ margin: "8px 0 0", fontSize: 13, color: muted }}>
-              As of {availability.asOf}
+              {availability.sourceLabel} · as of {availability.asOf}
             </p>
+            <a
+              href={availability.healthHref}
+              className={focusRing}
+              style={{ display: "inline-flex", alignItems: "center", minHeight: 44, marginTop: 4, color: ink, fontWeight: 650 }}
+            >
+              Player health
+            </a>
           </section>
         ) : null}
 

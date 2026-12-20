@@ -1,17 +1,164 @@
+import { espnRosterProfile } from "./espnRoster";
+import { canonicalizePlayerName, canonicalizeTeamCode, playerSlug } from "./identity";
 import { findPlayerInjury } from "./playerIntel";
+import {
+  canonicalTeam,
+  isListedStatus,
+  type PlayerHealthPayload,
+  type PlayerHealthPlayer,
+} from "./playerHealth";
 import { pulseEdition } from "./pulseData";
 
 /** Copy when the morning injury wire exists and this desk player is absent from it. */
 export const CLEAR_AVAILABILITY_LABEL = "Healthy / no injury listed";
+export const LIVE_HEALTHY_LABEL = "Healthy";
+export const MORNING_WIRE_LABEL = "Morning wire";
+export const LIVE_AVAILABILITY_LABEL = "Live ESPN";
+
+export type AvailabilitySource = "live" | "morning-wire";
 
 export interface PlayerAvailability {
   kind: "listed" | "clear";
-  /** Injury-wire status, or the clear-desk label. Never invented. */
+  /** Injury status, or the clear-desk label. Never invented. */
   label: string;
   injury?: string;
   timeline?: string;
-  /** Edition date the injury wire shipped with. */
+  note?: string;
+  returnDate?: string;
+  /** Edition date or live ESPN stamp. */
   asOf: string;
+  source: AvailabilitySource;
+  sourceLabel: string;
+  healthHref: string;
+}
+
+export interface AvailabilityQuery {
+  name: string;
+  slug?: string;
+  espnId?: string | number | null;
+  team?: string;
+}
+
+export interface ListedAvailabilityRow {
+  player: string;
+  team: string;
+  status: string;
+  injury: string;
+  timeline?: string;
+  note?: string;
+  returnDate?: string;
+  impact?: string;
+}
+
+export function playerHealthHref(opts?: { team?: string; game?: string }): string {
+  const params = new URLSearchParams();
+  const team = opts?.team ? canonicalTeam(opts.team) : "";
+  if (team) params.set("team", team);
+  if (opts?.game?.trim()) params.set("game", opts.game.trim());
+  const query = params.toString();
+  return query ? `/player-health?${query}` : "/player-health";
+}
+
+function liveAsOf(payload: PlayerHealthPayload): string {
+  const parsed = new Date(payload.updatedAt);
+  if (Number.isNaN(parsed.getTime())) return payload.updatedAt;
+  return parsed.toLocaleString("en-US", {
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
+}
+
+function espnIdFor(query: AvailabilityQuery): string {
+  if (query.espnId != null && String(query.espnId).trim()) return String(query.espnId).trim();
+  const roster = espnRosterProfile(query.slug || query.name);
+  return roster?.espnId != null ? String(roster.espnId) : "";
+}
+
+function slugFor(query: AvailabilityQuery): string {
+  return playerSlug(query.slug || query.name);
+}
+
+function nameMatches(player: PlayerHealthPlayer, query: AvailabilityQuery): boolean {
+  const slug = slugFor(query);
+  if (slug && (player.slug === slug || playerSlug(player.name) === slug)) return true;
+  const canonical = canonicalizePlayerName(query.name);
+  return canonicalizePlayerName(player.name) === canonical;
+}
+
+/** Match a live roster row by ESPN id, then slug, then normalized name. */
+export function findLiveHealthPlayer(
+  payload: PlayerHealthPayload,
+  query: AvailabilityQuery,
+): PlayerHealthPlayer | null {
+  const espnId = espnIdFor(query);
+  if (espnId) {
+    const byId = payload.players.find((player) => player.id === espnId);
+    if (byId) return byId;
+  }
+
+  const matches = payload.players.filter((player) => nameMatches(player, query));
+  if (matches.length === 0) return null;
+  const team = query.team ? canonicalTeam(query.team) : "";
+  if (team) {
+    const onTeam = matches.find((player) => player.teamAbbr === team);
+    if (onTeam) return onTeam;
+  }
+  return matches[0] ?? null;
+}
+
+function listedFromLive(player: PlayerHealthPlayer, payload: PlayerHealthPayload): PlayerAvailability {
+  return {
+    kind: "listed",
+    label: player.status,
+    injury: player.injuryType || undefined,
+    timeline: player.returnDate ? `Expected return ${player.returnDate}` : undefined,
+    note: player.shortComment || undefined,
+    returnDate: player.returnDate || undefined,
+    asOf: liveAsOf(payload),
+    source: "live",
+    sourceLabel: LIVE_AVAILABILITY_LABEL,
+    healthHref: playerHealthHref({ team: player.teamAbbr }),
+  };
+}
+
+function clearFromLive(player: PlayerHealthPlayer, payload: PlayerHealthPayload): PlayerAvailability {
+  return {
+    kind: "clear",
+    label: LIVE_HEALTHY_LABEL,
+    asOf: liveAsOf(payload),
+    source: "live",
+    sourceLabel: LIVE_AVAILABILITY_LABEL,
+    healthHref: playerHealthHref({ team: player.teamAbbr }),
+  };
+}
+
+function fromMorningWire(name: string, onLiveDesk: boolean, team?: string): PlayerAvailability | null {
+  const row = findPlayerInjury(name);
+  const asOf = pulseEdition.date;
+  const healthHref = playerHealthHref({ team });
+  if (row) {
+    return {
+      kind: "listed",
+      label: String(row.status || ""),
+      injury: row.injury,
+      timeline: row.timeline,
+      asOf,
+      source: "morning-wire",
+      sourceLabel: MORNING_WIRE_LABEL,
+      healthHref,
+    };
+  }
+  if (!onLiveDesk) return null;
+  return {
+    kind: "clear",
+    label: CLEAR_AVAILABILITY_LABEL,
+    asOf,
+    source: "morning-wire",
+    sourceLabel: MORNING_WIRE_LABEL,
+    healthHref,
+  };
 }
 
 /**
@@ -20,17 +167,115 @@ export interface PlayerAvailability {
  * Archive, retired, and prospect profiles stay unlabeled — the wire does not cover them.
  */
 export function playerAvailability(name: string, onLiveDesk: boolean): PlayerAvailability | null {
-  const row = findPlayerInjury(name);
-  const asOf = pulseEdition.date;
-  if (row) {
+  return fromMorningWire(name, onLiveDesk);
+}
+
+export function resolvePlayerAvailability(input: {
+  name: string;
+  onLiveDesk: boolean;
+  slug?: string;
+  espnId?: string | number | null;
+  team?: string;
+  live: PlayerHealthPayload | null;
+  liveLoading?: boolean;
+  liveFailed?: boolean;
+}): PlayerAvailability | null {
+  if (input.liveLoading && !input.live) return null;
+  if (input.live && !input.liveFailed) {
+    const hit = findLiveHealthPlayer(input.live, input);
+    if (hit) {
+      return isListedStatus(hit.status) ? listedFromLive(hit, input.live) : clearFromLive(hit, input.live);
+    }
+  }
+  return fromMorningWire(input.name, input.onLiveDesk, input.team);
+}
+
+function injuryText(player: PlayerHealthPlayer): string {
+  return player.injuryType || player.shortComment || player.status;
+}
+
+export function listedPlayersFromHealth(
+  payload: PlayerHealthPayload,
+  team?: string,
+): ListedAvailabilityRow[] {
+  const code = team ? canonicalTeam(team) : "";
+  return payload.players
+    .filter((player) => isListedStatus(player.status) && (!code || player.teamAbbr === code))
+    .map((player) => ({
+      player: player.name,
+      team: player.teamAbbr,
+      status: player.status,
+      injury: injuryText(player),
+      timeline: player.shortComment || undefined,
+      note: player.shortComment || undefined,
+      returnDate: player.returnDate || undefined,
+    }));
+}
+
+export function resolveTeamInjuries(input: {
+  team: string;
+  morning: ReadonlyArray<{ player: string; team?: string; status: string; injury: string; timeline?: string }>;
+  live: PlayerHealthPayload | null;
+  liveLoading?: boolean;
+  liveFailed?: boolean;
+}): { rows: ListedAvailabilityRow[]; source: AvailabilitySource; sourceLabel: string; healthHref: string } {
+  const healthHref = playerHealthHref({ team: input.team });
+  if (input.live && !input.liveFailed) {
     return {
-      kind: "listed",
-      label: String(row.status || ""),
-      injury: row.injury,
-      timeline: row.timeline,
-      asOf,
+      rows: listedPlayersFromHealth(input.live, input.team),
+      source: "live",
+      sourceLabel: LIVE_AVAILABILITY_LABEL,
+      healthHref,
     };
   }
-  if (!onLiveDesk) return null;
-  return { kind: "clear", label: CLEAR_AVAILABILITY_LABEL, asOf };
+  const team = canonicalizeTeamCode(input.team);
+  return {
+    rows: input.morning
+      .filter((row) => !row.team || canonicalizeTeamCode(row.team) === team)
+      .map((row) => ({
+        player: row.player,
+        team: row.team || team,
+        status: row.status,
+        injury: row.injury,
+        timeline: row.timeline,
+      })),
+    source: "morning-wire",
+    sourceLabel: MORNING_WIRE_LABEL,
+    healthHref,
+  };
+}
+
+export function resolveGameInjuries(input: {
+  away: string;
+  home: string;
+  gameId?: string;
+  morning: ReadonlyArray<{ player: string; team: string; status: string; injury: string; impact?: string }>;
+  live: PlayerHealthPayload | null;
+  liveFailed?: boolean;
+}): { rows: ListedAvailabilityRow[]; source: AvailabilitySource; sourceLabel: string; healthHref: string } {
+  const healthHref = playerHealthHref({ game: input.gameId, team: input.home });
+  if (input.live && !input.liveFailed) {
+    const teams = new Set([canonicalTeam(input.away), canonicalTeam(input.home)]);
+    return {
+      rows: listedPlayersFromHealth(input.live).filter((row) => teams.has(canonicalTeam(row.team))),
+      source: "live",
+      sourceLabel: LIVE_AVAILABILITY_LABEL,
+      healthHref,
+    };
+  }
+  const teams = new Set([canonicalizeTeamCode(input.away), canonicalizeTeamCode(input.home)]);
+  return {
+    rows: input.morning
+      .filter((row) => teams.has(canonicalizeTeamCode(row.team)))
+      .map((row) => ({
+        player: row.player,
+        team: row.team,
+        status: row.status,
+        injury: row.injury,
+        impact: row.impact,
+      })),
+    source: "morning-wire",
+    sourceLabel: MORNING_WIRE_LABEL,
+    healthHref,
+  };
 }

@@ -5,6 +5,7 @@ import { memoryLocation } from "wouter/memory-location";
 import { ToastProvider } from "../contexts/ToastContext";
 import PlayerHealth from "../pages/PlayerHealth";
 import type { PlayerHealthPayload, PlayerHealthPlayer } from "../lib/playerHealth";
+import { resetPlayerHealthCache } from "../lib/usePlayerHealth";
 
 function player(partial: Partial<PlayerHealthPlayer> & Pick<PlayerHealthPlayer, "id" | "name" | "teamAbbr" | "status">): PlayerHealthPlayer {
   return {
@@ -126,6 +127,7 @@ function renderPage() {
 
 describe("PlayerHealth page", () => {
   beforeEach(() => {
+    resetPlayerHealthCache();
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue({
@@ -137,6 +139,7 @@ describe("PlayerHealth page", () => {
 
   afterEach(() => {
     cleanup();
+    resetPlayerHealthCache();
     vi.unstubAllGlobals();
   });
 

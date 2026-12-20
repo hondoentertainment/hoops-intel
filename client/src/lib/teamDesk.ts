@@ -93,7 +93,11 @@ export function pictureSentence(name: string, row: SeedShare, iterations = PLAYO
   return `In ${runs} runs of the log5 picture, ${name} finished in the top six ${formatShare(row.playoff)} of the time, the play-in ${formatShare(row.playIn)}, and out ${formatShare(row.out)}. The usual seed was ${row.modalSeed}. Average wins in those runs: ${formatMeanWins(row.meanWins)}. No games are pinned. This is a seeding picture, not a betting line.`;
 }
 
-export function injurySentence(name: string, count: number): string {
+export function injurySentence(name: string, count: number, source: "live" | "morning-wire" = "morning-wire"): string {
+  if (source === "live") {
+    if (count <= 0) return `Live ESPN availability does not list anyone for the ${name}.`;
+    return `Live ESPN availability lists ${count} player${count === 1 ? "" : "s"}.`;
+  }
   if (count <= 0) return `Today's injury wire does not list anyone for the ${name}.`;
   return `Today's injury wire lists ${count} player${count === 1 ? "" : "s"}.`;
 }
@@ -112,6 +116,7 @@ export function buildTeamDeskModel(input: {
   /** Feeds are in, and the seeding run has not finished yet. */
   picturePending?: boolean;
   injuries: { player: string; status: string; injury: string }[];
+  injurySource?: "live" | "morning-wire";
 }): TeamDeskModel {
   const name = input.name.trim() || "This club";
   const paragraphs: string[] = [];
@@ -187,7 +192,7 @@ export function buildTeamDeskModel(input: {
     arcGames: input.arcStatus === "ready" ? recordArc(input.arcGames).map((point) => ({ label: point.label })) : [],
     difficulty,
     picture,
-    injuries: { sentence: injurySentence(name, rows.length), rows },
+    injuries: { sentence: injurySentence(name, rows.length, input.injurySource), rows },
     source: TEAM_DESK_SOURCE,
   };
 }

@@ -13,6 +13,8 @@ import ToolPageLayout from "../components/ToolPageLayout";
 import ErrorBlock from "../components/ErrorBlock";
 import { TeamPageSkeleton } from "../components/PageSkeletons";
 import { getTeamIntelByAbbr, type TeamIntelResponse } from "../lib/teamIntel";
+import { resolveTeamInjuries } from "../lib/playerAvailability";
+import { usePlayerHealth } from "../lib/usePlayerHealth";
 import { isoToDisplayDate, lastUpdatedStamp } from "../lib/dataTrust";
 import { makeGameId } from "../lib/gameCenter";
 import { eastStandings, pulseEdition, westStandings } from "../lib/pulseData";
@@ -48,6 +50,7 @@ export default function Team() {
   const [fetchedIntel, setFetchedIntel] = useState<{ abbr: string; data: TeamIntelResponse } | null>(null);
   const teamIntel = fetchedIntel?.abbr === abbr ? fetchedIntel.data : localIntel;
   const [intelUnavailable, setIntelUnavailable] = useState(false);
+  const health = usePlayerHealth();
 
   useEffect(() => {
     if (!abbr || !fullName) return;
@@ -102,15 +105,23 @@ export default function Team() {
         last10: teamIntel.standing.last10,
       }
     : null;
+  const resolvedInjuries = resolveTeamInjuries({
+    team: abbr,
+    morning: teamIntel?.injuries ?? [],
+    live: health.data,
+    liveLoading: health.loading,
+    liveFailed: Boolean(health.error),
+  });
   const desk = useTeamDesk({
     abbr: fullName ? abbr : "",
     name: fullName ?? "",
     edition,
-    injuries: (teamIntel?.injuries ?? []).map((row) => ({
+    injuries: resolvedInjuries.rows.map((row) => ({
       player: row.player,
       status: row.status,
       injury: row.injury,
     })),
+    injurySource: resolvedInjuries.source,
   });
 
   if (!fullName) {
@@ -147,7 +158,7 @@ export default function Team() {
   const standing = teamIntel.standing;
   const teamGames = teamIntel.recentGames;
   const teamPreviews = teamIntel.previews;
-  const teamInjuries = teamIntel.injuries;
+  const teamInjuries = resolvedInjuries.rows;
   const teamPlayers = teamIntel.pulsePlayers;
   const teamEditions = teamIntel.editions;
   const playoffRow = seriesForTeam(abbr);
@@ -174,6 +185,8 @@ export default function Team() {
             previews={teamPreviews}
             editions={teamEditions}
             injuries={teamInjuries}
+            injurySourceLabel={resolvedInjuries.sourceLabel}
+            injuryHealthHref={resolvedInjuries.healthHref}
             pulsePlayers={teamPlayers}
             unavailable={intelUnavailable}
             updatedLabel={updatedDisplay ? `Last updated: ${updatedDisplay}` : ""}
@@ -444,15 +457,27 @@ export default function Team() {
             )}
 
             {/* Injuries */}
-            {teamInjuries.length > 0 && (
-              <div className="enhanced-card p-4">
-                <div className="flex items-center justify-between gap-3 mb-3">
-                  <div className="section-label">INJURY REPORT</div>
-                  <a href="/injuries" className="hi-arrow-link text-xs min-h-11 inline-flex items-center">Full wire</a>
-                </div>
+            <div className="enhanced-card p-4" data-testid="team-injury-report">
+              <div className="flex items-center justify-between gap-3 mb-3">
+                <div className="section-label">INJURY REPORT</div>
+                <a href={resolvedInjuries.healthHref} className="hi-arrow-link text-xs min-h-11 inline-flex items-center">
+                  Player health
+                </a>
+              </div>
+              <p className="text-xs mb-3" style={{ color: "var(--hi-muted,#686359)" }}>
+                {resolvedInjuries.sourceLabel}
+                {health.loading && !health.data ? " · checking live ESPN availability" : ""}
+              </p>
+              {teamInjuries.length === 0 ? (
+                <p className="text-sm" style={{ color: "var(--hi-muted,#686359)" }}>
+                  {resolvedInjuries.source === "live"
+                    ? `Live ESPN availability does not list anyone for the ${fullName}.`
+                    : `Today's injury wire does not list anyone for the ${fullName}.`}
+                </p>
+              ) : (
                 <div className="space-y-3">
-                  {teamInjuries.map((inj: any, i: number) => (
-                    <div key={i}>
+                  {teamInjuries.map((inj) => (
+                    <div key={`${inj.player}-${inj.status}`}>
                       <div className="flex items-center gap-2 mb-1">
                         <a
                           href={`/player/${slugify(inj.player)}`}
@@ -464,10 +489,10 @@ export default function Team() {
                           className="text-xs font-bold px-1.5 py-0.5 rounded uppercase"
                           style={{
                             background:
-                              inj.status === "out"
-                                ? "rgba(244,63,94,0.1)"
-                                : "rgba(245,158,11,0.1)",
-                            color: inj.status === "out" ? "#F43F5E" : "#F59E0B",
+                              inj.status.toLowerCase() === "out"
+                                ? "rgba(200,16,46,0.1)"
+                                : "rgba(138,90,0,0.1)",
+                            color: inj.status.toLowerCase() === "out" ? "#C8102E" : "#7C2D12",
                           }}
                         >
                           {inj.status}
@@ -476,11 +501,25 @@ export default function Team() {
                       <div className="text-xs" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
                         {inj.injury}
                       </div>
+                      {inj.note && inj.note !== inj.injury ? (
+                        <div className="text-xs mt-1" style={{ color: "var(--hi-muted,#686359)" }}>
+                          {inj.note}
+                        </div>
+                      ) : null}
+                      {inj.returnDate ? (
+                        <div className="text-xs mt-1" style={{ color: "var(--hi-muted,#686359)" }}>
+                          Expected return {inj.returnDate}
+                        </div>
+                      ) : inj.timeline ? (
+                        <div className="text-xs mt-1" style={{ color: "var(--hi-muted,#686359)" }}>
+                          {inj.timeline}
+                        </div>
+                      ) : null}
                     </div>
                   ))}
                 </div>
-              </div>
-            )}
+              )}
+            </div>
 
             {/* Standing Details */}
             {standing && (

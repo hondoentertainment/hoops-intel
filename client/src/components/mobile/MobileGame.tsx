@@ -350,9 +350,9 @@ export default function MobileGame({
           <div>
             <SectionRule title="Leaders" aside={leaders.length > 0 ? "From the ESPN box" : undefined} />
             <LeaderList leaders={leaders} />
-            {game.injuries.length > 0 ? (
-              <section className="pt-6">
-                <SectionRule title="Injury wire" />
+            <section className="pt-6" data-testid="mobile-game-injuries">
+              <SectionRule title="Injury report" aside={game.injurySourceLabel} />
+              {game.injuries.length > 0 ? (
                 <ul className="list-none m-0 p-0">
                   {game.injuries.map((injury) => (
                     <li key={`${injury.player}-${injury.team}`} className="border-t py-2.5" style={{ borderColor: "var(--hi-hairline,#E2DDD1)" }}>
@@ -363,12 +363,29 @@ export default function MobileGame({
                         <span className="block text-[13px] leading-[18px] font-medium" style={{ color: "var(--hi-ink-secondary,#4A4740)" }}>
                           {injury.status} · {injury.injury}
                         </span>
+                        {injury.note && injury.note !== injury.injury ? (
+                          <span className="block text-[13px] leading-[18px]" style={{ color: "var(--hi-muted,#686359)" }}>{injury.note}</span>
+                        ) : null}
+                        {injury.returnDate ? (
+                          <span className="block text-[13px] leading-[18px]" style={{ color: "var(--hi-muted,#686359)" }}>
+                            Expected return {injury.returnDate}
+                          </span>
+                        ) : null}
                       </a>
                     </li>
                   ))}
                 </ul>
-              </section>
-            ) : null}
+              ) : (
+                <p className="text-[14px] leading-5" style={{ color: "var(--hi-muted,#686359)" }}>
+                  {game.injurySourceLabel === "Live ESPN"
+                    ? "Live ESPN availability does not list anyone for this matchup."
+                    : "Today's injury wire does not list anyone for this matchup."}
+                </p>
+              )}
+              <a href={game.injuryHealthHref || "/player-health"} className={`inline-flex items-center min-h-11 text-[14px] font-semibold ${focusRing}`} style={{ color: "#C8102E" }}>
+                Player health
+              </a>
+            </section>
             <KeepGoing game={game} topName={game.topPerformer || leaders[0]?.name} />
           </div>
         ) : null}
