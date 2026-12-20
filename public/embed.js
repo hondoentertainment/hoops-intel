@@ -82,7 +82,7 @@
       var el = nodes[i];
       if (!el.__hoopsIntelIframe) continue;
       if (el.__hoopsIntelIframe.contentWindow === event.source) {
-        el.__hoopsIntelIframe.style.height = Math.min(Math.max(event.data.height, 40), 1200) + "px";
+        el.__hoopsIntelIframe.style.height = Math.min(Math.max(event.data.height, 40), 2400) + "px";
       }
     }
   });

@@ -135,6 +135,32 @@ describe("season embed widgets", () => {
     expect(screen.getAllByRole("listitem")).toHaveLength(5);
   });
 
+  it("still renders power rankings when the iframe cannot read localStorage", async () => {
+    const parsed = parseEspnPowerStandings(powerRaw());
+    if (!parsed.ok) throw new Error(parsed.reason);
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ ok: true, seasonLabel: parsed.seasonLabel, fetchedAt: 1, teams: parsed.teams }),
+      }),
+    );
+    const descriptor = Object.getOwnPropertyDescriptor(window, "localStorage");
+    Object.defineProperty(window, "localStorage", {
+      configurable: true,
+      get() {
+        throw new DOMException("The operation is insecure.", "SecurityError");
+      },
+    });
+    try {
+      render(<PowerRankingsWidget theme="light" size="medium" />);
+      expect(await screen.findByText("Top 10")).toBeInTheDocument();
+      expect(screen.getAllByRole("listitem")).toHaveLength(10);
+    } finally {
+      if (descriptor) Object.defineProperty(window, "localStorage", descriptor);
+    }
+  });
+
   it("switches the awards ladder among MVP, ROY, and DPOY from the same ESPN feed", async () => {
     vi.stubGlobal(
       "fetch",

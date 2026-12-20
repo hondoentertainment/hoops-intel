@@ -19,6 +19,15 @@ import {
 } from "../../lib/seasonWidgetOptions";
 import SeasonWidgetShell, { SeasonChip, SEASON_SIZE, seasonPalette } from "./SeasonWidgetShell";
 
+function embedStorage(): Storage | null {
+  try {
+    if (typeof localStorage === "undefined") return null;
+    return localStorage;
+  } catch {
+    return null;
+  }
+}
+
 function isPowerFeed(value: unknown): value is PowerFeed {
   if (typeof value !== "object" || value === null) return false;
   const body = value as { ok?: unknown; reason?: unknown; teams?: unknown; seasonLabel?: unknown };
@@ -98,8 +107,7 @@ export default function PowerRankingsWidget({
 
   const movement = useMemo(() => {
     if (!feed?.ok || !rows) return { hasPrior: false, prior: new Map<string, number>() };
-    const storage = typeof localStorage === "undefined" ? null : localStorage;
-    const weeks = readPowerArchive(storage);
+    const weeks = readPowerArchive(embedStorage());
     const key = pacificWeekKey(new Date());
     const prior = rankMap(priorWeek(weeks, feed.seasonLabel, key));
     return { hasPrior: prior.size > 0, prior };

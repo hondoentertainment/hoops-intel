@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import {
   attributionHtml,
@@ -45,6 +48,16 @@ describe("embed snippets", () => {
     expect(widgetsPageHref("conference-standings")).toBe("/widgets?widget=conference-standings");
     expect(extrasFromSearch("league-leaders", "?category=steals")).toEqual({ category: "steals" });
     expect(extras.count).toBe(15);
+  });
+
+  it("lets the script loader grow past the old 1200px cap for tall season cards", () => {
+    const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "../../..");
+    const loader = readFileSync(join(repoRoot, "public/embed.js"), "utf8");
+    expect(loader).toContain("Math.min(Math.max(event.data.height, 40), 2400)");
+    const migration = readFileSync(join(repoRoot, "supabase/migrations/20261220_embed_season_widget_ids.sql"), "utf8");
+    for (const id of ["power-rankings", "awards-ladder", "league-leaders", "conference-standings", "playoff-picture"]) {
+      expect(migration).toContain(`'${id}'`);
+    }
   });
 });
 
