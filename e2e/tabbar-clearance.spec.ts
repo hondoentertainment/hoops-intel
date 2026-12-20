@@ -17,6 +17,13 @@ async function scrollDocumentEnd(page: Page) {
     .last();
   await expect(end).toBeAttached({ timeout: 10_000 });
   await end.scrollIntoViewIfNeeded();
+  // A tall footer can fill the phone viewport, so "into view" may stop
+  // before the last line. Scroll the route scroller to the true end.
+  await page.evaluate(() => {
+    const scroller = document.querySelector(".hi-app-scroll");
+    if (scroller) scroller.scrollTop = scroller.scrollHeight;
+    else window.scrollTo(0, document.documentElement.scrollHeight);
+  });
   await page.waitForTimeout(150);
 }
 
