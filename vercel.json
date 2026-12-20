@@ -1743,6 +1743,9 @@
     "api/player-health.ts": {
       "maxDuration": 30
     },
+    "api/rest-context.ts": {
+      "maxDuration": 30
+    },
     "api/push-alert-history.ts": {
       "maxDuration": 10
     },

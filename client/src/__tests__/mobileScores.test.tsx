@@ -40,6 +40,7 @@ describe("mobile scores", () => {
     renderScores();
     expect(screen.getByRole("heading", { name: "Scores" })).toBeInTheDocument();
     expect(screen.getByText(/Source: ESPN/)).toBeInTheDocument();
+    expect(screen.getByTestId("mobile-tonight-slate")).toBeInTheDocument();
     expect(screen.getAllByText("FINAL")).toHaveLength(1);
     expect(screen.getByText("DAL")).toBeInTheDocument();
     expect(screen.getByText("PHX")).toBeInTheDocument();

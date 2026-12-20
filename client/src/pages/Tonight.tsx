@@ -14,6 +14,9 @@ import { deskStaleNote, lastUpdatedStamp } from "../lib/dataTrust";
 import { gamePreviews, pulseEdition } from "../lib/pulseData";
 import { makeGameId } from "../lib/gameCenter";
 import { tonightPlayerLinks, type TonightSlateGame } from "../lib/tonightPlayerLinks";
+import RestContextBadges from "../components/RestContextBadges";
+import { usePlayerHealth } from "../lib/usePlayerHealth";
+import { useRestContext } from "../lib/useRestContext";
 
 function TonightPlayerLinks({ game }: { game: TonightSlateGame }) {
   const links = tonightPlayerLinks(game);
@@ -39,6 +42,10 @@ function TonightPlayerLinks({ game }: { game: TonightSlateGame }) {
   );
 }
 
+function previewGameId(preview: { gameId?: string; awayTeam: string; homeTeam: string }): string {
+  return preview.gameId || makeGameId(preview.awayTeam, preview.homeTeam, pulseEdition.date);
+}
+
 export default function Tonight() {
   const standings = useStandings();
   const campDays = daysUntilIso(CAMP_OPEN_ISO);
@@ -49,6 +56,9 @@ export default function Tonight() {
   const openDate = campOpenDisplay();
   const freshness = lastUpdatedStamp();
   const stale = deskStaleNote();
+  const previewIds = gamePreviews.map((preview) => previewGameId(preview));
+  const rest = useRestContext(previewIds);
+  const health = usePlayerHealth();
 
   return (
     <EditorialShell header={{ subtitle: "TONIGHT" }} padded={false} footer={false} askInFlow={false}>
@@ -89,13 +99,15 @@ export default function Tonight() {
                 storyline?: string;
                 keyMatchup?: string;
                 prediction?: string;
-              }>).map((preview) => (
+              }>).map((preview) => {
+                const gameId = previewGameId(preview);
+                return (
                 <div
                   key={preview.gameId || `${preview.awayTeam}-${preview.homeTeam}`}
                   className="flex flex-col gap-2 min-w-0"
                   data-testid="tonight-game-card"
                 >
-                  <a href={`/game/${preview.gameId || makeGameId(preview.awayTeam, preview.homeTeam, pulseEdition.date)}`}>
+                  <a href={`/game/${gameId}`}>
                     <GamePreviewCard
                       status={preview.featured ? "FEATURED" : "TONIGHT"}
                       when={`${preview.time ?? ""}${preview.tv ? ` · ${preview.tv}` : ""}`}
@@ -105,6 +117,7 @@ export default function Tonight() {
                       note={preview.storyline || preview.keyMatchup || ""}
                     />
                   </a>
+                  <RestContextBadges context={rest.byGameId.get(gameId) ?? null} health={health.data} />
                   <DeskCallRecord
                     prediction={preview.prediction}
                     homeTeam={preview.homeTeam}
@@ -130,7 +143,8 @@ export default function Tonight() {
                     ))}
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
             <div className="flex flex-wrap gap-2" data-testid="tonight-desk-links">
               <EnhancedButton href="/lineups" variant="ghost">Lineups</EnhancedButton>

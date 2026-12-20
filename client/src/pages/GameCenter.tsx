@@ -23,6 +23,8 @@ import { usePlayerHealth } from "../lib/usePlayerHealth";
 import { playerHealthInjuryFeedIncomplete, resolveGameInjuries } from "../lib/playerAvailability";
 import { liveScoresTrustLabel } from "../lib/dataTrust";
 import { GameNarrativeView, useGameNarrative } from "../components/GameNarrative";
+import RestContextBadges from "../components/RestContextBadges";
+import { useRestContext } from "../lib/useRestContext";
 
 function useGameCenter(gameId: string) {
   const fallback = useMemo(() => getGameCenterById(gameId), [gameId]);
@@ -95,6 +97,7 @@ export default function GameCenter() {
   const gameId = params.gameId || "";
   const { game: baseGame, loading, error } = useGameCenter(gameId);
   const { data: liveData } = useLiveScores();
+  const rest = useRestContext(gameId ? [gameId] : []);
   const health = usePlayerHealth();
 
   const game = useMemo(() => {
@@ -254,6 +257,9 @@ export default function GameCenter() {
             <ScoreBlock abbr={game.away.abbr} score={game.away.score} />
             <div className="section-label text-center" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>AT</div>
             <ScoreBlock abbr={game.home.abbr} score={game.home.score} align="right" />
+          </div>
+          <div className="mt-4">
+            <RestContextBadges context={rest.byGameId.get(game.gameId) ?? null} health={health.data} />
           </div>
           <div className="mt-4 flex flex-wrap gap-2 text-xs" style={{ color: "var(--hi-muted,#5c5c58)" }}>
             <span className="rounded-full bg-white/[0.06] px-3 py-1.5">Source: {game.meta.sourceLabel}</span>
@@ -479,6 +485,8 @@ export default function GameCenter() {
           leaders={leaders}
           notice={error ? "Live Game Center API unavailable. Showing cached edition data." : undefined}
           narrative={narrative}
+          restContext={rest.byGameId.get(game.gameId) ?? null}
+          health={health.data}
         />
       </div>
     </ToolPageLayout>

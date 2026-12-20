@@ -108,6 +108,7 @@ const DESK_APIS = {
   "/api/og": { entry: "api/og.ts", exportName: "default" },
   "/api/team-feed": { entry: "api/_lib/teamFeed.ts", exportName: "handleTeamFeedRequest" },
   "/api/team-intel": { entry: "api/team-intel.ts", exportName: "handleTeamIntelRequest" },
+  "/api/rest-context": { entry: "api/_lib/restContextProxy.ts", exportName: "handleRestContextRequest" },
 };
 
 const deskHandlerPromises = new Map();
