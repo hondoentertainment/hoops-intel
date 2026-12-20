@@ -81,10 +81,12 @@ export default async function handler(req: Request) {
       return new Response(png, { headers: pngHeaders() });
     }
     return new Response(await fallbackPng(origin), { headers: pngHeaders() });
-  } catch {
+  } catch (error) {
+    console.error("OG card render failed", error);
     try {
       return new Response(await fallbackPng(origin), { headers: pngHeaders() });
-    } catch {
+    } catch (fallbackError) {
+      console.error("OG fallback render failed", fallbackError);
       return new Response("OG image unavailable", { status: 500 });
     }
   }
