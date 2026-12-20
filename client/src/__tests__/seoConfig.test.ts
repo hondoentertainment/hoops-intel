@@ -146,6 +146,7 @@ describe("soft-launch and desk SEO", () => {
   it("noindexes thin shells and private routes in the static shell", () => {
     const html = readFileSync(join(repoRoot, "client/index.html"), "utf8");
     expect(html).toContain("thinShellNoindex");
+    expect(html).toContain('"chris-paul"');
     expect(html).toContain('"kawhi-leonard"');
     expect(html).toContain('"vj-edgecombe"');
     expect(html).toContain('"ja-morant"');

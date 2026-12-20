@@ -23,6 +23,11 @@ function staticPaths() {
     }
   }
   for (const shell of THIN_PLAYER_SHELLS) paths.add(shell.loc);
+  paths.add("/player/chris-paul");
+  const sitemap = readFileSync(join(ROOT, "public/sitemap.xml"), "utf8");
+  for (const match of sitemap.matchAll(/<loc>https:\/\/hoopsintel\.net(\/player\/[^<]+)<\/loc>/g)) {
+    paths.add(match[1]);
+  }
   return [...paths];
 }
 

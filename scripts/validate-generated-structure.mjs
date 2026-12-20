@@ -15,7 +15,8 @@ import { GAME_ID_PATTERN, isEspnSyncedTeamAbbrev } from "./lib/content-quality-c
 import { collectCommittedEditionGameErrors } from "./lib/edition-results-integrity.mjs";
 import { collectCommittedEditionDateErrors } from "./lib/edition-date-alignment.mjs";
 import { slugify, substantivePulseNames } from "./generate-sitemap.mjs";
-import { THIN_PLAYER_SHELLS, thinShellViolation } from "./lib/thin-player-shells.mjs";
+import { THIN_PLAYER_SHELLS, isPulseOnlyThinShell, thinShellViolation } from "./lib/thin-player-shells.mjs";
+import { playerHasEspnProfileData, playerHasSubstantiveIndexData } from "./lib/player-substantive.mjs";
 
 export { THIN_PLAYER_SHELLS };
 
@@ -27,7 +28,11 @@ function ruleFailure(url, rule, fix) {
 export function pulseCardThinShellLocs(pulseFile) {
   const block = String(pulseFile).match(/export const pulseIndex\s*=\s*\[([\s\S]*?)\]/);
   const names = substantivePulseNames(block ? block[1] : "");
-  return THIN_PLAYER_SHELLS.filter((row) => names.has(row.name)).map((row) => row.loc);
+  return THIN_PLAYER_SHELLS.filter((row) => {
+    if (names.has(row.name)) return true;
+    if (isPulseOnlyThinShell(row.name)) return false;
+    return playerHasEspnProfileData(row.name);
+  }).map((row) => row.loc);
 }
 
 const __filename = fileURLToPath(import.meta.url);
@@ -268,12 +273,14 @@ export function validateWorldClassRoutes() {
       if (!String(loc).includes("/player/")) continue;
       const slug = String(loc).split("/player/")[1]?.replace(/\/$/, "");
       if (!slug) continue;
+      const pulseOk = substantiveSlugs.has(slug);
+      const espnOk = playerHasSubstantiveIndexData(slug, { substantive: pulseOk });
       assertCond(
-        substantiveSlugs.has(slug),
+        pulseOk || espnOk,
         ruleFailure(
           String(loc).startsWith("http") ? String(loc) : `https://hoopsintel.net/player/${slug}`,
           "thin-player-shell",
-          "keep only substantive Pulse Index player pages in the sitemap",
+          "keep only player pages with a substantive Pulse card or real ESPN roster data in the sitemap",
         ),
       );
     }

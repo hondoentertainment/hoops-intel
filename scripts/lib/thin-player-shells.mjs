@@ -31,9 +31,16 @@ export const THIN_PLAYER_SHELLS = Object.freeze([
   shell("Ja Morant", "MEM"),
 ]);
 
+/** These stay off the sitemap unless today's Pulse card is substantive. */
+export const PULSE_ONLY_THIN_SLUGS = Object.freeze(["kawhi-leonard", "vj-edgecombe"]);
+
 export function isThinPlayerShellName(name) {
   const slug = slugify(name);
   return THIN_PLAYER_SHELLS.some((row) => row.slug === slug);
+}
+
+export function isPulseOnlyThinShell(name) {
+  return PULSE_ONLY_THIN_SLUGS.includes(slugify(name));
 }
 
 /** One line: the URL that failed, the rule id, and the fix. */

@@ -119,8 +119,43 @@ const sitemapPlayerUrls = sitemap.match(/<loc>https:\/\/hoopsintel\.net\/player\
 if (sitemapPlayerUrls.length > 400) {
   fail(`sitemap lists ${sitemapPlayerUrls.length} player URLs; directory rows stay off it`);
 }
+for (const tag of sitemapPlayerUrls) {
+  const loc = tag.replace(/<\/?loc>/g, "").replace("https://hoopsintel.net", "");
+  if (!pages.some((entry) => entry.route === loc)) fail(`${loc} is on the sitemap but was not prerendered`);
+}
 const pulseFile = readFileSync(join(ROOT, "client/src/lib/pulseData.ts"), "utf8");
 const liftedThin = new Set(pulseCardThinShellLocs(pulseFile));
+const starSlugs = ["luka-doncic", "anthony-edwards", "anthony-davis", "bam-adebayo", "amen-thompson"];
+for (const slug of starSlugs) {
+  const page = pages.find((entry) => entry.route === `/player/${slug}`);
+  if (!page) {
+    fail(`/player/${slug} was not prerendered`);
+    continue;
+  }
+  if (page.canonical !== `https://hoopsintel.net/player/${slug}`) {
+    fail(`/player/${slug} canonical is ${page.canonical}`);
+  }
+  if (/noindex/i.test(page.robots)) fail(`/player/${slug} must be indexable`);
+  if (!page.html.includes('"@type":"Person"') && !page.html.includes('"@type": "Person"')) {
+    fail(`/player/${slug} missing Person JSON-LD`);
+  }
+  if (!sitemap.includes(`https://hoopsintel.net/player/${slug}</loc>`)) {
+    fail(`/player/${slug} missing from sitemap`);
+  }
+}
+
+for (const slug of ["chris-paul", "kawhi-leonard", "vj-edgecombe"]) {
+  const page = pages.find((entry) => entry.route === `/player/${slug}`);
+  if (!page) {
+    fail(`/player/${slug} was not prerendered`);
+    continue;
+  }
+  if (!/noindex/i.test(page.robots)) fail(`/player/${slug} must stay noindex`);
+  if (sitemap.includes(`https://hoopsintel.net/player/${slug}</loc>`)) {
+    fail(`/player/${slug} is on the sitemap`);
+  }
+}
+
 for (const row of THIN_PLAYER_SHELLS) {
   const page = pages.find((entry) => entry.route === row.loc);
   if (!page) {

@@ -17,13 +17,24 @@ describe("prerender head", () => {
     for (const { slug, name } of [
       { slug: "kawhi-leonard", name: "Kawhi Leonard" },
       { slug: "vj-edgecombe", name: "VJ Edgecombe" },
-      { slug: "ja-morant", name: "Ja Morant" },
-      { slug: "jamal-murray", name: "Jamal Murray" },
     ]) {
       const head = headForRoute(`/player/${slug}`);
       const card = pulseIndex.find((row) => row.player === name);
       expect(head.noindex, slug).toBe(!playerHasSubstantiveDeskCard(card));
       expect(head.canonicalUrl).toBe(`https://hoopsintel.net/player/${slug}`);
+    }
+  });
+
+  it("indexes Ja Morant and Jamal Murray with a Pulse card or ESPN roster data", () => {
+    for (const { slug, name } of [
+      { slug: "ja-morant", name: "Ja Morant" },
+      { slug: "jamal-murray", name: "Jamal Murray" },
+    ]) {
+      const head = headForRoute(`/player/${slug}`);
+      expect(head.noindex, slug).toBe(false);
+      expect(head.canonicalUrl).toBe(`https://hoopsintel.net/player/${slug}`);
+      expect(head.jsonLd?.["@type"]).toBe("Person");
+      expect(name.length).toBeGreaterThan(0);
     }
   });
 
@@ -44,7 +55,8 @@ describe("prerender head", () => {
     expect(head.jsonLd?.["@type"]).toBe("ItemList");
     const paths = dynamicPrerenderPaths();
     expect(paths.filter((path) => path === "/players" || path.startsWith("/players/"))).toEqual([]);
-    expect(paths.filter((path) => path.startsWith("/player/")).length).toBeLessThan(80);
+    expect(paths.filter((path) => path.startsWith("/player/")).length).toBeLessThan(400);
+    expect(paths.filter((path) => path.startsWith("/player/")).length).toBeGreaterThan(10);
   });
 
   it("includes a Lakers team page and the pulse leader", () => {
@@ -54,5 +66,31 @@ describe("prerender head", () => {
     const lakers = headForRoute("/team/lal");
     expect(lakers.title).toContain("Lakers");
     expect(lakers.noindex).toBe(false);
+  });
+
+  it("prerenders linked stars with a self-canonical and Person JSON-LD", () => {
+    const paths = dynamicPrerenderPaths();
+    for (const slug of ["luka-doncic", "anthony-edwards", "anthony-davis", "bam-adebayo", "amen-thompson"]) {
+      expect(paths, slug).toContain(`/player/${slug}`);
+      const head = headForRoute(`/player/${slug}`);
+      expect(head.canonicalUrl).toBe(`https://hoopsintel.net/player/${slug}`);
+      expect(head.noindex, slug).toBe(false);
+      expect(head.title).not.toBe("Hoops Intel — Daily NBA Scores & Analysis");
+      expect(head.title.toLowerCase()).toContain(slug.split("-")[0] === "luka" ? "luka" : slug.split("-")[0]);
+      expect(head.jsonLd?.["@type"]).toBe("Person");
+      expect(head.jsonLd?.url).toBe(`https://hoopsintel.net/player/${slug}`);
+    }
+  });
+
+  it("keeps chris-paul, kawhi-leonard, and vj-edgecombe noindex without a Pulse card", () => {
+    for (const slug of ["chris-paul", "kawhi-leonard", "vj-edgecombe"]) {
+      const head = headForRoute(`/player/${slug}`);
+      const name = slug === "chris-paul" ? "Chris Paul" : slug === "kawhi-leonard" ? "Kawhi Leonard" : "VJ Edgecombe";
+      const card = pulseIndex.find((row) => row.player === name);
+      if (!playerHasSubstantiveDeskCard(card)) {
+        expect(head.noindex, slug).toBe(true);
+      }
+      expect(head.canonicalUrl).toBe(`https://hoopsintel.net/player/${slug}`);
+    }
   });
 });

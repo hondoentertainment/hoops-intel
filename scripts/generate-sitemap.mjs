@@ -16,7 +16,8 @@ import {
 } from "./lib/public-routes.mjs";
 import { pacificIsoDate } from "./lib/daily-dates.mjs";
 import { describePulseSlate } from "./lib/edition-date-alignment.mjs";
-import { isThinPlayerShellName } from "./lib/thin-player-shells.mjs";
+import { isPulseOnlyThinShell, isThinPlayerShellName } from "./lib/thin-player-shells.mjs";
+import { playerHasEspnProfileData, playerHasSubstantiveIndexData } from "./lib/player-substantive.mjs";
 import { writePulseEditionMeta } from "./pulse-edition-meta-plugin.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -126,16 +127,24 @@ export function substantivePulseNames(pulseIndexSource) {
 }
 
 /**
- * Sitemap player pages stay limited to substantive Pulse cards
- * (keyStats + note + indexScore). Retired archive shells such as
- * /player/chris-paul and thin name-drops such as Kawhi Leonard stay out
- * until that card exists.
+ * Sitemap player pages need a substantive Pulse card or real ESPN roster
+ * data (active team + athlete id). Retired archive shells such as
+ * /player/chris-paul and Pulse-only name-drops such as Kawhi Leonard stay
+ * out until that card exists. Ja Morant and Jamal Murray may also qualify
+ * with ESPN roster data.
  */
 export function isSitemapIndexablePlayer(name, context, lists) {
   const canonical = canonicalPlayerName(name);
   if (lists.nonPlayers.has(canonical) || lists.historical.has(canonical)) return false;
-  if (isThinPlayerShellName(canonical) && !context.substantive) return false;
-  return Boolean(context.substantive);
+  if (lists.retired?.has(canonical) && !context.substantive) return false;
+  if (lists.prospects?.has(canonical) && !context.substantive) return false;
+  if (isPulseOnlyThinShell(canonical) && !context.substantive) return false;
+  if (isThinPlayerShellName(canonical) && !context.substantive && !playerHasEspnProfileData(canonical)) {
+    return false;
+  }
+  if (context.substantive) return true;
+  if (context.espnProfile) return true;
+  return playerHasSubstantiveIndexData(canonical, { substantive: Boolean(context.substantive) });
 }
 
 const ALLOWED_CHANGEFREQ = new Set([
@@ -719,6 +728,23 @@ export function generate({ write = true, pulseSource = null, playoffSource = nul
     if (archiveFile.includes(name) || pulseFile.includes(name)) bumpMention(name);
   }
   for (const m of pulseFile.matchAll(/\bplayer:\s*"([^"]+)"/g)) {
+    bumpMention(m[1]);
+  }
+  for (const m of pulseFile.matchAll(/topPerformer:\s*"([^"]+)"/g)) {
+    bumpMention(m[1]);
+  }
+  if (tradeValueFile) {
+    for (const m of tradeValueFile.matchAll(/\bplayer:\s*"([^"]+)"/g)) {
+      bumpMention(m[1]);
+    }
+  }
+  for (const m of lineupFile.matchAll(/players:\s*\[([^\]]+)\]/g)) {
+    m[1].match(/"([^"]+)"/g)?.forEach((p) => bumpMention(p.replace(/"/g, "")));
+  }
+  const clutchFile = existsSync(join(ROOT, "client/src/lib/clutchData.ts"))
+    ? readFileSync(join(ROOT, "client/src/lib/clutchData.ts"), "utf8")
+    : "";
+  for (const m of clutchFile.matchAll(/\bplayer:\s*"([^"]+)"/g)) {
     bumpMention(m[1]);
   }
   const pulseIndexPlayers = new Set();
