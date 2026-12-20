@@ -26,8 +26,15 @@
   var SIZE_DEFAULTS = {
     pulse: { width: 360, height: 420 },
     ticker: { width: 480, height: 48 },
-    injury: { width: 360, height: 460 }
+    injury: { width: 360, height: 460 },
+    "power-rankings": { width: 360, height: 540 },
+    "awards-ladder": { width: 360, height: 560 },
+    "league-leaders": { width: 360, height: 540 },
+    "conference-standings": { width: 420, height: 640 },
+    "playoff-picture": { width: 440, height: 680 }
   };
+
+  var EXTRA_ATTRS = ["count", "race", "category", "conference"];
 
   function mount(el) {
     if (el.__hoopsIntelMounted) return;
@@ -39,7 +46,13 @@
     var defaults = SIZE_DEFAULTS[id] || { width: 360, height: 420 };
 
     var iframe = document.createElement("iframe");
-    iframe.src = ORIGIN + "/embed/" + encodeURIComponent(id) + "?theme=" + theme + "&size=" + size;
+    var src = ORIGIN + "/embed/" + encodeURIComponent(id) + "?theme=" + theme + "&size=" + size;
+    for (var extra = 0; extra < EXTRA_ATTRS.length; extra++) {
+      var key = EXTRA_ATTRS[extra];
+      var value = el.getAttribute("data-" + key);
+      if (value) src += "&" + key + "=" + encodeURIComponent(value);
+    }
+    iframe.src = src;
     iframe.title = "Hoops Intel — " + id;
     iframe.loading = "lazy";
     iframe.style.width = "100%";

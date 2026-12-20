@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { attributionHtml, iframeEmbedSnippet, scriptEmbedSnippet } from "../lib/embedSnippets";
+import {
+  attributionHtml,
+  embedPageUrl,
+  iframeEmbedSnippet,
+  scriptEmbedSnippet,
+} from "../lib/embedSnippets";
+import { extrasFromSearch, rankDpoy, widgetsPageHref } from "../lib/seasonWidgetOptions";
+import type { AwardPlayerInput } from "../lib/awardRaces";
 
 describe("embed snippets", () => {
   it("includes a copyable script, the widget id, and an attribution link", () => {
@@ -18,5 +25,61 @@ describe("embed snippets", () => {
     expect(iframe).toContain('height="48"');
     expect(iframe).toContain('title="Hoops Intel Score ticker"');
     expect(iframe).toContain(attributionHtml());
+  });
+
+  it("carries season-card options and a flagship backlink", () => {
+    const extras = { count: 15 as const, race: "dpoy" as const, category: "assists" as const, conference: "west" as const };
+    const script = scriptEmbedSnippet("power-rankings", "light", "medium", { count: 15 });
+    expect(script).toContain('data-hoops-intel="power-rankings"');
+    expect(script).toContain('data-count="15"');
+    expect(script).toContain('href="https://hoopsintel.net/power-rankings"');
+    expect(script).toContain("Powered by Hoops Intel");
+
+    const iframe = iframeEmbedSnippet("awards-ladder", "light", "small", "Hoops Intel Awards Ladder", { race: "roy" });
+    expect(iframe).toContain("https://hoopsintel.net/embed/awards-ladder?theme=light&size=small&race=roy");
+    expect(iframe).toContain('href="https://hoopsintel.net/awards"');
+
+    expect(embedPageUrl("league-leaders", "dark", "large", { category: "blocks" })).toContain("category=blocks");
+    expect(scriptEmbedSnippet("conference-standings", "light", "medium", { conference: "east" })).toContain('data-conference="east"');
+    expect(attributionHtml("playoff-picture")).toContain("https://hoopsintel.net/tools/playoff-picture");
+    expect(widgetsPageHref("conference-standings")).toBe("/widgets?widget=conference-standings");
+    expect(extrasFromSearch("league-leaders", "?category=steals")).toEqual({ category: "steals" });
+    expect(extras.count).toBe(15);
+  });
+});
+
+function player(partial: Partial<AwardPlayerInput> & Pick<AwardPlayerInput, "id" | "name" | "team">): AwardPlayerInput {
+  return {
+    games: 20,
+    ppg: 12,
+    rpg: 8,
+    apg: 2,
+    spg: 1,
+    bpg: 1,
+    tov: 2,
+    experienceYears: 4,
+    ...partial,
+  };
+}
+
+describe("DPOY desk board", () => {
+  it("ranks from ESPN rebounds, steals, and blocks without inventing a record", () => {
+    const winPct = new Map<string, number>([
+      ["SAS", 0.8],
+      ["LAL", 0.4],
+    ]);
+    const ranked = rankDpoy(
+      [
+        player({ id: "1", name: "Rim Guard", team: "SAS", rpg: 11, spg: 1.2, bpg: 2.4 }),
+        player({ id: "2", name: "Wing Stop", team: "LAL", rpg: 6, spg: 1.8, bpg: 0.6 }),
+        player({ id: "3", name: "No Record", team: "BOS", rpg: 14, spg: 2, bpg: 3 }),
+        player({ id: "4", name: "Short Sample", team: "SAS", games: 4, rpg: 15, spg: 2, bpg: 3 }),
+      ],
+      winPct,
+    );
+    expect(ranked.omittedTeam).toBe(1);
+    expect(ranked.ranked.map((row) => row.name)).toEqual(["Rim Guard", "Wing Stop"]);
+    expect(ranked.ranked[0]?.line).toContain("rebounds");
+    expect(ranked.ranked[0]?.score).toBeGreaterThan(ranked.ranked[1]?.score ?? 0);
   });
 });

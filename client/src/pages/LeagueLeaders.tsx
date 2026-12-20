@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import ToolPageLayout from "../components/ToolPageLayout";
+import EmbedThisLink from "../components/EmbedThisLink";
 import TeamLogo from "../components/TeamLogo";
 import ShareButton from "../components/ShareButton";
 import { EnhancedButton } from "../components/enhanced/EnhancedUi";
@@ -204,6 +205,7 @@ export default function LeagueLeaders() {
         <a href="/tools/compare" className={`text-sm min-h-11 inline-flex items-center underline ${focusRing}`} style={{ color: "#C8102E" }}>
           Season compare
         </a>
+        <EmbedThisLink widget="league-leaders" />
       </nav>
 
       <div className="flex flex-wrap items-center gap-2 mb-4">

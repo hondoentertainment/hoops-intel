@@ -1,19 +1,37 @@
 // Embeddable Widgets Page — Add Hoops Intel to Your Site
 
-import { useEffect, useState, type ReactElement } from "react";
+import { useEffect, useState, type ReactElement, type ReactNode } from "react";
 import ToolPageLayout from "../components/ToolPageLayout";
 import { DeskPanel } from "../components/enhanced/EnhancedUi";
 import PulseWidget from "../components/widgets/PulseWidget";
 import TickerWidget from "../components/widgets/TickerWidget";
 import InjuryWidget from "../components/widgets/InjuryWidget";
+import PowerRankingsWidget from "../components/widgets/PowerRankingsWidget";
+import AwardsLadderWidget from "../components/widgets/AwardsLadderWidget";
+import LeagueLeadersWidget from "../components/widgets/LeagueLeadersWidget";
+import ConferenceStandingsWidget from "../components/widgets/ConferenceStandingsWidget";
+import PlayoffPictureWidget from "../components/widgets/PlayoffPictureWidget";
 import {
   EMBED_SIZES,
+  EMBED_WIDGETS,
   iframeEmbedSnippet,
+  isEmbedWidgetId,
   scriptEmbedSnippet,
   type EmbedSize,
   type EmbedTheme,
   type EmbedWidgetId,
 } from "../lib/embedSnippets";
+import {
+  AWARD_LADDER_RACES,
+  POWER_COUNT_OPTIONS,
+  STANDINGS_CONFERENCES,
+  type AwardLadderRace,
+  type EmbedExtras,
+  type LeaderCategory,
+  type PowerCount,
+  type StandingsConference,
+} from "../lib/seasonWidgetOptions";
+import { LEADER_QUERIES } from "../lib/leagueLeaders";
 
 // ═══════════════════════════════════════════════════════════
 // TYPES
@@ -26,7 +44,13 @@ interface WidgetConfig {
   id: EmbedWidgetId;
   name: string;
   description: string;
-  component: (props: { theme: WidgetTheme; size: WidgetSize }) => ReactElement;
+  extras?: EmbedExtras;
+  component: (props: {
+    theme: WidgetTheme;
+    size: WidgetSize;
+    extras: EmbedExtras;
+    onExtrasChange: (next: EmbedExtras) => void;
+  }) => ReactElement;
   sizes: Record<WidgetSize, { width: number; height: number }>;
 }
 
@@ -55,6 +79,73 @@ const widgets: WidgetConfig[] = [
     description: "Compact injury updates with status badges, sorted by impact on team performance.",
     component: ({ theme, size }) => <InjuryWidget theme={theme} size={size} />,
     sizes: EMBED_SIZES.injury,
+  },
+  {
+    id: "power-rankings",
+    name: "Power Rankings Widget",
+    description: "Live top teams from ESPN record, point differential, and last 10, with week-to-week movement.",
+    extras: { count: 10 },
+    component: ({ theme, size, extras, onExtrasChange }) => (
+      <PowerRankingsWidget
+        theme={theme}
+        size={size}
+        count={extras.count ?? 10}
+        onCountChange={(count) => onExtrasChange({ ...extras, count })}
+      />
+    ),
+    sizes: EMBED_SIZES["power-rankings"],
+  },
+  {
+    id: "awards-ladder",
+    name: "Awards Ladder Widget",
+    description: "Switch among the MVP, Rookie of the Year, and Defensive Player of the Year boards.",
+    extras: { race: "mvp" },
+    component: ({ theme, size, extras, onExtrasChange }) => (
+      <AwardsLadderWidget
+        theme={theme}
+        size={size}
+        race={extras.race ?? "mvp"}
+        onRaceChange={(race) => onExtrasChange({ ...extras, race })}
+      />
+    ),
+    sizes: EMBED_SIZES["awards-ladder"],
+  },
+  {
+    id: "league-leaders",
+    name: "League Leaders Widget",
+    description: "Qualified ESPN per-game leaders. Pick points, rebounds, assists, steals, or blocks.",
+    extras: { category: "points" },
+    component: ({ theme, size, extras, onExtrasChange }) => (
+      <LeagueLeadersWidget
+        theme={theme}
+        size={size}
+        category={extras.category ?? "points"}
+        onCategoryChange={(category) => onExtrasChange({ ...extras, category })}
+      />
+    ),
+    sizes: EMBED_SIZES["league-leaders"],
+  },
+  {
+    id: "conference-standings",
+    name: "Conference Standings Widget",
+    description: "East, West, or both conference tables from the live ESPN standings feed.",
+    extras: { conference: "both" },
+    component: ({ theme, size, extras, onExtrasChange }) => (
+      <ConferenceStandingsWidget
+        theme={theme}
+        size={size}
+        conference={extras.conference ?? "both"}
+        onConferenceChange={(conference) => onExtrasChange({ ...extras, conference })}
+      />
+    ),
+    sizes: EMBED_SIZES["conference-standings"],
+  },
+  {
+    id: "playoff-picture",
+    name: "Playoff Picture Widget",
+    description: "Live East and West seeds 1–10 with the Play-In line after the 6-seed.",
+    component: ({ theme, size }) => <PlayoffPictureWidget theme={theme} size={size} />,
+    sizes: EMBED_SIZES["playoff-picture"],
   },
 ];
 
@@ -118,11 +209,12 @@ function SizePicker({ value, onChange }: { value: WidgetSize; onChange: (s: Widg
         <button
           key={s}
           onClick={() => onChange(s)}
+          aria-pressed={value === s}
           className="px-3 min-h-11 min-w-11 rounded-lg text-xs font-semibold transition-all capitalize"
           style={
             value === s
-              ? { background: "var(--hi-accent-text,#146a8c)", color: "var(--hi-text,#0a0a0a)" }
-              : { background: "var(--hi-surface-2,#f3f3f0)", color: "var(--hi-muted,#5c5c58)", border: "1px solid rgba(255,255,255,0.08)" }
+              ? { background: "#C8102E", color: "#F6F4EF" }
+              : { background: "#F6F4EF", color: "#14120B", border: "1px solid #827C70" }
           }
         >
           {s}
@@ -144,11 +236,12 @@ function ThemePicker({ value, onChange }: { value: WidgetTheme; onChange: (t: Wi
         <button
           key={t}
           onClick={() => onChange(t)}
-          className="flex items-center gap-1.5 px-3 min-h-11 min-w-11 rounded-lg text-xs font-semibold transition-all capitalize"
+          aria-pressed={value === t}
+          className="flex items-center gap-2 px-3 min-h-11 min-w-11 rounded-lg text-xs font-semibold transition-all capitalize"
           style={
             value === t
-              ? { background: "var(--hi-accent-text,#146a8c)", color: "var(--hi-text,#0a0a0a)" }
-              : { background: "var(--hi-surface-2,#f3f3f0)", color: "var(--hi-muted,#5c5c58)", border: "1px solid rgba(255,255,255,0.08)" }
+              ? { background: "#C8102E", color: "#F6F4EF" }
+              : { background: "#F6F4EF", color: "#14120B", border: "1px solid #827C70" }
           }
         >
           <span
@@ -156,8 +249,8 @@ function ThemePicker({ value, onChange }: { value: WidgetTheme; onChange: (t: Wi
               width: 10,
               height: 10,
               borderRadius: "50%",
-              background: t === "dark" ? "#1A1A2E" : "#FFFFFF",
-              border: "1px solid rgba(255,255,255,0.2)",
+              background: t === "dark" ? "#1A1A2E" : "#F6F4EF",
+              border: "1px solid #827C70",
               flexShrink: 0,
             }}
           />
@@ -172,25 +265,121 @@ function ThemePicker({ value, onChange }: { value: WidgetTheme; onChange: (t: Wi
 // WIDGET SECTION
 // ═══════════════════════════════════════════════════════════
 
-function WidgetSection({ widget }: { widget: WidgetConfig }) {
+function ExtraPicker({
+  widgetId,
+  extras,
+  onChange,
+}: {
+  widgetId: EmbedWidgetId;
+  extras: EmbedExtras;
+  onChange: (next: EmbedExtras) => void;
+}) {
+  if (widgetId === "power-rankings") {
+    return (
+      <PickerGroup label="Count">
+        {POWER_COUNT_OPTIONS.map((count) => (
+          <PickerChip key={count} active={(extras.count ?? 10) === count} onClick={() => onChange({ ...extras, count: count as PowerCount })}>
+            Top {count}
+          </PickerChip>
+        ))}
+      </PickerGroup>
+    );
+  }
+  if (widgetId === "awards-ladder") {
+    return (
+      <PickerGroup label="Race">
+        {AWARD_LADDER_RACES.map((race) => (
+          <PickerChip key={race.id} active={(extras.race ?? "mvp") === race.id} onClick={() => onChange({ ...extras, race: race.id as AwardLadderRace })}>
+            {race.label}
+          </PickerChip>
+        ))}
+      </PickerGroup>
+    );
+  }
+  if (widgetId === "league-leaders") {
+    return (
+      <PickerGroup label="Category">
+        {LEADER_QUERIES.map((query) => (
+          <PickerChip
+            key={query.id}
+            active={(extras.category ?? "points") === query.id}
+            onClick={() => onChange({ ...extras, category: query.id as LeaderCategory })}
+          >
+            {query.label.replace(" per game", "")}
+          </PickerChip>
+        ))}
+      </PickerGroup>
+    );
+  }
+  if (widgetId === "conference-standings") {
+    return (
+      <PickerGroup label="Conference">
+        {STANDINGS_CONFERENCES.map((conference) => (
+          <PickerChip
+            key={conference.id}
+            active={(extras.conference ?? "both") === conference.id}
+            onClick={() => onChange({ ...extras, conference: conference.id as StandingsConference })}
+          >
+            {conference.label}
+          </PickerChip>
+        ))}
+      </PickerGroup>
+    );
+  }
+  return null;
+}
+
+function PickerGroup({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div>
+      <div className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
+        {label}
+      </div>
+      <div className="flex flex-wrap gap-1.5">{children}</div>
+    </div>
+  );
+}
+
+function PickerChip({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className="px-3 min-h-11 min-w-11 rounded-lg text-xs font-semibold transition-all"
+      style={
+        active
+          ? { background: "#C8102E", color: "#F6F4EF" }
+          : { background: "#F6F4EF", color: "#14120B", border: "1px solid #827C70" }
+      }
+    >
+      {children}
+    </button>
+  );
+}
+
+function WidgetSection({ widget, featured }: { widget: WidgetConfig; featured: boolean }) {
   const [size, setSize] = useState<WidgetSize>("medium");
   const [theme, setTheme] = useState<WidgetTheme>("light");
+  const [extras, setExtras] = useState<EmbedExtras>(widget.extras ?? {});
 
-  const scriptEmbedCode = scriptEmbedSnippet(widget.id, theme, size);
-  const embedCode = iframeEmbedSnippet(widget.id, theme, size, `Hoops Intel ${widget.name}`);
+  const scriptEmbedCode = scriptEmbedSnippet(widget.id, theme, size, extras);
+  const embedCode = iframeEmbedSnippet(widget.id, theme, size, `Hoops Intel ${widget.name}`, extras);
 
   return (
     <div
+      id={`widget-${widget.id}`}
       className="rounded-xl overflow-hidden"
       style={{
         background: "#FFFFFF",
-        border: "1px solid #827C70",
+        border: featured ? "2px solid #C8102E" : "1px solid #827C70",
+        scrollMarginTop: "var(--hi-header-offset, 80px)",
       }}
     >
       {/* Widget header */}
       <div
         className="p-6"
-        style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}
+        style={{ borderBottom: "1px solid #E4E0D6", padding: 24 }}
       >
         <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
           <div>
@@ -200,8 +389,8 @@ function WidgetSection({ widget }: { widget: WidgetConfig }) {
             </p>
           </div>
           <div
-            className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold"
-            style={{ background: "rgba(16,185,129,0.1)", color: "#10B981" }}
+            className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold shrink-0"
+            style={{ background: "rgba(27,122,69,0.12)", color: "#1B7A45" }}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
             Live
@@ -222,6 +411,7 @@ function WidgetSection({ widget }: { widget: WidgetConfig }) {
             </div>
             <ThemePicker value={theme} onChange={setTheme} />
           </div>
+          <ExtraPicker widgetId={widget.id} extras={extras} onChange={setExtras} />
         </div>
       </div>
 
@@ -229,17 +419,18 @@ function WidgetSection({ widget }: { widget: WidgetConfig }) {
       <div
         className="p-6 flex items-center justify-center"
         style={{
+          padding: 24,
           background: theme === "dark"
             ? "repeating-conic-gradient(rgba(255,255,255,0.02) 0% 25%, transparent 0% 50%) 0 0 / 20px 20px"
             : "repeating-conic-gradient(rgba(0,0,0,0.04) 0% 25%, rgba(0,0,0,0.02) 0% 50%) 0 0 / 20px 20px",
           minHeight: 120,
         }}
       >
-        {widget.component({ theme, size })}
+        {widget.component({ theme, size, extras, onExtrasChange: setExtras })}
       </div>
 
       {/* Embed code */}
-      <div className="p-6 space-y-6" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+      <div className="p-6 space-y-6" style={{ borderTop: "1px solid #E4E0D6", padding: 24 }}>
         <div>
           <div className="flex items-center justify-between mb-3">
             <div className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
@@ -307,7 +498,7 @@ function PublisherEmbedRollup() {
     };
   }, []);
 
-  const ids = ["pulse", "ticker", "injury"] as const;
+  const ids = EMBED_WIDGETS.map((widget) => widget.id);
   const totals = ids.map((id) => ({
     id,
     loads: typeof counts[id] === "number" ? (counts[id] as number) : 0,
@@ -336,7 +527,7 @@ function PublisherEmbedRollup() {
       <p className="text-xs mb-5 leading-relaxed" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
         Counts ingest when Supabase exposes <span className="mono-data text-white/70">embed_analytics_events</span>. Silent zeroes usually mean telemetry migration pending — each iframe ping still forwards from production traffic.
       </p>
-      <div className="grid sm:grid-cols-3 gap-3">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {totals.map((t) => (
           <div key={t.id} className="rounded-lg px-4 py-3 bg-black/20 border border-white/[0.06]">
             <div className="text-[10px] uppercase tracking-wide text-white/40 mb-1">{t.id}</div>
@@ -353,6 +544,18 @@ function PublisherEmbedRollup() {
 // ═══════════════════════════════════════════════════════════
 
 export default function Widgets() {
+  const [featured, setFeatured] = useState<EmbedWidgetId | null>(null);
+
+  useEffect(() => {
+    const raw = new URLSearchParams(window.location.search).get("widget") ?? "";
+    if (!isEmbedWidgetId(raw)) return;
+    setFeatured(raw);
+    const node = document.getElementById(`widget-${raw}`);
+    if (node && typeof node.scrollIntoView === "function") {
+      node.scrollIntoView({ block: "start" });
+    }
+  }, []);
+
   return (
     <ToolPageLayout
       subtitle="EMBEDDABLE WIDGETS"
@@ -417,6 +620,31 @@ export default function Widgets() {
                   <td>360 px</td>
                   <td>Statuses sync with nightly injury snapshot</td>
                 </tr>
+                <tr>
+                  <td><code>power-rankings</code></td>
+                  <td>360 px</td>
+                  <td>Top 10 by default; <code>data-count</code> accepts 5, 10, 15, or 30</td>
+                </tr>
+                <tr>
+                  <td><code>awards-ladder</code></td>
+                  <td>360 px</td>
+                  <td><code>data-race</code> is mvp, roy, or dpoy</td>
+                </tr>
+                <tr>
+                  <td><code>league-leaders</code></td>
+                  <td>360 px</td>
+                  <td><code>data-category</code> is points, rebounds, assists, steals, or blocks</td>
+                </tr>
+                <tr>
+                  <td><code>conference-standings</code></td>
+                  <td>420 px</td>
+                  <td><code>data-conference</code> is east, west, or both</td>
+                </tr>
+                <tr>
+                  <td><code>playoff-picture</code></td>
+                  <td>440 px</td>
+                  <td>East and West seeds with the Play-In line</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -445,7 +673,7 @@ window.HoopsIntel && HoopsIntel.mount();`}
         {/* Widget sections */}
         <div className="flex flex-col gap-8">
           {widgets.map((w) => (
-            <WidgetSection key={w.id} widget={w} />
+            <WidgetSection key={w.id} widget={w} featured={featured === w.id} />
           ))}
         </div>
 
@@ -465,7 +693,7 @@ window.HoopsIntel && HoopsIntel.mount();`}
               {
                 step: "1",
                 title: "Choose a Widget",
-                desc: "Select from Pulse Index, Live Ticker, or Injury Wire based on your site's needs.",
+                desc: "Select from the desk widgets or the live season cards based on your site's needs.",
               },
               {
                 step: "2",

@@ -1,7 +1,16 @@
 import { rateWindow } from "./_lib/embedRateLimiter.js";
 import { adaptNodeHandler } from "./_lib/nodeHandler.js";
 
-const ALLOWED_WIDGETS = new Set(["pulse", "ticker", "injury"]);
+const ALLOWED_WIDGETS = new Set([
+  "pulse",
+  "ticker",
+  "injury",
+  "power-rankings",
+  "awards-ladder",
+  "league-leaders",
+  "conference-standings",
+  "playoff-picture",
+]);
 const BODY_LIMIT = 2048;
 
 function parseReferrerHost(referrer: string | undefined): string | null {
