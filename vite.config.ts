@@ -1,4 +1,9 @@
 import { mkdtempSync, existsSync, readFileSync } from "node:fs";
+import {
+  applyCompareShareHtml,
+  compareSharePath,
+  hasCompareShareQuery,
+} from "./client/src/lib/compareShareHtml";
 import { tmpdir } from "node:os";
 import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
@@ -138,6 +143,27 @@ function deskDevApi() {
   };
 }
 
+function compareShareHtml() {
+  const distRoot = path.resolve(__dirname, "dist");
+  return (req: { url?: string }, res: { statusCode: number; setHeader: (k: string, v: string) => void; end: (body: string) => void }, next: () => void) => {
+    const raw = req.url || "/";
+    const pathname = (raw.split("?")[0] || "/").replace(/\/+$/, "") || "/";
+    const search = raw.includes("?") ? `?${raw.split("?").slice(1).join("?")}` : "";
+    const route = compareSharePath(pathname);
+    if (!route || !hasCompareShareQuery(search)) {
+      next();
+      return;
+    }
+    const prerendered = path.resolve(distRoot, route.replace(/^\//, ""), "index.html");
+    const file = existsSync(prerendered) ? prerendered : path.resolve(__dirname, "client/index.html");
+    const html = applyCompareShareHtml(readFileSync(file, "utf8"), route, search);
+    res.statusCode = 200;
+    res.setHeader("content-type", "text/html; charset=utf-8");
+    res.setHeader("cache-control", "no-cache");
+    res.end(html);
+  };
+}
+
 const ssrBuild = process.env.HI_SSR_BUILD === "1";
 
 export default defineConfig({
@@ -147,10 +173,12 @@ export default defineConfig({
       name: "rss-alias",
       configureServer(server) {
         server.middlewares.use(rewriteRssPath());
+        server.middlewares.use(compareShareHtml());
         server.middlewares.use(deskDevApi());
       },
       configurePreviewServer(server) {
         server.middlewares.use(rewriteRssPath());
+        server.middlewares.use(compareShareHtml());
         server.middlewares.use(previewLikeVercel());
         server.middlewares.use(deskDevApi());
       },
