@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import ToolPageLayout from "../components/ToolPageLayout";
+import EmbedThisLink from "../components/EmbedThisLink";
 import TeamLogo from "../components/TeamLogo";
 import { EmptyState } from "../components/enhanced/EnhancedUi";
 import {
@@ -263,13 +264,16 @@ export default function AwardRaces() {
       breadcrumbs={[{ label: "Today's desk", href: "/" }, { label: "Award races" }]}
       maxWidth="full"
     >
-      <Link
-        href="/power-rankings"
-        className="inline-flex items-center min-h-11 text-sm font-semibold mb-6"
-        style={{ color: "var(--hi-accent-text, #1D4E89)" }}
-      >
-        Weekly power rankings
-      </Link>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-6">
+        <Link
+          href="/power-rankings"
+          className="inline-flex items-center min-h-11 text-sm font-semibold"
+          style={{ color: "var(--hi-accent-text, #1D4E89)" }}
+        >
+          Weekly power rankings
+        </Link>
+        <EmbedThisLink widget="awards-ladder" />
+      </div>
       {!archiveSaved && ready ? (
         <p className="text-sm mb-4" style={{ color: "var(--hi-muted, #686359)" }}>
           This browser could not keep the season thread. Today's board is still live.

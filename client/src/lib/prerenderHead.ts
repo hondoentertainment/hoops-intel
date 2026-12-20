@@ -4,9 +4,14 @@ import { TEAM_NAMES, canonicalizeTeamCode, playerSlug } from "./identity";
 import { findPlayerBySlug, findPlayerInjury } from "./playerIntel";
 import {
   getPlayerRosterStatus,
+  isProspectPlayerName,
+  isRetiredPlayerName,
   playerHasSubstantiveDeskCard,
   profileSeoIndexable,
 } from "./playerRosterStatus";
+import { espnCurrentTeam } from "./espnRoster";
+import { latestPlayerStatLine } from "./playerStatLine";
+import { linkedPlayersForPrerender } from "./linkedPlayers";
 import {
   editionCanonicalUrl,
   editionNewsArticleJsonLd,
@@ -50,18 +55,34 @@ function fromPageSeo(seo: PageSeo): PrerenderHead {
   };
 }
 
+function playerTeams(player: { name: string; teams: string[] }): string[] {
+  const teams = [...player.teams];
+  if (isProspectPlayerName(player.name) || isRetiredPlayerName(player.name)) return teams;
+  const espnTeam = espnCurrentTeam(player.name);
+  if (espnTeam && !teams.includes(espnTeam)) teams.push(espnTeam);
+  return teams;
+}
+
 function playerHead(slug: string): PrerenderHead {
   const player = findPlayerBySlug(slug);
   const currentPulse = player ? pulseIndex.find((row) => row.player === player.name) : undefined;
   const currentInjury = player ? findPlayerInjury(player.name) : null;
+  const teams = player ? playerTeams(player) : [];
+  const espnTeam =
+    player && !isProspectPlayerName(player.name) && !isRetiredPlayerName(player.name)
+      ? espnCurrentTeam(player.name)
+      : "";
   const rosterContext = {
     inPulse: Boolean(currentPulse),
-    hasCurrentTeam: Boolean(currentPulse || currentInjury),
+    hasCurrentTeam: Boolean(currentPulse || currentInjury || espnTeam),
     mentions: player?.mentions,
   };
   const substantive = playerHasSubstantiveDeskCard(currentPulse);
   const roster = player ? getPlayerRosterStatus(player.name, rosterContext) : null;
   const indexable = player ? profileSeoIndexable(player.name, { ...rosterContext, substantive }) : false;
+  const recent = player ? latestPlayerStatLine(player.name) : null;
+  const teamCode = espnTeam || teams[teams.length - 1] || currentPulse?.team || "";
+  const teamName = teamCode ? TEAM_NAMES[canonicalizeTeamCode(teamCode)] || teamCode : "";
   const meta = playerPageMeta({
     name: player?.name,
     slug,
@@ -72,8 +93,13 @@ function playerHead(slug: string): PrerenderHead {
     rosterLabel: roster?.label,
     rosterDetail: roster?.detail,
     rosterActive: roster ? roster.status === "active" : undefined,
+    team: teamCode,
+    teamName,
+    statLine: recent?.line,
+    statDate: recent?.date,
   });
   const canonicalUrl = playerProfileCanonicalUrl(slug);
+  const affiliationTeams = roster?.status === "active" && teams.length ? teams : espnTeam ? [espnTeam] : [];
   return {
     title: meta.title,
     description: meta.description,
@@ -86,10 +112,21 @@ function playerHead(slug: string): PrerenderHead {
           "@context": "https://schema.org",
           "@type": "Person",
           name: player.name,
-          description: currentPulse?.note || `Hoops Intel desk coverage for ${player.name}.`,
+          description:
+            currentPulse?.note ||
+            (recent?.line && teamName
+              ? `${player.name} of the ${teamName}: ${recent.line}`
+              : teamName
+                ? `${player.name} of the ${teamName}.`
+                : `Hoops Intel desk coverage for ${player.name}.`),
           url: canonicalUrl,
-          ...(roster?.status === "active" && player.teams.length
-            ? { affiliation: player.teams.map((team) => ({ "@type": "SportsTeam", name: team })) }
+          ...(affiliationTeams.length
+            ? {
+                affiliation: affiliationTeams.map((team) => ({
+                  "@type": "SportsTeam",
+                  name: TEAM_NAMES[canonicalizeTeamCode(team)] || team,
+                })),
+              }
             : {}),
         }
       : undefined,
@@ -205,9 +242,10 @@ export function headForRoute(pathname: string): PrerenderHead {
   });
 }
 
-/** Pulse Index profiles, every franchise page, and this edition's games. */
+/** Linked profiles with real desk or ESPN data, every franchise page, and this edition's games. */
 export function dynamicPrerenderPaths(): string[] {
   const paths = new Set<string>();
+  for (const slug of linkedPlayersForPrerender()) paths.add(`/player/${slug}`);
   for (const row of pulseIndex) {
     const slug = playerSlug(row.player);
     if (slug) paths.add(`/player/${slug}`);

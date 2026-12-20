@@ -55,6 +55,7 @@ const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
     description:
       "Browse past Hoops Intel morning editions — headlines, box scores, Pulse Index movers, and daily NBA storylines.",
     canonicalPath: "/archive",
+    ogImage: `${SITE_ORIGIN}/api/og?type=archive`,
   },
   "/pulse-history": {
     title: "Pulse Index History | Hoops Intel",
@@ -65,6 +66,7 @@ const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
     title: "NBA Playoff Bracket & Series Intel | Hoops Intel",
     description: "Live playoff bracket, series context, schedules, and Hoops Intel postseason analysis.",
     canonicalPath: "/playoffs",
+    ogImage: `${SITE_ORIGIN}/api/og?type=playoffs`,
   },
   "/playoff-bracket": {
     title: "NBA Playoff Bracket & Series Intel | Hoops Intel",
@@ -88,6 +90,7 @@ const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
     description:
       "ESPN standings and the remaining regular-season schedule, with pinned results or a simple seeding simulation. Not a betting line.",
     canonicalPath: "/tools/playoff-picture",
+    ogImage: `${SITE_ORIGIN}/api/og?type=playoff-picture`,
   },
   "/more": {
     title: "More | Hoops Intel",
@@ -117,18 +120,21 @@ const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
     title: "NBA Injury Report | Hoops Intel",
     description: "Daily injury wire with status updates, return timelines, and impact on tonight's slate.",
     canonicalPath: "/injuries",
+    ogImage: `${SITE_ORIGIN}/api/og?type=injuries`,
   },
   "/standings": {
     title: "NBA Standings | Hoops Intel",
     description:
       "Complete NBA standings for all 30 teams. Wins, losses, winning percentage, games behind, streak, last 10, and home and road records from ESPN, with playoff and play-in cutoffs.",
     canonicalPath: "/standings",
+    ogImage: `${SITE_ORIGIN}/api/og?type=standings`,
   },
   "/power-rankings": {
     title: "NBA Power Rankings | Hoops Intel",
     description:
       "Weekly power rankings for all 30 NBA teams from ESPN record, point differential, and last-10 form, with a desk note written from those numbers.",
     canonicalPath: "/power-rankings",
+    ogImage: `${SITE_ORIGIN}/api/og?type=power-rankings`,
     jsonLd: teamItemListJsonLd("NBA Power Rankings", `${SITE_ORIGIN}/power-rankings`),
   },
   "/awards": {
@@ -136,6 +142,7 @@ const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
     description:
       "Season-long MVP and Rookie of the Year boards ranked from ESPN counting stats, team win percentage, and roster experience.",
     canonicalPath: "/awards",
+    ogImage: `${SITE_ORIGIN}/api/og?type=awards`,
     jsonLd: awardRacesItemListJsonLd(),
   },
   "/league-leaders": {
@@ -143,17 +150,20 @@ const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
     description:
       "Qualified NBA per-game leaders for points, rebounds, assists, steals, and blocks, taken from ESPN's public statistics feed for the current season. The top 25 in each category are listed.",
     canonicalPath: "/league-leaders",
+    ogImage: `${SITE_ORIGIN}/api/og?type=league-leaders`,
     jsonLd: LEAGUE_LEADERS_JSON_LD,
   },
   "/tonight": {
     title: "Tonight's NBA Slate | Hoops Intel",
     description: "Tonight's ESPN slate. When the league is dark, an honest empty board that points to camp intel on the desk.",
     canonicalPath: "/tonight",
+    ogImage: `${SITE_ORIGIN}/api/og?type=tonight`,
   },
   "/scores": {
     title: "NBA Scores | Hoops Intel",
     description: "Tonight's ESPN slate and the desk's scoreboard. When the league is dark, an honest empty board.",
     canonicalPath: "/scores",
+    ogImage: `${SITE_ORIGIN}/api/og?type=scores`,
   },
   "/pulse": {
     title: "Pulse Index | Hoops Intel",
@@ -539,7 +549,7 @@ function playoffsPageSeo(_path: "/playoffs" | "/playoff-bracket"): PageSeo {
       : `NBA Playoffs — ${roundPhrase.split(" — ")[0]} | Hoops Intel`,
     description,
     canonicalPath,
-    ogImage: roundPhrase.startsWith("NBA Finals") ? `${SITE_ORIGIN}/api/og?type=edition` : base.ogImage,
+    ogImage: `${SITE_ORIGIN}/api/og?type=playoffs`,
   };
 }
 
@@ -652,6 +662,10 @@ export function playerPageMeta(input: {
   rosterLabel?: string;
   rosterDetail?: string;
   rosterActive?: boolean;
+  team?: string;
+  teamName?: string;
+  statLine?: string;
+  statDate?: string;
 }) {
   const canonicalUrl = playerProfileCanonicalUrl(input.slug);
   if (!input.found || !input.name) {
@@ -662,19 +676,32 @@ export function playerPageMeta(input: {
       canonicalUrl,
     };
   }
+  const teamBit = input.teamName || input.team;
   const title =
     input.rank != null
       ? `${input.name} — Pulse Index #${input.rank} | Hoops Intel`
-      : `${input.name} | Hoops Intel`;
+      : teamBit
+        ? `${input.name} — ${teamBit} | Hoops Intel`
+        : `${input.name} | Hoops Intel`;
   let description: string;
   if (input.keyStats && input.note) {
     description = `${input.name}: ${input.keyStats} — ${input.note}`;
+  } else if (input.statLine && teamBit) {
+    const when = input.statDate ? ` (${input.statDate})` : "";
+    description = `${input.name} of the ${teamBit}: ${input.statLine}${when}. Roster, stats, and desk coverage on Hoops Intel.`;
+  } else if (teamBit) {
+    description = `${input.name} of the ${teamBit}. Current roster, season stats, and Hoops Intel desk coverage.`;
   } else if (input.rosterLabel && input.rosterActive === false) {
     description = `${input.name} — ${input.rosterLabel}. ${input.rosterDetail ?? ""}`.trim();
   } else {
     description = `Archive and desk coverage for ${input.name} on Hoops Intel.`;
   }
-  return { title, description, canonicalUrl };
+  return {
+    title,
+    description,
+    canonicalUrl,
+    ogImage: `${SITE_ORIGIN}/api/og?player=${encodeURIComponent(input.slug)}`,
+  };
 }
 
 export function toMetaTags(seo: PageSeo) {

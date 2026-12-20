@@ -16,6 +16,7 @@
     <meta property="og:image:alt" content="Hoops Intel daily NBA desk" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@hoopsintel" />
     <meta name="twitter:title" content="Hoops Intel — Daily NBA Scores & Analysis" />
@@ -61,7 +62,7 @@
         slug = String(slug || "").toLowerCase();
         var url = origin + "/player/" + encodeURIComponent(slug);
         setCanonical(url);
-        var thinShellNoindex = { "kawhi-leonard": 1, "vj-edgecombe": 1, "ja-morant": 1 };
+        var thinShellNoindex = { "chris-paul": 1, "kawhi-leonard": 1, "vj-edgecombe": 1, "ja-morant": 1 };
         if (thinShellNoindex[slug]) noindex();
       })();
     </script>

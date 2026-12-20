@@ -1,4 +1,5 @@
 import { canonicalizePlayerName, playerSlug } from "./identity";
+import { isPulseOnlyPlayer, playerHasEspnProfileData } from "./espnRoster";
 
 export type RosterStatus = "active" | "inactive" | "retired" | "historical" | "prospect";
 
@@ -255,8 +256,9 @@ export function playerHasSubstantiveDeskCard(
 }
 
 /**
- * Crawl gate. Retired archive cards stay indexable. Everyone else needs a
- * substantive Pulse card — a team tag or mention count is not enough.
+ * Crawl gate. Historical names stay out. Pulse-only shells (Chris Paul,
+ * Kawhi Leonard, VJ Edgecombe) need a substantive Pulse card. Everyone
+ * else may also qualify with an ESPN roster team and athlete id.
  */
 export function profileSeoIndexable(
   name: string,
@@ -264,8 +266,11 @@ export function profileSeoIndexable(
 ): boolean {
   const roster = getPlayerRosterStatus(name, context);
   if (roster.status === "historical") return false;
-  if (roster.status === "retired") return roster.indexable;
-  return Boolean(context.substantive);
+  if (isPulseOnlyPlayer(name) || roster.status === "retired" || roster.status === "prospect") {
+    return Boolean(context.substantive);
+  }
+  if (context.substantive) return true;
+  return playerHasEspnProfileData(name);
 }
 
 /** Sitemap-quality gate: populated current-era pages, plus retired players with real archive. */

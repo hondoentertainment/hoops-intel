@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useParams } from "wouter";
-import { slugify, getAllPlayers } from "../lib/searchUtils";
 import { archiveEditions } from "../lib/archiveData";
 import { pulseIndex, gameResults, pulseEdition } from "../lib/pulseData";
 import { getTeamColor } from "../lib/teamColors";
@@ -8,13 +7,17 @@ import PlayerAvatar from "../components/PlayerAvatar";
 import TeamLogo from "../components/TeamLogo";
 import { useMetaTags } from "../lib/useMetaTags";
 import { playerPageMeta, playerProfileCanonicalUrl } from "../lib/seoConfig";
+import { espnCurrentTeam } from "../lib/espnRoster";
+import { latestPlayerStatLine } from "../lib/playerStatLine";
+import { TEAM_NAMES, canonicalizeTeamCode } from "../lib/identity";
 import { playerAvailability } from "../lib/playerAvailability";
 import {
+  findPlayerBySlug,
   findPlayerInjury,
   getPlayerIntelBySlug,
   type PlayerIntelResponse,
 } from "../lib/playerIntel";
-import { getPlayerRosterStatus, playerCoverageEmptyState, playerHasSubstantiveDeskCard, playerLiveEmptyState, playerProfileFrame, profileSeoIndexable } from "../lib/playerRosterStatus";
+import { getPlayerRosterStatus, isProspectPlayerName, isRetiredPlayerName, playerCoverageEmptyState, playerHasSubstantiveDeskCard, playerLiveEmptyState, playerProfileFrame, profileSeoIndexable } from "../lib/playerRosterStatus";
 import { lastUpdatedStamp } from "../lib/dataTrust";
 import { EmptyState, EnhancedButton, InjuryChip, StatusPill } from "../components/enhanced/EnhancedUi";
 import { PlayerToolLinks } from "../components/PlayerToolLinks";
@@ -26,8 +29,7 @@ import MobilePlayer from "../components/mobile/MobilePlayer";
 import { PlayerDeskView, usePlayerDesk } from "../components/PlayerDeskPanel";
 
 function findPlayer(slug: string) {
-  const all = getAllPlayers();
-  return all.find((p) => slugify(p.name) === slug);
+  return findPlayerBySlug(slug);
 }
 
 function getPlayerEditions(playerName: string) {
@@ -74,18 +76,28 @@ export default function Player() {
   const profileCanonical = slug ? playerProfileCanonicalUrl(slug) : undefined;
   const currentPulse = player ? pulseIndex.find((p: any) => p.player === player.name) : undefined;
   const currentInjuryPreview = player ? findPlayerInjury(player.name) : null;
+  const espnTeam =
+    player && !isProspectPlayerName(player.name) && !isRetiredPlayerName(player.name)
+      ? espnCurrentTeam(player.name)
+      : "";
+  const profileTeams = player
+    ? [...player.teams, ...(espnTeam && !player.teams.includes(espnTeam) ? [espnTeam] : [])]
+    : [];
   const rosterContext = {
     inPulse: Boolean(currentPulse),
-    hasCurrentTeam: Boolean(currentPulse || currentInjuryPreview),
+    hasCurrentTeam: Boolean(currentPulse || currentInjuryPreview || espnTeam),
     mentions: player?.mentions,
   };
   const substantive = playerHasSubstantiveDeskCard(currentPulse);
   const roster = player ? getPlayerRosterStatus(player.name, rosterContext) : null;
-  const frame = roster ? playerProfileFrame(roster, player?.teams ?? []) : null;
+  const frame = roster ? playerProfileFrame(roster, profileTeams) : null;
   const seoIndexable = player
     ? profileSeoIndexable(player.name, { ...rosterContext, substantive })
     : false;
   const thinShell = Boolean(player) && !substantive && roster?.status !== "retired";
+  const recentLine = player ? latestPlayerStatLine(player.name) : null;
+  const teamCode = espnTeam || profileTeams[profileTeams.length - 1] || currentPulse?.team || "";
+  const teamName = teamCode ? TEAM_NAMES[canonicalizeTeamCode(teamCode)] || teamCode : "";
 
   const pageMeta = playerPageMeta({
     name: player?.name,
@@ -97,13 +109,17 @@ export default function Player() {
     rosterLabel: roster?.label,
     rosterDetail: roster?.detail,
     rosterActive: roster ? roster.status === "active" : undefined,
+    team: teamCode,
+    teamName,
+    statLine: recentLine?.line,
+    statDate: recentLine?.date,
   });
 
   useMetaTags({
     enabled: Boolean(slug),
     title: pageMeta.title,
     description: pageMeta.description,
-    ogImage: player ? `https://hoopsintel.net/api/og?player=${slug}` : "https://hoopsintel.net/og/desk.png",
+    ogImage: pageMeta.ogImage ?? (player ? `https://hoopsintel.net/api/og?player=${slug}` : "https://hoopsintel.net/og/desk.png"),
     ogUrl: profileCanonical,
     canonicalUrl: profileCanonical,
     noindex: !seoIndexable,
@@ -114,12 +130,21 @@ export default function Player() {
           name: player.name,
           description:
             currentPulse?.note ||
-            (roster && roster.status !== "active"
-              ? `${player.name} — ${roster.label}. ${roster.detail}`
-              : `Hoops Intel desk coverage for ${player.name}.`),
+            (recentLine?.line && teamName
+              ? `${player.name} of the ${teamName}: ${recentLine.line}`
+              : roster && roster.status !== "active"
+                ? `${player.name} — ${roster.label}. ${roster.detail}`
+                : teamName
+                  ? `${player.name} of the ${teamName}.`
+                  : `Hoops Intel desk coverage for ${player.name}.`),
           url: profileCanonical,
           ...(frame?.jsonLdAffiliation
-            ? { affiliation: player.teams.map((team) => ({ "@type": "SportsTeam", name: team })) }
+            ? {
+                affiliation: profileTeams.map((team) => ({
+                  "@type": "SportsTeam",
+                  name: TEAM_NAMES[canonicalizeTeamCode(team)] || team,
+                })),
+              }
             : {}),
           dateModified: pulseEdition.date,
         }

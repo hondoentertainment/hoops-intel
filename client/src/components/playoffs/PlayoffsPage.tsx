@@ -24,6 +24,7 @@ import { PlayoffMoversDesk } from "./PlayoffMoversDesk";
 import { PlayoffBracketBoard } from "./PlayoffBracketBoard";
 import { TeamPageLinks } from "../TeamPageLinks";
 import { useStandings } from "../../lib/useStandings";
+import EmbedThisLink from "../EmbedThisLink";
 import type { ConferenceId, NbaStandings, StandingRow } from "../../lib/standings";
 
 function StickyRibbon({ series }: { series: typeof playoffSeries }) {
@@ -540,6 +541,7 @@ function PlayoffHoldingState() {
       {unavailable ? <HoldingFallback onRetry={() => void refresh()} /> : null}
       {data ? <SeedingBoard data={data} /> : null}
       <HoldingNav />
+      <EmbedThisLink widget="playoff-picture" />
     </section>
   );
 }
@@ -622,6 +624,9 @@ function PlayoffsLiveDesk({ series }: { series: readonly PlayoffSeries[] }) {
       <StickyRibbon series={mergedSeries} />
       <div className="desk-page-main max-w-[1400px] mx-auto">
         <TeamPageLinks id="playoff-teams" />
+        <div className="mb-4">
+          <EmbedThisLink widget="playoff-picture" />
+        </div>
         {hasBoard && (
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <DataTrustBadge variant={hasLive ? "live" : "espn"} fetchedAt={liveData?.fetchedAt} />

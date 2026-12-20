@@ -115,10 +115,12 @@ describe("playerRosterStatus", () => {
     expect(playerHasSubstantiveDeskCard({ keyStats: "", note: "Context", indexScore: 10 })).toBe(false);
     expect(playerHasSubstantiveDeskCard(null)).toBe(false);
 
-    expect(profileSeoIndexable("Amen Thompson", { mentions: 4 })).toBe(false);
+    expect(profileSeoIndexable("Amen Thompson", { mentions: 4 })).toBe(true);
     expect(profileSeoIndexable("VJ Edgecombe", { mentions: 4 })).toBe(false);
-    expect(profileSeoIndexable("Keyonte George", { mentions: 3, substantive: false })).toBe(false);
-    expect(profileSeoIndexable("Chris Paul", { mentions: 3 })).toBe(true);
+    expect(profileSeoIndexable("Keyonte George", { mentions: 3, substantive: false })).toBe(true);
+    expect(profileSeoIndexable("Chris Paul", { mentions: 3 })).toBe(false);
+    expect(profileSeoIndexable("Kawhi Leonard", { mentions: 8 })).toBe(false);
+    expect(profileSeoIndexable("Luka Doncic", { mentions: 8 })).toBe(true);
     expect(
       profileSeoIndexable("Victor Wembanyama", { inPulse: true, hasCurrentTeam: true, mentions: 20, substantive: true }),
     ).toBe(true);
