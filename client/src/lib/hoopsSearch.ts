@@ -247,6 +247,14 @@ function buildDocuments(): SearchDocument[] {
 // SCORING
 // ═══════════════════════════════════════════════════════════
 
+// Two-letter tokens such as "ja" must match exactly. Substring hits otherwise
+// treat James, Jalen, and Jamal as the same name and bury the Pulse card.
+function tokenMatches(token: string, queryToken: string): boolean {
+  if (token === queryToken) return true;
+  if (token.length <= 2 || queryToken.length <= 2) return false;
+  return token.includes(queryToken) || queryToken.includes(token);
+}
+
 function scoreDocument(doc: SearchDocument, queryTokens: string[]): number {
   if (queryTokens.length === 0) return 0;
 
@@ -259,23 +267,23 @@ function scoreDocument(doc: SearchDocument, queryTokens: string[]): number {
 
   for (const qt of queryTokens) {
     // Title match (weight: 5)
-    const titleMatches = titleTokens.filter((t) => t.includes(qt) || qt.includes(t)).length;
+    const titleMatches = titleTokens.filter((t) => tokenMatches(t, qt)).length;
     score += titleMatches * 5;
 
     // Tag match (weight: 4)
-    const tagMatches = tagTokens.filter((t) => t.includes(qt) || qt.includes(t)).length;
+    const tagMatches = tagTokens.filter((t) => tokenMatches(t, qt)).length;
     score += tagMatches * 4;
 
     // Player name match (weight: 4)
-    const playerMatches = playerTokens.filter((t) => t.includes(qt) || qt.includes(t)).length;
+    const playerMatches = playerTokens.filter((t) => tokenMatches(t, qt)).length;
     score += playerMatches * 4;
 
     // Team abbreviation match (weight: 3)
-    const teamMatches = teamTokens.filter((t) => t === qt || t.includes(qt)).length;
+    const teamMatches = teamTokens.filter((t) => t === qt || (qt.length > 2 && t.includes(qt))).length;
     score += teamMatches * 3;
 
     // Content match (weight: 1, with frequency bonus)
-    const contentMatches = contentTokens.filter((t) => t.includes(qt) || qt.includes(t)).length;
+    const contentMatches = contentTokens.filter((t) => tokenMatches(t, qt)).length;
     score += Math.min(contentMatches, 10); // Cap content matches to avoid long docs dominating
   }
 
@@ -312,6 +320,29 @@ function pinPulseIndexLeader(docs: SearchDocument[], scored: ScoredDocument[]): 
   return [{ doc: leader, score: (already?.score ?? 0) + 1 }, ...rest];
 }
 
+function namedPulseCards(docs: SearchDocument[], queryTokens: string[]): SearchDocument[] {
+  return docs.filter((doc) => {
+    if (doc.type !== "player" || !doc.id.startsWith("pulse-")) return false;
+    const nameTokens = doc.players.flatMap((player) => tokenize(player));
+    return nameTokens.length > 0 && nameTokens.every((token) => queryTokens.includes(token));
+  });
+}
+
+function pinNamedPulsePlayers(
+  docs: SearchDocument[],
+  scored: ScoredDocument[],
+  queryTokens: string[],
+): ScoredDocument[] {
+  const named = namedPulseCards(docs, queryTokens);
+  if (named.length === 0) return scored;
+  const namedIds = new Set(named.map((doc) => doc.id));
+  const pinned = named.map((doc) => {
+    const already = scored.find((row) => row.doc.id === doc.id);
+    return { doc, score: (already?.score ?? 0) + 1 };
+  });
+  return [...pinned, ...scored.filter((row) => !namedIds.has(row.doc.id))];
+}
+
 function search(query: string, topK: number = 5): ScoredDocument[] {
   const docs = buildDocuments();
   const queryTokens = tokenize(query);
@@ -322,6 +353,8 @@ function search(query: string, topK: number = 5): ScoredDocument[] {
     .map((doc) => ({ doc, score: scoreDocument(doc, queryTokens) }))
     .filter((s) => s.score > 0)
     .sort((a, b) => b.score - a.score);
+
+  scored = pinNamedPulsePlayers(docs, scored, queryTokens);
 
   if (asksWhoLeadsPulseIndex(queryTokens)) {
     scored = pinPulseIndexLeader(docs, scored);

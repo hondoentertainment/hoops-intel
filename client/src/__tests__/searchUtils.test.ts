@@ -66,10 +66,12 @@ describe("searchUtils", () => {
     });
 
     it("still retrieves a named Pulse player when the question is not who leads", () => {
-      const named = pulseIndex.find((row) => row.player !== pulseIndex[0]?.player);
-      if (!named) throw new Error("edition has no second Pulse Index player");
-      const context = searchContext(`Why is ${named.player} on the Pulse Index?`);
-      expect(context).toContain(`${named.player} (#${named.rank} Pulse Index)`);
+      const namedPlayers = pulseIndex.filter((row) => row.player !== pulseIndex[0]?.player);
+      if (namedPlayers.length === 0) throw new Error("edition has no second Pulse Index player");
+      for (const named of namedPlayers) {
+        const context = searchContext(`Why is ${named.player} on the Pulse Index?`);
+        expect(context).toContain(`${named.player} (#${named.rank} Pulse Index)`);
+      }
     });
 
     it("links thin archive names without inventing a counting line", () => {

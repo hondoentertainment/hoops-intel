@@ -4,6 +4,21 @@ import { nextPlayoffGameAcross } from "./playoffAnalytics";
 import { draftData } from "./draftData";
 import { activeEditionContext, editionContextDeskLabel, isDraftDesk, isOffseasonDesk } from "./deskMode";
 
+/** Truncate on a word boundary and end with an ellipsis. Never splits a word. */
+export function truncateAtWordBoundary(text: string, max: number): string {
+  const normalized = text.replace(/\s+/g, " ").trim();
+  if (!normalized || max <= 0) return "";
+  if (normalized.length <= max) return normalized;
+  if (max === 1) return "…";
+
+  const budget = max - 1;
+  const window = normalized.slice(0, budget);
+  const lastSpace = window.lastIndexOf(" ");
+  const clipped = (lastSpace > 0 ? window.slice(0, lastSpace) : "").trimEnd();
+  if (!clipped) return "…";
+  return `${clipped}…`;
+}
+
 /** 60-second read bullets for the morning desk hero. */
 export function buildSixtySecondBullets(): string[] {
   const fromSubtitle = pulseEdition.subtitle
@@ -21,17 +36,17 @@ export function buildSixtySecondBullets(): string[] {
 
   const topMover = pulseIndex[0];
   if (topMover && bullets.length < 5) {
-    bullets.push(`${topMover.player} (${topMover.team}) — ${topMover.rationale?.slice(0, 100) ?? "Pulse Index leader today"}`);
+    bullets.push(`${topMover.player} (${topMover.team}) — ${truncateAtWordBoundary(topMover.rationale ?? "Pulse Index leader today", 100)}`);
   }
 
   if (isOffseasonDesk() && bullets.length < 5) {
     const ctx = activeEditionContext();
     if (isDraftDesk() || ctx === "summer-league") {
       const top = draftData.bigBoard[0];
-      if (top) bullets.push(`#${top.rank} ${top.name} (${top.school}) — ${top.weeklyNote.slice(0, 90)}`);
+      if (top) bullets.push(`#${top.rank} ${top.name} (${top.school}) — ${truncateAtWordBoundary(top.weeklyNote, 90)}`);
       const riser = draftData.risers[0];
       if (riser && bullets.length < 5) {
-        bullets.push(`Draft stock ↑ ${riser.name} (+${riser.change}) — ${riser.reason.slice(0, 80)}`);
+        bullets.push(`Draft stock ↑ ${riser.name} (+${riser.change}) — ${truncateAtWordBoundary(riser.reason, 80)}`);
       }
     } else if (ctx === "free-agency") {
       bullets.push("Free agency desk — cap tiers and rotation fit on Trade Value");
@@ -44,7 +59,7 @@ export function buildSixtySecondBullets(): string[] {
 
   if (isPlayoffsActive() && bullets.length < 5) {
     const pm = playoffMovers[0];
-    if (pm) bullets.push(`Playoff pulse: ${pm.player} ${pm.direction === "riser" ? "↑" : "↓"} — ${pm.note.slice(0, 90)}`);
+    if (pm) bullets.push(`Playoff pulse: ${pm.player} ${pm.direction === "riser" ? "↑" : "↓"} — ${truncateAtWordBoundary(pm.note, 90)}`);
   }
 
   const nx = nextPlayoffGameAcross(playoffSeries);
@@ -58,7 +73,7 @@ export function buildSixtySecondBullets(): string[] {
 
   const wire = tickerItems[0];
   if (wire && bullets.length < 5) {
-    bullets.push(wire.text.slice(0, 120));
+    bullets.push(truncateAtWordBoundary(wire.text, 120));
   }
 
   return bullets.slice(0, 5);

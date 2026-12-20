@@ -26,6 +26,15 @@ export function moverDirection(weeklyChange: number): "up" | "down" | "flat" {
   return "flat";
 }
 
+export function formatMoverDelta(weeklyChange: number): string {
+  const spots = Math.abs(weeklyChange);
+  const unit = spots === 1 ? "rank" : "ranks";
+  const direction = moverDirection(weeklyChange);
+  if (direction === "up") return `+${spots} ${unit}`;
+  if (direction === "down") return `-${spots} ${unit}`;
+  return `0 ${unit}`;
+}
+
 // Get the current Pulse Index as a snapshot
 function getCurrentSnapshot(): PulseSnapshot {
   return {
