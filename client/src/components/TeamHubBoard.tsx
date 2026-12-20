@@ -1,0 +1,208 @@
+import type { CSSProperties } from "react";
+import {
+  formatHomeAway,
+  formatRestOutlook,
+  formatTipDate,
+  type TeamRecentResult,
+  type TeamUpcomingGame,
+} from "../lib/teamSchedule";
+import type { FeedStatus } from "../lib/useTeamHubFeeds";
+
+const ink = "var(--hi-text,#14120B)";
+const muted = "var(--hi-muted,#686359)";
+const line = "var(--hi-control-border,#827C70)";
+const hairline = "var(--hi-hairline,#E4E0D6)";
+const surface = "var(--hi-surface,#FFFFFF)";
+const paper = "var(--hi-bg-page,#F6F4EF)";
+const brand = "var(--hi-brand,#C8102E)";
+const display = '"Source Serif 4", "Iowan Old Style", Palatino, serif';
+const focusRing =
+  "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--hi-focus,#1D4E89)]";
+
+const rowStyle: CSSProperties = {
+  display: "grid",
+  gridTemplateColumns: "minmax(0, 1fr) auto auto",
+  gap: 12,
+  alignItems: "center",
+  minHeight: 44,
+  padding: "10px 0",
+  borderBottom: `1px solid ${hairline}`,
+  color: ink,
+  textDecoration: "none",
+};
+
+export function TeamHubBoard({
+  abbr,
+  upcoming,
+  recent,
+  scheduleStatus,
+  resultsStatus,
+  compact = false,
+}: {
+  abbr: string;
+  upcoming: readonly TeamUpcomingGame[];
+  recent: readonly TeamRecentResult[];
+  scheduleStatus: FeedStatus;
+  resultsStatus: FeedStatus;
+  compact?: boolean;
+}) {
+  return (
+    <div
+      data-testid="team-hub-board"
+      style={{
+        display: "grid",
+        gap: compact ? 18 : 22,
+        minWidth: 0,
+        padding: compact ? 0 : "4px 4px 0",
+      }}
+    >
+      <section aria-labelledby={`${abbr}-upcoming-heading`}>
+        <h2
+          id={`${abbr}-upcoming-heading`}
+          style={{
+            margin: 0,
+            paddingBottom: 10,
+            borderBottom: `1px solid ${ink}`,
+            fontFamily: display,
+            fontSize: compact ? 22 : 24,
+            lineHeight: "28px",
+            fontWeight: 650,
+            color: ink,
+          }}
+        >
+          Upcoming schedule
+        </h2>
+        {scheduleStatus === "loading" ? (
+          <p style={{ margin: "12px 0 0", fontSize: 15, lineHeight: "22px", color: muted }}>Loading the remaining slate.</p>
+        ) : null}
+        {scheduleStatus === "error" ? (
+          <p style={{ margin: "12px 0 0", fontSize: 15, lineHeight: "22px", color: muted }}>
+            The remaining schedule is unavailable right now.
+          </p>
+        ) : null}
+        {scheduleStatus === "ready" && upcoming.length === 0 ? (
+          <p style={{ margin: "12px 0 0", fontSize: 15, lineHeight: "22px", color: muted }}>
+            No remaining games are on the ESPN slate for {abbr}.
+          </p>
+        ) : null}
+        {scheduleStatus === "ready" && upcoming.length > 0 ? (
+          <ol style={{ listStyle: "none", margin: "4px 0 0", padding: 0 }}>
+            {upcoming.map((game) => (
+              <li key={game.id}>
+                <a href={`/game/${game.id}`} className={focusRing} style={rowStyle} data-testid="team-upcoming-game">
+                  <span style={{ minWidth: 0 }}>
+                    <span style={{ display: "block", fontWeight: 650, fontSize: 15, lineHeight: "20px" }}>
+                      {formatHomeAway(game.home, game.opponent)}
+                    </span>
+                    <span style={{ display: "block", marginTop: 2, fontSize: 13, lineHeight: "18px", color: muted }}>
+                      {formatTipDate(game.date)}
+                    </span>
+                  </span>
+                  <span style={{ fontSize: 13, lineHeight: "18px", color: game.backToBack ? brand : muted, textAlign: "right", whiteSpace: "nowrap" }}>
+                    {formatRestOutlook(game.restDays)}
+                  </span>
+                  <span aria-hidden style={{ color: muted }}>
+                    ›
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        ) : null}
+      </section>
+
+      <section aria-labelledby={`${abbr}-results-heading`}>
+        <h2
+          id={`${abbr}-results-heading`}
+          style={{
+            margin: 0,
+            paddingBottom: 10,
+            borderBottom: `1px solid ${ink}`,
+            fontFamily: display,
+            fontSize: compact ? 22 : 24,
+            lineHeight: "28px",
+            fontWeight: 650,
+            color: ink,
+          }}
+        >
+          Recent results
+        </h2>
+        {resultsStatus === "loading" ? (
+          <p style={{ margin: "12px 0 0", fontSize: 15, lineHeight: "22px", color: muted }}>Loading decided games.</p>
+        ) : null}
+        {resultsStatus === "error" ? (
+          <p style={{ margin: "12px 0 0", fontSize: 15, lineHeight: "22px", color: muted }}>
+            Recent results are unavailable right now.
+          </p>
+        ) : null}
+        {resultsStatus === "ready" && recent.length === 0 ? (
+          <p style={{ margin: "12px 0 0", fontSize: 15, lineHeight: "22px", color: muted }}>
+            No decided games are on file for {abbr}.
+          </p>
+        ) : null}
+        {resultsStatus === "ready" && recent.length > 0 ? (
+          <ol style={{ listStyle: "none", margin: "4px 0 0", padding: 0 }}>
+            {recent.map((game) => (
+              <li
+                key={`${game.date}-${game.opponent}`}
+                data-testid="team-recent-result"
+                style={rowStyle}
+              >
+                <span style={{ minWidth: 0 }}>
+                  <span style={{ display: "block", fontWeight: 650, fontSize: 15, lineHeight: "20px" }}>
+                    {formatHomeAway(game.home, game.opponent)}
+                  </span>
+                  <span style={{ display: "block", marginTop: 2, fontSize: 13, lineHeight: "18px", color: muted }}>
+                    {formatTipDate(game.date)}
+                  </span>
+                </span>
+                <span className="mono-data" style={{ fontSize: 14, color: ink }}>
+                  {game.teamScore}-{game.oppScore}
+                </span>
+                <span
+                  style={{
+                    minWidth: 28,
+                    textAlign: "right",
+                    fontWeight: 800,
+                    color: game.win ? "var(--hi-success,#1B7A45)" : "var(--hi-danger,#9B2C2C)",
+                  }}
+                >
+                  {game.win ? "W" : "L"}
+                </span>
+              </li>
+            ))}
+          </ol>
+        ) : null}
+      </section>
+    </div>
+  );
+}
+
+export function TeamRssLink({ abbr, fullName }: { abbr: string; fullName: string }) {
+  return (
+    <a
+      href={`/team/${abbr.toLowerCase()}/feed.xml`}
+      data-testid="team-rss-link"
+      className={focusRing}
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        minHeight: 44,
+        color: muted,
+        fontSize: 13,
+        fontWeight: 650,
+        textDecoration: "none",
+      }}
+    >
+      RSS for {fullName}
+    </a>
+  );
+}
+
+export const teamHubSurface: CSSProperties = {
+  background: surface,
+  border: `1px solid ${line}`,
+  borderRadius: 16,
+  padding: 16,
+  backgroundColor: paper,
+};

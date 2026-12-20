@@ -38,9 +38,11 @@ const kitStyle: CSSProperties = {
 export default function ShareKit({
   payload,
   heading = "Share this board",
+  redditLabel = ACTION_LABEL.reddit,
 }: {
   payload: ShareKitPayload;
   heading?: string;
+  redditLabel?: string;
 }) {
   const headingId = useId();
   const [done, setDone] = useState<ShareAction | null>(null);
@@ -78,7 +80,8 @@ export default function ShareKit({
     }
   };
 
-  const live = error ?? (done ? `${ACTION_DONE[done]} ${ACTION_LABEL[done]}` : "");
+  const labels: Record<ShareAction, string> = { ...ACTION_LABEL, reddit: redditLabel };
+  const live = error ?? (done ? `${ACTION_DONE[done]} ${labels[done]}` : "");
 
   return (
     <section data-testid="share-kit" aria-labelledby={headingId} className="min-w-0 max-w-full" style={kitStyle}>
@@ -119,7 +122,7 @@ export default function ShareKit({
                 fontWeight: 600,
               }}
             >
-              <span className="truncate">{active ? ACTION_DONE[action] : ACTION_LABEL[action]}</span>
+              <span className="truncate">{active ? ACTION_DONE[action] : labels[action]}</span>
             </button>
           );
         })}

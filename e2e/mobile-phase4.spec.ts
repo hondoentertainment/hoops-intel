@@ -43,8 +43,9 @@ test("Team page at 390px uses the phone profile", async ({ page }) => {
   await expect(profile.getByRole("tab", { name: /Editions/ })).toHaveAttribute("aria-selected", "true");
   await noHorizontalOverflow(page);
 
-  await page.goto("/team/not-a-team", { waitUntil: "domcontentloaded" });
-  await expect(page.getByRole("heading", { name: "Team not found" })).toBeVisible();
+  const missing = await page.goto("/team/not-a-team", { waitUntil: "domcontentloaded" });
+  expect(missing?.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "404 — Page not found" })).toBeVisible();
   expect(errors, `uncaught page errors:\n${errors.join("\n")}`).toHaveLength(0);
 });
 

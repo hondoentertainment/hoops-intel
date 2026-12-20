@@ -1131,9 +1131,14 @@ test("known routes rewrite to the SPA and unknown routes do not", () => {
   ]) {
     assert.equal(isSpa(path), true, path);
   }
-  for (const path of ["/not-a-hoops-page", "/rss.xml", "/sitemap.xml", "/assets/index-abc.js"]) {
+  for (const path of ["/not-a-hoops-page", "/rss.xml", "/sitemap.xml", "/assets/index-abc.js", "/team/xyz", "/team/minnesota-timberwolves", "/team/wolves"]) {
     assert.equal(isSpa(path), false, path);
   }
+  const minnesota = (vercel.redirects || []).find((rule) => rule.source === "/team/minnesota-timberwolves");
+  assert.equal(minnesota?.destination, "/team/min");
+  assert.equal(minnesota?.permanent, true);
+  const wolves = (vercel.redirects || []).find((rule) => rule.source === "/team/wolves");
+  assert.equal(wolves?.destination, "/team/min");
   const xml = readFileSync(join(ROOT, "public/sitemap.xml"), "utf8");
   const locs = [...xml.matchAll(/<loc>https:\/\/hoopsintel\.net([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
   assert.ok(locs.includes("/"));

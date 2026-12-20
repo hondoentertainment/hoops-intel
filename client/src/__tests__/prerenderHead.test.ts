@@ -67,6 +67,7 @@ describe("prerender head", () => {
     const lakers = headForRoute("/team/lal");
     expect(lakers.title).toContain("Lakers");
     expect(lakers.ogImage).toBe("https://hoopsintel.net/api/og?type=team&team=LAL");
+    expect(lakers.rssUrl).toBe("https://hoopsintel.net/team/lal/feed.xml");
     expect(lakers.noindex).toBe(false);
     const flagg = headForRoute("/player/cooper-flagg");
     expect(flagg.ogImage).toBe("https://hoopsintel.net/api/og?player=cooper-flagg");

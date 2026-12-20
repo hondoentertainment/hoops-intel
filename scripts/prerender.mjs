@@ -129,6 +129,10 @@ function applyHead(template, head) {
   html = setMeta(html, "name", "twitter:description", head.description);
   html = setMeta(html, "name", "twitter:image", head.ogImage);
   html = setCanonical(html, head.canonicalUrl);
+  if (head.rssUrl) {
+    const rss = `<link rel="alternate" type="application/rss+xml" title="${escapeAttr(head.rssTitle || "Hoops Intel")}" href="${escapeAttr(head.rssUrl)}" />`;
+    if (!html.includes(head.rssUrl)) html = html.replace("</head>", `${rss}\n</head>`);
+  }
   const robots = head.noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large";
   html = setMeta(html, "name", "robots", robots);
   if (head.jsonLd) {

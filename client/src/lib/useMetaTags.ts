@@ -14,6 +14,8 @@ interface MetaTags {
   ogType?: "website" | "article";
   noindex?: boolean;
   jsonLd?: Record<string, unknown>;
+  rssUrl?: string;
+  rssTitle?: string;
   enabled?: boolean;
 }
 
@@ -39,6 +41,21 @@ function setMeta(property: string, content: string) {
     el.setAttribute("content", content);
     document.head.appendChild(el);
   }
+}
+
+function setRssAlternate(href: string | undefined, title: string | undefined) {
+  const existing = document.querySelector('link[rel="alternate"][type="application/rss+xml"][data-hi-team-rss]') as HTMLLinkElement | null;
+  if (!href) {
+    existing?.remove();
+    return;
+  }
+  const el = existing ?? document.createElement("link");
+  el.rel = "alternate";
+  el.type = "application/rss+xml";
+  el.href = href;
+  if (title) el.title = title;
+  el.dataset.hiTeamRss = "1";
+  if (!existing) document.head.appendChild(el);
 }
 
 function setCanonical(href: string) {
@@ -71,6 +88,8 @@ export function useMetaTags({
   ogType,
   noindex,
   jsonLd,
+  rssUrl,
+  rssTitle,
   enabled = true,
 }: MetaTags) {
   const jsonLdKey = useMemo(() => (jsonLd ? JSON.stringify(jsonLd) : ""), [jsonLd]);
@@ -114,6 +133,7 @@ export function useMetaTags({
     if (canonicalUrl || ogUrl) {
       setCanonical(canonicalUrl || ogUrl || DEFAULTS.ogUrl);
     }
+    setRssAlternate(rssUrl, rssTitle);
     if (noindex !== undefined) {
       setMeta("robots", noindex ? "noindex, nofollow" : "index, follow");
     }
@@ -135,6 +155,7 @@ export function useMetaTags({
       if (prevRobots) setMeta("robots", prevRobots);
       else setMeta("robots", "index, follow");
       document.querySelector('script[data-hi-json-ld="page"]')?.remove();
+      setRssAlternate(undefined, undefined);
     };
-  }, [title, description, ogImage, ogUrl, canonicalUrl, ogType, noindex, jsonLdKey, enabled]);
+  }, [title, description, ogImage, ogUrl, canonicalUrl, ogType, noindex, jsonLdKey, rssUrl, rssTitle, enabled]);
 }

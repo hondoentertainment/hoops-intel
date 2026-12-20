@@ -24,6 +24,566 @@
       "source": "/archive/:date",
       "destination": "/edition/:date",
       "permanent": true
+    },
+    {
+      "source": "/team/76ers",
+      "destination": "/team/phi",
+      "permanent": true
+    },
+    {
+      "source": "/team/ATL",
+      "destination": "/team/atl",
+      "permanent": true
+    },
+    {
+      "source": "/team/atlanta-hawks",
+      "destination": "/team/atl",
+      "permanent": true
+    },
+    {
+      "source": "/team/bk",
+      "destination": "/team/brk",
+      "permanent": true
+    },
+    {
+      "source": "/team/bkn",
+      "destination": "/team/brk",
+      "permanent": true
+    },
+    {
+      "source": "/team/blazers",
+      "destination": "/team/por",
+      "permanent": true
+    },
+    {
+      "source": "/team/BOS",
+      "destination": "/team/bos",
+      "permanent": true
+    },
+    {
+      "source": "/team/boston-celtics",
+      "destination": "/team/bos",
+      "permanent": true
+    },
+    {
+      "source": "/team/BRK",
+      "destination": "/team/brk",
+      "permanent": true
+    },
+    {
+      "source": "/team/brooklyn-nets",
+      "destination": "/team/brk",
+      "permanent": true
+    },
+    {
+      "source": "/team/bucks",
+      "destination": "/team/mil",
+      "permanent": true
+    },
+    {
+      "source": "/team/bulls",
+      "destination": "/team/chi",
+      "permanent": true
+    },
+    {
+      "source": "/team/cavaliers",
+      "destination": "/team/cle",
+      "permanent": true
+    },
+    {
+      "source": "/team/cavs",
+      "destination": "/team/cle",
+      "permanent": true
+    },
+    {
+      "source": "/team/celtics",
+      "destination": "/team/bos",
+      "permanent": true
+    },
+    {
+      "source": "/team/CHA",
+      "destination": "/team/cha",
+      "permanent": true
+    },
+    {
+      "source": "/team/charlotte-hornets",
+      "destination": "/team/cha",
+      "permanent": true
+    },
+    {
+      "source": "/team/CHI",
+      "destination": "/team/chi",
+      "permanent": true
+    },
+    {
+      "source": "/team/chicago-bulls",
+      "destination": "/team/chi",
+      "permanent": true
+    },
+    {
+      "source": "/team/CLE",
+      "destination": "/team/cle",
+      "permanent": true
+    },
+    {
+      "source": "/team/cleveland-cavaliers",
+      "destination": "/team/cle",
+      "permanent": true
+    },
+    {
+      "source": "/team/clippers",
+      "destination": "/team/lac",
+      "permanent": true
+    },
+    {
+      "source": "/team/clips",
+      "destination": "/team/lac",
+      "permanent": true
+    },
+    {
+      "source": "/team/DAL",
+      "destination": "/team/dal",
+      "permanent": true
+    },
+    {
+      "source": "/team/dallas-mavericks",
+      "destination": "/team/dal",
+      "permanent": true
+    },
+    {
+      "source": "/team/DEN",
+      "destination": "/team/den",
+      "permanent": true
+    },
+    {
+      "source": "/team/denver-nuggets",
+      "destination": "/team/den",
+      "permanent": true
+    },
+    {
+      "source": "/team/DET",
+      "destination": "/team/det",
+      "permanent": true
+    },
+    {
+      "source": "/team/detroit-pistons",
+      "destination": "/team/det",
+      "permanent": true
+    },
+    {
+      "source": "/team/dubs",
+      "destination": "/team/gsw",
+      "permanent": true
+    },
+    {
+      "source": "/team/golden-state-warriors",
+      "destination": "/team/gsw",
+      "permanent": true
+    },
+    {
+      "source": "/team/grizz",
+      "destination": "/team/mem",
+      "permanent": true
+    },
+    {
+      "source": "/team/grizzlies",
+      "destination": "/team/mem",
+      "permanent": true
+    },
+    {
+      "source": "/team/gs",
+      "destination": "/team/gsw",
+      "permanent": true
+    },
+    {
+      "source": "/team/GSW",
+      "destination": "/team/gsw",
+      "permanent": true
+    },
+    {
+      "source": "/team/hawks",
+      "destination": "/team/atl",
+      "permanent": true
+    },
+    {
+      "source": "/team/heat",
+      "destination": "/team/mia",
+      "permanent": true
+    },
+    {
+      "source": "/team/hornets",
+      "destination": "/team/cha",
+      "permanent": true
+    },
+    {
+      "source": "/team/HOU",
+      "destination": "/team/hou",
+      "permanent": true
+    },
+    {
+      "source": "/team/houston-rockets",
+      "destination": "/team/hou",
+      "permanent": true
+    },
+    {
+      "source": "/team/IND",
+      "destination": "/team/ind",
+      "permanent": true
+    },
+    {
+      "source": "/team/indiana-pacers",
+      "destination": "/team/ind",
+      "permanent": true
+    },
+    {
+      "source": "/team/jazz",
+      "destination": "/team/uta",
+      "permanent": true
+    },
+    {
+      "source": "/team/kings",
+      "destination": "/team/sac",
+      "permanent": true
+    },
+    {
+      "source": "/team/knicks",
+      "destination": "/team/nyk",
+      "permanent": true
+    },
+    {
+      "source": "/team/la",
+      "destination": "/team/lal",
+      "permanent": true
+    },
+    {
+      "source": "/team/la-clippers",
+      "destination": "/team/lac",
+      "permanent": true
+    },
+    {
+      "source": "/team/la-lakers",
+      "destination": "/team/lal",
+      "permanent": true
+    },
+    {
+      "source": "/team/LAC",
+      "destination": "/team/lac",
+      "permanent": true
+    },
+    {
+      "source": "/team/lakers",
+      "destination": "/team/lal",
+      "permanent": true
+    },
+    {
+      "source": "/team/LAL",
+      "destination": "/team/lal",
+      "permanent": true
+    },
+    {
+      "source": "/team/los-angeles-clippers",
+      "destination": "/team/lac",
+      "permanent": true
+    },
+    {
+      "source": "/team/los-angeles-lakers",
+      "destination": "/team/lal",
+      "permanent": true
+    },
+    {
+      "source": "/team/magic",
+      "destination": "/team/orl",
+      "permanent": true
+    },
+    {
+      "source": "/team/mavericks",
+      "destination": "/team/dal",
+      "permanent": true
+    },
+    {
+      "source": "/team/mavs",
+      "destination": "/team/dal",
+      "permanent": true
+    },
+    {
+      "source": "/team/MEM",
+      "destination": "/team/mem",
+      "permanent": true
+    },
+    {
+      "source": "/team/memphis-grizzlies",
+      "destination": "/team/mem",
+      "permanent": true
+    },
+    {
+      "source": "/team/MIA",
+      "destination": "/team/mia",
+      "permanent": true
+    },
+    {
+      "source": "/team/miami-heat",
+      "destination": "/team/mia",
+      "permanent": true
+    },
+    {
+      "source": "/team/MIL",
+      "destination": "/team/mil",
+      "permanent": true
+    },
+    {
+      "source": "/team/milwaukee-bucks",
+      "destination": "/team/mil",
+      "permanent": true
+    },
+    {
+      "source": "/team/MIN",
+      "destination": "/team/min",
+      "permanent": true
+    },
+    {
+      "source": "/team/minnesota-timberwolves",
+      "destination": "/team/min",
+      "permanent": true
+    },
+    {
+      "source": "/team/nets",
+      "destination": "/team/brk",
+      "permanent": true
+    },
+    {
+      "source": "/team/new-orleans-pelicans",
+      "destination": "/team/nop",
+      "permanent": true
+    },
+    {
+      "source": "/team/new-york-knicks",
+      "destination": "/team/nyk",
+      "permanent": true
+    },
+    {
+      "source": "/team/no",
+      "destination": "/team/nop",
+      "permanent": true
+    },
+    {
+      "source": "/team/NOP",
+      "destination": "/team/nop",
+      "permanent": true
+    },
+    {
+      "source": "/team/nuggets",
+      "destination": "/team/den",
+      "permanent": true
+    },
+    {
+      "source": "/team/ny",
+      "destination": "/team/nyk",
+      "permanent": true
+    },
+    {
+      "source": "/team/NYK",
+      "destination": "/team/nyk",
+      "permanent": true
+    },
+    {
+      "source": "/team/OKC",
+      "destination": "/team/okc",
+      "permanent": true
+    },
+    {
+      "source": "/team/oklahoma-city-thunder",
+      "destination": "/team/okc",
+      "permanent": true
+    },
+    {
+      "source": "/team/ORL",
+      "destination": "/team/orl",
+      "permanent": true
+    },
+    {
+      "source": "/team/orlando-magic",
+      "destination": "/team/orl",
+      "permanent": true
+    },
+    {
+      "source": "/team/pacers",
+      "destination": "/team/ind",
+      "permanent": true
+    },
+    {
+      "source": "/team/pelicans",
+      "destination": "/team/nop",
+      "permanent": true
+    },
+    {
+      "source": "/team/pels",
+      "destination": "/team/nop",
+      "permanent": true
+    },
+    {
+      "source": "/team/PHI",
+      "destination": "/team/phi",
+      "permanent": true
+    },
+    {
+      "source": "/team/philadelphia-76ers",
+      "destination": "/team/phi",
+      "permanent": true
+    },
+    {
+      "source": "/team/phoenix-suns",
+      "destination": "/team/phx",
+      "permanent": true
+    },
+    {
+      "source": "/team/PHX",
+      "destination": "/team/phx",
+      "permanent": true
+    },
+    {
+      "source": "/team/pistons",
+      "destination": "/team/det",
+      "permanent": true
+    },
+    {
+      "source": "/team/POR",
+      "destination": "/team/por",
+      "permanent": true
+    },
+    {
+      "source": "/team/portland-trail-blazers",
+      "destination": "/team/por",
+      "permanent": true
+    },
+    {
+      "source": "/team/raps",
+      "destination": "/team/tor",
+      "permanent": true
+    },
+    {
+      "source": "/team/raptors",
+      "destination": "/team/tor",
+      "permanent": true
+    },
+    {
+      "source": "/team/rockets",
+      "destination": "/team/hou",
+      "permanent": true
+    },
+    {
+      "source": "/team/sa",
+      "destination": "/team/sas",
+      "permanent": true
+    },
+    {
+      "source": "/team/SAC",
+      "destination": "/team/sac",
+      "permanent": true
+    },
+    {
+      "source": "/team/sacramento-kings",
+      "destination": "/team/sac",
+      "permanent": true
+    },
+    {
+      "source": "/team/san-antonio-spurs",
+      "destination": "/team/sas",
+      "permanent": true
+    },
+    {
+      "source": "/team/SAS",
+      "destination": "/team/sas",
+      "permanent": true
+    },
+    {
+      "source": "/team/sixers",
+      "destination": "/team/phi",
+      "permanent": true
+    },
+    {
+      "source": "/team/spurs",
+      "destination": "/team/sas",
+      "permanent": true
+    },
+    {
+      "source": "/team/suns",
+      "destination": "/team/phx",
+      "permanent": true
+    },
+    {
+      "source": "/team/thunder",
+      "destination": "/team/okc",
+      "permanent": true
+    },
+    {
+      "source": "/team/timberwolves",
+      "destination": "/team/min",
+      "permanent": true
+    },
+    {
+      "source": "/team/TOR",
+      "destination": "/team/tor",
+      "permanent": true
+    },
+    {
+      "source": "/team/toronto-raptors",
+      "destination": "/team/tor",
+      "permanent": true
+    },
+    {
+      "source": "/team/trail-blazers",
+      "destination": "/team/por",
+      "permanent": true
+    },
+    {
+      "source": "/team/twolves",
+      "destination": "/team/min",
+      "permanent": true
+    },
+    {
+      "source": "/team/UTA",
+      "destination": "/team/uta",
+      "permanent": true
+    },
+    {
+      "source": "/team/utah-jazz",
+      "destination": "/team/uta",
+      "permanent": true
+    },
+    {
+      "source": "/team/warriors",
+      "destination": "/team/gsw",
+      "permanent": true
+    },
+    {
+      "source": "/team/WAS",
+      "destination": "/team/was",
+      "permanent": true
+    },
+    {
+      "source": "/team/washington-wizards",
+      "destination": "/team/was",
+      "permanent": true
+    },
+    {
+      "source": "/team/wiz",
+      "destination": "/team/was",
+      "permanent": true
+    },
+    {
+      "source": "/team/wizards",
+      "destination": "/team/was",
+      "permanent": true
+    },
+    {
+      "source": "/team/wolves",
+      "destination": "/team/min",
+      "permanent": true
+    },
+    {
+      "source": "/team/wsh",
+      "destination": "/team/was",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -40,7 +600,127 @@
       "destination": "/spa.html"
     },
     {
-      "source": "/team/:abbr",
+      "source": "/team/:abbr/feed.xml",
+      "destination": "/api/team-feed?team=:abbr"
+    },
+    {
+      "source": "/team/atl",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/bos",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/brk",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/cha",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/chi",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/cle",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/dal",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/den",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/det",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/gsw",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/hou",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/ind",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/lac",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/lal",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/mem",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/mia",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/mil",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/min",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/nop",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/nyk",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/okc",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/orl",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/phi",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/phx",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/por",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/sac",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/sas",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/tor",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/uta",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/team/was",
       "destination": "/spa.html"
     },
     {
@@ -436,6 +1116,19 @@
         {
           "key": "Cache-Control",
           "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/team/:abbr/feed.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/rss+xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, s-maxage=3600"
         }
       ]
     },
@@ -1061,6 +1754,9 @@
     },
     "api/unsubscribe-digest.ts": {
       "maxDuration": 30
+    },
+    "api/team-feed.ts": {
+      "maxDuration": 10
     }
   }
 }

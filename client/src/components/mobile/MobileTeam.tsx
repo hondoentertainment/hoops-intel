@@ -1,5 +1,8 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
 import ErrorBlock from "../ErrorBlock";
+import { TeamHubBoard, TeamRssLink } from "../TeamHubBoard";
+import type { TeamRecentResult, TeamUpcomingGame } from "../../lib/teamSchedule";
+import type { FeedStatus } from "../../lib/useTeamHubFeeds";
 import { slugify } from "../../lib/searchUtils";
 import { addFavoriteTeam, getPreferences, removeFavoriteTeam } from "../../lib/userPreferences";
 import {
@@ -95,6 +98,11 @@ export default function MobileTeam({
   unavailable,
   updatedLabel,
   desk,
+  upcoming = [],
+  recent = [],
+  scheduleStatus = "loading",
+  resultsStatus = "loading",
+  share,
 }: {
   abbr: string;
   fullName: string;
@@ -111,6 +119,11 @@ export default function MobileTeam({
   unavailable: boolean;
   updatedLabel: string;
   desk?: ReactNode;
+  upcoming?: readonly TeamUpcomingGame[];
+  recent?: readonly TeamRecentResult[];
+  scheduleStatus?: FeedStatus;
+  resultsStatus?: FeedStatus;
+  share?: ReactNode;
 }) {
   const [tab, setTab] = useState<TabId>("overview");
   const [following, setFollowing] = useState(() =>
@@ -400,6 +413,10 @@ export default function MobileTeam({
             {shareNote}
           </p>
         ) : null}
+        <div style={{ marginTop: 8 }}>
+          <TeamRssLink abbr={abbr} fullName={fullName} />
+        </div>
+        {share}
       </header>
 
       <div
@@ -573,6 +590,14 @@ export default function MobileTeam({
 
       {tab === "schedule" ? (
         <div style={{ display: "flex", flexDirection: "column", gap: 22, padding: "22px 16px 0" }}>
+          <TeamHubBoard
+            abbr={abbr}
+            upcoming={upcoming}
+            recent={recent}
+            scheduleStatus={scheduleStatus}
+            resultsStatus={resultsStatus}
+            compact
+          />
           <section>
             <SectionHead title="Tonight" />
             {tonight.length === 0 ? (
@@ -581,18 +606,6 @@ export default function MobileTeam({
               </p>
             ) : (
               tonight.map((game) => <PreviewCard key={phoneGameHref(game)} game={game} />)
-            )}
-          </section>
-          <section>
-            <SectionHead title="Latest final" />
-            {results.length === 0 ? (
-              <p style={{ margin: "12px 0 0", fontSize: 15, lineHeight: "22px", color: muted }}>
-                No final for {abbr} on this edition.
-              </p>
-            ) : (
-              results.map((game) => (
-                <ResultCard key={game.href} result={game.result} scoreLine={game.scoreLine} leader={game.leader} recap={game.recap} href={game.href} />
-              ))
             )}
           </section>
           <section data-testid="mobile-team-injuries">

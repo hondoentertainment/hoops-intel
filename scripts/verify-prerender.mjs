@@ -210,6 +210,12 @@ try {
   const nopeBody = await nope.text();
   if (nope.status !== 404) fail(`/nope returned ${nope.status}, expected 404`);
   if (!/not found/i.test(nopeBody)) fail("/nope body is not the desk 404");
+  const unknownTeam = await fetch(`http://127.0.0.1:${port}/team/xyz`);
+  const unknownTeamBody = await unknownTeam.text();
+  if (unknownTeam.status !== 404) fail(`/team/xyz returned ${unknownTeam.status}, expected 404`);
+  if (!/not found/i.test(unknownTeamBody)) fail("/team/xyz body is not the desk 404");
+  const wolves = await fetch(`http://127.0.0.1:${port}/team/min`);
+  if (wolves.status !== 200) fail(`/team/min returned ${wolves.status}`);
   const standings = await fetch(`http://127.0.0.1:${port}/standings`);
   const standingsHtml = await standings.text();
   if (standings.status !== 200) fail(`/standings returned ${standings.status}`);

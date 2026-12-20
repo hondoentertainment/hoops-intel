@@ -18,6 +18,7 @@ import {
   playoffPictureShare,
   playoffSeriesShare,
   powerRankingsShare,
+  teamShare,
   redditAttribution,
   shareFilename,
   xWeightedLength,
@@ -218,6 +219,21 @@ describe("share kit formatters", () => {
     expect(gameMarkdown).toContain("Wembanyama dunk");
     expect(gameMarkdown).toContain("https://hoopsintel.net/game/SAS-CLE-20261219");
     expect(formatXShare(gameStoryShare(story, "SAS-CLE-20261219"))).toContain("https://hoopsintel.net/game/SAS-CLE-20261219");
+  });
+
+  it("builds a team snapshot that points at the team OG card", () => {
+    const payload = teamShare({
+      abbr: "MIN",
+      name: "Minnesota Timberwolves",
+      record: "18-10",
+      seed: "West #4",
+      recent: [{ date: "2026-12-18", opponent: "LAL", home: true, teamScore: 118, oppScore: 121, win: false }],
+      upcoming: [{ date: "2026-12-21", opponent: "DEN", home: false, restLabel: "1 day rest" }],
+    });
+    expect(payload.ogPath).toBe("/api/og?type=team&team=MIN");
+    expect(payload.route).toBe("/team/min");
+    expect(formatRedditShare(payload)).toContain("Minnesota Timberwolves");
+    expect(formatRedditShare(payload)).toContain("| 2026-12-18 | vs LAL | 118-121 | L |");
   });
 
   it("classifies PNG magic bytes and SVG fallbacks, and builds clean filenames", () => {

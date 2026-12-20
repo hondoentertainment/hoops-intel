@@ -376,6 +376,64 @@ export function leagueLeadersShare(input: {
   };
 }
 
+export function teamShare(input: {
+  abbr: string;
+  name: string;
+  record?: string;
+  seed?: string;
+  recent?: { date: string; opponent: string; home: boolean; teamScore: number; oppScore: number; win: boolean }[];
+  upcoming?: { date: string; opponent: string; home: boolean; restLabel: string }[];
+}): ShareKitPayload {
+  const abbr = input.abbr.toUpperCase();
+  const route = `/team/${abbr.toLowerCase()}`;
+  const title = `${input.name} team snapshot`;
+  const tables: ShareTable[] = [];
+  if (input.record || input.seed) {
+    tables.push({
+      caption: "Desk standing",
+      headers: ["Team", "Record", "Seed"],
+      rows: [[input.name, input.record || "—", input.seed || "—"]],
+    });
+  }
+  if (input.recent?.length) {
+    tables.push({
+      caption: "Recent results",
+      headers: ["Date", "Opponent", "Score", "Result"],
+      rows: input.recent.map((game) => [
+        game.date,
+        `${game.home ? "vs" : "at"} ${game.opponent}`,
+        `${game.teamScore}-${game.oppScore}`,
+        game.win ? "W" : "L",
+      ]),
+    });
+  }
+  if (input.upcoming?.length) {
+    tables.push({
+      caption: "Upcoming schedule",
+      headers: ["Date", "Opponent", "Rest"],
+      rows: input.upcoming.map((game) => [
+        game.date,
+        `${game.home ? "vs" : "at"} ${game.opponent}`,
+        game.restLabel,
+      ]),
+    });
+  }
+  const xLines = [
+    input.record ? `${abbr} ${input.record}${input.seed ? ` · ${input.seed}` : ""}` : "",
+    ...(input.recent ?? []).slice(0, 3).map((game) => `${game.win ? "W" : "L"} ${game.home ? "vs" : "at"} ${game.opponent} ${game.teamScore}-${game.oppScore}`),
+    ...(input.upcoming ?? []).slice(0, 3).map((game) => `${game.date} ${game.home ? "vs" : "at"} ${game.opponent} · ${game.restLabel}`),
+  ].filter(Boolean);
+  return {
+    title,
+    route,
+    tables,
+    xHeadline: title,
+    xLines,
+    filename: shareFilename(`team-${abbr.toLowerCase()}`),
+    ogPath: `/api/og?type=team&team=${encodeURIComponent(abbr)}`,
+  };
+}
+
 export function gameStoryShare(story: GameStory, gameId: string): ShareKitPayload {
   const route = `/game/${gameId}`;
   const title = `How ${story.away} at ${story.home} turned`;
