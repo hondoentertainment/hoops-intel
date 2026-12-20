@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import ToolPageLayout from "../components/ToolPageLayout";
 import TeamLogo from "../components/TeamLogo";
+import ShareKit from "../components/ShareKit";
 import { EmptyState } from "../components/enhanced/EnhancedUi";
+import { powerRankingsShare } from "../lib/shareKit";
 import { teamSlug } from "../lib/identity";
 import {
   deskNote,
@@ -254,6 +256,7 @@ export default function PowerRankings() {
                 </button>
               ))}
           </div>
+          <ShareKit payload={powerRankingsShare(rows, seasonLabel)} heading="Share these rankings" />
           {!hasPrior ? (
             <p className="text-sm mb-4" style={{ color: "var(--hi-muted, #686359)" }}>
               No earlier week is stored on this desk yet, so there are no movement arrows. The next Monday starts the comparison.

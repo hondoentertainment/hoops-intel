@@ -8,6 +8,8 @@ import {
   type StoryRun,
 } from "../lib/gameNarrative";
 import { canonicalizeTeamCode } from "../lib/identity";
+import ShareKit from "./ShareKit";
+import { gameStoryShare } from "../lib/shareKit";
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--hi-focus,#1D4E89)]";
@@ -364,7 +366,8 @@ function QuarterTable({ story }: { story: GameStory }) {
   );
 }
 
-function ReadyStory({ story, status }: { story: GameStory; status: "live" | "final" }) {
+function ReadyStory({ story, status, gameId }: { story: GameStory; status: "live" | "final"; gameId?: string }) {
+  const storyGameId = gameId?.trim() || "";
   const runHeading = story.runs.some((run) => run.kind === "run") ? "Why those runs happened" : "Longest unanswered stretch";
   const subline = status === "live"
     ? `${story.through ? `Through ${story.through}. ` : ""}Figures update from ESPN while this page is open.`
@@ -438,11 +441,12 @@ function ReadyStory({ story, status }: { story: GameStory; status: "live" | "fin
       <p className="text-[13px] leading-[18px] break-words" style={mutedStyle()}>
         Source: ESPN game summary. Hoops Intel does not calculate a win probability of its own.
       </p>
+      {storyGameId ? <ShareKit payload={gameStoryShare(story, storyGameId)} heading="Share how this game turned" /> : null}
     </div>
   );
 }
 
-export function GameNarrativeView({ state }: { state: NarrativeViewState }) {
+export function GameNarrativeView({ state, gameId }: { state: NarrativeViewState; gameId?: string }) {
   const headingId = useId();
   if (state.phase === "idle") return null;
   const kicker = state.phase === "upcoming"
@@ -471,7 +475,7 @@ export function GameNarrativeView({ state }: { state: NarrativeViewState }) {
       {state.phase === "holding" ? (
         <p role="status" data-testid="game-story-holding" className="text-[15px] leading-6 break-words" style={proseStyle()}>{state.message}</p>
       ) : null}
-      {state.phase === "ready" ? <ReadyStory story={state.story} status={state.status} /> : null}
+      {state.phase === "ready" ? <ReadyStory story={state.story} status={state.status} gameId={gameId} /> : null}
     </section>
   );
 }

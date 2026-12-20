@@ -78,6 +78,8 @@ describe("rankings pages", () => {
     expect(within(board).getAllByRole("listitem")).toHaveLength(30);
     expect(screen.getByText(/No earlier week is stored on this desk yet/i)).toBeTruthy();
     expect(within(board).getByText(/is No\. 1 at/)).toBeTruthy();
+    expect(screen.getByTestId("share-kit")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Copy Reddit table" })).toBeTruthy();
     vi.unstubAllGlobals();
   });
 

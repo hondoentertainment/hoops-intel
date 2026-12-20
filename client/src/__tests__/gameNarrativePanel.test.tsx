@@ -56,6 +56,16 @@ describe("GameNarrativeView", () => {
     expect(screen.getByTestId("game-story").textContent ?? "").not.toMatch(/odds|spread|wager/i);
   });
 
+  it("offers the share kit on a ready turning-point card when a game id is present", () => {
+    const story = storyWithLongRun();
+    render(<GameNarrativeView state={{ phase: "ready", status: "final", story }} gameId="SAS-CLE-20261219" />);
+    expect(screen.getByTestId("share-kit")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Share how this game turned" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Copy Reddit table" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Copy for X" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Download PNG" })).toBeInTheDocument();
+  });
+
   it("shows the quarter-score limitation when play-by-play is missing", () => {
     const story = buildGameStory({
       away: "SAS",

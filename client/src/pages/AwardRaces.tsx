@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import ToolPageLayout from "../components/ToolPageLayout";
 import TeamLogo from "../components/TeamLogo";
+import ShareKit from "../components/ShareKit";
 import { EmptyState } from "../components/enhanced/EnhancedUi";
+import { awardsShare } from "../lib/shareKit";
 import {
   MVP_MIN_GAMES,
   ROOKIE_MIN_GAMES,
@@ -305,6 +307,16 @@ export default function AwardRaces() {
 
       {ready && boards ? (
         <>
+          {boards.mvp.ranked.length > 0 || (boards.rookie?.ranked.length ?? 0) > 0 ? (
+            <ShareKit
+              payload={awardsShare({
+                mvp: boards.mvp.ranked,
+                rookie: boards.rookie?.ranked ?? [],
+                seasonLabel: ready.seasonLabel ?? undefined,
+              })}
+              heading="Share these races"
+            />
+          ) : null}
           <RaceSection
             id="mvp-race"
             kicker="Most valuable player"

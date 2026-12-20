@@ -23,6 +23,8 @@ import { DeskFilterChip } from "../../components/enhanced/EnhancedUi";
 import { PlayoffMoversDesk } from "./PlayoffMoversDesk";
 import { PlayoffBracketBoard } from "./PlayoffBracketBoard";
 import { TeamPageLinks } from "../TeamPageLinks";
+import ShareKit from "../ShareKit";
+import { playoffSeedsShare, playoffSeriesShare } from "../../lib/shareKit";
 import { useStandings } from "../../lib/useStandings";
 import type { ConferenceId, NbaStandings, StandingRow } from "../../lib/standings";
 
@@ -539,6 +541,7 @@ function PlayoffHoldingState() {
       {loading && data == null ? <HoldingLoading /> : null}
       {unavailable ? <HoldingFallback onRetry={() => void refresh()} /> : null}
       {data ? <SeedingBoard data={data} /> : null}
+      {data ? <ShareKit payload={playoffSeedsShare(data)} heading="Share these seeds" /> : null}
       <HoldingNav />
     </section>
   );
@@ -622,6 +625,7 @@ function PlayoffsLiveDesk({ series }: { series: readonly PlayoffSeries[] }) {
       <StickyRibbon series={mergedSeries} />
       <div className="desk-page-main max-w-[1400px] mx-auto">
         <TeamPageLinks id="playoff-teams" />
+        {hasBoard ? <ShareKit payload={playoffSeriesShare(mergedSeries)} heading="Share this board" /> : null}
         {hasBoard && (
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <DataTrustBadge variant={hasLive ? "live" : "espn"} fetchedAt={liveData?.fetchedAt} />

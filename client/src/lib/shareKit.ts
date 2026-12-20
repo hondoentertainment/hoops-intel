@@ -1,0 +1,456 @@
+import type { RaceCandidate } from "./awardRaces";
+import type { GameStory } from "./gameNarrative";
+import type { LeaderBoard } from "./leagueLeaders";
+import type { PlayoffSeries } from "./playoffData";
+import { formatMeanWins, formatShare, type SeedShare } from "./playoffPicture";
+import type { PowerRankRow } from "./powerRankings";
+import type { NbaStandings, StandingRow } from "./standings";
+
+export const SHARE_ORIGIN = "https://hoopsintel.net";
+export const X_CHAR_LIMIT = 280;
+export const X_URL_WEIGHT = 23;
+
+export interface ShareTable {
+  caption?: string;
+  headers: string[];
+  rows: string[][];
+}
+
+export interface ShareKitPayload {
+  title: string;
+  route: string;
+  tables: ShareTable[];
+  xHeadline: string;
+  xLines: string[];
+  filename: string;
+  ogPath: string;
+}
+
+const PNG_MAGIC = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+
+export function normalizeShareRoute(route: string): string {
+  const trimmed = String(route ?? "").trim() || "/";
+  const withSlash = trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
+  const path = withSlash.split("?")[0]?.split("#")[0] ?? "/";
+  if (path.length > 1 && path.endsWith("/")) return path.slice(0, -1);
+  return path || "/";
+}
+
+export function canonicalShareUrl(route: string): string {
+  return `${SHARE_ORIGIN}${normalizeShareRoute(route)}`;
+}
+
+export function redditAttribution(route: string): string {
+  return `Source: [Hoops Intel](${canonicalShareUrl(route)})`;
+}
+
+export function escapeMarkdownCell(value: string): string {
+  return String(value ?? "")
+    .replace(/\r\n|\r|\n/g, " ")
+    .replace(/\\/g, "\\\\")
+    .replace(/\|/g, "\\|")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function formatMarkdownTable(table: ShareTable): string {
+  const headers = table.headers.map(escapeMarkdownCell);
+  const divider = headers.map(() => "---");
+  const rows = table.rows.map((row) => headers.map((_, index) => escapeMarkdownCell(row[index] ?? "")));
+  const lines = [
+    `| ${headers.join(" | ")} |`,
+    `| ${divider.join(" | ")} |`,
+    ...rows.map((row) => `| ${row.join(" | ")} |`),
+  ];
+  if (table.caption) return `${escapeMarkdownCell(table.caption)}\n\n${lines.join("\n")}`;
+  return lines.join("\n");
+}
+
+export function formatRedditShare(payload: ShareKitPayload): string {
+  const blocks = [`**${escapeMarkdownCell(payload.title)}**`];
+  for (const table of payload.tables) {
+    if (table.headers.length === 0) continue;
+    blocks.push(formatMarkdownTable(table));
+  }
+  blocks.push(redditAttribution(payload.route));
+  return `${blocks.join("\n\n")}\n`;
+}
+
+export function xWeightedLength(text: string): number {
+  return text.replace(/https?:\/\/\S+/g, "x".repeat(X_URL_WEIGHT)).length;
+}
+
+export function formatXShare(payload: ShareKitPayload, limit = X_CHAR_LIMIT): string {
+  const url = canonicalShareUrl(payload.route);
+  const headline = payload.xHeadline.trim() || payload.title.trim();
+  const bullets = payload.xLines.map((line) => line.trim()).filter(Boolean);
+  const assemble = (lines: string[]) => [headline, ...lines, url].filter(Boolean).join("\n");
+
+  let kept = [...bullets];
+  let text = assemble(kept);
+  while (kept.length > 0 && xWeightedLength(text) > limit) {
+    kept = kept.slice(0, -1);
+    text = assemble(kept);
+  }
+  if (xWeightedLength(text) <= limit) return text;
+
+  const budget = Math.max(0, limit - X_URL_WEIGHT - 1);
+  const clipped = headline.length > budget ? `${headline.slice(0, Math.max(0, budget - 1)).trimEnd()}…` : headline;
+  return `${clipped}\n${url}`;
+}
+
+export function shareFilename(slug: string): string {
+  const clean = String(slug ?? "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return `hoops-intel-${clean || "share"}.png`;
+}
+
+export function isPngBytes(bytes: Uint8Array): boolean {
+  if (bytes.length < PNG_MAGIC.length) return false;
+  return PNG_MAGIC.every((value, index) => bytes[index] === value);
+}
+
+export function looksLikeSvg(contentType: string, text: string): boolean {
+  const type = contentType.toLowerCase();
+  if (type.includes("image/svg+xml") || type.includes("svg")) return true;
+  const start = text.trimStart().slice(0, 200).toLowerCase();
+  return start.startsWith("<svg") || (start.startsWith("<?xml") && start.includes("<svg"));
+}
+
+export type OgKind = "png" | "svg" | "other";
+
+export function classifyOgPayload(contentType: string, bytes: Uint8Array, text = ""): OgKind {
+  if (isPngBytes(bytes) || contentType.toLowerCase().includes("image/png")) {
+    return isPngBytes(bytes) ? "png" : "other";
+  }
+  const body = text || new TextDecoder().decode(bytes);
+  if (looksLikeSvg(contentType, body)) return "svg";
+  return "other";
+}
+
+function signedMargin(value: number): string {
+  return `${value > 0 ? "+" : ""}${value.toFixed(1)}`;
+}
+
+function record(wins: number, losses: number): string {
+  return `${wins}-${losses}`;
+}
+
+export function powerRankingsShare(rows: PowerRankRow[], seasonLabel = ""): ShareKitPayload {
+  const title = seasonLabel ? `Hoops Intel power rankings · ${seasonLabel}` : "Hoops Intel power rankings";
+  return {
+    title,
+    route: "/power-rankings",
+    tables: [
+      {
+        headers: ["Rank", "Team", "Record", "Diff", "Last 10", "Streak"],
+        rows: rows.map((row) => [
+          String(row.rank),
+          row.name,
+          record(row.wins, row.losses),
+          signedMargin(row.margin),
+          row.last10,
+          row.streak || "—",
+        ]),
+      },
+    ],
+    xHeadline: title,
+    xLines: rows.slice(0, 10).map((row) => `${row.rank}. ${row.team} ${record(row.wins, row.losses)} (${signedMargin(row.margin)})`),
+    filename: shareFilename("power-rankings"),
+    ogPath: "/api/og?type=edition",
+  };
+}
+
+function raceTable(caption: string, rows: RaceCandidate[]): ShareTable {
+  return {
+    caption,
+    headers: ["Rank", "Player", "Team", "Line", "Score"],
+    rows: rows.map((row) => [String(row.rank), row.name, row.team, row.line, row.score.toFixed(1)]),
+  };
+}
+
+export function awardsShare(input: {
+  mvp: RaceCandidate[];
+  rookie: RaceCandidate[];
+  seasonLabel?: string;
+}): ShareKitPayload {
+  const season = input.seasonLabel ? ` · ${input.seasonLabel}` : "";
+  const title = `Hoops Intel award races${season}`;
+  const tables: ShareTable[] = [];
+  if (input.mvp.length) tables.push(raceTable("MVP race", input.mvp));
+  if (input.rookie.length) tables.push(raceTable("Rookie of the Year race", input.rookie));
+  const xLines = [
+    ...input.mvp.slice(0, 5).map((row) => `MVP ${row.rank}. ${row.name} (${row.team}) ${row.line}`),
+    ...input.rookie.slice(0, 3).map((row) => `ROY ${row.rank}. ${row.name} (${row.team}) ${row.line}`),
+  ];
+  return {
+    title,
+    route: "/awards",
+    tables,
+    xHeadline: title,
+    xLines,
+    filename: shareFilename("awards"),
+    ogPath: "/api/og?type=edition",
+  };
+}
+
+function pictureTable(caption: string, rows: SeedShare[]): ShareTable {
+  return {
+    caption,
+    headers: ["Team", "Record", "Seed", "Top 6", "Play-in", "Out", "Avg wins"],
+    rows: rows.map((row) => [
+      row.team,
+      record(row.wins, row.losses),
+      String(row.modalSeed),
+      formatShare(row.playoff),
+      formatShare(row.playIn),
+      formatShare(row.out),
+      formatMeanWins(row.meanWins),
+    ]),
+  };
+}
+
+export function playoffPictureShare(input: {
+  east: SeedShare[];
+  west: SeedShare[];
+  seasonLabel?: string;
+}): ShareKitPayload {
+  const season = input.seasonLabel ? ` · ${input.seasonLabel}` : "";
+  const title = `Hoops Intel playoff picture${season}`;
+  const top = (rows: SeedShare[]) =>
+    [...rows]
+      .sort((a, b) => b.playoff - a.playoff || a.modalSeed - b.modalSeed)
+      .slice(0, 4)
+      .map((row) => `${row.team} ${formatShare(row.playoff)} top 6`);
+  return {
+    title,
+    route: "/tools/playoff-picture",
+    tables: [pictureTable("East", input.east), pictureTable("West", input.west)],
+    xHeadline: `${title} (shares, not odds)`,
+    xLines: [`East: ${top(input.east).join(", ")}`, `West: ${top(input.west).join(", ")}`],
+    filename: shareFilename("playoff-picture"),
+    ogPath: "/api/og?type=edition",
+  };
+}
+
+function seedTable(caption: string, rows: StandingRow[]): ShareTable {
+  return {
+    caption,
+    headers: ["Seed", "Team", "Record", "GB", "Zone"],
+    rows: [...rows]
+      .sort((a, b) => a.seed - b.seed)
+      .map((row) => [String(row.seed), row.team, record(row.wins, row.losses), row.gb, row.zone]),
+  };
+}
+
+export function playoffSeedsShare(standings: NbaStandings): ShareKitPayload {
+  const title = `Hoops Intel playoff seeds · ${standings.seasonLabel}`;
+  return {
+    title,
+    route: "/playoffs",
+    tables: [seedTable("East", standings.east), seedTable("West", standings.west)],
+    xHeadline: title,
+    xLines: [
+      `East: ${standings.east
+        .slice()
+        .sort((a, b) => a.seed - b.seed)
+        .slice(0, 8)
+        .map((row) => `${row.seed}. ${row.team}`)
+        .join(", ")}`,
+      `West: ${standings.west
+        .slice()
+        .sort((a, b) => a.seed - b.seed)
+        .slice(0, 8)
+        .map((row) => `${row.seed}. ${row.team}`)
+        .join(", ")}`,
+    ],
+    filename: shareFilename("playoffs"),
+    ogPath: "/api/og?type=edition",
+  };
+}
+
+export function playoffSeriesShare(series: readonly PlayoffSeries[]): ShareKitPayload {
+  const title = "Hoops Intel playoff board";
+  return {
+    title,
+    route: "/playoffs",
+    tables: [
+      {
+        headers: ["Series", "Round", "Score", "Status"],
+        rows: series.map((row) => [
+          `${row.higherTeam} vs ${row.lowerTeam}`,
+          row.round,
+          `${row.higherTeam} ${row.higherWins}-${row.lowerWins} ${row.lowerTeam}`,
+          row.status,
+        ]),
+      },
+    ],
+    xHeadline: title,
+    xLines: series.slice(0, 8).map((row) => `${row.higherTeam} ${row.higherWins}-${row.lowerWins} ${row.lowerTeam} · ${row.status}`),
+    filename: shareFilename("playoffs"),
+    ogPath: "/api/og?type=edition",
+  };
+}
+
+export function leagueLeadersShare(input: {
+  categories: LeaderBoard[];
+  seasonLabel?: string;
+  selected?: string;
+}): ShareKitPayload {
+  const selected = input.categories.find((board) => board.id === input.selected);
+  const boards = selected ? [selected] : input.categories;
+  const season = input.seasonLabel ? ` · ${input.seasonLabel}` : "";
+  const title = selected
+    ? `Hoops Intel ${selected.label.toLowerCase()}${season}`
+    : `Hoops Intel league leaders${season}`;
+  const route = "/league-leaders";
+  return {
+    title,
+    route,
+    tables: boards.map((board) => ({
+      caption: board.label,
+      headers: ["Rank", "Player", "Team", "Value", "GP"],
+      rows: board.leaders.map((row) => [String(row.rank), row.name, row.team || "—", row.value, row.games]),
+    })),
+    xHeadline: title,
+    xLines: boards.flatMap((board) =>
+      board.leaders.slice(0, selected ? 8 : 3).map((row) => `${board.label.split(" ")[0]} ${row.rank}. ${row.name} ${row.value}`),
+    ),
+    filename: shareFilename(selected ? `league-leaders-${selected.id}` : "league-leaders"),
+    ogPath: "/api/og?type=edition",
+  };
+}
+
+export function gameStoryShare(story: GameStory, gameId: string): ShareKitPayload {
+  const route = `/game/${gameId}`;
+  const title = `How ${story.away} at ${story.home} turned`;
+  const tables: ShareTable[] = [];
+  if (story.quarters.length) {
+    tables.push({
+      caption: "Quarter scores",
+      headers: ["Quarter", story.away, story.home],
+      rows: story.quarters.map((quarter) => [quarter.label, String(quarter.away), String(quarter.home)]),
+    });
+  }
+  if (story.runs.length) {
+    tables.push({
+      caption: "Runs",
+      headers: ["Team", "Points", "When", "Score"],
+      rows: story.runs.map((run) => [run.team, String(run.points), `${run.startWhen}–${run.endWhen}`, `${run.fromScore} → ${run.toScore}`]),
+    });
+  }
+  if (story.leadChangeMoments.length) {
+    tables.push({
+      caption: "Lead changes",
+      headers: ["When", "Leader", "Score", "Play"],
+      rows: story.leadChangeMoments.map((moment) => [moment.when, moment.leader, moment.score, moment.text || "—"]),
+    });
+  }
+  const xLines = [
+    story.swingNote,
+    story.largestLeadNote,
+    ...story.runs.slice(0, 3).map((run) => run.note),
+    ...story.leadChangeMoments.slice(-2).map((moment) => `${moment.when}: ${moment.leader} led ${moment.score}`),
+  ].filter((line): line is string => Boolean(line && line.trim()));
+  return {
+    title,
+    route,
+    tables,
+    xHeadline: title,
+    xLines,
+    filename: shareFilename(`game-${gameId}`),
+    ogPath: `/api/og?type=game&gameId=${encodeURIComponent(gameId)}`,
+  };
+}
+
+export async function copyShareText(value: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(value);
+      return true;
+    }
+  } catch {
+    // Fall through to the textarea path used when clipboard permission is blocked.
+  }
+  const el = document.createElement("textarea");
+  el.value = value;
+  el.setAttribute("readonly", "");
+  el.style.position = "fixed";
+  el.style.left = "-9999px";
+  document.body.appendChild(el);
+  el.select();
+  const ok = document.execCommand("copy");
+  document.body.removeChild(el);
+  return ok;
+}
+
+function triggerDownload(blob: Blob, filename: string) {
+  const href = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = href;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(href);
+}
+
+export async function rasterizeSvgToPng(svgText: string): Promise<Blob> {
+  const blob = new Blob([svgText], { type: "image/svg+xml" });
+  const url = URL.createObjectURL(blob);
+  try {
+    const image = new Image();
+    image.decoding = "async";
+    const loaded = new Promise<void>((resolve, reject) => {
+      image.onload = () => resolve();
+      image.onerror = () => reject(new Error("SVG graphic could not be drawn."));
+    });
+    image.src = url;
+    await loaded;
+    const width = image.naturalWidth || 1200;
+    const height = image.naturalHeight || 630;
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("PNG canvas is unavailable.");
+    context.fillStyle = "#F6F4EF";
+    context.fillRect(0, 0, width, height);
+    context.drawImage(image, 0, 0, width, height);
+    const png = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+    if (!png) throw new Error("PNG conversion failed.");
+    return png;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+async function pngFromResponse(response: Response): Promise<Blob> {
+  const buffer = new Uint8Array(await response.arrayBuffer());
+  const type = response.headers.get("content-type") ?? "";
+  const text = new TextDecoder().decode(buffer);
+  const kind = classifyOgPayload(type, buffer, text);
+  if (kind === "png") return new Blob([buffer], { type: "image/png" });
+  if (kind === "svg") return rasterizeSvgToPng(text);
+  throw new Error("The graphic endpoint did not return a PNG.");
+}
+
+export async function downloadSharePng(ogPath: string, filename: string): Promise<"png" | "fallback"> {
+  const primary = await fetch(ogPath, { headers: { Accept: "image/png,image/svg+xml,image/*" } });
+  if (primary.ok) {
+    try {
+      const png = await pngFromResponse(primary);
+      triggerDownload(png, filename);
+      return "png";
+    } catch {
+      // HTML, JSON, or a failed SVG rasterize falls through to the desk PNG.
+    }
+  }
+  const fallback = await fetch("/og/desk.png", { headers: { Accept: "image/png" } });
+  if (!fallback.ok) throw new Error("The share graphic is unavailable.");
+  const png = await pngFromResponse(fallback);
+  triggerDownload(png, filename);
+  return "fallback";
+}

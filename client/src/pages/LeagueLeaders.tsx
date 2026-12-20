@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState } from "react";
 import ToolPageLayout from "../components/ToolPageLayout";
 import TeamLogo from "../components/TeamLogo";
 import ShareButton from "../components/ShareButton";
+import ShareKit from "../components/ShareKit";
 import { EnhancedButton } from "../components/enhanced/EnhancedUi";
+import { leagueLeadersShare } from "../lib/shareKit";
 import { useMetaTags } from "../lib/useMetaTags";
 import { useLeagueLeaders } from "../lib/useLeagueLeaders";
 import {
@@ -222,6 +224,17 @@ export default function LeagueLeaders() {
           {copied ? "League leaders link copied" : ""}
         </span>
       </div>
+
+      {data ? (
+        <ShareKit
+          payload={leagueLeadersShare({
+            categories: data.categories,
+            seasonLabel: data.seasonLabel,
+            selected,
+          })}
+          heading="Share these leaders"
+        />
+      ) : null}
 
       {data ? (
         <>
