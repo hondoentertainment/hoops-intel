@@ -122,6 +122,12 @@ const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
     canonicalPath: "/injuries",
     ogImage: `${SITE_ORIGIN}/api/og?type=injuries`,
   },
+  "/player-health": {
+    title: "NBA Player Health Dashboard | Hoops Intel",
+    description:
+      "Live NBA player availability by game, team, and full active roster. Healthy counts, listed injuries, and ESPN slate health for all 30 teams.",
+    canonicalPath: "/player-health",
+  },
   "/standings": {
     title: "NBA Standings | Hoops Intel",
     description:
@@ -384,6 +390,7 @@ export const STATIC_SITEMAP_PATHS: string[] = [
   "/tools/compare",
   "/tools/playoff-picture",
   "/injuries",
+  "/player-health",
   "/standings",
   "/power-rankings",
   "/awards",

@@ -40,6 +40,7 @@ import {
   HistoryEngine,
   Home,
   InjuryReport,
+  PlayerHealth,
   LeagueLeaders,
   LineupIntel,
   Methodology,
@@ -109,6 +110,7 @@ function pageLoaderLabel(path: string): string {
   if (path.startsWith("/playoffs")) return "Loading playoffs";
   if (path.startsWith("/ask")) return "Loading Ask Hoops Intel";
   if (path.startsWith("/injuries")) return "Loading injury report";
+  if (path.startsWith("/player-health")) return "Loading player health";
   if (path.startsWith("/standings")) return "Loading standings";
   if (path.startsWith("/power-rankings")) return "Loading power rankings";
   if (path.startsWith("/awards")) return "Loading award races";
@@ -209,6 +211,7 @@ export default function App() {
             <Route path="/pick-em" component={PickEm} />
             <Route path="/trade-value" component={TradeValue} />
             <Route path="/injuries" component={InjuryReport} />
+            <Route path="/player-health" component={PlayerHealth} />
             <Route path="/standings" component={Standings} />
             <Route path="/power-rankings" component={PowerRankings} />
             <Route path="/awards" component={AwardRaces} />

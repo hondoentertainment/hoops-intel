@@ -359,6 +359,13 @@ export default function InjuryReport() {
               {stale ?? "Last-known editorial tags. This is not a live injury wire."}
             </p>
           ) : null}
+          <a
+            href="/player-health"
+            className="text-sm font-semibold min-h-11 inline-flex items-center underline"
+            style={{ color: "#C8102E" }}
+          >
+            View full Player Health Dashboard by game →
+          </a>
         </div>
 
         {injuryUpdates.length === 0 ? (

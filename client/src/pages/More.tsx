@@ -44,6 +44,7 @@ const SECTIONS: { id: string; label: string; items: MoreItem[] }[] = [
       { label: "Players", href: "/players" },
       { label: "Teams", href: "/standings" },
       { label: "Injuries", href: "/injuries" },
+      { label: "Player health", href: "/player-health" },
       { label: "Archive", href: "/archive" },
     ],
   },

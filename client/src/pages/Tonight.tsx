@@ -136,6 +136,7 @@ export default function Tonight() {
               <EnhancedButton href="/lineups" variant="ghost">Lineups</EnhancedButton>
               <EnhancedButton href="/watch-guide" variant="ghost">Watch guide</EnhancedButton>
               <EnhancedButton href="/injuries" variant="ghost">Injury wire</EnhancedButton>
+              <EnhancedButton href="/player-health" variant="ghost">View full Player Health Dashboard by game →</EnhancedButton>
             </div>
           </>
         ) : (
@@ -179,6 +180,11 @@ export default function Tonight() {
                 </p>
               </DeskPanel>
             ) : null}
+            <div className="flex flex-wrap gap-2" data-testid="tonight-health-link">
+              <EnhancedButton href="/player-health" variant="ghost">
+                View full Player Health Dashboard by game →
+              </EnhancedButton>
+            </div>
             {wireHeld ? (
               <div className="flex flex-wrap gap-2">
                 <EnhancedButton href="/lineups" variant="ghost">

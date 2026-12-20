@@ -511,6 +511,7 @@ export function playerSitemapMeta({ inPulse, onInjuryWire } = {}) {
 export const STATIC_ROUTE_SOURCES = {
   "/tools": ["client/src/lib/siteNav.ts"],
   "/injuries": ["client/src/lib/pulseData.ts"],
+  "/player-health": ["client/src/pages/PlayerHealth.tsx", "api/player-health.ts"],
   "/standings": ["client/src/pages/Standings.tsx", "client/src/lib/standings.ts"],
   "/tonight": ["client/src/lib/pulseData.ts", "client/src/pages/Tonight.tsx"],
   "/scores": ["client/src/lib/pulseData.ts", "client/src/pages/Tonight.tsx"],
@@ -593,6 +594,7 @@ export function lastmodForLoc(loc, ctx) {
   }
   const deskTied = new Set([
     "/injuries",
+    "/player-health",
     "/standings",
     "/power-rankings",
     "/awards",
