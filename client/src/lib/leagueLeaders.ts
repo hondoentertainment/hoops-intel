@@ -6,7 +6,8 @@ export const ESPN_STATISTICS_URL = "https://site.api.espn.com/apis/site/v2/sport
 export const ESPN_BY_ATHLETE_URL =
   "https://site.api.espn.com/apis/common/v3/sports/basketball/nba/statistics/byathlete";
 
-export const LEADER_LIMIT = 8;
+export const LEADER_LIMIT = 25;
+export const LEADER_PREVIEW = 10;
 
 export const LEADER_QUERIES = [
   { id: "points", label: "Points per game", sort: "offensive.avgPoints:desc", category: "offensive", stat: "avgPoints" },
@@ -108,6 +109,27 @@ function teamAbbr(athlete: Record<string, unknown>): string {
   return raw ? normalizeTeam(raw) : "";
 }
 
+export function displayedValuesTie(left: string, right: string): boolean {
+  const a = left.trim();
+  const b = right.trim();
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const na = Number(a);
+  const nb = Number(b);
+  return Number.isFinite(na) && Number.isFinite(nb) && na === nb;
+}
+
+export function applyCompetitionRanks(rows: Array<Omit<LeaderRow, "rank">>): LeaderRow[] {
+  const ranked: LeaderRow[] = [];
+  for (let index = 0; index < rows.length; index += 1) {
+    const row = rows[index];
+    const previous = ranked[index - 1];
+    const rank = previous && displayedValuesTie(row.value, previous.value) ? previous.rank : index + 1;
+    ranked.push({ ...row, rank });
+  }
+  return ranked;
+}
+
 export function parseLeaderBoard(payload: unknown, query: LeaderQuery): LeaderRow[] {
   if (!isRecord(payload) || !Array.isArray(payload.athletes)) return [];
   const names = categoryNames(payload, query.category);
@@ -116,7 +138,7 @@ export function parseLeaderBoard(payload: unknown, query: LeaderQuery): LeaderRo
   const gamesIndex = gameNames.indexOf("gamesPlayed");
   if (statIndex < 0) return [];
 
-  const leaders: LeaderRow[] = [];
+  const leaders: Array<Omit<LeaderRow, "rank">> = [];
   for (const raw of payload.athletes) {
     if (!isRecord(raw) || !isRecord(raw.athlete)) continue;
     const name = String(raw.athlete.displayName ?? "").trim();
@@ -124,7 +146,6 @@ export function parseLeaderBoard(payload: unknown, query: LeaderQuery): LeaderRo
     if (!name || !value) continue;
     const games = gamesIndex < 0 ? "—" : (displayAt(raw, "general", gamesIndex) ?? "—");
     leaders.push({
-      rank: leaders.length + 1,
       name,
       team: teamAbbr(raw.athlete),
       value,
@@ -132,7 +153,7 @@ export function parseLeaderBoard(payload: unknown, query: LeaderQuery): LeaderRo
     });
     if (leaders.length >= LEADER_LIMIT) break;
   }
-  return leaders;
+  return applyCompetitionRanks(leaders);
 }
 
 export function isLeagueLeadersPayload(value: unknown): value is LeagueLeadersPayload {
@@ -166,7 +187,7 @@ export const LEAGUE_LEADERS_JSON_LD = {
   name: "NBA League Leaders",
   url: `${ORIGIN}/league-leaders`,
   description:
-    "Qualified NBA per-game leaders for points, rebounds, assists, steals, and blocks from ESPN's public statistics feed.",
+    "Qualified NBA per-game leaders for points, rebounds, assists, steals, and blocks from ESPN's public statistics feed. The top 25 in each category are listed.",
   isPartOf: { "@id": `${ORIGIN}/#website` },
   about: { "@type": "SportsOrganization", name: "National Basketball Association" },
 };

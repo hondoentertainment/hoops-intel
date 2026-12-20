@@ -138,7 +138,7 @@ const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
   "/league-leaders": {
     title: "NBA League Leaders | Hoops Intel",
     description:
-      "Qualified NBA per-game leaders for points, rebounds, assists, steals, and blocks, taken from ESPN's public statistics feed for the current season.",
+      "Qualified NBA per-game leaders for points, rebounds, assists, steals, and blocks, taken from ESPN's public statistics feed for the current season. The top 25 in each category are listed.",
     canonicalPath: "/league-leaders",
     jsonLd: LEAGUE_LEADERS_JSON_LD,
   },
