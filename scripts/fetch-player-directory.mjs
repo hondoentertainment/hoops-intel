@@ -509,7 +509,11 @@ function buildRecords(players, details, espn) {
       toYear = ROSTER_SEASON_START;
     }
     const teams = [...career.teams];
-    if (athlete?.team && !teams.includes(athlete.team)) teams.push(athlete.team);
+    if (athlete?.team) {
+      const currentIdx = teams.indexOf(athlete.team);
+      if (currentIdx >= 0) teams.splice(currentIdx, 1);
+      teams.push(athlete.team);
+    }
     const pos = athlete?.pos || joinUnique(detail.positions.map(positionToken), 3);
     records.push(
       blankToUndef({
