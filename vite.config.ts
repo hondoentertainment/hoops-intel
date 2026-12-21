@@ -52,6 +52,18 @@ function previewLikeVercel() {
       res.end();
       return;
     }
+    try {
+      const vercel = JSON.parse(readFileSync(path.resolve(__dirname, "vercel.json"), "utf8"));
+      const redirect = (vercel.redirects || []).find((rule) => rule.source === pathname && rule.permanent);
+      if (redirect?.destination) {
+        res.statusCode = 301;
+        res.setHeader("location", redirect.destination);
+        res.end();
+        return;
+      }
+    } catch {
+      // Preview still serves prerendered files if vercel.json cannot be read.
+    }
     if (pathname !== "/" && !pathname.includes(".")) {
       const rel = pathname.replace(/^\/+/, "");
       const index = path.resolve(distRoot, rel, "index.html");
@@ -94,6 +106,8 @@ const DESK_APIS = {
   "/api/leaders": { entry: "api/_lib/leadersProxy.ts", exportName: "handleLeadersRequest" },
   "/api/player-health": { entry: "api/_lib/playerHealthProxy.ts", exportName: "handlePlayerHealthRequest" },
   "/api/og": { entry: "api/og.ts", exportName: "default" },
+  "/api/team-feed": { entry: "api/_lib/teamFeed.ts", exportName: "handleTeamFeedRequest" },
+  "/api/team-intel": { entry: "api/team-intel.ts", exportName: "handleTeamIntelRequest" },
 };
 
 const deskHandlerPromises = new Map();
@@ -121,17 +135,25 @@ function loadDeskHandler(pathname) {
   return pending;
 }
 
+function teamFeedPath(pathname: string): string | null {
+  const match = /^\/team\/([^/]+)\/feed\.xml$/i.exec(pathname);
+  return match ? `/api/team-feed?team=${encodeURIComponent(match[1] ?? "")}` : null;
+}
+
 function deskDevApi() {
   return async (req, res, next) => {
     const raw = req.url || "";
     const pathOnly = raw.split("?")[0];
-    if (req.method !== "GET" || !DESK_APIS[pathOnly]) {
+    const feed = teamFeedPath(pathOnly);
+    const apiPath = feed ? "/api/team-feed" : pathOnly;
+    const apiUrl = feed ? feed : raw;
+    if ((req.method !== "GET" && req.method !== "HEAD") || !DESK_APIS[apiPath]) {
       next();
       return;
     }
     try {
-      const handle = await loadDeskHandler(pathOnly);
-      const response = await handle(new Request(`http://127.0.0.1${raw}`));
+      const handle = await loadDeskHandler(apiPath);
+      const response = await handle(new Request(`http://127.0.0.1${apiUrl}`));
       res.statusCode = response.status;
       response.headers.forEach((value, key) => {
         res.setHeader(key, value);

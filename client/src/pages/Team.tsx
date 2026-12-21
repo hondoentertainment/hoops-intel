@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "wouter";
+import { useLocation, useParams } from "wouter";
 import {
   seriesForTeam, playoffSeriesOpponent, playoffSeriesForMatchup } from "../lib/playoffData";
 import { nextPendingGame } from "../lib/playoffAnalytics";
@@ -7,9 +7,14 @@ import { getTeamColor } from "../lib/teamColors";
 import TeamLogo from "../components/TeamLogo";
 import { slugify } from "../lib/searchUtils";
 import { useMetaTags } from "../lib/useMetaTags";
-import { TEAM_NAMES, canonicalizeTeamCode } from "../lib/identity";
-import { EmptyState, EnhancedButton } from "../components/enhanced/EnhancedUi";
+import { TEAM_NAMES, canonicalTeamPath, resolveTeamAbbr } from "../lib/identity";
 import ToolPageLayout from "../components/ToolPageLayout";
+import NotFound from "./NotFound";
+import ShareKit from "../components/ShareKit";
+import { TeamHubBoard, TeamRssLink } from "../components/TeamHubBoard";
+import { useTeamHubFeeds } from "../lib/useTeamHubFeeds";
+import { formatRestOutlook } from "../lib/teamSchedule";
+import { teamShare } from "../lib/shareKit";
 import ErrorBlock from "../components/ErrorBlock";
 import { TeamPageSkeleton } from "../components/PageSkeletons";
 import { getTeamIntelByAbbr, type TeamIntelResponse } from "../lib/teamIntel";
@@ -44,8 +49,18 @@ function gameCenterPath(game: { gameId?: string; awayTeam: string; homeTeam: str
 
 export default function Team() {
   const params = useParams<{ abbr: string }>();
-  const abbr = canonicalizeTeamCode(params.abbr || "");
-  const fullName = TEAM_NAMES[abbr];
+  const [, setLocation] = useLocation();
+  const rawSlug = params.abbr || "";
+  const abbr = resolveTeamAbbr(rawSlug) ?? "";
+  const canonicalPath = canonicalTeamPath(rawSlug);
+  const fullName = abbr ? TEAM_NAMES[abbr] : undefined;
+  const hub = useTeamHubFeeds(fullName ? abbr : "");
+
+  useEffect(() => {
+    if (!canonicalPath) return;
+    const current = `/team/${rawSlug}`;
+    if (current !== canonicalPath) setLocation(canonicalPath);
+  }, [canonicalPath, rawSlug, setLocation]);
   const localIntel = abbr ? getTeamIntelByAbbr(abbr) : null;
   const [fetchedIntel, setFetchedIntel] = useState<{ abbr: string; data: TeamIntelResponse } | null>(null);
   const teamIntel = fetchedIntel?.abbr === abbr ? fetchedIntel.data : localIntel;
@@ -81,9 +96,11 @@ export default function Team() {
       ? `${fullName} scores, injuries, playoff context, Pulse Index players, and archive storylines on Hoops Intel.`
       : "This team profile is not available on Hoops Intel.",
     ogImage: fullName ? `https://hoopsintel.net/api/og?type=team&team=${abbr}` : undefined,
-    ogUrl: `https://hoopsintel.net/team/${abbr.toLowerCase()}`,
-    canonicalUrl: `https://hoopsintel.net/team/${abbr.toLowerCase()}`,
+    ogUrl: fullName ? `https://hoopsintel.net/team/${abbr.toLowerCase()}` : "https://hoopsintel.net/team",
+    canonicalUrl: fullName ? `https://hoopsintel.net/team/${abbr.toLowerCase()}` : "https://hoopsintel.net/team",
     noindex: !fullName,
+    rssUrl: fullName ? `https://hoopsintel.net/team/${abbr.toLowerCase()}/feed.xml` : undefined,
+    rssTitle: fullName ? `${fullName} on Hoops Intel` : undefined,
     jsonLd: fullName
       ? {
           "@context": "https://schema.org",
@@ -125,22 +142,15 @@ export default function Team() {
   });
 
   if (!fullName) {
+    return <NotFound />;
+  }
+
+  if (canonicalPath && `/team/${rawSlug}` !== canonicalPath) {
     return (
-      <ToolPageLayout
-        subtitle="TEAMS"
-        showRelated={false}
-        breadcrumbs={[{ label: "Today's desk", href: "/" }, { label: "Standings", href: "/standings" }, { label: "Not found" }]}
-      >
-        <EmptyState
-          kicker="Team"
-          title="Team not found"
-          body="That abbreviation is not on the Hoops Intel desk."
-          pill="BACK TO DESK"
-          pillTone="accent"
-        />
-        <div className="flex justify-center">
-          <EnhancedButton href="/">Today's desk</EnhancedButton>
-        </div>
+      <ToolPageLayout subtitle="TEAMS" showRelated={false} showBreadcrumbs={false}>
+        <p className="text-sm" style={{ color: "var(--hi-muted,#686359)" }}>
+          Redirecting to {fullName}.
+        </p>
       </ToolPageLayout>
     );
   }
@@ -206,6 +216,29 @@ export default function Team() {
                 : null
             }
             desk={<TeamDeskView model={desk} testId="team-desk-take-phone" />}
+            upcoming={hub.upcoming}
+            recent={hub.recent}
+            scheduleStatus={hub.scheduleStatus}
+            resultsStatus={hub.resultsStatus}
+            share={
+              <ShareKit
+                payload={teamShare({
+                  abbr,
+                  name: fullName,
+                  record: standing ? `${standing.wins}-${standing.losses}` : undefined,
+                  seed: standing ? `${standing.conf === "east" ? "East" : "West"} #${standing.rank}` : undefined,
+                  recent: hub.recent,
+                  upcoming: hub.upcoming.map((game) => ({
+                    date: game.date,
+                    opponent: game.opponent,
+                    home: game.home,
+                    restLabel: formatRestOutlook(game.restDays),
+                  })),
+                })}
+                heading="Share this team"
+                redditLabel="Copy Reddit team snapshot"
+              />
+            }
           />
         </div>
         <div className="hi-wide-only">
@@ -272,6 +305,44 @@ export default function Team() {
         <div className="mb-6">
           <TeamDeskView model={desk} testId="team-desk-take-wide" />
         </div>
+
+        <div
+          className="enhanced-card mb-6"
+          style={{
+            background: "var(--hi-bg-page,#F6F4EF)",
+            border: "1px solid #827C70",
+            padding: "16px 20px 12px",
+          }}
+        >
+          <TeamHubBoard
+            abbr={abbr}
+            upcoming={hub.upcoming}
+            recent={hub.recent}
+            scheduleStatus={hub.scheduleStatus}
+            resultsStatus={hub.resultsStatus}
+          />
+          <div style={{ marginTop: 8 }}>
+            <TeamRssLink abbr={abbr} fullName={fullName} />
+          </div>
+        </div>
+
+        <ShareKit
+          payload={teamShare({
+            abbr,
+            name: fullName,
+            record: standing ? `${standing.wins}-${standing.losses}` : undefined,
+            seed: standing ? `${standing.conf === "east" ? "East" : "West"} #${standing.rank}` : undefined,
+            recent: hub.recent,
+            upcoming: hub.upcoming.map((game) => ({
+              date: game.date,
+              opponent: game.opponent,
+              home: game.home,
+              restLabel: formatRestOutlook(game.restDays),
+            })),
+          })}
+          heading="Share this team"
+          redditLabel="Copy Reddit team snapshot"
+        />
 
         {playoffRow && (
           <div

@@ -1,6 +1,6 @@
 import { gamePreviews, gameResults, pulseIndex } from "./pulseData";
 import { getGameCenterById, sportsEventJsonLd } from "./gameCenter";
-import { TEAM_NAMES, canonicalizeTeamCode, playerSlug } from "./identity";
+import { TEAM_NAMES, canonicalizeTeamCode, playerSlug, resolveTeamAbbr } from "./identity";
 import { findPlayerBySlug, findPlayerInjury } from "./playerIntel";
 import {
   getPlayerRosterStatus,
@@ -42,6 +42,8 @@ export interface PrerenderHead {
   ogType: "website" | "article";
   noindex: boolean;
   jsonLd?: Record<string, unknown>;
+  rssUrl?: string;
+  rssTitle?: string;
 }
 
 function fromPageSeo(seo: PageSeo): PrerenderHead {
@@ -136,9 +138,9 @@ function playerHead(slug: string): PrerenderHead {
 }
 
 function teamHead(raw: string): PrerenderHead {
-  const abbr = canonicalizeTeamCode(raw);
-  const fullName = TEAM_NAMES[abbr];
-  const canonicalUrl = `https://hoopsintel.net/team/${abbr.toLowerCase()}`;
+  const abbr = resolveTeamAbbr(raw) ?? "";
+  const fullName = abbr ? TEAM_NAMES[abbr] : undefined;
+  const canonicalUrl = fullName ? `https://hoopsintel.net/team/${abbr.toLowerCase()}` : "https://hoopsintel.net/team";
   return {
     title: fullName ? `${fullName} Team Intel | Hoops Intel` : "Team Not Found | Hoops Intel",
     description: fullName
@@ -148,6 +150,8 @@ function teamHead(raw: string): PrerenderHead {
     ogImage: fullName ? `https://hoopsintel.net/api/og?type=team&team=${abbr}` : DEFAULT_OG_IMAGE,
     ogType: "website",
     noindex: !fullName,
+    rssUrl: fullName ? `https://hoopsintel.net/team/${abbr.toLowerCase()}/feed.xml` : undefined,
+    rssTitle: fullName ? `${fullName} on Hoops Intel` : undefined,
     jsonLd: fullName
       ? {
           "@context": "https://schema.org",
