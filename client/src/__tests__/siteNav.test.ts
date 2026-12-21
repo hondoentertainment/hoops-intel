@@ -192,6 +192,7 @@ describe("siteNav", () => {
       "Player health",
       "Betting intel",
       "Tonight",
+      "My Pulse",
     ]);
     expect(mobileBottomNavLinks().map((link) => link.label)).toEqual(ENHANCED_MOBILE);
   });

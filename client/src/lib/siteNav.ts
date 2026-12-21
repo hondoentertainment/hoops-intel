@@ -43,6 +43,7 @@ export function headerMoreNavLinks(_date = new Date()): MainNavLink[] {
     { label: "Player health", href: "/player-health" },
     { label: "Betting intel", href: "/betting-intel" },
     { label: "Tonight", href: "/tonight" },
+    { label: "My Pulse", href: "/my-pulse" },
   ];
 }
 
