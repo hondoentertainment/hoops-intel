@@ -11,8 +11,8 @@ export function buildPlayerToolLinks(name: string, team?: string): PlayerToolLin
   const q = encodeURIComponent(name);
   const teamQ = team ? encodeURIComponent(team) : "";
   return [
-    { label: "Compare", href: `/compare-players?a=${q}`, bareHref: "/compare-players" },
-    { label: "Season stats", href: `/tools/compare?a=${playerSlug(name)}`, bareHref: "/tools/compare" },
+    { label: "Compare", href: `/tools/compare?a=${playerSlug(name)}`, bareHref: "/tools/compare" },
+    { label: "Pulse compare", href: `/compare-players?a=${q}`, bareHref: "/compare-players" },
     { label: "Trade value", href: `/trade-value?player=${q}`, bareHref: "/trade-value" },
     { label: "Projections", href: teamQ ? `/projections?team=${teamQ}` : "/projections", bareHref: "/projections" },
     { label: "Injury wire", href: `/injuries?player=${q}`, bareHref: "/injuries" },

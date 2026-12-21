@@ -18,6 +18,7 @@ import {
   playoffPictureShare,
   playoffSeriesShare,
   playerHealthShare,
+  playerShare,
   powerRankingsShare,
   teamShare,
   redditAttribution,
@@ -338,5 +339,37 @@ describe("share kit formatters", () => {
     expect(tweet).toContain("4 active · 2 listed · 1 out · 1 day-to-day");
     expect(tweet).toContain("ATL @ BOS: ATL 1 out/0 DTD, BOS 0 out/1 DTD");
     expect(xWeightedLength(tweet)).toBeLessThanOrEqual(280);
+  });
+
+  it("builds a player Reddit card with the player OG path", () => {
+    const payload = playerShare({
+      name: "Anthony Edwards",
+      slug: "anthony-edwards",
+      team: "MIN",
+      availability: "Out · Knee",
+      season: {
+        pts: 33.3,
+        reb: 4.8,
+        ast: 3.5,
+        stl: null,
+        blk: null,
+        to: null,
+        min: null,
+        fg: null,
+        tp: null,
+        ft: null,
+        gp: 4,
+        pf: null,
+      },
+      seasonLabel: "2026-27",
+      games: [{ date: "2026-10-26", opponent: "CLE", home: false, result: "L", pts: 47, reb: 4, ast: 4 }],
+    });
+    expect(payload.ogPath).toBe("/api/og?type=player&player=anthony-edwards");
+    expect(payload.route).toBe("/player/anthony-edwards");
+    const markdown = formatRedditShare(payload);
+    expect(markdown).toContain("Anthony Edwards");
+    expect(markdown).toContain("Out · Knee");
+    expect(markdown).toContain("33.3");
+    expect(markdown).toContain("2026-10-26");
   });
 });

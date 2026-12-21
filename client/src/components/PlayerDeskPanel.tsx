@@ -9,6 +9,7 @@ import {
 } from "../lib/playerDeskTake";
 import { readPlayerForm, type PlayerFormPayload } from "../lib/playerForm";
 import { readSeasonStatPayload, type SeasonStatPayload } from "../lib/playerSeasonStats";
+import { peekSsrForm, peekSsrSeason } from "../lib/ssrLiveData";
 import { DeskChart, deskBorder, deskBrand, deskDisplay, deskFocus, deskInk, deskLine, deskMuted, deskSurface } from "./DeskChart";
 
 export function usePlayerDesk(input: {
@@ -16,20 +17,30 @@ export function usePlayerDesk(input: {
   name: string;
   pulse: DeskPulse | null;
   injury: DeskInjury | null;
-}): PlayerDeskModel {
+}): PlayerDeskModel & { formPayload: PlayerFormPayload | null; seasonPayload: SeasonStatPayload | null } {
   const espnId = input.slug ? (compareCandidateBySlug(input.slug)?.espnId ?? null) : null;
+  const seededForm = espnId == null ? null : peekSsrForm(espnId);
+  const seededSeason = espnId == null ? null : peekSsrSeason(espnId);
   const [trackedId, setTrackedId] = useState<number | null>(espnId);
-  const [formStatus, setFormStatus] = useState<FeedStatus>(espnId ? "loading" : "missing");
-  const [form, setForm] = useState<PlayerFormPayload | null>(null);
-  const [seasonStatus, setSeasonStatus] = useState<FeedStatus>(espnId ? "loading" : "missing");
-  const [season, setSeason] = useState<SeasonStatPayload | null>(null);
+  const [formStatus, setFormStatus] = useState<FeedStatus>(
+    espnId == null ? "missing" : seededForm?.status === "ready" ? "ready" : seededForm?.status === "error" ? "error" : "loading",
+  );
+  const [form, setForm] = useState<PlayerFormPayload | null>(seededForm?.payload ?? null);
+  const [seasonStatus, setSeasonStatus] = useState<FeedStatus>(
+    espnId == null ? "missing" : seededSeason?.status === "ready" ? "ready" : seededSeason?.status === "error" ? "error" : "loading",
+  );
+  const [season, setSeason] = useState<SeasonStatPayload | null>(seededSeason?.payload ?? null);
 
   if (trackedId !== espnId) {
     setTrackedId(espnId);
-    setFormStatus(espnId == null ? "missing" : "loading");
-    setSeasonStatus(espnId == null ? "missing" : "loading");
-    setForm(null);
-    setSeason(null);
+    const nextForm = espnId == null ? null : peekSsrForm(espnId);
+    const nextSeason = espnId == null ? null : peekSsrSeason(espnId);
+    setFormStatus(espnId == null ? "missing" : nextForm?.status === "ready" ? "ready" : nextForm?.status === "error" ? "error" : "loading");
+    setSeasonStatus(
+      espnId == null ? "missing" : nextSeason?.status === "ready" ? "ready" : nextSeason?.status === "error" ? "error" : "loading",
+    );
+    setForm(nextForm?.payload ?? null);
+    setSeason(nextSeason?.payload ?? null);
   }
 
   useEffect(() => {
@@ -50,8 +61,8 @@ export function usePlayerDesk(input: {
       })
       .catch(() => {
         if (!active) return;
-        setForm(null);
-        setFormStatus("error");
+        setForm((prev) => prev);
+        setFormStatus((prev) => (prev === "ready" ? "ready" : "error"));
       });
     fetch(`/api/player-season?id=${espnId}`, { headers: { Accept: "application/json" } })
       .then(async (res) => {
@@ -68,8 +79,8 @@ export function usePlayerDesk(input: {
       })
       .catch(() => {
         if (!active) return;
-        setSeason(null);
-        setSeasonStatus("error");
+        setSeason((prev) => prev);
+        setSeasonStatus((prev) => (prev === "ready" ? "ready" : "error"));
       });
     return () => {
       active = false;
@@ -79,17 +90,21 @@ export function usePlayerDesk(input: {
   const formReady = formStatus === "ready" && form?.espnId === espnId;
   const seasonReady = seasonStatus === "ready" && season?.espnId === espnId;
 
-  return buildPlayerDeskModel({
-    name: input.name,
-    pulse: input.pulse,
-    injury: input.injury,
-    formStatus: espnId == null ? "missing" : formReady ? "ready" : formStatus === "error" ? "error" : "loading",
-    games: formReady && form ? form.games : [],
-    formSeasonLabel: formReady && form ? form.seasonLabel : null,
-    seasonStatus: espnId == null ? "missing" : seasonReady ? "ready" : seasonStatus === "error" ? "error" : "loading",
-    season: seasonReady && season ? season.stats : null,
-    seasonLabel: seasonReady && season ? season.seasonLabel : null,
-  });
+  return {
+    ...buildPlayerDeskModel({
+      name: input.name,
+      pulse: input.pulse,
+      injury: input.injury,
+      formStatus: espnId == null ? "missing" : formReady ? "ready" : formStatus === "error" ? "error" : "loading",
+      games: formReady && form ? form.games : [],
+      formSeasonLabel: formReady && form ? form.seasonLabel : null,
+      seasonStatus: espnId == null ? "missing" : seasonReady ? "ready" : seasonStatus === "error" ? "error" : "loading",
+      season: seasonReady && season ? season.stats : null,
+      seasonLabel: seasonReady && season ? season.seasonLabel : null,
+    }),
+    formPayload: formReady && form ? form : null,
+    seasonPayload: seasonReady && season ? season : null,
+  };
 }
 
 const heading: CSSProperties = {

@@ -8,6 +8,7 @@ import {
   type FeedStatus,
   type TeamDeskModel,
 } from "../lib/teamDesk";
+import { peekSsrTeamResults } from "../lib/ssrLiveData";
 import { readTeamResults, type TeamResultsPayload } from "../lib/teamResults";
 import { useStandings } from "../lib/useStandings";
 import { DeskChart, deskBorder, deskBrand, deskDisplay, deskFocus, deskInk, deskLine, deskMuted, deskSurface } from "./DeskChart";
@@ -22,9 +23,12 @@ export function useTeamDesk(input: {
   const abbr = input.abbr;
   const name = input.name;
   const standings = useStandings();
+  const seededArc = abbr ? peekSsrTeamResults(abbr) : null;
   const [tracked, setTracked] = useState(abbr);
-  const [arcStatus, setArcStatus] = useState<FeedStatus>(abbr ? "loading" : "error");
-  const [arc, setArc] = useState<TeamResultsPayload | null>(null);
+  const [arcStatus, setArcStatus] = useState<FeedStatus>(
+    !abbr ? "error" : seededArc?.status === "ready" ? "ready" : seededArc?.status === "error" ? "error" : "loading",
+  );
+  const [arc, setArc] = useState<TeamResultsPayload | null>(seededArc?.payload ?? null);
   const [slateStatus, setSlateStatus] = useState<FeedStatus | "incomplete">(abbr ? "loading" : "error");
   const [slate, setSlate] = useState<SeasonSchedule | null>(null);
   const [slateStamp, setSlateStamp] = useState(0);
@@ -34,11 +38,12 @@ export function useTeamDesk(input: {
 
   if (tracked !== abbr) {
     setTracked(abbr);
-    setArc(null);
     setSlate(null);
     setPicture(null);
     setPictureKey("");
-    setArcStatus(abbr ? "loading" : "error");
+    const nextArc = abbr ? peekSsrTeamResults(abbr) : null;
+    setArc(nextArc?.payload ?? null);
+    setArcStatus(!abbr ? "error" : nextArc?.status === "ready" ? "ready" : nextArc?.status === "error" ? "error" : "loading");
     setSlateStatus(abbr ? "loading" : "error");
   }
 
@@ -68,8 +73,8 @@ export function useTeamDesk(input: {
       })
       .catch(() => {
         if (!active) return;
-        setArc(null);
-        setArcStatus("error");
+        setArc((prev) => prev);
+        setArcStatus((prev) => (prev === "ready" ? "ready" : "error"));
       });
     return () => {
       active = false;

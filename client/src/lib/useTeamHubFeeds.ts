@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { fetchSeasonSchedule, type SeasonSchedule } from "./seasonSchedule";
 import { lastDecidedDate, teamRecentResults, teamUpcomingOutlook, type TeamRecentResult, type TeamUpcomingGame } from "./teamSchedule";
+import { peekSsrTeamResults } from "./ssrLiveData";
 import { readTeamResults, type TeamResultsPayload } from "./teamResults";
 
 export type FeedStatus = "loading" | "ready" | "error";
@@ -14,10 +15,13 @@ export interface TeamHubFeeds {
 }
 
 export function useTeamHubFeeds(abbr: string): TeamHubFeeds {
+  const seededResults = abbr ? peekSsrTeamResults(abbr) : null;
   const [scheduleStatus, setScheduleStatus] = useState<FeedStatus>(abbr ? "loading" : "error");
-  const [resultsStatus, setResultsStatus] = useState<FeedStatus>(abbr ? "loading" : "error");
+  const [resultsStatus, setResultsStatus] = useState<FeedStatus>(
+    !abbr ? "error" : seededResults?.status === "ready" ? "ready" : seededResults?.status === "error" ? "error" : "loading",
+  );
   const [schedule, setSchedule] = useState<SeasonSchedule | null>(null);
-  const [results, setResults] = useState<TeamResultsPayload | null>(null);
+  const [results, setResults] = useState<TeamResultsPayload | null>(seededResults?.payload ?? null);
 
   useEffect(() => {
     if (!abbr) {
@@ -29,9 +33,10 @@ export function useTeamHubFeeds(abbr: string): TeamHubFeeds {
     }
     let active = true;
     setScheduleStatus("loading");
-    setResultsStatus("loading");
+    const seeded = peekSsrTeamResults(abbr);
+    setResultsStatus(seeded.status === "ready" ? "ready" : seeded.status === "error" ? "error" : "loading");
     setSchedule(null);
-    setResults(null);
+    setResults(seeded.payload);
 
     fetchSeasonSchedule()
       .then((payload) => {
@@ -60,8 +65,8 @@ export function useTeamHubFeeds(abbr: string): TeamHubFeeds {
       })
       .catch(() => {
         if (!active) return;
-        setResults(null);
-        setResultsStatus("error");
+        setResults((prev) => prev);
+        setResultsStatus((prev) => (prev === "ready" ? "ready" : "error"));
       });
 
     return () => {

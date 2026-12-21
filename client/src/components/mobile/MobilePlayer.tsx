@@ -73,6 +73,7 @@ export default function MobilePlayer({
   intelUnavailable,
   topAwards,
   desk,
+  shareKit,
 }: {
   name: string;
   slug: string;
@@ -97,6 +98,7 @@ export default function MobilePlayer({
   intelUnavailable: boolean;
   topAwards: number;
   desk?: ReactNode;
+  shareKit?: ReactNode;
 }) {
   const card = frame?.live ? phonePulseCard(pulse) : null;
   const relatedGames = recentGames.filter((game) => game.href && game.href !== lastGame?.href);
@@ -370,13 +372,14 @@ export default function MobilePlayer({
       ) : null}
 
       {desk ? <div style={{ padding: "16px 16px 0" }}>{desk}</div> : null}
+      {shareKit ? <div style={{ padding: "0 16px" }}>{shareKit}</div> : null}
 
       <div data-testid="mobile-player-stats" style={{ display: "flex", flexDirection: "column", gap: 16, padding: "16px 16px 0" }}>
         {card && card.stats.length > 0 ? <StatGrid heading="Counting line" stats={card.stats} /> : null}
 
         {showCompare ? (
           <a
-            href={`/compare-players?a=${encodeURIComponent(name)}`}
+            href={`/tools/compare?a=${encodeURIComponent(slug)}`}
             className={focusRing}
             style={{
               display: "flex",

@@ -481,6 +481,73 @@ export function gameStoryShare(story: GameStory, gameId: string): ShareKitPayloa
   };
 }
 
+export function playerShare(input: {
+  name: string;
+  slug: string;
+  team?: string;
+  availability?: string | null;
+  pulseRank?: number | null;
+  pulseStats?: string | null;
+  season?: SeasonStatLine | null;
+  seasonLabel?: string | null;
+  games?: Array<{ date: string; opponent: string; home: boolean | null; result: "W" | "L" | null; pts: number | null; reb: number | null; ast: number | null }>;
+}): ShareKitPayload {
+  const team = input.team?.trim() || "";
+  const season = input.seasonLabel ? ` · ${input.seasonLabel}` : "";
+  const title = `${input.name}${team ? ` · ${team}` : ""} player card`;
+  const rows: string[][] = [];
+  if (team) rows.push(["Team", team]);
+  if (input.availability?.trim()) rows.push(["Availability", input.availability.trim()]);
+  if (typeof input.pulseRank === "number") rows.push(["Pulse rank", `#${input.pulseRank}`]);
+  if (input.pulseStats?.trim()) rows.push(["Pulse line", input.pulseStats.trim()]);
+  if (input.season) {
+    for (const field of SEASON_STAT_FIELDS) {
+      const value = input.season[field.key];
+      if (value == null) continue;
+      rows.push([field.label, formatStat(value, field.kind)]);
+    }
+  }
+  const tables: ShareTable[] = [];
+  if (rows.length > 0) {
+    tables.push({
+      caption: input.season ? `Desk card and ESPN regular-season averages${season}` : "Desk card",
+      headers: ["Field", "Value"],
+      rows,
+    });
+  }
+  const games = (input.games ?? []).slice(-10);
+  if (games.length > 0) {
+    tables.push({
+      caption: "ESPN regular-season game log",
+      headers: ["Date", "Opp", "Result", "PTS", "REB", "AST"],
+      rows: [...games].reverse().map((game) => [
+        game.date,
+        game.home === true ? `vs ${game.opponent}` : game.home === false ? `at ${game.opponent}` : game.opponent,
+        game.result ?? "—",
+        game.pts == null ? "—" : formatStat(game.pts, "average"),
+        game.reb == null ? "—" : formatStat(game.reb, "average"),
+        game.ast == null ? "—" : formatStat(game.ast, "average"),
+      ]),
+    });
+  }
+  const xLines = [
+    input.availability?.trim() || "",
+    input.pulseStats?.trim() || "",
+    input.season
+      ? `${formatStat(input.season.pts, "average")} PPG, ${formatStat(input.season.reb, "average")} RPG, ${formatStat(input.season.ast, "average")} APG`
+      : "",
+  ].filter(Boolean);
+  return {
+    title,
+    route: `/player/${input.slug}`,
+    tables,
+    xHeadline: `${input.name}${team ? ` (${team})` : ""}`,
+    xLines,
+    filename: shareFilename(input.slug),
+    ogPath: `/api/og?type=player&player=${encodeURIComponent(input.slug)}`,
+  };
+}
+
 export function seasonCompareShare(input: {
   aName: string;
   bName: string;

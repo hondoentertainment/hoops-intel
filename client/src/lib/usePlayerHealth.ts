@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { PlayerHealthPayload } from "./playerHealth";
+import { peekSsrHealth } from "./ssrLiveData";
 
 const REFRESH_MS = 5 * 60 * 1000;
 const FRESH_MS = 60_000;
@@ -52,11 +53,17 @@ export function loadPlayerHealth(date?: string, opts?: { force?: boolean }): Pro
   return pending;
 }
 
+export function seedPlayerHealthCache(body: PlayerHealthPayload, date?: string): void {
+  memory.set(cacheKey(date), { at: Date.now(), body });
+}
+
 export function usePlayerHealth(date?: string) {
-  const [data, setData] = useState<PlayerHealthPayload | null>(() => peekPlayerHealthCache(date));
-  const [loading, setLoading] = useState(() => !peekPlayerHealthCache(date));
-  const [error, setError] = useState<string | null>(null);
-  const fetchedAt = useRef(peekPlayerHealthCache(date) ? Date.now() : 0);
+  const seeded = peekPlayerHealthCache(date) ?? (!date ? peekSsrHealth().data : null);
+  const ssr = !date ? peekSsrHealth() : null;
+  const [data, setData] = useState<PlayerHealthPayload | null>(() => seeded);
+  const [loading, setLoading] = useState(() => (seeded ? false : ssr ? ssr.loading : true));
+  const [error, setError] = useState<string | null>(() => (seeded ? null : ssr?.error ?? null));
+  const fetchedAt = useRef(seeded ? Date.now() : 0);
   const requestId = useRef(0);
 
   const refresh = useCallback(
@@ -70,7 +77,10 @@ export function usePlayerHealth(date?: string) {
         setError(null);
       } catch (err: unknown) {
         if (id !== requestId.current) return;
-        setError(err instanceof Error ? err.message : "Live player health is unavailable");
+        setData((prev) => {
+          if (!prev) setError(err instanceof Error ? err.message : "Live player health is unavailable");
+          return prev;
+        });
       } finally {
         if (id === requestId.current) setLoading(false);
       }
@@ -79,10 +89,10 @@ export function usePlayerHealth(date?: string) {
   );
 
   useEffect(() => {
-    const cached = peekPlayerHealthCache(date);
+    const cached = peekPlayerHealthCache(date) ?? (!date ? peekSsrHealth().data : null);
     if (cached) setData(cached);
-    setLoading(!cached);
-    setError(null);
+    setLoading(!cached && (!ssr || ssr.loading));
+    setError(cached ? null : ssr?.error ?? null);
     void refresh(false);
     const onVisible = () => {
       if (document.visibilityState === "hidden") return;
