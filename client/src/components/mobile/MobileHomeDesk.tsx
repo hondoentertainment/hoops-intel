@@ -11,6 +11,8 @@ import { editionPublishLabel } from "../../lib/pacificTime";
 import { editionContextDeskLabel } from "../../lib/deskMode";
 import { gamePreviews, gameResults, narrative, pulseIndex, statLeaders } from "../../lib/pulseData";
 import { SEASON_DESK_LINKS } from "../../lib/siteNav";
+import { useRestContext } from "../../lib/useRestContext";
+import { backToBackBadges } from "../../lib/restContext";
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--hi-focus,#1D4E89)]";
@@ -85,6 +87,7 @@ export default function MobileHomeDesk({
   const west = editionStandingLines().filter((row) => row.conf === "west").slice(0, 3);
   const east = editionStandingLines().filter((row) => row.conf === "east").slice(0, 3);
   const tonightPreview = gamePreviews.slice(0, 4);
+  const rest = useRestContext(tonightPreview.map((game) => game.gameId).filter(Boolean));
 
   return (
     <div data-testid="mobile-home">
@@ -222,11 +225,13 @@ export default function MobileHomeDesk({
                       <span className="inline-flex items-center min-h-[19px] px-2 rounded-full text-[11px] font-semibold shrink-0" style={{ background: "var(--hi-surface-2,#EFECE4)", color: "var(--hi-muted,#686359)" }}>
                         Marquee
                       </span>
-                    ) : /back-to-back|\bB2B\b/i.test(game.storyline) ? (
-                      <span className="inline-flex items-center min-h-[19px] px-2 rounded-full text-[11px] font-semibold shrink-0" style={{ background: "#FBE9EC", color: "var(--hi-brand,#C8102E)" }}>
-                        {game.homeTeam} B2B
-                      </span>
-                    ) : null}
+                    ) : (
+                      backToBackBadges(rest.byGameId.get(game.gameId)).map((note) => (
+                        <span key={note} className="inline-flex items-center min-h-[19px] px-2 rounded-full text-[11px] font-semibold shrink-0" style={{ background: "#FBE9EC", color: "var(--hi-brand,#C8102E)" }}>
+                          {note}
+                        </span>
+                      ))
+                    )}
                   </span>
                   <span className="text-xs shrink-0 tabular-nums" style={{ color: "var(--hi-muted,#686359)" }}>
                     {game.time.replace(/\s*ET$/i, "")}

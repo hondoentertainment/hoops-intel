@@ -40,6 +40,8 @@ import {
   StatusPill,
 } from "./EnhancedUi";
 import { DeskCallRecord } from "../DeskRecordBadge";
+import { useRestContext } from "../../lib/useRestContext";
+import { backToBackBadges } from "../../lib/restContext";
 
 function PulseRow({
   rank,
@@ -169,12 +171,6 @@ function previewFor(gameId: string, away: string, home: string) {
   );
 }
 
-function slateNote(preview: (typeof gamePreviews)[number] | undefined): string | null {
-  if (!preview) return null;
-  if (/back-to-back|\bB2B\b/i.test(preview.storyline)) return `${preview.homeTeam} B2B`;
-  return null;
-}
-
 async function shareMorningRecap(): Promise<string> {
   const payload = {
     title: "Hoops Intel morning edition",
@@ -222,6 +218,7 @@ function ShareRecapButton({ className = "" }: { className?: string }) {
 }
 
 export function TonightGamesEntry({ games }: { games: TonightGameLink[] }) {
+  const rest = useRestContext(games.map((game) => game.gameId));
   if (games.length === 0) return null;
   return (
     <section
@@ -252,7 +249,7 @@ export function TonightGamesEntry({ games }: { games: TonightGameLink[] }) {
       <ul className="flex gap-3 overflow-x-auto pb-1 m-0 p-0 list-none w-full max-w-full [scrollbar-width:thin]">
         {games.map((game) => {
           const preview = previewFor(game.gameId, game.awayTeam, game.homeTeam);
-          const note = slateNote(preview);
+          const notes = backToBackBadges(rest.byGameId.get(game.gameId));
           return (
             <li key={game.gameId} data-testid="tonight-game-link" className="w-[208px] min-w-[208px] shrink-0">
               <a
@@ -300,11 +297,11 @@ export function TonightGamesEntry({ games }: { games: TonightGameLink[] }) {
                       Marquee
                     </span>
                   ) : null}
-                  {note ? (
-                    <span className="inline-flex items-center min-h-[19px] px-2 rounded-full text-[11px] font-semibold" style={{ background: "#FBE9EC", color: "var(--hi-brand,#C8102E)" }}>
+                  {notes.map((note) => (
+                    <span key={note} className="inline-flex items-center min-h-[19px] px-2 rounded-full text-[11px] font-semibold" style={{ background: "#FBE9EC", color: "var(--hi-brand,#C8102E)" }}>
                       {note}
                     </span>
-                  ) : null}
+                  ))}
                 </span>
               </a>
               <DeskCallRecord
