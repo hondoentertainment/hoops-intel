@@ -8,6 +8,16 @@ const FIRST_NAME_ALIASES: Record<string, string> = {
 };
 
 const SUFFIX = /\b(jr|sr|ii|iii|iv|v)\b/g;
+const SUFFIX_TOKEN = /\b(jr|sr|ii|iii|iv|v)\b\.?/i;
+
+export function playerNameSuffix(name: string): string {
+  const match = SUFFIX_TOKEN.exec(String(name || "").replace(/\./g, ""));
+  return match?.[1]?.toLowerCase() ?? "";
+}
+
+export function playerSuffixCompatible(a: string, b: string): boolean {
+  return playerNameSuffix(a) === playerNameSuffix(b);
+}
 
 export function normalizePlayerMatchText(value: string): string {
   return (value || "")
@@ -52,6 +62,7 @@ export function playerMatchKeys(name: string): string[] {
 
 export function namesMatchLoosely(a: string, b: string): boolean {
   if (!a?.trim() || !b?.trim()) return false;
+  if (!playerSuffixCompatible(a, b)) return false;
   const left = new Set(playerMatchKeys(a));
   return playerMatchKeys(b).some((key) => left.has(key));
 }

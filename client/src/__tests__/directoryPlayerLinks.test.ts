@@ -151,5 +151,39 @@ describe("directory availability matching and filters", () => {
     expect(directoryPlayerMatchesAvailability(null, "Out")).toBe(false);
     expect(directoryPlayerMatchesAvailability(wiggins, "all")).toBe(true);
     expect(directoryAvailabilityLabel("Questionable")).toBe("Day-to-Day");
+    expect(directoryPlayerMatchesAvailability(sarr, "Healthy", { injuryFeedIncomplete: true })).toBe(false);
+    expect(directoryPlayerMatchesAvailability(wiggins, "Out", { injuryFeedIncomplete: true })).toBe(true);
+  });
+
+  it("does not treat suffix-stripped retired names as the active son", () => {
+    expect(namesMatchLoosely("Gary Payton", "Gary Payton II")).toBe(false);
+    expect(espnRosterProfile("Gary Payton")).toBeNull();
+    expect(
+      directoryPlayerHref({
+        id: "Q309872",
+        name: "Gary Payton",
+        status: "retired",
+        teams: ["SEA"],
+      }),
+    ).not.toBe("/player/gary-payton-ii");
+    expect(
+      directoryPlayerHref({
+        id: "Q372180",
+        name: "Ron Harper",
+        status: "retired",
+        teams: ["CHI"],
+      }),
+    ).not.toBe("/player/ron-harper-jr");
+    expect(
+      directoryPlayerHref({
+        id: "Q1358452",
+        name: "Larry Nance",
+        status: "retired",
+        teams: ["PHX"],
+      }),
+    ).not.toBe("/player/larry-nance-jr");
+    const payton = activeDirectoryPlayers.find((row) => row.name === "Gary Payton II");
+    expect(payton).toBeTruthy();
+    expect(directoryPlayerHref(payton!)).toBe("/player/gary-payton-ii");
   });
 });

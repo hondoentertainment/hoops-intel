@@ -22,6 +22,7 @@ import {
   type DirectorySort,
 } from "../lib/nbaDirectory";
 import { activeDirectoryPlayers, loadAllTimePlayers, nbaDirectoryMeta } from "../lib/nbaDirectoryData";
+import { INJURY_FEED_UNAVAILABLE, playerHealthInjuryFeedIncomplete } from "../lib/playerAvailability";
 import type { PlayerHealthPlayer } from "../lib/playerHealth";
 import { playerProfileHref } from "../lib/playersIndex";
 import { usePlayerHealth } from "../lib/usePlayerHealth";
@@ -49,6 +50,7 @@ export default function Players() {
   const [allTimeError, setAllTimeError] = useState("");
   const health = usePlayerHealth();
   const healthIndex = useMemo(() => indexDirectoryHealth(health.data?.players), [health.data]);
+  const injuryFeedIncomplete = playerHealthInjuryFeedIncomplete(health.data);
 
   useEffect(() => {
     if (view !== "all" || allTime || allTimeError) return;
@@ -79,9 +81,11 @@ export default function Players() {
     });
     if (availability === "all" || !health.data) return filtered;
     return filtered.filter((player) =>
-      directoryPlayerMatchesAvailability(matchDirectoryHealthPlayer(player, healthIndex), availability),
+      directoryPlayerMatchesAvailability(matchDirectoryHealthPlayer(player, healthIndex), availability, {
+        injuryFeedIncomplete,
+      }),
     );
-  }, [catalog, query, view, status, decade, team, position, letter, sort, availability, health.data, healthIndex]);
+  }, [catalog, query, view, status, decade, team, position, letter, sort, availability, health.data, healthIndex, injuryFeedIncomplete]);
 
   const pageCount = directoryPageCount(rows.length);
   const safePage = Math.min(page, pageCount - 1);
@@ -286,7 +290,9 @@ export default function Players() {
           : `${rows.length.toLocaleString()} ${view === "active" ? "active" : "all-time"} player${rows.length === 1 ? "" : "s"}`}
         {catalog ? ` · page ${safePage + 1} of ${pageCount}` : ""}
         {health.data
-          ? ` · ${health.data.summary.healthy} healthy · ${health.data.summary.listed} listed`
+          ? injuryFeedIncomplete
+            ? ` · ${INJURY_FEED_UNAVAILABLE}`
+            : ` · ${health.data.summary.healthy} healthy · ${health.data.summary.listed} listed`
           : health.loading
             ? " · loading live availability"
             : health.error
@@ -355,6 +361,7 @@ export default function Players() {
                         live={live}
                         loading={health.loading && !health.data}
                         error={Boolean(health.error && !health.data)}
+                        injuryFeedIncomplete={injuryFeedIncomplete}
                       />
                     </td>
                   </tr>
@@ -408,14 +415,19 @@ function DirectoryStatusCell({
   live,
   loading,
   error,
+  injuryFeedIncomplete,
 }: {
   player: DirectoryPlayer;
   live: PlayerHealthPlayer | null;
   loading: boolean;
   error: boolean;
+  injuryFeedIncomplete: boolean;
 }) {
   if (player.status !== "active") {
     return <span className="capitalize">{player.status}</span>;
+  }
+  if (live && injuryFeedIncomplete && live.status === "Healthy") {
+    return <span style={{ color: "var(--hi-muted,#686359)" }}>Unavailable</span>;
   }
   if (live) {
     const label = directoryAvailabilityLabel(live.status);

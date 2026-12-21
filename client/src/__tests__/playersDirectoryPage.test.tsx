@@ -110,6 +110,32 @@ describe("Players directory page", () => {
     expect(within(table).getByText(/Achilles/)).toBeInTheDocument();
   });
 
+  it("does not label players Healthy when the injury feed is incomplete", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          ...PAYLOAD,
+          warnings: ["Injury feed unavailable"],
+          players: PAYLOAD.players.map((row) => ({
+            ...row,
+            status: "Healthy",
+            injuryType: null,
+            shortComment: null,
+          })),
+        }),
+      }),
+    );
+    renderPage();
+    expect(await screen.findByText(/Injury feed unavailable/)).toBeInTheDocument();
+    const table = screen.getByRole("table");
+    expect(within(table).queryByText("Healthy")).toBeNull();
+    expect(within(table).getAllByText("Unavailable").length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole("button", { name: "Healthy" }));
+    expect(screen.getByText("No matches")).toBeInTheDocument();
+  });
+
   it("filters the active directory by live availability", async () => {
     renderPage();
     await screen.findByRole("link", { name: "Aaron Wiggins" });

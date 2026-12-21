@@ -1,7 +1,7 @@
 import { espnRosterProfile } from "./espnRoster";
 import { playerSlug } from "./identity";
 import type { DirectoryPlayer } from "./nbaDirectory";
-import { playerMatchKeys } from "./playerNameMatch";
+import { playerMatchKeys, playerSuffixCompatible } from "./playerNameMatch";
 import { isDayToDayStatus, isListedStatus, type PlayerHealthPlayer, type PlayerHealthStatus } from "./playerHealth";
 import { listBrowsePlayers } from "./playersIndex";
 import { getAllPlayers } from "./searchUtils";
@@ -56,30 +56,35 @@ function profileSlugIndex() {
   return slugIndex;
 }
 
-function uniqueMatch(hits: SlugHit[] | undefined): SlugHit | null {
-  if (!hits || hits.length === 0) return null;
-  const slugs = [...new Set(hits.map((hit) => hit.slug))];
+function uniqueMatch(hits: SlugHit[] | undefined, queryName: string): SlugHit | null {
+  const compatible = (hits ?? []).filter((hit) => playerSuffixCompatible(queryName, hit.name));
+  if (compatible.length === 0) return null;
+  const slugs = [...new Set(compatible.map((hit) => hit.slug))];
   if (slugs.length !== 1) return null;
-  return hits[0] ?? null;
+  return compatible[0] ?? null;
 }
 
-function directoryEspnId(player: Pick<DirectoryPlayer, "id" | "name">): string {
+function directoryEspnId(player: Pick<DirectoryPlayer, "id" | "name" | "status">): string {
+  if (player.status && player.status !== "active") return "";
   if (player.id.startsWith("espn:")) return player.id.slice(5);
   const roster = espnRosterProfile(player.name);
   return roster?.espnId != null ? String(roster.espnId) : "";
 }
 
-function existingSlugFor(player: Pick<DirectoryPlayer, "id" | "name">): string | null {
+function existingSlugFor(player: Pick<DirectoryPlayer, "id" | "name" | "status">): string | null {
   const index = profileSlugIndex();
+  const exact = index.bySlug.get(playerSlug(player.name));
+  if (player.status !== "active") {
+    return exact?.slug ?? null;
+  }
   const espnId = directoryEspnId(player);
   if (espnId) {
     const byId = index.byEspnId.get(espnId);
-    if (byId) return byId.slug;
+    if (byId && playerSuffixCompatible(player.name, byId.name)) return byId.slug;
   }
-  const exact = index.bySlug.get(playerSlug(player.name));
   if (exact) return exact.slug;
   for (const key of playerMatchKeys(player.name)) {
-    const hit = uniqueMatch(index.byMatch.get(key));
+    const hit = uniqueMatch(index.byMatch.get(key), player.name);
     if (hit) return hit.slug;
   }
   return null;
@@ -100,18 +105,19 @@ export function indexDirectoryHealth(players: PlayerHealthPlayer[] | null | unde
 }
 
 export function matchDirectoryHealthPlayer(
-  player: Pick<DirectoryPlayer, "id" | "name" | "teams">,
+  player: Pick<DirectoryPlayer, "id" | "name" | "teams" | "status">,
   health: DirectoryHealthIndex | null | undefined,
 ): PlayerHealthPlayer | null {
   if (!health) return null;
+  if (player.status && player.status !== "active") return null;
   const espnId = directoryEspnId(player);
   if (espnId) {
     const byId = health.byId.get(espnId);
-    if (byId) return byId;
+    if (byId && playerSuffixCompatible(player.name, byId.name)) return byId;
   }
   const team = player.teams[player.teams.length - 1] ?? "";
   for (const key of playerMatchKeys(player.name)) {
-    const rows = health.byMatch.get(key) ?? [];
+    const rows = (health.byMatch.get(key) ?? []).filter((row) => playerSuffixCompatible(player.name, row.name));
     if (rows.length === 0) continue;
     if (team) {
       const onTeam = rows.find((row) => row.teamAbbr === team);
@@ -153,9 +159,11 @@ export function directoryAvailabilityNote(player: PlayerHealthPlayer | null | un
 export function directoryPlayerMatchesAvailability(
   healthPlayer: PlayerHealthPlayer | null | undefined,
   filter: DirectoryAvailabilityFilter,
+  opts?: { injuryFeedIncomplete?: boolean },
 ): boolean {
   if (filter === "all") return true;
   if (!healthPlayer) return false;
+  if (opts?.injuryFeedIncomplete && healthPlayer.status === "Healthy") return false;
   if (filter === "Healthy") return healthPlayer.status === "Healthy";
   if (filter === "Out") return healthPlayer.status === "Out";
   return isDayToDayStatus(healthPlayer.status);

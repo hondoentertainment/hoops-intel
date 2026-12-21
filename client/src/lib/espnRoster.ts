@@ -1,7 +1,7 @@
 import activePlayers from "../data/nba-directory/active.json";
 import { canonicalizeTeamCode, playerSlug } from "./identity";
 import { playerHeadshotIds } from "./playerHeadshotData";
-import { normalizePlayerMatchText, playerMatchKey, playerMatchKeys } from "./playerNameMatch";
+import { normalizePlayerMatchText, playerMatchKey, playerMatchKeys, playerSuffixCompatible } from "./playerNameMatch";
 
 interface DirectoryRow {
   name?: string;
@@ -88,14 +88,19 @@ for (const row of activePlayers as DirectoryRow[]) {
 
 for (const key of rosterMatchCollisions) rosterByMatch.delete(key);
 
+function suffixSafeProfile(query: string, profile: EspnRosterProfile | null | undefined): EspnRosterProfile | null {
+  if (!profile) return null;
+  return playerSuffixCompatible(query.replace(/-/g, " "), profile.name) ? profile : null;
+}
+
 export function espnRosterProfile(nameOrSlug: string): EspnRosterProfile | null {
   const raw = String(nameOrSlug || "").trim();
   if (!raw) return null;
   return (
     rosterBySlug.get(playerSlug(raw)) ??
     rosterByNorm.get(normalizeDirectoryText(raw)) ??
-    rosterByMatch.get(playerMatchKey(raw)) ??
-    rosterByMatch.get(playerMatchKey(raw.replace(/-/g, " "))) ??
+    suffixSafeProfile(raw, rosterByMatch.get(playerMatchKey(raw))) ??
+    suffixSafeProfile(raw, rosterByMatch.get(playerMatchKey(raw.replace(/-/g, " ")))) ??
     null
   );
 }
