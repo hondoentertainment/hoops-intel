@@ -119,6 +119,17 @@ export function sameBookMatchup(
   return (ga === a && gh === h) || (ga === h && gh === a);
 }
 
+/** True only when a compared slate matchup has retained sportsbook quotes. */
+export function slateHasExternalQuotes(
+  previews: Array<{ awayTeam: string; homeTeam: string }>,
+  games: OddsBooksGame[] = oddsBooksGames,
+): boolean {
+  return previews.some((preview) => {
+    const match = booksForMatchup(preview.awayTeam, preview.homeTeam, games);
+    return Boolean(match?.books.length);
+  });
+}
+
 /** Odds API rows that have no matching editorial preview. Real books[] only. */
 export function bookGamesMissingFromPreviews(
   previews: Array<{ awayTeam: string; homeTeam: string }>,

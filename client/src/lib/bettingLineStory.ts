@@ -2,6 +2,7 @@
 
 import { spreadFavoriteAbbrev } from "./editionPredictionStats";
 import { activeEditionContext, type EditionContext } from "./deskMode";
+import { signedSpreadDelta } from "./spreadMovement";
 
 export interface BettingPreviewSlice {
   homeTeam: string;
@@ -108,4 +109,69 @@ export function slateLineMovementSummary(
 
 function spreadMovedLocal(opening: string, closing: string): boolean {
   return opening.replace(/\s+/g, " ").trim() !== closing.replace(/\s+/g, " ").trim();
+}
+
+export type LineHonestyKind = "uniform-delta" | "zero-movement";
+
+export interface LineHonestyNotice {
+  kind: LineHonestyKind;
+  title: string;
+  body: string;
+}
+
+export interface LineHonestyOptions {
+  /** True when Odds API (or another sportsbook feed) returned books[] for the slate. */
+  hasExternalQuotes: boolean;
+}
+
+function comparableRows(rows: SlateMovementRow[]): Array<SlateMovementRow & { opener: string; current: string }> {
+  return rows.filter((row): row is SlateMovementRow & { opener: string; current: string } =>
+    Boolean(row.opener?.trim() && row.current?.trim()),
+  );
+}
+
+/** Shared signed delta when every comparable matchup moved by the same amount. */
+export function uniformSlateDelta(rows: SlateMovementRow[]): number | null {
+  const comparable = comparableRows(rows);
+  if (comparable.length < 2) return null;
+  const deltas = comparable.map((row) => signedSpreadDelta(row.opener, row.current));
+  if (deltas.some((delta) => delta === null)) return null;
+  const first = deltas[0] as number;
+  if (first === 0) return null;
+  return deltas.every((delta) => delta === first) ? first : null;
+}
+
+export function slateHeldAtMorningSnapshot(rows: SlateMovementRow[]): boolean {
+  const comparable = comparableRows(rows);
+  return comparable.length > 0 && comparable.every((row) => !spreadMovedLocal(row.opener, row.current));
+}
+
+/**
+ * Honest desk notice when the board cannot support a steam narrative:
+ * identical deltas with no sportsbook quotes, or every line still at the morning snapshot.
+ */
+export function slateLineHonestyNotice(
+  rows: SlateMovementRow[],
+  opts: LineHonestyOptions,
+): LineHonestyNotice | null {
+  if (slateHeldAtMorningSnapshot(rows)) {
+    return {
+      kind: "zero-movement",
+      title: "Morning snapshot held",
+      body: "Every comparable line is still at the morning snapshot. No intraday movement has been recorded. Injury, rest, pace, and rotation notes remain the context for the posted number.",
+    };
+  }
+
+  const uniform = uniformSlateDelta(rows);
+  if (uniform !== null && !opts.hasExternalQuotes) {
+    const pts = Math.abs(uniform);
+    const unit = pts === 1 ? "point" : "points";
+    return {
+      kind: "uniform-delta",
+      title: "Unverified slate movement",
+      body: `Every comparable matchup shows the same ${pts} ${unit} opener-to-current change, and no sportsbook quotes are on file for this slate. That pattern can be a default fill rather than a confirmed market move. The cards below still show the posted numbers and the injury, rest, pace, and rotation context around them.`,
+    };
+  }
+
+  return null;
 }

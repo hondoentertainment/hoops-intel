@@ -33,6 +33,24 @@ export function loadExternalOdds() {
   }
 }
 
+/** Sportsbook opener only when the external payload actually stored one. */
+export function verifiedExternalOpener(externalGame) {
+  if (!externalGame || typeof externalGame !== "object") return "";
+  const raw = externalGame.openingSpread ?? externalGame.opener;
+  if (typeof raw !== "string") return "";
+  return raw.trim();
+}
+
+/**
+ * Morning baseline is the posted spread unless a verified external opener exists.
+ * Pulse `openingSpread` is ignored here so a synthetic offset cannot freeze as the opener.
+ */
+export function morningBaselineOpener(preview, externalGame) {
+  const verified = verifiedExternalOpener(externalGame);
+  if (verified) return verified;
+  return String(preview?.spread ?? "").trim();
+}
+
 export function mergeExternalSpreads(previews, external) {
   const games = external?.games;
   if (!Array.isArray(games) || games.length === 0) return previews;
@@ -51,17 +69,27 @@ export function mergeExternalSpreads(previews, external) {
   });
 }
 
-function snapshotOpeners() {
+export function snapshotOpeners() {
   const edition = extractPulseExport("pulseEdition");
   const previews = extractPulseExport("gamePreviews") || [];
   const date = edition?.date ?? new Date().toISOString().slice(0, 10);
-  const games = previews.map((g) => ({
-    awayTeam: g.awayTeam,
-    homeTeam: g.homeTeam,
-    openingSpread: g.openingSpread || g.spread || "",
-    spreadAtOpen: g.spread || "",
-    capturedAt: new Date().toISOString(),
-  }));
+  const external = loadExternalOdds();
+  const extMap = new Map(
+    (Array.isArray(external?.games) ? external.games : [])
+      .filter((g) => g?.awayTeam && g?.homeTeam)
+      .map((g) => [matchupKey(g.awayTeam, g.homeTeam), g]),
+  );
+  const games = previews.map((g) => {
+    const posted = g.spread || "";
+    const ext = extMap.get(matchupKey(g.awayTeam, g.homeTeam));
+    return {
+      awayTeam: g.awayTeam,
+      homeTeam: g.homeTeam,
+      openingSpread: morningBaselineOpener(g, ext),
+      spreadAtOpen: posted,
+      capturedAt: new Date().toISOString(),
+    };
+  });
   mkdirSync(join(ROOT, ".daily-data"), { recursive: true });
   const snap = { editionDate: date, games, capturedAt: new Date().toISOString() };
   writeFileSync(OPENERS, JSON.stringify(snap, null, 2), "utf8");
@@ -202,7 +230,7 @@ export function syncLineClosers(opts = {}) {
     return {
       awayTeam: g.awayTeam,
       homeTeam: g.homeTeam,
-      openingSpread: open?.openingSpread || g.openingSpread || g.spread || "",
+      openingSpread: open?.openingSpread || g.spread || "",
       closingSpread: g.spread || "",
       updatedAt: now,
     };

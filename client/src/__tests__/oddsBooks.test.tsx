@@ -6,6 +6,7 @@ import {
   booksForMatchup,
   consensusSummary,
   consensusView,
+  slateHasExternalQuotes,
   spreadRangeLabel,
   type OddsBooksGame,
 } from "../lib/oddsBooks";
@@ -53,6 +54,17 @@ describe("odds book consensus", () => {
     expect(booksForMatchup("NYK", "CLE")).toBeUndefined();
     expect(bookGamesMissingFromPreviews([{ awayTeam: "CLE", homeTeam: "NYK" }], [slate])).toEqual([]);
     expect(bookGamesMissingFromPreviews([], [slate])).toEqual([slate]);
+  });
+
+  it("treats leftover quotes on unrelated matchups as unverified for the compared slate", () => {
+    const leftover: OddsBooksGame = {
+      awayTeam: "BOS",
+      homeTeam: "MIA",
+      closingSpread: "BOS -3",
+      books: [{ key: "draftkings", title: "DraftKings", spread: "BOS -3" }],
+    };
+    expect(slateHasExternalQuotes([{ awayTeam: "CLE", homeTeam: "NYK" }], [leftover])).toBe(false);
+    expect(slateHasExternalQuotes([{ awayTeam: "NYK", homeTeam: "CLE" }], [slate])).toBe(true);
   });
 
   it("renders agreement, the range, and each book title from the returned quotes", () => {
