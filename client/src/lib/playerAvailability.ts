@@ -1,5 +1,6 @@
 import { espnRosterProfile } from "./espnRoster";
 import { canonicalizePlayerName, canonicalizeTeamCode, playerSlug } from "./identity";
+import { namesMatchLoosely } from "./playerNameMatch";
 import { findPlayerInjury } from "./playerIntel";
 import {
   canonicalTeam,
@@ -90,7 +91,8 @@ function nameMatches(player: PlayerHealthPlayer, query: AvailabilityQuery): bool
   const slug = slugFor(query);
   if (slug && (player.slug === slug || playerSlug(player.name) === slug)) return true;
   const canonical = canonicalizePlayerName(query.name);
-  return canonicalizePlayerName(player.name) === canonical;
+  if (canonicalizePlayerName(player.name) === canonical) return true;
+  return namesMatchLoosely(player.name, query.name);
 }
 
 /** Match a live roster row by ESPN id, then slug, then normalized name. */

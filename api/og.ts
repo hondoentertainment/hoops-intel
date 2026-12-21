@@ -9,8 +9,10 @@ import {
   isPlayerHealthPayload,
   playerCardModel,
   playerHealthCardModel,
+  playersCardModel,
   renderOgCardPng,
   repoPlayerHealthCardModel,
+  repoPlayersCardModel,
   teamCardModel,
   type FlagshipOgType,
 } from "../client/src/lib/ogCards.js";
@@ -81,6 +83,22 @@ export default async function handler(req: Request) {
     }
     if (isFlagship(type)) {
       const png = await renderOgCardPng(await liveFlagshipCardModel(type), origin);
+      return new Response(png, { headers: pngHeaders() });
+    }
+    if (type === "players") {
+      let model = repoPlayersCardModel();
+      try {
+        const health = await handlePlayerHealthRequest(
+          new Request("https://hoopsintel.net/api/player-health"),
+        );
+        if (health.ok) {
+          const payload: unknown = await health.json();
+          if (isPlayerHealthPayload(payload)) model = playersCardModel(payload);
+        }
+      } catch {
+        // Keep the published directory counts when the live ESPN pull is unavailable.
+      }
+      const png = await renderOgCardPng(model, origin);
       return new Response(png, { headers: pngHeaders() });
     }
     if (type === "player-health") {

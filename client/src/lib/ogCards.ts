@@ -11,6 +11,7 @@ import {
 import { getGameCenterById } from "./gameCenter";
 import { TEAM_NAMES, canonicalizeTeamCode, playerSlug } from "./identity";
 import { clampLine } from "./morningRecap";
+import { nbaDirectoryMeta } from "./nbaDirectoryMeta";
 import { findPlayerBySlug, getPlayerIntelBySlug } from "./playerIntel";
 import { playoffSeries } from "./playoffData";
 import {
@@ -759,6 +760,50 @@ function publishedPlayerHealthDate(): string {
   const fromGame = String(gamePreviews[0]?.gameId ?? "").slice(-8);
   if (/^\d{8}$/.test(fromGame)) return fromGame;
   return parseDateQuery(displayDateToIso(pulseEdition.date)) ?? nbaTodayYyyymmdd();
+}
+
+function directoryLeaderLines(): OgLine[] {
+  return statLeaders.slice(0, 4).map((row) => ({
+    label: row.category.toUpperCase(),
+    text: `${row.player} · ${row.team} · ${row.value}`,
+  }));
+}
+
+export function playersCardModel(payload: PlayerHealthPayload): OgCardModel {
+  const summary = payload.summary;
+  const leaders = directoryLeaderLines();
+  const listedTeams = payload.teams
+    .filter((team) => team.injuredCount > 0)
+    .sort((a, b) => b.injuredCount - a.injuredCount || a.abbr.localeCompare(b.abbr))
+    .slice(0, 3)
+    .map((team) => ({
+      text: `${team.abbr} ${team.healthyCount} healthy · ${team.outCount} out · ${team.dtdCount} DTD`,
+    }));
+  return {
+    kicker: "PLAYER DIRECTORY",
+    title: `${summary.totalActive} active NBA players`,
+    meta: `${summary.healthy} healthy · ${summary.listed} listed · ${summary.out} out · ${summary.dayToDay} day-to-day`,
+    lines: [...listedTeams, ...leaders].slice(0, 8),
+    footer: "hoopsintel.net/players",
+    teams: [...new Set(statLeaders.slice(0, 3).map((row) => row.team))],
+    dense: true,
+  };
+}
+
+export function repoPlayersCardModel(): OgCardModel {
+  const listed = injuryUpdates.length;
+  const out = injuryUpdates.filter((row) => row.status === "Out").length;
+  const dayToDay = injuryUpdates.filter((row) => row.status !== "Out").length;
+  const leaders = directoryLeaderLines();
+  return {
+    kicker: "PLAYER DIRECTORY",
+    title: `${nbaDirectoryMeta.activeCount} active NBA players`,
+    meta: `${nbaDirectoryMeta.season} ESPN roster · ${listed} listed on the desk injury wire · ${out} out · ${dayToDay} day-to-day`,
+    lines: leaders.length ? leaders : [{ text: "Active ESPN rosters and the all-time NBA directory." }],
+    footer: "hoopsintel.net/players",
+    teams: [...new Set(statLeaders.slice(0, 3).map((row) => row.team))],
+    dense: true,
+  };
 }
 
 export function repoPlayerHealthCardModel(date = nbaTodayYyyymmdd()): OgCardModel {

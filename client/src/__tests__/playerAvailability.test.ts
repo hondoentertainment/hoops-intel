@@ -93,6 +93,7 @@ describe("live availability matching", () => {
     expect(findLiveHealthPlayer(PAYLOAD, { name: "Anthony Edwards", slug: "anthony-edwards" })?.status).toBe("Out");
     expect(findLiveHealthPlayer(PAYLOAD, { name: "Luka Dončić" })?.status).toBe("Day-to-Day");
     expect(findLiveHealthPlayer(PAYLOAD, { name: "Luka Doncic", team: "LAL" })?.id).toBe("3945274");
+    expect(findLiveHealthPlayer(PAYLOAD, { name: "Gary Payton" })).toBeNull();
   });
 
   it("prefers live ESPN status over the morning injury wire", () => {
