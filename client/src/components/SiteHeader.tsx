@@ -306,6 +306,8 @@ function SearchDialog({
         return "Injury";
       case "story":
         return "Story";
+      case "page":
+        return "Page";
       default:
         return "Page";
     }
@@ -319,8 +321,8 @@ function SearchDialog({
   return (
     <div
       id="site-search-root"
-      className="fixed inset-0 z-[100] flex items-start justify-center pt-16 sm:pt-24 px-4"
-      style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(4px)" }}
+      className="fixed inset-0 z-[100] flex items-start justify-center"
+      style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(4px)", padding: "4rem 1rem 1rem" }}
       role="presentation"
       onClick={onClose}
     >
@@ -330,17 +332,17 @@ function SearchDialog({
         aria-modal="true"
         aria-labelledby="site-search-heading"
         className="w-full max-w-lg overflow-hidden"
-        style={{ background: "var(--hi-canvas-soft,#fafaf8)", border: "1px solid var(--hi-border,rgba(10,10,10,0.06))", borderRadius: "var(--hi-card-radius,20px)" }}
+        style={{ background: "var(--hi-bg-page,#F6F4EF)", border: "1px solid var(--hi-control-border,#827C70)", borderRadius: "var(--hi-card-radius,16px)" }}
         onClick={(e) => e.stopPropagation()}
       >
         <h2 id="site-search-heading" className="sr-only">
           Search Hoops Intel
         </h2>
         <div
-          className="flex flex-wrap items-center gap-3 px-4 py-3 border-b"
-          style={{ borderColor: "var(--hi-muted,#5c5c58)" }}
+          className="flex flex-wrap items-center gap-3 border-b"
+          style={{ borderColor: "var(--hi-hairline,#E4E0D6)", padding: "12px 16px" }}
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="2" aria-hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--hi-muted,#686359)" strokeWidth="2" aria-hidden>
             <circle cx="11" cy="11" r="8" />
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
@@ -353,32 +355,32 @@ function SearchDialog({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search players, teams, stories..."
+            placeholder="Search players, teams, pages, stories..."
             className="flex-1 min-w-[40%] min-h-[44px] bg-transparent text-[var(--hi-text,#0a0a0a)] text-base sm:text-sm outline-none sm:min-h-0"
             autoCapitalize="off"
             autoCorrect="off"
             spellCheck={false}
           />
           <span
-            className="text-xs px-1.5 py-1 rounded whitespace-nowrap"
-            style={{ background: "var(--hi-surface-2,#f3f3f0)", color: "var(--hi-text-secondary,#5c5c58)" }}
+            className="text-xs rounded whitespace-nowrap"
+            style={{ background: "var(--hi-surface-2,#EFECE4)", color: "var(--hi-muted,#686359)", padding: "4px 6px" }}
           >
             ↑↓ · Esc
           </span>
         </div>
         <div className="max-h-[min(20rem,50vh)] overflow-y-auto overscroll-contain">
           {results.length === 0 && query.length >= 2 && (
-            <div className="px-4 py-6 text-center">
-              <p className="text-sm mb-3" style={{ color: "var(--hi-muted,#5c5c58)" }}>
-                No results for “{query.trim()}”. Try a player, team, or one of these:
+            <div className="text-center" style={{ padding: "24px 16px" }}>
+              <p className="text-sm mb-3" style={{ color: "var(--hi-muted,#686359)" }}>
+                No results for “{query.trim()}”. Try a player, team, page, or one of these:
               </p>
               <div className="flex flex-wrap justify-center gap-2 mb-3">
                 {POPULAR_SEARCH_DESTINATIONS.map((d) => (
                   <a
                     key={d.href}
                     href={d.href}
-                    className="text-xs px-3 py-2 rounded-lg min-h-11 inline-flex items-center"
-                    style={{ background: "var(--hi-surface-2,#f3f3f0)", color: "var(--hi-muted,#5c5c58)" }}
+                    className="text-xs rounded-lg min-h-11 inline-flex items-center"
+                    style={{ background: "var(--hi-surface-2,#EFECE4)", color: "var(--hi-muted,#686359)", padding: "8px 12px" }}
                     onClick={onClose}
                   >
                     {d.label}
@@ -398,9 +400,9 @@ function SearchDialog({
             </div>
           )}
           {results.length === 0 && query.length < 2 && (
-            <div className="px-4 py-4 space-y-4">
+            <div className="space-y-4" style={{ padding: "16px" }}>
               <div>
-                <div className="text-[10px] uppercase tracking-wider mb-2" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
+                <div className="text-[10px] uppercase tracking-wider mb-2" style={{ color: "var(--hi-muted,#686359)" }}>
                   Popular
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -408,8 +410,8 @@ function SearchDialog({
                     <a
                       key={d.href}
                       href={d.href}
-                      className="text-xs px-3 py-2 rounded-lg min-h-11 inline-flex items-center"
-                      style={{ background: "var(--hi-surface-2,#f3f3f0)", color: "var(--hi-muted,#5c5c58)" }}
+                      className="text-xs rounded-lg min-h-11 inline-flex items-center"
+                      style={{ background: "var(--hi-surface-2,#EFECE4)", color: "var(--hi-muted,#686359)", padding: "8px 12px" }}
                       onClick={() => onClose()}
                     >
                       {d.label}
@@ -419,7 +421,7 @@ function SearchDialog({
               </div>
               {recentSearches.length > 0 && (
                 <div>
-                  <div className="text-[10px] uppercase tracking-wider mb-2" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
+                  <div className="text-[10px] uppercase tracking-wider mb-2" style={{ color: "var(--hi-muted,#686359)" }}>
                     Recent
                   </div>
                   <div className="space-y-1">
@@ -427,8 +429,8 @@ function SearchDialog({
                       <button
                         key={term}
                         type="button"
-                        className="block w-full text-left text-xs px-3 py-2 rounded-lg min-h-11 hover:bg-white/5"
-                        style={{ color: "var(--hi-muted,#5c5c58)" }}
+                        className="block w-full text-left text-xs rounded-lg min-h-11 hover:bg-[var(--hi-surface-2,#EFECE4)]"
+                        style={{ color: "var(--hi-muted,#686359)", padding: "8px 12px" }}
                         onClick={() => openRecent(term)}
                       >
                         {term}
@@ -437,7 +439,7 @@ function SearchDialog({
                   </div>
                 </div>
               )}
-              <p className="text-xs text-center pt-2" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
+              <p className="text-xs text-center pt-2" style={{ color: "var(--hi-muted,#686359)" }}>
                 Type at least two characters to search
               </p>
             </div>
@@ -445,9 +447,10 @@ function SearchDialog({
           {results.map((r, i) => (
             <a
               key={i}
-              href={r.link || "#"}
-              className="flex items-center gap-3 px-4 py-3 min-h-[48px] hover:bg-white/5 transition-colors cursor-pointer"
-              style={{ background: i === selectedIndex ? "rgba(142,200,240,0.12)" : undefined }}
+              href={r.link || "/"}
+              className="flex items-center gap-3 min-h-[48px] hover:bg-[var(--hi-surface-2,#EFECE4)] transition-colors cursor-pointer"
+              style={{ background: i === selectedIndex ? "var(--hi-brand-soft,#F8E6E8)" : undefined, padding: "12px 16px" }}
+              aria-current={i === selectedIndex ? "true" : undefined}
               onClick={() => {
                 if (r.link) {
                   pushRecentSearch(query);
@@ -456,19 +459,19 @@ function SearchDialog({
               }}
             >
               <span
-                className="text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded shrink-0"
-                style={{ background: "var(--hi-surface-2,#f3f3f0)", color: "var(--hi-muted,#5c5c58)" }}
+                className="text-[10px] uppercase tracking-wide rounded shrink-0"
+                style={{ background: "var(--hi-surface-2,#EFECE4)", color: "var(--hi-muted,#686359)", padding: "2px 6px" }}
               >
                 {labelForType(r.type)}
               </span>
               <div className="flex-1 min-w-0">
-                <div className="text-sm font-medium text-white truncate">{r.title}</div>
-                <div className="text-xs truncate" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
+                <div className="text-sm font-medium truncate" style={{ color: "var(--hi-text,#14120B)" }}>{r.title}</div>
+                <div className="text-xs truncate" style={{ color: "var(--hi-muted,#686359)" }}>
                   {r.subtitle}
                 </div>
               </div>
               {r.date && (
-                <span className="text-xs flex-shrink-0" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
+                <span className="text-xs flex-shrink-0" style={{ color: "var(--hi-muted,#686359)" }}>
                   {r.date}
                 </span>
               )}
