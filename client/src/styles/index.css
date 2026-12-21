@@ -341,7 +341,15 @@ body {
 [data-testid="mobile-pulse"] .px-2,
 [data-testid="mobile-game"] .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
 [data-testid="mobile-pulse"] .px-4,
-[data-testid="mobile-game"] .px-4 { padding-left: 1rem; padding-right: 1rem; }
+[data-testid="mobile-game"] .px-4,
+[data-testid="mobile-scores"] .px-4 { padding-left: 1rem; padding-right: 1rem; }
+[data-testid="mobile-scores"] .mx-4 { margin-left: 1rem; margin-right: 1rem; }
+[data-testid="mobile-scores"] .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+[data-testid="mobile-scores"] .pt-4 { padding-top: 1rem; }
+[data-testid="mobile-scores"] .pt-5 { padding-top: 1.25rem; }
+[data-testid="mobile-scores"] .pb-2 { padding-bottom: 0.5rem; }
+[data-testid="mobile-scores"] .pb-4 { padding-bottom: 1rem; }
+[data-testid="mobile-scores"] .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
 [data-testid="mobile-pulse"] .px-5,
 [data-testid="mobile-game"] .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
 [data-testid="mobile-pulse"] .pl-1\.5,
@@ -729,6 +737,30 @@ h1.display-heading {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
+}
+
+.rest-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--hi-pill-radius, 9999px);
+  border: 1px solid var(--hi-hairline, #E2DDD1);
+  font-family: var(--hi-font-body);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.rest-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
 }
 
 /* Homepage desk rhythm — ToolPageLayout / EditorialShell consume these. */

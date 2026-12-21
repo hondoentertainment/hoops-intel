@@ -18,6 +18,9 @@ import {
 } from "../../lib/mobileDesk";
 import { pulseEdition } from "../../lib/pulseData";
 import { GameNarrativeView, type NarrativeViewState } from "../GameNarrative";
+import RestContextBadges from "../RestContextBadges";
+import type { MatchupRestContext } from "../../lib/restContext";
+import type { PlayerHealthPayload } from "../../lib/playerHealth";
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--hi-focus,#1D4E89)]";
@@ -239,11 +242,15 @@ export default function MobileGame({
   leaders,
   notice,
   narrative,
+  restContext,
+  health,
 }: {
   game: GameCenterResponse;
   leaders: MobileGameLeader[];
   notice?: string;
   narrative?: NarrativeViewState | null;
+  restContext?: MatchupRestContext | null;
+  health?: PlayerHealthPayload | null;
 }) {
   const [tab, setTab] = useState<GameTab>("recap");
   const [recapOpen, setRecapOpen] = useState(false);
@@ -289,6 +296,12 @@ export default function MobileGame({
           <span className="shrink-0 text-[13px] font-bold" style={{ color: "var(--hi-muted,#686359)" }}>at</span>
           <SideScore abbr={game.home.abbr} record={game.home.record} score={game.home.score} won={homeWon} align="right" />
         </div>
+        <RestContextBadges
+          context={restContext ?? null}
+          health={health}
+          away={game.away.abbr}
+          home={game.home.abbr}
+        />
       </section>
 
       {notice ? (
