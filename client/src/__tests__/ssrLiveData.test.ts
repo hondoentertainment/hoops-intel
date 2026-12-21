@@ -216,8 +216,12 @@ describe("SSR live snapshot", () => {
     };
     const min = snapshotForRoute("/team/min", catalog);
     const directory = snapshotForRoute("/players", catalog);
+    const standings = snapshotForRoute("/standings", catalog);
     expect(directory.health?.players).toHaveLength(2);
     expect(directory.healthAttempted).toBe(true);
+    expect(standings.standingsAttempted).toBe(true);
+    expect(standings.standingsFailed).toBe(true);
+    expect(standings.standings).toBeNull();
     expect(min.health?.players.map((player) => player.teamAbbr).sort()).toEqual(["LAL", "MIN"]);
     const injuries = resolveTeamInjuries({
       team: "LAL",

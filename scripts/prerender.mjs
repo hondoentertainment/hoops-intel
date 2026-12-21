@@ -220,7 +220,11 @@ async function main() {
   for (const route of paths) {
     try {
       const live =
-        liveCatalog && (route === "/players" || route.startsWith("/player/") || route.startsWith("/team/"))
+        liveCatalog &&
+        (route === "/players" ||
+          route === "/standings" ||
+          route.startsWith("/player/") ||
+          route.startsWith("/team/"))
           ? mod.snapshotForRoute(route, liveCatalog)
           : null;
       const body = await mod.render(route, live);

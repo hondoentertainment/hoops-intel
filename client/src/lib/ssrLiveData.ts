@@ -1,4 +1,4 @@
-/** Live ESPN snapshot baked into prerendered player, directory, and team HTML. */
+/** Live ESPN snapshot baked into prerendered player, directory, standings, and team HTML. */
 
 import type { PlayerFormPayload } from "./playerForm";
 import type { PlayerHealthPayload } from "./playerHealth";

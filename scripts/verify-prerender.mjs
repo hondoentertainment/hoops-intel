@@ -238,6 +238,14 @@ try {
   const standingsHtml = await standings.text();
   if (standings.status !== 200) fail(`/standings returned ${standings.status}`);
   if (!standingsHtml.includes("NBA Standings | Hoops Intel")) fail("/standings title was not prerendered");
+  if (standingsHtml.includes("Loading the league table from ESPN.")) {
+    fail("/standings prerender still says Loading the league table from ESPN.");
+  }
+  const standingsHasTeamLinks = /href="\/team\/[a-z]{2,3}"/i.test(standingsHtml);
+  const standingsFallback = standingsHtml.includes("Live standings are unavailable");
+  if (!standingsHasTeamLinks && !standingsFallback) {
+    fail("/standings prerender must include team links or a clean unavailable fallback");
+  }
   const home = await fetch(`http://127.0.0.1:${port}/`);
   const homeHtml = await home.text();
   if (homeHtml.includes("<title>NBA Standings | Hoops Intel</title>")) fail("home reused the standings title");

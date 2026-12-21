@@ -1,4 +1,4 @@
-/** Build-time ESPN pulls for player, directory, and team prerender. Failures stay local to the snapshot. */
+/** Build-time ESPN pulls for player, directory, standings, and team prerender. Failures stay local to the snapshot. */
 
 import { handlePlayerFormRequest } from "../../../api/_lib/playerFormProxy.js";
 import { handlePlayerHealthRequest } from "../../../api/_lib/playerHealthProxy.js";
@@ -133,7 +133,7 @@ async function loadTeamResults(abbr: string): Promise<TeamResultsPayload | null>
 }
 
 export async function prepareSsrLiveCatalog(routes: string[]): Promise<SsrLiveCatalog> {
-  const needsTeamBoard = routes.some((route) => /^\/team\//i.test(route));
+  const needsTeamBoard = routes.some((route) => route === "/standings" || /^\/team\//i.test(route));
   const [health, standings, schedule] = await Promise.all([
     loadSsrHealth().catch(() => null),
     needsTeamBoard ? loadSsrStandings().catch(() => null) : Promise.resolve(null),
@@ -198,6 +198,11 @@ export function snapshotForRoute(route: string, catalog: SsrLiveCatalog): SsrLiv
   snapshot.health = catalog.health;
 
   if (route === "/players") return snapshot;
+
+  if (route === "/standings") {
+    attachBoard(snapshot, catalog);
+    return snapshot;
+  }
 
   const player = /^\/player\/([^/]+)$/i.exec(route);
   if (player) {
