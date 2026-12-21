@@ -7,7 +7,8 @@ import {
   slateHeldAtMorningSnapshot,
 } from "../lib/bettingLineStory";
 import { lineMovementRows } from "../lib/lineMovementData";
-import { oddsBooksGames } from "../lib/oddsBooks";
+import { slateHasExternalQuotes } from "../lib/oddsBooks";
+import { gamePreviews } from "../lib/pulseData";
 
 describe("bettingLineStory", () => {
   it("mentions flip when opener fav differs", () => {
@@ -115,7 +116,7 @@ describe("bettingLineStory", () => {
       current: row.closingSpread,
       moved: row.openingSpread.replace(/\s+/g, " ").trim() !== row.closingSpread.replace(/\s+/g, " ").trim(),
     }));
-    const hasExternalQuotes = oddsBooksGames.some((game) => game.books.length > 0);
+    const hasExternalQuotes = slateHasExternalQuotes(gamePreviews);
     const notice = slateLineHonestyNotice(rows, { hasExternalQuotes });
     if (!hasExternalQuotes && (uniformSlateDelta(rows) !== null || slateHeldAtMorningSnapshot(rows))) {
       expect(notice).not.toBeNull();

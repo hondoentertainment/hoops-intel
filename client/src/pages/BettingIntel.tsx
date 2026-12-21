@@ -4,7 +4,7 @@ import { BookConsensusPanel, BooksPendingNote } from "../components/BookConsensu
 import { gamePreviews, pulseEdition } from "../lib/pulseData";
 import { lineMovementForMatchup, spreadMoved } from "../lib/lineMovement";
 import { lineOpenersArchive } from "../lib/lineOpenersArchiveData";
-import { bookGamesMissingFromPreviews, booksForMatchup, oddsBooksGames, type OddsBooksGame } from "../lib/oddsBooks";
+import { bookGamesMissingFromPreviews, booksForMatchup, oddsBooksGames, slateHasExternalQuotes, type OddsBooksGame } from "../lib/oddsBooks";
 import { slateMarketVsEditorialStats } from "../lib/editionPredictionStats";
 import { bettingDisclaimer, summarizeLineMovementEducation, slateLineMovementSummary, slateLineHonestyNotice } from "../lib/bettingLineStory";
 import { makeGameId } from "../lib/gameCenter";
@@ -51,7 +51,7 @@ export default function BettingIntel() {
     const lm = lineMovementForMatchup(away, home);
     return lm ? { openingSpread: lm.openingSpread, closingSpread: lm.closingSpread } : undefined;
   });
-  const hasExternalQuotes = oddsBooksGames.some((game) => game.books.length > 0);
+  const hasExternalQuotes = slateHasExternalQuotes(gamePreviews);
   const honesty = slateLineHonestyNotice(movement.rows, { hasExternalQuotes });
 
   return (
