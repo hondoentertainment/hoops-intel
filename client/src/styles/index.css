@@ -192,7 +192,6 @@ html {
 
 body {
   max-width: 100%;
-  overflow-x: hidden;
 }
 
 main,
@@ -200,7 +199,6 @@ main,
 .desk-page-main,
 #tonights-games,
 [data-testid="morning-desk"] {
-  max-width: 100%;
   min-width: 0;
 }
 
