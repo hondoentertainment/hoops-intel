@@ -1,6 +1,6 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
 import ErrorBlock from "../ErrorBlock";
-import { TeamHubBoard, TeamRssLink } from "../TeamHubBoard";
+import { TeamFollowLinks, TeamHubBoard } from "../TeamHubBoard";
 import type { TeamRecentResult, TeamUpcomingGame } from "../../lib/teamSchedule";
 import type { FeedStatus } from "../../lib/useTeamHubFeeds";
 import { slugify } from "../../lib/searchUtils";
@@ -414,7 +414,7 @@ export default function MobileTeam({
           </p>
         ) : null}
         <div style={{ marginTop: 8 }}>
-          <TeamRssLink abbr={abbr} fullName={fullName} />
+          <TeamFollowLinks abbr={abbr} fullName={fullName} />
         </div>
         {share}
       </header>
