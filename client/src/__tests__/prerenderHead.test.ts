@@ -58,6 +58,7 @@ describe("prerender head", () => {
     const head = headForRoute("/players");
     expect(head.title).toContain("NBA Player Directory");
     expect(head.canonicalUrl).toBe("https://hoopsintel.net/players");
+    expect(head.ogImage).toBe("https://hoopsintel.net/api/og?type=players");
     expect(head.noindex).toBe(false);
     expect(head.jsonLd?.["@type"]).toBe("ItemList");
     const paths = dynamicPrerenderPaths();

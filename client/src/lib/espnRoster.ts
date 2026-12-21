@@ -1,6 +1,7 @@
 import activePlayers from "../data/nba-directory/active.json";
 import { canonicalizeTeamCode, playerSlug } from "./identity";
 import { playerHeadshotIds } from "./playerHeadshotData";
+import { normalizePlayerMatchText, playerMatchKey, playerMatchKeys } from "./playerNameMatch";
 
 interface DirectoryRow {
   name?: string;
@@ -32,6 +33,20 @@ function normalizePlayerName(name: string): string {
     .replace(/\s+/g, " ");
 }
 
+function espnIdForName(name: string): number | null {
+  const keys = [
+    normalizePlayerName(name),
+    normalizeDirectoryText(name),
+    normalizePlayerMatchText(name),
+    ...playerMatchKeys(name),
+  ];
+  for (const key of keys) {
+    const id = playerHeadshotIds[key];
+    if (id != null) return id;
+  }
+  return null;
+}
+
 export interface EspnRosterProfile {
   name: string;
   team: string;
@@ -43,6 +58,8 @@ const PULSE_ONLY_SLUGS = new Set(["chris-paul", "kawhi-leonard", "vj-edgecombe"]
 
 const rosterBySlug = new Map<string, EspnRosterProfile>();
 const rosterByNorm = new Map<string, EspnRosterProfile>();
+const rosterByMatch = new Map<string, EspnRosterProfile>();
+const rosterMatchCollisions = new Set<string>();
 
 for (const row of activePlayers as DirectoryRow[]) {
   if (row.status === "retired" || typeof row.name !== "string") continue;
@@ -55,19 +72,32 @@ for (const row of activePlayers as DirectoryRow[]) {
     name: row.name,
     team,
     slug,
-    espnId:
-      playerHeadshotIds[normalizePlayerName(row.name)] ??
-      playerHeadshotIds[normalizeDirectoryText(row.name)] ??
-      null,
+    espnId: espnIdForName(row.name),
   };
   rosterBySlug.set(slug, profile);
   rosterByNorm.set(normalizeDirectoryText(row.name), profile);
+  for (const key of playerMatchKeys(row.name)) {
+    const existing = rosterByMatch.get(key);
+    if (existing && existing.slug !== profile.slug) {
+      rosterMatchCollisions.add(key);
+      continue;
+    }
+    rosterByMatch.set(key, profile);
+  }
 }
+
+for (const key of rosterMatchCollisions) rosterByMatch.delete(key);
 
 export function espnRosterProfile(nameOrSlug: string): EspnRosterProfile | null {
   const raw = String(nameOrSlug || "").trim();
   if (!raw) return null;
-  return rosterBySlug.get(playerSlug(raw)) ?? rosterByNorm.get(normalizeDirectoryText(raw)) ?? null;
+  return (
+    rosterBySlug.get(playerSlug(raw)) ??
+    rosterByNorm.get(normalizeDirectoryText(raw)) ??
+    rosterByMatch.get(playerMatchKey(raw)) ??
+    rosterByMatch.get(playerMatchKey(raw.replace(/-/g, " "))) ??
+    null
+  );
 }
 
 export function espnCurrentTeam(name: string): string {

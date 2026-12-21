@@ -189,8 +189,9 @@ const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
   "/players": {
     title: "NBA Player Directory | Hoops Intel",
     description:
-      "Every active NBA player on the current ESPN roster and every all-time NBA player Wikidata records back to the league’s 1946-47 continuity. Search, filter, and jump A to Z. Profiles that already exist on Hoops Intel are linked.",
+      "Every active NBA player on the current ESPN roster and every all-time NBA player Wikidata records back to the league’s 1946-47 continuity. Search, filter, and jump A to Z. Active roster rows link to player pages, with live availability from ESPN.",
     canonicalPath: "/players",
+    ogImage: `${SITE_ORIGIN}/api/og?type=players`,
     jsonLd: activePlayerItemList as Record<string, unknown>,
   },
   "/pick-em": {
@@ -327,7 +328,8 @@ const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
   },
   "/widgets": {
     title: "Embeddable NBA Widgets | Hoops Intel",
-    description: "Embed Pulse, injury, and ticker widgets on your site or newsletter.",
+    description:
+      "Embed Pulse Index, score ticker, injury wire, power rankings, awards ladder, league leaders, conference standings, playoff picture, and player health widgets on your site or newsletter.",
     canonicalPath: "/widgets",
   },
   "/embed-stats": {

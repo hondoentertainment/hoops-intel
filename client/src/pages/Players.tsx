@@ -3,6 +3,15 @@ import ToolPageLayout from "../components/ToolPageLayout";
 import { DeskFilterChip, DeskSearchField, EmptyState } from "../components/enhanced/EnhancedUi";
 import { lastUpdatedStamp } from "../lib/dataTrust";
 import {
+  directoryAvailabilityLabel,
+  directoryAvailabilityNote,
+  directoryPlayerHref,
+  directoryPlayerMatchesAvailability,
+  indexDirectoryHealth,
+  matchDirectoryHealthPlayer,
+  type DirectoryAvailabilityFilter,
+} from "../lib/directoryPlayerLinks";
+import {
   DIRECTORY_PAGE_SIZE,
   directoryOriginLabel,
   directoryPageCount,
@@ -13,7 +22,9 @@ import {
   type DirectorySort,
 } from "../lib/nbaDirectory";
 import { activeDirectoryPlayers, loadAllTimePlayers, nbaDirectoryMeta } from "../lib/nbaDirectoryData";
+import type { PlayerHealthPlayer } from "../lib/playerHealth";
 import { playerProfileHref } from "../lib/playersIndex";
+import { usePlayerHealth } from "../lib/usePlayerHealth";
 
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 const DECADES = [1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020];
@@ -32,9 +43,12 @@ export default function Players() {
   const [position, setPosition] = useState("");
   const [letter, setLetter] = useState("");
   const [sort, setSort] = useState<DirectorySort>("name");
+  const [availability, setAvailability] = useState<DirectoryAvailabilityFilter>("all");
   const [page, setPage] = useState(0);
   const [allTime, setAllTime] = useState<DirectoryPlayer[] | null>(null);
   const [allTimeError, setAllTimeError] = useState("");
+  const health = usePlayerHealth();
+  const healthIndex = useMemo(() => indexDirectoryHealth(health.data?.players), [health.data]);
 
   useEffect(() => {
     if (view !== "all" || allTime || allTimeError) return;
@@ -54,7 +68,7 @@ export default function Players() {
   const catalog = view === "active" ? activeDirectoryPlayers : allTime;
   const rows = useMemo(() => {
     if (!catalog) return [];
-    return filterDirectoryPlayers(catalog, {
+    const filtered = filterDirectoryPlayers(catalog, {
       text: query,
       status: view === "active" ? "active" : status,
       decade: decade ? Number(decade) : null,
@@ -63,7 +77,11 @@ export default function Players() {
       letter,
       sort,
     });
-  }, [catalog, query, view, status, decade, team, position, letter, sort]);
+    if (availability === "all" || !health.data) return filtered;
+    return filtered.filter((player) =>
+      directoryPlayerMatchesAvailability(matchDirectoryHealthPlayer(player, healthIndex), availability),
+    );
+  }, [catalog, query, view, status, decade, team, position, letter, sort, availability, health.data, healthIndex]);
 
   const pageCount = directoryPageCount(rows.length);
   const safePage = Math.min(page, pageCount - 1);
@@ -196,6 +214,21 @@ export default function Players() {
         </label>
       </div>
 
+      <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Availability">
+        {(["all", "Healthy", "Day-to-Day", "Out"] as const).map((key) => (
+          <DeskFilterChip
+            key={key}
+            active={availability === key}
+            onClick={() => {
+              setAvailability(key);
+              resetPage();
+            }}
+          >
+            {key === "all" ? "All availability" : key}
+          </DeskFilterChip>
+        ))}
+      </div>
+
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <label className="text-sm" style={{ color: "var(--hi-muted,#686359)" }}>
           Sort
@@ -252,6 +285,13 @@ export default function Players() {
           ? "Loading the all-time index."
           : `${rows.length.toLocaleString()} ${view === "active" ? "active" : "all-time"} player${rows.length === 1 ? "" : "s"}`}
         {catalog ? ` · page ${safePage + 1} of ${pageCount}` : ""}
+        {health.data
+          ? ` · ${health.data.summary.healthy} healthy · ${health.data.summary.listed} listed`
+          : health.loading
+            ? " · loading live availability"
+            : health.error
+              ? " · live availability unavailable"
+              : ""}
       </p>
 
       {allTimeError && view === "all" ? (
@@ -285,14 +325,18 @@ export default function Players() {
             </thead>
             <tbody>
               {visible.map((player) => {
-                const href = playerProfileHref(player.name);
+                const live = player.status === "active" ? matchDirectoryHealthPlayer(player, health.data ? healthIndex : null) : null;
+                const href =
+                  player.status === "active"
+                    ? directoryPlayerHref(player, live)
+                    : playerProfileHref(player.name) ?? directoryPlayerHref(player, live);
                 const origin = directoryOriginLabel(player);
                 const years = directoryYearsLabel(player);
                 return (
                   <tr key={player.id} className="border-t align-top" style={{ borderColor: "var(--hi-hairline,#E4E0D6)" }}>
                     <th scope="row" className="py-3 pr-3 font-normal text-left">
                       {href ? (
-                        <a href={href} className="hi-title" style={{ color: "var(--hi-accent-text,#146a8c)" }}>{player.name}</a>
+                        <a href={href} className="hi-title inline-flex items-center min-h-11" style={{ color: "var(--hi-accent-text,#146a8c)" }}>{player.name}</a>
                       ) : (
                         <span className="hi-title">{player.name}</span>
                       )}
@@ -305,7 +349,14 @@ export default function Players() {
                     <td className="py-3 pr-3 text-sm hidden sm:table-cell" style={{ color: "var(--hi-text,#14120B)" }}>{player.teams.join(" ")}</td>
                     <td className="py-3 pr-3 text-sm hidden sm:table-cell" style={{ color: "var(--hi-muted,#686359)" }}>{origin}</td>
                     <td className="py-3 pr-3 text-sm hidden md:table-cell whitespace-nowrap" style={{ color: "var(--hi-muted,#686359)" }}>{player.height || ""}</td>
-                    <td className="py-3 text-sm capitalize" style={{ color: "var(--hi-text,#14120B)" }}>{player.status}</td>
+                    <td className="py-3 text-sm" style={{ color: "var(--hi-text,#14120B)" }}>
+                      <DirectoryStatusCell
+                        player={player}
+                        live={live}
+                        loading={health.loading && !health.data}
+                        error={Boolean(health.error && !health.data)}
+                      />
+                    </td>
                   </tr>
                 );
               })}
@@ -344,4 +395,50 @@ function letterButtonStyle(active: boolean): CSSProperties {
     background: active ? "var(--hi-brand,#C8102E)" : "transparent",
     color: active ? "#ffffff" : "var(--hi-text,#14120B)",
   };
+}
+
+function availabilityTone(status: string): { color: string; bg: string; border: string } {
+  if (status === "Out") return { color: "#9B2C2C", bg: "#F8E6E8", border: "#C8102E" };
+  if (status === "Healthy") return { color: "#1B7A45", bg: "#E5F4EB", border: "#1B7A45" };
+  return { color: "#7C2D12", bg: "#F8EBD9", border: "#8A5A00" };
+}
+
+function DirectoryStatusCell({
+  player,
+  live,
+  loading,
+  error,
+}: {
+  player: DirectoryPlayer;
+  live: PlayerHealthPlayer | null;
+  loading: boolean;
+  error: boolean;
+}) {
+  if (player.status !== "active") {
+    return <span className="capitalize">{player.status}</span>;
+  }
+  if (live) {
+    const label = directoryAvailabilityLabel(live.status);
+    const note = directoryAvailabilityNote(live);
+    const tone = availabilityTone(label);
+    return (
+      <span className="inline-flex flex-col items-start gap-1 min-w-0">
+        <span
+          className="inline-flex items-center min-h-8 rounded-full text-[11px] font-bold uppercase tracking-[0.06em]"
+          style={{ color: tone.color, background: tone.bg, border: `1px solid ${tone.border}`, padding: "0 8px" }}
+          title={note || label}
+        >
+          {label}
+        </span>
+        {note ? (
+          <span className="text-xs leading-4 max-w-[16rem]" style={{ color: "var(--hi-muted,#686359)" }}>
+            {note}
+          </span>
+        ) : null}
+      </span>
+    );
+  }
+  if (loading) return <span style={{ color: "var(--hi-muted,#686359)" }}>Checking</span>;
+  if (error) return <span style={{ color: "var(--hi-muted,#686359)" }}>Unavailable</span>;
+  return <span style={{ color: "var(--hi-muted,#686359)" }}>—</span>;
 }

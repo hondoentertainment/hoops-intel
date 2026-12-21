@@ -111,6 +111,8 @@ const playersPage = pages.find((row) => row.route === "/players");
 if (!playersPage) fail("/players was not prerendered");
 else if (!playersPage.html.includes("A.J. Green") || !playersPage.html.includes(">Active<")) {
   fail("/players must prerender the Active directory tab");
+} else if (!playersPage.html.includes("https://hoopsintel.net/api/og?type=players")) {
+  fail("/players must prerender the dynamic players OG card");
 }
 if (pages.some((row) => row.route.startsWith("/players/"))) {
   fail("directory rows must not be separate prerender paths");

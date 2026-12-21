@@ -1,6 +1,8 @@
 import activePlayers from "../data/nba-directory/active.json";
+import { espnRosterProfile } from "./espnRoster";
 import { playerSlug } from "./identity";
 import { playerHeadshotIds } from "./playerHeadshotData";
+import { playerMatchKeys } from "./playerNameMatch";
 
 /** Same lookup key as PlayerAvatar.normalizePlayerName, kept here so API OG cards stay off TSX. */
 function normalizePlayerName(name: string): string {
@@ -35,7 +37,11 @@ function buildCatalog(): CompareCandidate[] {
   for (const row of activePlayers as DirectoryRow[]) {
     const name = typeof row.name === "string" ? row.name.trim() : "";
     if (!name || row.status === "retired") continue;
-    const espnId = playerHeadshotIds[normalizePlayerName(name)];
+    const espnId =
+      playerHeadshotIds[normalizePlayerName(name)] ??
+      playerMatchKeys(name).map((key) => playerHeadshotIds[key]).find((id) => id != null) ??
+      espnRosterProfile(name)?.espnId ??
+      null;
     if (!espnId) continue;
     const slug = playerSlug(name);
     if (!slug || bySlug.has(slug)) continue;
@@ -61,7 +67,11 @@ export function compareCatalog(): CompareCandidate[] {
 export function compareCandidateBySlug(slug: string): CompareCandidate | null {
   const key = slug.trim().toLowerCase();
   if (!key) return null;
-  return compareCatalog().find((player) => player.slug === key) ?? null;
+  const exact = compareCatalog().find((player) => player.slug === key);
+  if (exact) return exact;
+  const roster = espnRosterProfile(key);
+  if (!roster) return null;
+  return compareCatalog().find((player) => player.slug === roster.slug) ?? null;
 }
 
 export function searchCompareCandidates(query: string, limit = 8): CompareCandidate[] {
