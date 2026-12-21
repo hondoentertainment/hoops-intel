@@ -1,11 +1,42 @@
+import { useEffect, useMemo, useState } from "react";
 import ToolPageLayout from "../components/ToolPageLayout";
 import EmbedThisLink from "../components/EmbedThisLink";
 import StandingsBoard from "../components/StandingsBoard";
 import MobileStandings from "../components/mobile/MobileStandings";
+import ShareKit from "../components/ShareKit";
+import { fetchSeasonSchedule, type SeasonSchedule } from "../lib/seasonSchedule";
+import { standingsShare } from "../lib/shareKit";
+import { computeStandingsRace } from "../lib/standingsRace";
 import { useStandings } from "../lib/useStandings";
 
 export default function Standings() {
   const { data, loading, error, refresh } = useStandings();
+  const [schedule, setSchedule] = useState<SeasonSchedule | null>(null);
+  const standingsStamp = data?.fetchedAt ?? 0;
+
+  useEffect(() => {
+    if (!standingsStamp) {
+      setSchedule(null);
+      return;
+    }
+    let active = true;
+    fetchSeasonSchedule()
+      .then((next) => {
+        if (active) setSchedule(next);
+      })
+      .catch(() => {
+        if (active) setSchedule(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [standingsStamp]);
+
+  const race = useMemo(
+    () => (data ? computeStandingsRace(data, schedule ? schedule.games : null) : null),
+    [data, schedule],
+  );
+  const sharePayload = data ? standingsShare(data, race) : null;
   const meta = data
     ? `${data.seasonLabel} · all 30 teams · ESPN`
     : "All 30 teams · both conferences · ESPN";
@@ -15,7 +46,7 @@ export default function Standings() {
       subtitle="LEAGUE TABLE"
       title="Standings"
       sectionLabel="Conference standings"
-      description="Complete NBA standings for both conferences. Wins, losses, winning percentage, games behind, streak, last 10, and home and road records come from ESPN's public standings feed."
+      description="Complete NBA standings for both conferences. Wins, losses, winning percentage, games behind, play-in cutlines, remaining games, and strength of remaining schedule come from ESPN's public standings and season schedule."
       heroMeta={meta}
       breadcrumbs={[{ label: "Today's desk", href: "/" }, { label: "Standings" }]}
       maxWidth="full"
@@ -31,11 +62,20 @@ export default function Standings() {
         <EmbedThisLink widget="conference-standings" />
       </nav>
       <div className="hi-narrow-only">
-        <MobileStandings data={data} loading={loading} error={error} onRetry={() => void refresh()} />
+        <MobileStandings data={data} loading={loading} error={error} onRetry={() => void refresh()} race={race} />
       </div>
       <div className="hi-wide-only">
-        <StandingsBoard data={data} loading={loading} error={error} onRetry={() => void refresh()} />
+        <StandingsBoard data={data} loading={loading} error={error} onRetry={() => void refresh()} race={race} />
       </div>
+      {sharePayload ? (
+        <div className="px-4 md:px-0">
+          <ShareKit
+            payload={sharePayload}
+            heading="Share these standings"
+            redditLabel="Copy Reddit standings table"
+          />
+        </div>
+      ) : null}
     </ToolPageLayout>
   );
 }

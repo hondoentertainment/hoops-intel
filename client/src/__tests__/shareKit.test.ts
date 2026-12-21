@@ -19,6 +19,7 @@ import {
   playoffSeriesShare,
   playerHealthShare,
   powerRankingsShare,
+  standingsShare,
   teamShare,
   redditAttribution,
   shareFilename,
@@ -337,6 +338,28 @@ describe("share kit formatters", () => {
     const tweet = formatXShare(payload);
     expect(tweet).toContain("4 active · 2 listed · 1 out · 1 day-to-day");
     expect(tweet).toContain("ATL @ BOS: ATL 1 out/0 DTD, BOS 0 out/1 DTD");
+    expect(xWeightedLength(tweet)).toBeLessThanOrEqual(280);
+  });
+
+  it("builds a standings Reddit table with cutlines and an X race snapshot", async () => {
+    const { parseEspnStandings } = await import("../lib/standings");
+    const { espnStandingsPayload } = await import("./espnStandingsFixture");
+    const { computeStandingsRace } = await import("../lib/standingsRace");
+    const standings = parseEspnStandings(espnStandingsPayload(), 1);
+    const race = computeStandingsRace(standings, [
+      { id: "NYK-BOS-20270101", date: "2027-01-01", away: "NYK", home: "BOS" },
+    ]);
+    const payload = standingsShare(standings, race);
+    const markdown = formatRedditShare(payload);
+    expect(payload.ogPath).toBe("/api/og?type=standings");
+    expect(payload.route).toBe("/standings");
+    expect(markdown).toContain("| Seed | Team | Record | GB | Cut | M7 | M11 | E6 | E10 | REM | SOS |");
+    expect(markdown).toContain("GB6");
+    expect(markdown).toContain("https://hoopsintel.net/standings");
+    const tweet = formatXShare(payload);
+    expect(tweet).toContain("play-in cutlines");
+    expect(tweet).toContain("East:");
+    expect(tweet).toContain("West:");
     expect(xWeightedLength(tweet)).toBeLessThanOrEqual(280);
   });
 });

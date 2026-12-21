@@ -8,6 +8,7 @@ import MobileStandings from "../components/mobile/MobileStandings";
 import { pulseIndex } from "../lib/pulseData";
 import { playerHasSubstantiveDeskCard, type PlayerProfileFrame, type RosterStatusInfo } from "../lib/playerRosterStatus";
 import { zoneForSeed, type NbaStandings, type StandingRow } from "../lib/standings";
+import { computeStandingsRace } from "../lib/standingsRace";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 
@@ -88,6 +89,16 @@ describe("mobile standings screen", () => {
     expect(screen.getByRole("link", { name: /Spurs/ })).toHaveAttribute("href", "/team/sas");
     expect(screen.getByText("19-1")).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /Celtics/ })).toBeNull();
+  });
+
+  it("shows compact cutline, magic, remaining, and SOS lines without sideways overflow", () => {
+    const data = board();
+    const race = computeStandingsRace(data, [{ id: "NYK-BOS-20270101", date: "2027-01-01", away: "NYK", home: "BOS" }]);
+    render(<MobileStandings data={data} loading={false} error={null} onRetry={() => undefined} race={race} />);
+    expect(screen.getAllByTestId("mobile-standings-race")).toHaveLength(15);
+    expect(screen.getAllByText(/pre-tiebreaker/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/GB6|\+7 /).length).toBeGreaterThan(0);
+    expect(screen.getByTestId("mobile-standings-table")).toHaveStyle({ overflowX: "hidden" });
   });
 
   it("stays empty when ESPN does not return a table", () => {

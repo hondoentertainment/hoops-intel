@@ -17,6 +17,15 @@ import {
 import type { PowerRankRow } from "./powerRankings";
 import type { NbaStandings, StandingRow } from "./standings";
 import {
+  cutlineSummary,
+  formatElim,
+  formatMagic,
+  formatRemaining,
+  formatSos,
+  raceForTeam,
+  type StandingsRace,
+} from "./standingsRace";
+import {
   SEASON_STAT_FIELDS,
   formatStat,
   writeCompareSearch,
@@ -300,6 +309,67 @@ function seedTable(caption: string, rows: StandingRow[]): ShareTable {
     rows: [...rows]
       .sort((a, b) => a.seed - b.seed)
       .map((row) => [String(row.seed), row.team, record(row.wins, row.losses), row.gb, row.zone]),
+  };
+}
+
+function standingsRaceTable(caption: string, rows: StandingRow[], race: StandingsRace | null): ShareTable {
+  return {
+    caption,
+    headers: race
+      ? ["Seed", "Team", "Record", "GB", "Cut", "M7", "M11", "E6", "E10", "REM", "SOS"]
+      : ["Seed", "Team", "Record", "GB", "Zone"],
+    rows: [...rows]
+      .sort((a, b) => a.seed - b.seed)
+      .map((row) => {
+        const teamRace = race ? raceForTeam(race, row.team) : null;
+        if (!teamRace) return [String(row.seed), row.team, record(row.wins, row.losses), row.gb, row.zone];
+        return [
+          String(row.seed),
+          row.team,
+          record(row.wins, row.losses),
+          row.gb,
+          cutlineSummary(teamRace),
+          formatMagic(teamRace.magicPlayoff),
+          formatMagic(teamRace.magicPlayIn),
+          formatElim(teamRace.elimPlayoff),
+          formatElim(teamRace.elimPlayIn),
+          formatRemaining(teamRace.remaining),
+          formatSos(teamRace.sos),
+        ];
+      }),
+  };
+}
+
+export function standingsShare(standings: NbaStandings, race: StandingsRace | null = null): ShareKitPayload {
+  const title = `Hoops Intel standings · ${standings.seasonLabel}`;
+  const east6 = standings.east.find((row) => row.seed === 6);
+  const east7 = standings.east.find((row) => row.seed === 7);
+  const east10 = standings.east.find((row) => row.seed === 10);
+  const east11 = standings.east.find((row) => row.seed === 11);
+  const west6 = standings.west.find((row) => row.seed === 6);
+  const west7 = standings.west.find((row) => row.seed === 7);
+  const west10 = standings.west.find((row) => row.seed === 10);
+  const west11 = standings.west.find((row) => row.seed === 11);
+  const snapshot = (label: string, sixth?: StandingRow, seventh?: StandingRow, tenth?: StandingRow, eleventh?: StandingRow) => {
+    if (!sixth || !seventh || !tenth || !eleventh) return `${label} race`;
+    const seventhRace = race ? raceForTeam(race, seventh.team) : null;
+    const eleventhRace = race ? raceForTeam(race, eleventh.team) : null;
+    const gb6 = seventhRace?.gb6 != null ? ` ${seventh.team} ${seventhRace.gb6} GB of 6th` : "";
+    const gb10 = eleventhRace?.gb10 != null ? ` ${eleventh.team} ${eleventhRace.gb10} GB of 10th` : "";
+    return `${label}: 6th ${sixth.team} ${sixth.wins}-${sixth.losses}, 7th ${seventh.team}${gb6}; 10th ${tenth.team}, 11th ${eleventh.team}${gb10}`;
+  };
+  return {
+    title,
+    route: "/standings",
+    tables: [standingsRaceTable("East", standings.east, race), standingsRaceTable("West", standings.west, race)],
+    xHeadline: `${title} · play-in cutlines`,
+    xLines: [
+      snapshot("East", east6, east7, east10, east11),
+      snapshot("West", west6, west7, west10, west11),
+      race?.scheduleReady ? "Magic/elim numbers are pre-tiebreaker." : "Cutlines from ESPN wins and losses.",
+    ],
+    filename: shareFilename("standings"),
+    ogPath: "/api/og?type=standings",
   };
 }
 
