@@ -3,6 +3,7 @@ import {
   deskRailTools,
   deskSectionLinks,
   FOOTER_QUICK_LINKS,
+  headerMoreNavLinks,
   headerNavLinks,
   mainNavLinks,
   mobileBottomNavLinks,
@@ -13,7 +14,7 @@ import {
   TOOLS_DIRECTORY,
 } from "../lib/siteNav";
 
-const ENHANCED_HEADER = ["Today", "Scores", "Pulse Index", "Teams", "Players", "Betting Intel", "Pick 'Em", "Tools", "Archive", "Ask"];
+const ENHANCED_HEADER = ["Today", "Scores", "Standings", "Players", "Injuries", "Archive"];
 const ENHANCED_MOBILE = ["Today", "Scores", "Pulse", "Pick 'Em", "More"];
 
 describe("siteNav", () => {
@@ -39,8 +40,9 @@ describe("siteNav", () => {
     expect(mobile).not.toContain("Picks");
     expect(mobile).toContain("Pick 'Em");
     expect(headerNavLinks(january).find((l) => l.label === "Scores")?.href).toBe("/scores");
-    expect(headerNavLinks(january).find((l) => l.label === "Pulse Index")?.href).toBe("/pulse");
-    expect(headerNavLinks(january).find((l) => l.label === "Teams")?.href).toBe("/standings");
+    expect(headerNavLinks(january).find((l) => l.label === "Standings")?.href).toBe("/standings");
+    expect(headerNavLinks(january).find((l) => l.label === "Injuries")?.href).toBe("/injuries");
+    expect(headerNavLinks(january).some((l) => l.label === "Teams")).toBe(false);
   });
 
   it("jumps the offseason desk to camp intel instead of a game-night slate", () => {
@@ -131,6 +133,7 @@ describe("siteNav", () => {
     expect(navItemActive("/pulse", "/pulse")).toBe(true);
     expect(navItemActive("/standings", "/team/nyk")).toBe(true);
     expect(navItemActive("/standings", "/standings")).toBe(true);
+    expect(navItemActive("/injuries", "/injuries")).toBe(true);
     expect(navItemActive("/#standings", "/team/nyk")).toBe(true);
     expect(navItemActive("/players", "/player/jalen-brunson")).toBe(true);
     expect(navItemActive("/pulse", "/pulse-history")).toBe(true);
@@ -174,6 +177,22 @@ describe("siteNav", () => {
       expect(FOOTER_QUICK_LINKS.map((link) => link.href)).toContain(href);
     }
     expect(headerNavLinks().map((link) => link.label)).toEqual(ENHANCED_HEADER);
+    expect(headerMoreNavLinks().map((link) => link.label)).toEqual([
+      "Pulse Index",
+      "Tools",
+      "Compare",
+      "Power rankings",
+      "Awards",
+      "League leaders",
+      "Pick 'Em",
+      "Widgets",
+      "Ask",
+      "Playoffs",
+      "Playoff picture",
+      "Player health",
+      "Betting intel",
+      "Tonight",
+    ]);
     expect(mobileBottomNavLinks().map((link) => link.label)).toEqual(ENHANCED_MOBILE);
   });
 

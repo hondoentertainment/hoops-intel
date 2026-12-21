@@ -120,36 +120,12 @@ describe("morning coffee panel", () => {
     expect(screen.queryByText("Link copied.")).not.toBeInTheDocument();
   });
 
-  it("gives each mounted digest field its own id", () => {
-    const { container } = render(
-      <>
-        <MorningCoffeePanel model={MODEL} />
-        <MorningCoffeePanel model={MODEL} />
-      </>,
-    );
-    const inputs = [...container.querySelectorAll("input[type='email']")];
-    const labels = [...container.querySelectorAll("label")];
-    expect(inputs).toHaveLength(2);
-    expect(new Set(inputs.map((input) => input.id)).size).toBe(2);
-    expect(labels[0]?.getAttribute("for")).toBe(inputs[0]?.id);
-    expect(labels[1]?.getAttribute("for")).toBe(inputs[1]?.id);
-    expect(labels[0]?.getAttribute("for")).not.toBe(labels[1]?.getAttribute("for"));
-  });
-
-  it("does not send or store a digest address", async () => {
-    const user = userEvent.setup();
-    const fetchMock = vi.fn();
-    vi.stubGlobal("fetch", fetchMock);
-    const setItem = vi.spyOn(window.localStorage, "setItem");
+  it("does not mount a coming-soon digest form", () => {
     render(<MorningCoffeePanel model={MODEL} />);
-    expect(screen.getByText("Coming soon")).toBeInTheDocument();
-    expect(screen.getByText(/does not send or save an address/)).toBeInTheDocument();
-    await user.type(screen.getByLabelText("Email address"), "fan@example.com");
-    await user.click(screen.getByRole("button", { name: "Get the digest" }));
-    expect(fetchMock).not.toHaveBeenCalled();
-    expect(setItem).not.toHaveBeenCalled();
-    expect(screen.getByRole("status")).toHaveTextContent("The morning digest is coming soon.");
-    expect(screen.getByLabelText("Email address")).toHaveValue("");
+    expect(screen.queryByTestId("digest-signup")).not.toBeInTheDocument();
+    expect(screen.queryByText("Coming soon")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("Email address")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Get the digest" })).not.toBeInTheDocument();
   });
 
   it("renders the committed edition's finals when the desk mounts them", async () => {

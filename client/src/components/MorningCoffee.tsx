@@ -1,6 +1,5 @@
-import { useId, useState, type FormEvent } from "react";
+import { useId, useState } from "react";
 import { DeskCallRecord } from "./DeskRecordBadge";
-import { comingSoonCopy } from "../lib/comingSoon";
 import {
   buildMorningCoffee,
   type MorningCoffeeModel,
@@ -55,11 +54,7 @@ async function copyLink(url: string): Promise<boolean> {
 export function MorningCoffeePanel({ model }: { model: MorningCoffeeModel }) {
   const reactId = useId();
   const titleId = `${reactId}-title`;
-  const emailId = `${reactId}-email`;
-  const digestHintId = `${reactId}-digest`;
   const [shareNote, setShareNote] = useState("");
-  const [digestNote, setDigestNote] = useState("");
-  const [email, setEmail] = useState("");
 
   const share = async () => {
     setShareNote("");
@@ -78,12 +73,6 @@ export function MorningCoffeePanel({ model }: { model: MorningCoffeeModel }) {
     }
     const copied = await copyLink(model.shareUrl);
     setShareNote(copied ? "Link copied." : "Could not copy the link on this device.");
-  };
-
-  const onDigest = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setEmail("");
-    setDigestNote(comingSoonCopy("email"));
   };
 
   return (
@@ -276,57 +265,6 @@ export function MorningCoffeePanel({ model }: { model: MorningCoffeeModel }) {
           {shareNote}
         </p>
       </div>
-
-      <form
-        className="mt-6 border-t pt-4"
-        style={{ borderColor: rule }}
-        data-testid="digest-signup"
-        onSubmit={onDigest}
-        noValidate
-      >
-        <div className="flex flex-wrap items-center gap-2">
-          <p className="editorial-heading text-[1.35rem] leading-tight" style={{ color: ink }}>
-            Morning digest
-          </p>
-          <span
-            className="inline-flex items-center min-h-11 px-3 text-xs font-bold uppercase tracking-[0.08em]"
-            style={{ color: red, border: `1px solid ${rule}` }}
-          >
-            Coming soon
-          </span>
-        </div>
-        <p id={digestHintId} className="mt-1 text-sm leading-6" style={{ color: muted }}>
-          The morning digest is coming soon. This form does not send or save an address.
-        </p>
-        <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-end">
-            <label className="flex-1 min-w-0 text-sm font-semibold" style={{ color: ink }} htmlFor={emailId}>
-            Email address
-            <input
-              id={emailId}
-              name="email"
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              placeholder="you@domain.com"
-              aria-describedby={digestHintId}
-              className={`mt-1 w-full min-h-11 px-3 text-base bg-white ${focusRing}`}
-              style={{ border: `1px solid ${rule}`, color: ink }}
-            />
-          </label>
-          <button
-            type="submit"
-            className={`inline-flex items-center justify-center min-h-11 px-4 text-sm font-semibold ${focusRing}`}
-            style={{ background: ink, color: paper }}
-          >
-            Get the digest
-          </button>
-        </div>
-        <p className="mt-2 text-sm min-h-6" style={{ color: ink }} role="status" aria-live="polite">
-          {digestNote}
-        </p>
-      </form>
     </section>
   );
 }

@@ -73,15 +73,15 @@ describe("Tonight's Games entry", () => {
   it("renders a deep link per fixture game and no heading level 1", () => {
     const games = tonightGameLinks(FIXTURE, "December 31, 2099");
     render(<TonightGamesEntry games={games} />);
-    expect(screen.getByRole("heading", { level: 2, name: "Tonight's Games" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Tonight" })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { level: 1 })).not.toBeInTheDocument();
     const cards = screen.getAllByTestId("tonight-game-link");
     expect(cards).toHaveLength(2);
     expect(screen.getByRole("link", { name: /BOS @ PHI/ })).toHaveAttribute("href", "/game/BOS-PHI-20991231");
     expect(screen.getByRole("link", { name: /NYK @ SAS/ })).toHaveAttribute("href", "/game/NYK-SAS-20991231");
-    expect(screen.getByRole("link", { name: "Full slate" })).toHaveAttribute("href", "/tonight");
+    expect(screen.getByRole("link", { name: "Full slate →" })).toHaveAttribute("href", "/tonight");
     expect(screen.getByText("Featured")).toBeInTheDocument();
-    expect(screen.getByText("7:00 PM ET · ESPN")).toBeInTheDocument();
+    expect(screen.getByText("7:00 PM ET")).toBeInTheDocument();
   });
 
   it("renders nothing when the slate is empty", () => {

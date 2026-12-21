@@ -267,7 +267,7 @@ describe("PlayerHealth page", () => {
         return Promise.resolve({ ok: true, json: async () => todayPayload });
       }),
     );
-    renderPage();
+    renderPage("/player-health?date=20261220");
     expect(await screen.findByText("ATL @ BOS")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Tomorrow" }));
     fireEvent.click(await screen.findByRole("button", { name: "Today" }));

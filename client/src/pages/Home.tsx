@@ -16,7 +16,6 @@ import { playoffTickerWireItems } from "../lib/playoffTickerDerived";
 import { getTeamColor } from "../lib/teamColors";
 import TeamLogo from "../components/TeamLogo";
 import PlayerAvatar from "../components/PlayerAvatar";
-import ScoreRail from "../components/ScoreRail";
 import { slugify } from "../lib/searchUtils";
 import { useBodyScrollLock } from "../hooks/useBodyScrollLock";
 import { useFocusTrap } from "../hooks/useFocusTrap";
@@ -58,11 +57,9 @@ import PickEmHomeBanner from "../components/PickEmHomeBanner";
 import { isOffseasonDesk, offseasonPrimaryCta, editionContextDeskLabel } from "../lib/deskMode";
 import StandingsBoard from "../components/StandingsBoard";
 import { useStandings } from "../lib/useStandings";
-import { isCampDesk } from "../lib/campDesk";
-import { hasTonightSlate } from "../lib/enhancedDesk";
 import { lineMovementForMatchup, spreadMoved } from "../lib/lineMovement";
 import { formatLineMovementBadge } from "../lib/spreadMovement";
-import EnhancedDesk, { EnhancedTicker } from "../components/enhanced/EnhancedDesk";
+import EnhancedDesk from "../components/enhanced/EnhancedDesk";
 import MobileHomeDesk from "../components/mobile/MobileHomeDesk";
 import { SEASON_DESK_LINKS } from "../lib/siteNav";
 
@@ -1518,17 +1515,14 @@ export default function Home() {
       <SiteHeader editionBadge={pulseEdition.date} />
       <div className="hi-wide-only">
         <RivalTonightBanner />
-        {isCampDesk() && !hasTonightSlate() ? null : <EnhancedTicker />}
       </div>
       <main id="main-content" tabIndex={-1}>
         <div className="hi-narrow-only">
           <MobileHomeDesk onSetMyPulse={() => setShowPrefsSetup(true)} showMyPulse={showMyPulse} />
         </div>
         <div className="hi-wide-only">
-            <ScoreRail />
             <EnhancedDesk showMyPulse={showMyPulse} />
             {isPlayoffsActive() ? <PlayoffSection /> : null}
-            {!(isOffseasonDesk() && gameResults.length === 0) ? <ScoresSection favoriteTeams={favoriteTeams} /> : null}
             {!isOffseasonDesk() || gamePreviews.length > 0 ? <PickEmHomeBanner /> : null}
             <CollapsibleEditionExtras
               narrative={<NarrativeSection />}
