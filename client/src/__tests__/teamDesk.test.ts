@@ -158,6 +158,27 @@ describe("team desk take", () => {
     expect(pictureSentence("San Antonio Spurs", picture)).not.toMatch(/odds|moneyline|wager/i);
   });
 
+  it("uses the live ESPN table when that is the record source", () => {
+    const model = buildTeamDeskModel({
+      name: "Oklahoma City Thunder",
+      abbr: "OKC",
+      edition: { wins: 15, losses: 13, rank: 9, conf: "west", streak: "W1", last10: "5-5", source: "live" },
+      arcStatus: "ready",
+      arcGames: [decided({ date: "2026-12-20", win: true })],
+      arcSeasonLabel: "2026-27",
+      slateStatus: "ready",
+      boardStatus: "ready",
+      difficulty: null,
+      picture: null,
+      injuries: [],
+    });
+    const text = model.paragraphs.join(" ");
+    expect(text).toContain("15-13 on live ESPN standings, 9th in the West");
+    expect(text).toContain("does not match live ESPN standings (15-13)");
+    expect(model.source).toContain("live ESPN standings table");
+    expect(text).not.toContain("today's edition");
+  });
+
   it("waits to call the board incomplete while the seeding run is still going", () => {
     const model = buildTeamDeskModel({
       name: "San Antonio Spurs",

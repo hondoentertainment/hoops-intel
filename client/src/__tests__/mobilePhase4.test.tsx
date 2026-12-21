@@ -48,6 +48,41 @@ describe("phone team helpers", () => {
     expect(phoneSplitOrDash("6-0")).toBe("6-0");
   });
 
+  it("fills mobile Home and Away from live standings splits", () => {
+    render(
+      <MobileTeam
+        abbr="OKC"
+        fullName="Oklahoma City Thunder"
+        standing={slice({
+          team: "OKC",
+          rank: 9,
+          wins: 15,
+          losses: 13,
+          pct: ".536",
+          gb: "8",
+          streak: "W1",
+          last10: "5-5",
+          home: "8-4",
+          away: "7-9",
+        })}
+        conference={[]}
+        recentGames={[]}
+        previews={[]}
+        editions={[]}
+        injuries={[]}
+        pulsePlayers={[]}
+        playoff={null}
+        unavailable={false}
+        updatedLabel=""
+        recordSourceLabel="Live ESPN · updated Dec 21, 12:13 PM PST"
+      />,
+    );
+    expect(screen.getByTestId("mobile-team-home")).toHaveTextContent("8-4");
+    expect(screen.getByTestId("mobile-team-away")).toHaveTextContent("7-9");
+    expect(screen.getByTestId("mobile-team-record-source")).toHaveTextContent("Live ESPN · updated");
+    expect(screen.getByTestId("mobile-team-splits")).not.toHaveTextContent("Home—");
+  });
+
   it("does not invent a final for a team that is not in the game", () => {
     expect(
       phoneTeamResult("SAS", { awayTeam: "BOS", homeTeam: "LAL", awayScore: 100, homeScore: 90, gameId: "BOS-LAL-20261214" }),
