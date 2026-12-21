@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import {
   buildLeagueCalendarIcs,
   buildTeamCalendarIcs,
+  calendarEventUrl,
   escapeIcsText,
   foldIcsLine,
   handleTeamCalendarRequest,
@@ -112,9 +113,16 @@ describe("RFC 5545 calendar formatting", () => {
     expect(body).toContain("SUMMARY:MIN @ DEN");
     expect(body).toContain("UID:LAL-MIN-20261216@hoopsintel.net");
     expect(body).toContain("UID:PHX-MIN-20261221@hoopsintel.net");
-    expect(body).toContain("URL:https://hoopsintel.net/game/PHX-MIN-20261221");
-    expect(body).toContain("URL:https://hoopsintel.net/game/LAL-MIN-20261216");
+    expect(body).toContain("URL:https://hoopsintel.net/team/min");
+    expect(body).not.toContain("URL:https://hoopsintel.net/game/PHX-MIN-20261221");
+    expect(body).not.toContain("URL:https://hoopsintel.net/game/LAL-MIN-20261216");
     expect(body).not.toContain("DTSTART:");
+  });
+
+  it("links Game Center only when that page exists on the current desk", () => {
+    expect(calendarEventUrl("PHX-MIN-20261221", "MIN")).toBe("https://hoopsintel.net/team/min");
+    expect(calendarEventUrl("LAL-DEN-20261219", "LAL")).toBe("https://hoopsintel.net/game/LAL-DEN-20261219");
+    expect(calendarEventUrl("CHI-DAL-20261219", "DAL")).toBe("https://hoopsintel.net/game/CHI-DAL-20261219");
   });
 
   it("builds a league-wide upcoming feed with matchup summaries", () => {
@@ -129,7 +137,8 @@ describe("RFC 5545 calendar formatting", () => {
     expect(body).toContain("X-WR-CALNAME:2026-27 NBA schedule");
     expect(body).toContain("SUMMARY:PHX @ MIN");
     expect(body).toContain("SUMMARY:MIN @ DEN");
-    expect(body).toContain("URL:https://hoopsintel.net/game/MIN-DEN-20261228");
+    expect(body).toContain("URL:https://hoopsintel.net/team/den");
+    expect(body).not.toContain("URL:https://hoopsintel.net/game/MIN-DEN-20261228");
     expect(body).not.toContain("Final:");
     expect((body.match(/BEGIN:VEVENT/g) ?? []).length).toBe(2);
   });

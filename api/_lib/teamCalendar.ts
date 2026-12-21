@@ -1,4 +1,5 @@
 import { TEAM_NAMES, resolveTeamAbbr } from "../../client/src/lib/identity.js";
+import { getGameCenterById } from "../../client/src/lib/gameCenter.js";
 import { readSeasonSchedule, type SeasonSchedule } from "../../client/src/lib/seasonSchedule.js";
 import { readTeamResults, type DecidedGame } from "../../client/src/lib/teamResults.js";
 import type { RemainingGame } from "../../client/src/lib/playoffPicture.js";
@@ -94,8 +95,16 @@ export function gameIdForMatchup(away: string, home: string, date: string): stri
   return `${away}-${home}-${stamp}`;
 }
 
-export function calendarEventUrl(gameId: string | null | undefined, team?: string | null): string {
-  if (gameId && GAME_ID_RE.test(gameId)) return `${SITE}/game/${gameId}`;
+export function gameCenterPageAvailable(gameId: string): boolean {
+  return Boolean(getGameCenterById(gameId));
+}
+
+export function calendarEventUrl(
+  gameId: string | null | undefined,
+  team?: string | null,
+  available: (id: string) => boolean = gameCenterPageAvailable,
+): string {
+  if (gameId && GAME_ID_RE.test(gameId) && available(gameId)) return `${SITE}/game/${gameId}`;
   if (team && TEAM_NAMES[team]) return `${SITE}/team/${team.toLowerCase()}`;
   return SITE;
 }
@@ -204,7 +213,7 @@ export function leagueUpcomingEvents(games: readonly RemainingGame[]): CalendarE
     .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id))
     .map((game) => {
       const summary = leagueMatchupSummary(game.away, game.home);
-      const url = calendarEventUrl(game.id);
+      const url = calendarEventUrl(game.id, game.home);
       return {
         uid: `${game.id}@hoopsintel.net`,
         date: game.date,
