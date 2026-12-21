@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import {
   TeamCalendarLinks,
+  TeamFollowButton,
   TeamFollowLinks,
   TeamHubBoard,
   PlayerHubHeader,
@@ -106,7 +107,8 @@ describe("TeamHubBoard", () => {
     expect(screen.getByText("at DEN")).toBeInTheDocument();
     expect(screen.getByText("Back-to-back")).toBeInTheDocument();
     const scroller = screen.getByTestId("team-next-eight-scroller");
-    expect(scroller).toHaveStyle({ overflowX: "visible" });
+    expect(scroller).toHaveStyle({ overflowX: "auto" });
+    expect(screen.getAllByTestId("team-next-eight-game")[0]?.parentElement).toHaveStyle({ minWidth: "118px" });
   });
 
   it("keeps compact next-eight cards wide enough for rest labels", () => {
@@ -157,6 +159,20 @@ describe("TeamHubBoard", () => {
     expect(screen.getByTestId("team-rss-link")).toHaveAttribute("href", "/team/min/feed.xml");
     fireEvent.click(screen.getByRole("button", { name: "Share ▾" }));
     expect(screen.getByRole("menuitem", { name: "Copy Reddit team snapshot" })).toBeInTheDocument();
+  });
+
+  it("keeps follow buttons in sync across the mounted mobile and desktop headers", () => {
+    localStorage.clear();
+    render(
+      <>
+        <TeamFollowButton abbr="MIN" compact />
+        <TeamFollowButton abbr="MIN" />
+      </>,
+    );
+    fireEvent.click(screen.getAllByRole("button", { name: "Follow MIN" })[0]!);
+    expect(screen.getAllByRole("button", { name: "Unfollow MIN" })).toHaveLength(2);
+    fireEvent.click(screen.getAllByRole("button", { name: "Unfollow MIN" })[1]!);
+    expect(screen.getAllByRole("button", { name: "Follow MIN" })).toHaveLength(2);
   });
 });
 

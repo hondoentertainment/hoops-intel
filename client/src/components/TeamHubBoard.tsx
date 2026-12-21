@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import {
   formatHomeAway,
   formatRestOutlook,
@@ -209,7 +209,7 @@ export function TeamNextEightStrip({
             listStyle: "none",
             margin: "12px 0 0",
             padding: compact ? "0 0 4px" : 0,
-            overflowX: compact ? "auto" : "visible",
+            overflowX: "auto",
             overflowY: "hidden",
             WebkitOverflowScrolling: "touch",
             scrollSnapType: compact ? "x mandatory" : undefined,
@@ -243,6 +243,7 @@ export function TeamNextEightStrip({
               </>
             );
             const compactSlot = "calc((100% - 8px) / 2)";
+            const wideSlot = 118;
             const cardStyle: CSSProperties = {
               display: "block",
               width: "100%",
@@ -259,8 +260,8 @@ export function TeamNextEightStrip({
               <li
                 key={game.id}
                 style={{
-                  flex: compact ? `0 0 ${compactSlot}` : "1 1 0",
-                  minWidth: compact ? compactSlot : 0,
+                  flex: compact ? `0 0 ${compactSlot}` : `1 0 ${wideSlot}px`,
+                  minWidth: compact ? compactSlot : wideSlot,
                   width: compact ? compactSlot : undefined,
                   scrollSnapAlign: compact ? "start" : undefined,
                 }}
@@ -283,6 +284,16 @@ export function TeamNextEightStrip({
   );
 }
 
+const TEAM_FOLLOW_EVENT = "hoops-intel-team-follow";
+
+function teamIsFollowed(abbr: string): boolean {
+  return getPreferences().favoriteTeams.some((team) => team.toUpperCase() === abbr.toUpperCase());
+}
+
+function announceTeamFollow() {
+  window.dispatchEvent(new Event(TEAM_FOLLOW_EVENT));
+}
+
 export function TeamFollowButton({
   abbr,
   compact = false,
@@ -290,10 +301,19 @@ export function TeamFollowButton({
   abbr: string;
   compact?: boolean;
 }) {
-  const [following, setFollowing] = useState(() =>
-    getPreferences().favoriteTeams.some((team) => team.toUpperCase() === abbr.toUpperCase()),
-  );
+  const [following, setFollowing] = useState(() => teamIsFollowed(abbr));
   const [note, setNote] = useState("");
+
+  useEffect(() => {
+    const sync = () => setFollowing(teamIsFollowed(abbr));
+    sync();
+    window.addEventListener(TEAM_FOLLOW_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(TEAM_FOLLOW_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, [abbr]);
 
   function onFollow() {
     const code = abbr.toUpperCase();
@@ -303,6 +323,7 @@ export function TeamFollowButton({
       removeFavoriteTeam(stored);
       setFollowing(false);
       setNote("");
+      announceTeamFollow();
       return;
     }
     if (prefs.favoriteTeams.length >= 5) {
@@ -312,6 +333,7 @@ export function TeamFollowButton({
     addFavoriteTeam(code);
     setFollowing(true);
     setNote("");
+    announceTeamFollow();
   }
 
   return (
