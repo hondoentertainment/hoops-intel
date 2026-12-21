@@ -135,14 +135,12 @@ function SortButton({
 
 function RaceCell({ value, cue }: { value: string; cue?: TeamRace["sosCue"] }) {
   return (
-    <td className="text-center px-2">
+    <td className="text-center px-2 whitespace-nowrap">
       <span className="inline-flex flex-col items-center justify-center min-h-11 mono-data" style={{ color: "var(--hi-text, #14120B)" }}>
-        <span>{value}</span>
-        {cue ? (
-          <span className="text-[10px] font-semibold uppercase tracking-wide" style={{ color: cue === "hardest" ? "#9B2C2C" : "#1B7A45" }}>
-            {cue === "hardest" ? "Hard" : "Easy"}
-          </span>
-        ) : null}
+        <span>
+          {value}
+          {cue ? ` ${cue === "hardest" ? "Hard" : "Easy"}` : ""}
+        </span>
       </span>
     </td>
   );
@@ -176,7 +174,7 @@ function ConferenceTable({
         className="overflow-x-auto rounded-2xl border"
         style={{ borderColor: "var(--hi-control-border, #827C70)", background: "var(--hi-surface, #FFFFFF)" }}
       >
-        <table className="w-full text-sm border-collapse">
+        <table className={`w-full text-sm border-collapse ${race ? "min-w-[1180px]" : ""}`}>
           <caption className="sr-only">
             {title}. Seeds 1 through 6 are playoff berths, 7 through 10 are the play-in, and 11 through 15 are out.
             {race ? ` ${STANDINGS_RACE_LEGEND}` : ""}
@@ -186,7 +184,11 @@ function ConferenceTable({
               <th scope="col" aria-sort={sortKey === "rank" ? (direction === "asc" ? "ascending" : "descending") : "none"} className="sticky left-0 z-30 w-14 min-w-14 text-left" style={{ background: "var(--hi-surface-2, #EFECE4)" }}>
                 <SortButton label="#" title="Playoff seed" active={sortKey === "rank"} direction={direction} onClick={() => onSort("rank")} />
               </th>
-              <th scope="col" className="sticky left-14 z-20 text-left px-2 py-2 section-label" style={{ background: "var(--hi-surface-2, #EFECE4)" }}>
+              <th
+                scope="col"
+                className={`sticky left-14 z-20 text-left px-2 py-2 section-label ${race ? "w-40 min-w-40 max-w-40" : ""}`}
+                style={{ background: "var(--hi-surface-2, #EFECE4)" }}
+              >
                 Team
               </th>
               {COLUMNS.slice(1).map((column) => (
@@ -211,7 +213,7 @@ function ConferenceTable({
                       onClick={() => onSort(column.key as StandingSortKey)}
                     />
                   ) : (
-                    <span className="section-label inline-flex items-center justify-center min-h-11 px-2" title={column.title}>
+                    <span className="section-label inline-flex items-center justify-center min-h-11 px-2 whitespace-nowrap" title={column.title}>
                       {column.label}
                     </span>
                   )}
@@ -220,7 +222,7 @@ function ConferenceTable({
               {race
                 ? RACE_COLUMNS.map((column) => (
                     <th key={column.label} scope="col" className="text-center">
-                      <span className="section-label inline-flex items-center justify-center min-h-11 px-2" title={column.title}>
+                      <span className="section-label inline-flex items-center justify-center min-h-11 px-2 whitespace-nowrap" title={column.title}>
                         {column.label}
                       </span>
                     </th>
@@ -266,32 +268,36 @@ function ConferenceRows({
         <td className="sticky left-0 z-20 w-14 min-w-14 p-0 mono-data text-center" style={{ background: wash, color: "var(--hi-text, #14120B)", boxShadow: `inset 3px 0 0 ${ZONE_RULE[row.zone]}` }}>
           <span className="inline-flex items-center justify-center min-h-11 w-14">{row.seed}</span>
         </td>
-        <th scope="row" className="sticky left-14 z-10 text-left font-normal" style={{ background: wash }}>
+        <th
+          scope="row"
+          className={`sticky left-14 z-10 text-left font-normal ${race ? "w-40 min-w-40 max-w-40" : ""}`}
+          style={{ background: wash }}
+        >
           <a
             href={`/team/${row.team.toLowerCase()}`}
-            className="flex items-center gap-2 min-h-11 px-2 underline-offset-2 hover:underline focus-visible:outline focus-visible:ring-2 rounded-lg"
+            className="flex items-center gap-2 min-h-11 px-2 underline-offset-2 hover:underline focus-visible:outline focus-visible:ring-2 rounded-lg min-w-0"
             style={{ color: "var(--hi-text, #14120B)", outlineColor: "var(--hi-focus, #1D4E89)" }}
           >
             <TeamLogo team={row.team} size={24} />
-            <span className="whitespace-nowrap">
-              <span className="font-semibold hidden sm:inline">{row.shortName}</span>
+            <span className="whitespace-nowrap min-w-0 truncate">
+              <span className="font-semibold hidden sm:inline">{race ? row.team : row.shortName}</span>
               <span
                 className="mono-data text-xs sm:font-normal font-semibold"
-                style={{ marginLeft: 8, color: "var(--hi-muted, #686359)" }}
+                style={{ marginLeft: race ? 0 : 8, color: "var(--hi-muted, #686359)" }}
               >
                 <span className="sm:hidden" style={{ color: "var(--hi-text, #14120B)" }}>
                   {row.team}
                 </span>
-                <span className="hidden sm:inline">{row.team}</span>
+                <span className={race ? "hidden" : "hidden sm:inline"}>{row.team}</span>
               </span>
             </span>
           </a>
         </th>
-        <td className="text-center mono-data px-2" style={{ color: "var(--hi-text, #14120B)" }}>{row.wins}</td>
-        <td className="text-center mono-data px-2" style={{ color: "var(--hi-text, #14120B)" }}>{row.losses}</td>
-        <td className="text-center mono-data px-2" style={{ color: "var(--hi-text, #14120B)" }}>{row.pct}</td>
-        <td className="text-center mono-data px-2" style={{ color: "var(--hi-text, #14120B)" }}>{row.gb}</td>
-        <td className="text-center px-2">
+        <td className="text-center mono-data px-2 whitespace-nowrap" style={{ color: "var(--hi-text, #14120B)" }}>{row.wins}</td>
+        <td className="text-center mono-data px-2 whitespace-nowrap" style={{ color: "var(--hi-text, #14120B)" }}>{row.losses}</td>
+        <td className="text-center mono-data px-2 whitespace-nowrap" style={{ color: "var(--hi-text, #14120B)" }}>{row.pct}</td>
+        <td className="text-center mono-data px-2 whitespace-nowrap" style={{ color: "var(--hi-text, #14120B)" }}>{row.gb}</td>
+        <td className="text-center px-2 whitespace-nowrap">
           {row.streak === "—" ? (
             <span className="mono-data" style={{ color: "var(--hi-muted, #686359)" }}>—</span>
           ) : (
@@ -307,9 +313,9 @@ function ConferenceRows({
             </span>
           )}
         </td>
-        <td className="text-center mono-data px-2" style={{ color: "var(--hi-text, #14120B)" }}>{row.last10}</td>
-        <td className="text-center mono-data px-2" style={{ color: "var(--hi-text, #14120B)" }}>{row.home}</td>
-        <td className="text-center mono-data px-2" style={{ color: "var(--hi-text, #14120B)" }}>{row.away}</td>
+        <td className="text-center mono-data px-2 whitespace-nowrap" style={{ color: "var(--hi-text, #14120B)" }}>{row.last10}</td>
+        <td className="text-center mono-data px-2 whitespace-nowrap" style={{ color: "var(--hi-text, #14120B)" }}>{row.home}</td>
+        <td className="text-center mono-data px-2 whitespace-nowrap" style={{ color: "var(--hi-text, #14120B)" }}>{row.away}</td>
         {race ? (
           <>
             <RaceCell value={formatRaceGames(race.gb6)} />
@@ -336,7 +342,9 @@ function ConferenceRows({
               borderTop: "2px solid var(--hi-control-border, #827C70)",
             }}
           >
-            {cut === "play-in" ? "Play-in · seeds 7–10" : "Out · seeds 11–15"}
+            <span className="sticky left-3 inline-block whitespace-nowrap">
+              {cut === "play-in" ? "Play-in · seeds 7–10" : "Out · seeds 11–15"}
+            </span>
           </td>
         </tr>
       ) : null}

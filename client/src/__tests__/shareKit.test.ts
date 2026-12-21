@@ -360,6 +360,7 @@ describe("share kit formatters", () => {
     expect(tweet).toContain("play-in cutlines");
     expect(tweet).toContain("East:");
     expect(tweet).toContain("West:");
+    expect(tweet).not.toMatch(/\b([A-Z]{2,3}) \1\b/);
     expect(xWeightedLength(tweet)).toBeLessThanOrEqual(280);
   });
 });

@@ -354,8 +354,8 @@ export function standingsShare(standings: NbaStandings, race: StandingsRace | nu
     if (!sixth || !seventh || !tenth || !eleventh) return `${label} race`;
     const seventhRace = race ? raceForTeam(race, seventh.team) : null;
     const eleventhRace = race ? raceForTeam(race, eleventh.team) : null;
-    const gb6 = seventhRace?.gb6 != null ? ` ${seventh.team} ${seventhRace.gb6} GB of 6th` : "";
-    const gb10 = eleventhRace?.gb10 != null ? ` ${eleventh.team} ${eleventhRace.gb10} GB of 10th` : "";
+    const gb6 = seventhRace?.gb6 != null ? ` ${seventhRace.gb6} GB of 6th` : "";
+    const gb10 = eleventhRace?.gb10 != null ? ` ${eleventhRace.gb10} GB of 10th` : "";
     return `${label}: 6th ${sixth.team} ${sixth.wins}-${sixth.losses}, 7th ${seventh.team}${gb6}; 10th ${tenth.team}, 11th ${eleventh.team}${gb10}`;
   };
   return {
