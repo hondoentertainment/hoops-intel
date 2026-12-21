@@ -1,7 +1,19 @@
 import activePlayers from "../data/nba-directory/active.json";
-import { normalizePlayerName } from "../components/PlayerAvatar";
 import { playerSlug } from "./identity";
 import { playerHeadshotIds } from "./playerHeadshotData";
+
+/** Same lookup key as PlayerAvatar.normalizePlayerName, kept here so API OG cards stay off TSX. */
+function normalizePlayerName(name: string): string {
+  return (name || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[.'’]/g, "")
+    .replace(/\b(jr|sr|ii|iii|iv)\b/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+}
 
 export interface CompareCandidate {
   slug: string;

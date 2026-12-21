@@ -13,6 +13,7 @@ import { gamePreviews, gameResults, pulseEdition, pulseIndex, statLeaders } from
 import { encodePng, createRaster, fillRect, strokeRect, RED, RULE } from "../client/src/lib/ogRaster.js";
 import { drawText } from "../client/src/lib/ogFont.js";
 import { loadOgTypefaces } from "../client/src/lib/ogTypefaces.js";
+import { renderCompareOgFromRequest } from "../client/src/lib/compareOgCard.js";
 
 export const config = { runtime: "edge" };
 
@@ -61,6 +62,10 @@ export default async function handler(req: Request) {
   try {
     if (type === "recap" || type === "edition") {
       const png = await renderRecapCardPng(recapModel(), origin);
+      return new Response(png, { headers: pngHeaders() });
+    }
+    if (type === "compare") {
+      const png = await renderCompareOgFromRequest(url, origin);
       return new Response(png, { headers: pngHeaders() });
     }
     if (isFlagship(type)) {

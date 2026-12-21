@@ -11,6 +11,12 @@ import {
 } from "./playoffPicture";
 import type { PowerRankRow } from "./powerRankings";
 import type { NbaStandings, StandingRow } from "./standings";
+import {
+  SEASON_STAT_FIELDS,
+  formatStat,
+  writeCompareSearch,
+  type SeasonStatLine,
+} from "./playerSeasonStats";
 
 export const SHARE_ORIGIN = "https://hoopsintel.net";
 export const X_CHAR_LIMIT = 280;
@@ -409,6 +415,47 @@ export function gameStoryShare(story: GameStory, gameId: string): ShareKitPayloa
     xLines,
     filename: shareFilename(`game-${gameId}`),
     ogPath: `/api/og?type=game&gameId=${encodeURIComponent(gameId)}`,
+  };
+}
+
+export function seasonCompareShare(input: {
+  aName: string;
+  bName: string;
+  aSlug: string;
+  bSlug: string;
+  aStats: SeasonStatLine | null;
+  bStats: SeasonStatLine | null;
+  seasonLabel?: string | null;
+}): ShareKitPayload {
+  const season = input.seasonLabel ? ` · ${input.seasonLabel}` : "";
+  const title = `${input.aName} vs ${input.bName} season stats${season}`;
+  const route = `/tools/compare${writeCompareSearch(input.aSlug, input.bSlug)}`;
+  const cell = (stats: SeasonStatLine | null, key: (typeof SEASON_STAT_FIELDS)[number]["key"], kind: (typeof SEASON_STAT_FIELDS)[number]["kind"]) =>
+    formatStat(stats ? stats[key] : null, kind);
+  const lineFor = (name: string, stats: SeasonStatLine | null) => {
+    const pts = formatStat(stats?.pts ?? null, "average");
+    const reb = formatStat(stats?.reb ?? null, "average");
+    const ast = formatStat(stats?.ast ?? null, "average");
+    return `${name} ${pts} PPG, ${reb} RPG, ${ast} APG`;
+  };
+  return {
+    title,
+    route,
+    tables: [
+      {
+        caption: season ? `ESPN regular-season averages${season}` : "ESPN regular-season averages",
+        headers: ["Stat", input.aName, input.bName],
+        rows: SEASON_STAT_FIELDS.map((field) => [
+          field.label,
+          cell(input.aStats, field.key, field.kind),
+          cell(input.bStats, field.key, field.kind),
+        ]),
+      },
+    ],
+    xHeadline: `${input.aName} vs ${input.bName}`,
+    xLines: [lineFor(input.aName, input.aStats), lineFor(input.bName, input.bStats)],
+    filename: shareFilename(`${input.aSlug}-vs-${input.bSlug}`),
+    ogPath: `/api/og?type=compare&a=${encodeURIComponent(input.aSlug)}&b=${encodeURIComponent(input.bSlug)}`,
   };
 }
 

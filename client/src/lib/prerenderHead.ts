@@ -22,6 +22,7 @@ import {
   liveEditionIso,
   uniqueEditionDatesNewestFirst,
 } from "./editionPermalinks";
+import { pulseComparePageSeo, seasonComparePageSeo } from "./compareSeo";
 import {
   DEFAULT_OG_IMAGE,
   gamePageMeta,
@@ -175,8 +176,13 @@ function gameHead(gameId: string): PrerenderHead {
 
 /** Head tags for one pathname, from the same builders the pages use. */
 export function headForRoute(pathname: string): PrerenderHead {
-  const path = pathname.split("?")[0]?.split("#")[0] || "/";
+  const raw = pathname.split("#")[0] || "/";
+  const queryIndex = raw.indexOf("?");
+  const path = (queryIndex >= 0 ? raw.slice(0, queryIndex) : raw) || "/";
+  const search = queryIndex >= 0 ? raw.slice(queryIndex) : "";
   const normalized = path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path || "/";
+  if (normalized === "/tools/compare") return fromPageSeo(seasonComparePageSeo(search));
+  if (normalized === "/compare-players") return fromPageSeo(pulseComparePageSeo(search));
   const player = /^\/player\/([^/]+)$/i.exec(normalized);
   if (player) {
     let slug = player[1] ?? "";

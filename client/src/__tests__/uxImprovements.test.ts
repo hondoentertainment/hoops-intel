@@ -40,6 +40,9 @@ describe("player tool cross-links", () => {
     expect(matchesPlayerQuery("victor-wembanyama", "Victor Wembanyama")).toBe(true);
     expect(src("pages/Player.tsx")).toContain("PlayerToolLinks");
     expect(src("pages/PlayerCompare.tsx")).toContain("readQueryParam");
+    expect(src("pages/PlayerCompare.tsx")).toContain("defaultPulseCompareIndexes");
+    expect(src("pages/SeasonCompare.tsx")).toContain("ShareKit");
+    expect(src("pages/SeasonCompare.tsx")).toContain("seasonCompareShare");
     expect(src("pages/TradeValue.tsx")).toContain("tvi-");
     expect(src("pages/TradeValue.tsx")).toContain("PlayerNameLink");
     expect(src("pages/LineupIntel.tsx")).toContain("PlayerNameLink");

@@ -22,6 +22,7 @@ export interface PageSeo {
 
 /** Routes with page-level useMetaTags (player, team, game center). */
 const PAGE_LEVEL_SEO_PREFIXES = ["/player/", "/team/", "/game/", "/edition/"];
+const PAGE_LEVEL_SEO_EXACT = new Set(["/tools/compare", "/compare-players"]);
 
 /**
  * Self-canonical for one player profile.
@@ -84,6 +85,7 @@ const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
     description:
       "Compare any two current NBA players on ESPN regular-season averages, with a shareable link for the pairing.",
     canonicalPath: "/tools/compare",
+    ogImage: `${SITE_ORIGIN}/api/og?type=compare`,
   },
   "/tools/playoff-picture": {
     title: "NBA Playoff Picture | Hoops Intel",
@@ -293,6 +295,7 @@ const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
     title: "Compare Players — Pulse Index | Hoops Intel",
     description: "Side-by-side Pulse Index™ comparisons for NBA players.",
     canonicalPath: "/compare-players",
+    ogImage: `${SITE_ORIGIN}/api/og?type=compare`,
   },
   "/pulse-methodology": {
     title: "Pulse Index Methodology | Hoops Intel",
@@ -568,13 +571,14 @@ function normalizePath(pathname: string): string {
 
 export function isPageLevelSeoRoute(pathname: string): boolean {
   const path = normalizePath(pathname);
+  if (PAGE_LEVEL_SEO_EXACT.has(path)) return true;
   return PAGE_LEVEL_SEO_PREFIXES.some((prefix) => path.startsWith(prefix));
 }
 
 export function resolveRouteSeo(pathname: string): PageSeo | null {
   const path = normalizePath(pathname);
 
-  if (isPageLevelSeoRoute(path)) return null;
+  if (PAGE_LEVEL_SEO_PREFIXES.some((prefix) => path.startsWith(prefix))) return null;
   if (path.startsWith("/card/") || path.startsWith("/embed/")) {
     return {
       title: `${SITE_NAME}`,
