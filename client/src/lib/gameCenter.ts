@@ -71,7 +71,12 @@ export interface GameCenterResponse {
     status: string;
     injury: string;
     impact?: string;
+    note?: string;
+    timeline?: string;
+    returnDate?: string;
   }>;
+  injurySourceLabel?: string;
+  injuryHealthHref?: string;
   relatedPlayers: string[];
   relatedTeams: string[];
   relatedStories: Array<{

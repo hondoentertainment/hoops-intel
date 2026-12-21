@@ -21,6 +21,7 @@ export interface DeskPulse {
 export interface DeskInjury {
   status?: string | null;
   injury?: string | null;
+  source?: "live" | "morning-wire";
 }
 
 export interface FormCompareRow {
@@ -145,8 +146,9 @@ export function buildPlayerDeskModel(input: {
 
   const status = input.injury?.status?.trim() ?? "";
   const injury = input.injury?.injury?.trim() ?? "";
-  if (status && injury) paragraphs.push(`The injury wire lists ${name} as ${status}: ${injury}.`);
-  else if (status) paragraphs.push(`The injury wire lists ${name} as ${status}.`);
+  const source = input.injury?.source === "live" ? "Live ESPN availability" : "The injury wire";
+  if (status && injury) paragraphs.push(`${source} lists ${name} as ${status}: ${injury}.`);
+  else if (status) paragraphs.push(`${source} lists ${name} as ${status}.`);
 
   const seasonReady = input.seasonStatus === "ready" ? input.season : null;
   const chart = input.formStatus === "ready" ? storyChart(input.games, seasonReady) : null;

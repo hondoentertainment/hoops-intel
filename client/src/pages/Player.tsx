@@ -7,10 +7,11 @@ import PlayerAvatar from "../components/PlayerAvatar";
 import TeamLogo from "../components/TeamLogo";
 import { useMetaTags } from "../lib/useMetaTags";
 import { playerPageMeta, playerProfileCanonicalUrl } from "../lib/seoConfig";
-import { espnCurrentTeam } from "../lib/espnRoster";
+import { espnCurrentTeam, espnRosterProfile } from "../lib/espnRoster";
 import { latestPlayerStatLine } from "../lib/playerStatLine";
 import { TEAM_NAMES, canonicalizeTeamCode } from "../lib/identity";
-import { playerAvailability } from "../lib/playerAvailability";
+import { resolvePlayerAvailability } from "../lib/playerAvailability";
+import { usePlayerHealth } from "../lib/usePlayerHealth";
 import {
   findPlayerBySlug,
   findPlayerInjury,
@@ -48,6 +49,7 @@ export default function Player() {
   const [fetchedIntel, setFetchedIntel] = useState<{ slug: string; data: PlayerIntelResponse } | null>(null);
   const intel = fetchedIntel?.slug === requestedSlug ? fetchedIntel.data : localIntel;
   const [intelUnavailable, setIntelUnavailable] = useState(false);
+  const health = usePlayerHealth();
 
   useEffect(() => {
     if (!requestedSlug) return;
@@ -151,6 +153,30 @@ export default function Player() {
       : undefined,
   });
 
+  const availability = player
+    ? resolvePlayerAvailability({
+        name: player.name,
+        slug,
+        espnId: espnRosterProfile(player.name)?.espnId,
+        team: teamCode,
+        onLiveDesk: Boolean(frame?.live),
+        live: health.data,
+        liveLoading: health.loading,
+        liveFailed: Boolean(health.error),
+      })
+    : null;
+  const deskInjury =
+    availability?.kind === "listed"
+      ? {
+          status: availability.label,
+          injury: availability.injury || availability.note || availability.label,
+          source: availability.source,
+        }
+      : availability?.source === "live"
+        ? null
+        : currentInjuryPreview
+          ? { status: currentInjuryPreview.status, injury: currentInjuryPreview.injury }
+          : null;
   const desk = usePlayerDesk({
     slug,
     name: player?.name ?? "",
@@ -162,9 +188,7 @@ export default function Player() {
           note: currentPulse.note,
         }
       : null,
-    injury: currentInjuryPreview
-      ? { status: currentInjuryPreview.status, injury: currentInjuryPreview.injury }
-      : null,
+    injury: deskInjury,
   });
 
   if (!player) {
@@ -200,8 +224,12 @@ export default function Player() {
     );
   }
 
-  const currentInjury = currentInjuryPreview;
-  const availability = playerAvailability(player.name, Boolean(frame?.live));
+  const currentInjury =
+    availability?.kind === "listed"
+      ? { status: availability.label, injury: availability.injury || availability.note || availability.label, timeline: availability.timeline }
+      : availability?.source === "live"
+        ? null
+        : currentInjuryPreview;
   const coverageEmpty = playerCoverageEmptyState(player.name, roster ?? {
     status: "inactive",
     label: "Limited coverage",
@@ -380,6 +408,7 @@ export default function Player() {
                     style={{ color: "var(--hi-text-secondary,#5c5c58)" }}
                   >
                     Availability as of {availability.asOf}
+                    {availability.source === "morning-wire" ? " · Morning wire" : ""}
                   </span>
                 )}
                 {roster && roster.status !== "active" && (
@@ -644,21 +673,34 @@ export default function Player() {
                 </div>
                 {availability.kind === "listed" ? (
                   <>
-                    <div className="text-sm text-white mb-1">{availability.injury}</div>
+                    {availability.injury ? <div className="text-sm text-white mb-1">{availability.injury}</div> : null}
+                    {availability.note ? (
+                      <p className="text-xs leading-5" style={{ color: "var(--hi-muted,#5c5c58)" }}>
+                        {availability.note}
+                      </p>
+                    ) : null}
                     {availability.timeline ? (
-                      <p className="text-xs" style={{ color: "var(--hi-muted,#5c5c58)" }}>
+                      <p className="text-xs mt-1" style={{ color: "var(--hi-muted,#5c5c58)" }}>
                         {availability.timeline}
                       </p>
                     ) : null}
                   </>
                 ) : (
                   <p className="text-xs" style={{ color: "var(--hi-muted,#5c5c58)" }}>
-                    Not on today’s injury wire. Hoops Intel is not assigning a status beyond that.
+                    {availability.source === "live"
+                      ? "ESPN lists this player as healthy."
+                      : "Not on today’s injury wire. Hoops Intel is not assigning a status beyond that."}
                   </p>
                 )}
                 <p className="text-xs mt-2" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
-                  As of {availability.asOf}
+                  {availability.sourceLabel} · as of {availability.asOf}
                 </p>
+                <a
+                  href={availability.healthHref}
+                  className="hi-arrow-link text-xs min-h-11 inline-flex items-center mt-1"
+                >
+                  Player health
+                </a>
               </div>
             )}
 

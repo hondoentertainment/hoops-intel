@@ -19,6 +19,8 @@ import { BookConsensusPanel } from "../components/BookConsensusPanel";
 import { useMetaTags } from "../lib/useMetaTags";
 import { gamePageMeta } from "../lib/seoConfig";
 import { useLiveScores } from "../lib/useLiveScores";
+import { usePlayerHealth } from "../lib/usePlayerHealth";
+import { playerHealthInjuryFeedIncomplete, resolveGameInjuries } from "../lib/playerAvailability";
 import { liveScoresTrustLabel } from "../lib/dataTrust";
 import { GameNarrativeView, useGameNarrative } from "../components/GameNarrative";
 
@@ -93,12 +95,28 @@ export default function GameCenter() {
   const gameId = params.gameId || "";
   const { game: baseGame, loading, error } = useGameCenter(gameId);
   const { data: liveData } = useLiveScores();
+  const health = usePlayerHealth();
 
   const game = useMemo(() => {
     if (!baseGame) return null;
     const live = matchLiveScoreboardGame(baseGame.away.abbr, baseGame.home.abbr, liveData?.games);
-    return mergeLiveIntoGameCenter(baseGame, live);
-  }, [baseGame, liveData?.games]);
+    const merged = mergeLiveIntoGameCenter(baseGame, live);
+    const injuries = resolveGameInjuries({
+      away: merged.away.abbr,
+      home: merged.home.abbr,
+      gameId: merged.gameId,
+      morning: merged.injuries,
+      live: health.data,
+      liveFailed: Boolean(health.error),
+    });
+    const incomplete = playerHealthInjuryFeedIncomplete(health.data);
+    return {
+      ...merged,
+      injuries: injuries.rows,
+      injurySourceLabel: incomplete ? `${injuries.sourceLabel} · Injury feed unavailable` : injuries.sourceLabel,
+      injuryHealthHref: injuries.healthHref,
+    };
+  }, [baseGame, health.data, health.error, liveData?.games]);
 
   const narrative = useGameNarrative(game ? {
     gameId: game.gameId,
@@ -400,19 +418,39 @@ export default function GameCenter() {
               </div>
             </div>
 
-            {game.injuries.length > 0 && (
-              <div className="enhanced-card p-4">
-                <div className="section-label mb-3">INJURY CONTEXT</div>
+            <div className="enhanced-card p-4" data-testid="game-injury-context">
+              <div className="flex items-center justify-between gap-3 mb-3">
+                <div className="section-label">INJURY CONTEXT</div>
+                <a href={game.injuryHealthHref || "/player-health"} className="hi-arrow-link text-xs min-h-11 inline-flex items-center">
+                  Player health
+                </a>
+              </div>
+              {game.injurySourceLabel ? (
+                <p className="text-xs mb-3" style={{ color: "var(--hi-muted,#686359)" }}>{game.injurySourceLabel}</p>
+              ) : null}
+              {game.injuries.length === 0 ? (
+                <p className="text-sm" style={{ color: "var(--hi-muted,#686359)" }}>
+                  {game.injurySourceLabel?.startsWith("Live ESPN")
+                    ? "Live ESPN availability does not list anyone for this matchup."
+                    : "Today's injury wire does not list anyone for this matchup."}
+                </p>
+              ) : (
                 <div className="space-y-3">
                   {game.injuries.map((inj) => (
-                    <a key={`${inj.player}-${inj.team}`} href={`/player/${slugify(inj.player)}`} className="block rounded p-2 bg-white/[0.03]">
-                      <div className="text-sm font-semibold text-white">{inj.player} <span className="text-xs text-white/40">{inj.team}</span></div>
-                      <div className="text-xs text-amber-300">{inj.status} · {inj.injury}</div>
+                    <a key={`${inj.player}-${inj.team}`} href={`/player/${slugify(inj.player)}`} className="block rounded p-2 bg-white/[0.03] min-h-11">
+                      <div className="text-sm font-semibold text-white">{inj.player} <span className="text-xs" style={{ color: "var(--hi-muted,#686359)" }}>{inj.team}</span></div>
+                      <div className="text-xs" style={{ color: inj.status.toLowerCase() === "out" ? "#C8102E" : "#7C2D12" }}>{inj.status} · {inj.injury}</div>
+                      {inj.note && inj.note !== inj.injury ? (
+                        <div className="text-xs mt-1" style={{ color: "var(--hi-muted,#686359)" }}>{inj.note}</div>
+                      ) : null}
+                      {inj.returnDate ? (
+                        <div className="text-xs mt-1" style={{ color: "var(--hi-muted,#686359)" }}>Expected return {inj.returnDate}</div>
+                      ) : null}
                     </a>
                   ))}
                 </div>
-              </div>
-            )}
+              )}
+            </div>
 
             <div className="enhanced-card p-4">
               <div className="section-label mb-3">RELATED</div>

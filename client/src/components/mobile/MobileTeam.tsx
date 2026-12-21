@@ -40,6 +40,9 @@ export interface MobileTeamInjury {
   player: string;
   status: string;
   injury: string;
+  note?: string;
+  timeline?: string;
+  returnDate?: string;
 }
 
 export interface MobileTeamPulsePlayer {
@@ -85,6 +88,8 @@ export default function MobileTeam({
   previews,
   editions,
   injuries,
+  injurySourceLabel,
+  injuryHealthHref,
   pulsePlayers,
   playoff,
   unavailable,
@@ -99,6 +104,8 @@ export default function MobileTeam({
   previews: readonly PhoneTeamGameInput[];
   editions: readonly { id: string; displayDate?: string; headline?: string }[];
   injuries: readonly MobileTeamInjury[];
+  injurySourceLabel?: string;
+  injuryHealthHref?: string;
   pulsePlayers: readonly MobileTeamPulsePlayer[];
   playoff: MobileTeamPlayoff | null;
   unavailable: boolean;
@@ -588,9 +595,12 @@ export default function MobileTeam({
               ))
             )}
           </section>
-          {injuries.length > 0 ? (
-            <section>
-              <SectionHead title="Injury report" />
+          <section data-testid="mobile-team-injuries">
+            <SectionHead title="Injury report" />
+            {injurySourceLabel ? (
+              <p style={{ margin: "8px 0 0", fontSize: 13, lineHeight: "18px", color: muted }}>{injurySourceLabel}</p>
+            ) : null}
+            {injuries.length > 0 ? (
               <ul style={{ listStyle: "none", margin: "8px 0 0", padding: 0 }}>
                 {injuries.map((injury) => (
                   <li key={`${injury.player}-${injury.injury}`} style={{ borderBottom: `1px solid ${hairline}` }}>
@@ -600,15 +610,31 @@ export default function MobileTeam({
                         {injury.status}
                       </span>
                       <span style={{ display: "block", marginTop: 4, fontSize: 14, lineHeight: "20px", color: muted }}>{injury.injury}</span>
+                      {injury.note && injury.note !== injury.injury ? (
+                        <span style={{ display: "block", marginTop: 4, fontSize: 13, lineHeight: "18px", color: muted }}>{injury.note}</span>
+                      ) : null}
+                      {injury.returnDate ? (
+                        <span style={{ display: "block", marginTop: 4, fontSize: 13, lineHeight: "18px", color: muted }}>
+                          Expected return {injury.returnDate}
+                        </span>
+                      ) : injury.timeline ? (
+                        <span style={{ display: "block", marginTop: 4, fontSize: 13, lineHeight: "18px", color: muted }}>{injury.timeline}</span>
+                      ) : null}
                     </a>
                   </li>
                 ))}
               </ul>
-              <a href="/injuries" className={focusRing} style={{ ...textLink, marginTop: 8 }}>
-                Full wire
-              </a>
-            </section>
-          ) : null}
+            ) : (
+              <p style={{ margin: "8px 0 0", fontSize: 15, lineHeight: "22px", color: muted }}>
+                {injurySourceLabel === "Live ESPN"
+                  ? `Live ESPN availability does not list anyone for the ${fullName}.`
+                  : `Today's injury wire does not list anyone for the ${fullName}.`}
+              </p>
+            )}
+            <a href={injuryHealthHref || "/player-health"} className={focusRing} style={{ ...textLink, marginTop: 8 }}>
+              Player health
+            </a>
+          </section>
           {pulsePlayers.length > 0 ? (
             <section>
               <SectionHead title="Pulse Index" />

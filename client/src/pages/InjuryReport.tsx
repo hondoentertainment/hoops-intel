@@ -9,6 +9,8 @@ import { injuryCounts } from "../lib/enhancedDesk";
 import { injuryUpdates, fantasyAlerts, pulseEdition, pulseIndex } from "../lib/pulseData";
 import { slugify } from "../lib/searchUtils";
 import TeamLogo from "../components/TeamLogo";
+import { listedPlayersFromHealth, MORNING_WIRE_LABEL, playerHealthHref, playerHealthInjuryFeedIncomplete } from "../lib/playerAvailability";
+import { usePlayerHealth } from "../lib/usePlayerHealth";
 
 // ═══════════════════════════════════════════════════════════
 // TYPES
@@ -289,26 +291,68 @@ function FilterButton({
 // INJURY REPORT PAGE
 // ═══════════════════════════════════════════════════════════
 
+function formatLiveStamp(iso: string): string {
+  const parsed = new Date(iso);
+  if (Number.isNaN(parsed.getTime())) return iso;
+  return parsed.toLocaleString("en-US", {
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
+}
+
 export default function InjuryReport() {
+  const health = usePlayerHealth();
+  const incompleteFeed = playerHealthInjuryFeedIncomplete(health.data);
+  const liveListed = health.data && !health.error ? listedPlayersFromHealth(health.data) : [];
+  const liveReady = Boolean(health.data) && !health.error && (!incompleteFeed || liveListed.length > 0);
   const [club, setClub] = useState("all");
+  const [statusFilter, setStatusFilter] = useState<"all" | "out" | "dtd">("all");
   const tallies = injuryCounts();
-  const clubs = useMemo(
-    () => ["all", ...Array.from(new Set(injuryUpdates.map((i) => i.team))).sort()],
-    [],
-  );
+  const liveRows = liveReady ? liveListed : [];
+  const clubs = useMemo(() => {
+    const source = liveReady ? liveRows.map((row) => row.team) : injuryUpdates.map((row) => row.team);
+    return ["all", ...Array.from(new Set(source)).sort()];
+  }, [liveReady, liveRows]);
   const playerQuery = readQueryParam("player") || readQueryParam("q");
-  const rows = injuryUpdates.filter((injury) => {
+  const morningRows = injuryUpdates.filter((injury) => {
     if (club !== "all" && injury.team !== club) return false;
     if (playerQuery && !matchesPlayerQuery(playerQuery, injury.player)) return false;
     return true;
   });
+  const rows = (liveReady ? liveRows : morningRows.map((injury) => ({
+    player: injury.player,
+    team: injury.team,
+    status: injury.status,
+    injury: injury.injury,
+    timeline: injury.timeline,
+  }))).filter((injury) => {
+    if (club !== "all" && injury.team !== club) return false;
+    if (playerQuery && !matchesPlayerQuery(playerQuery, injury.player)) return false;
+    if (statusFilter === "out" && injury.status.toLowerCase() !== "out") return false;
+    if (statusFilter === "dtd" && injury.status.toLowerCase() === "out") return false;
+    return true;
+  });
+  const grouped = useMemo(() => {
+    const map = new Map<string, typeof rows>();
+    for (const row of rows) {
+      const list = map.get(row.team) ?? [];
+      list.push(row);
+      map.set(row.team, list);
+    }
+    return [...map.entries()];
+  }, [rows]);
   const stale = deskStaleNote();
   const wireHeld = liveWireMonthGateClosed();
-  const lastKnown = (wireHeld && isOffseasonDesk()) || Boolean(stale);
+  const lastKnown = !liveReady && !health.loading && ((wireHeld && isOffseasonDesk()) || Boolean(stale));
+  const morningFallback = !liveReady && (Boolean(health.error) || incompleteFeed);
   const nextClub = () => {
     const idx = clubs.indexOf(club);
     setClub(clubs[(idx + 1) % clubs.length] ?? "all");
   };
+  const liveOut = liveRows.filter((row) => row.status === "Out").length;
+  const liveDtd = liveRows.filter((row) => row.status !== "Out").length;
   const shortDate = pulseEdition.date.replace(/,.*/, "").replace(/(\w+)\s+(\d+)/, (_, m, d) => {
     const months: Record<string, string> = {
       January: "Jan",
@@ -335,12 +379,20 @@ export default function InjuryReport() {
             <PageHero
               kicker="Injury wire"
               title={lastKnown ? "Last-known injury report" : "Injury report"}
-              description={`${shortDate} · ${editionContextDeskLabel().toLowerCase()} · ${tallies.dtd} day-to-day · ${tallies.probable} probable · ${tallies.out} out`}
-              meta={lastUpdatedStamp()}
+              description={
+                liveReady
+                  ? `Live ESPN · ${liveRows.length} listed · ${liveDtd} day-to-day · ${liveOut} out`
+                  : `${shortDate} · ${editionContextDeskLabel().toLowerCase()} · ${tallies.dtd} day-to-day · ${tallies.probable} probable · ${tallies.out} out`
+              }
+              meta={liveReady && health.data ? `Updated ${formatLiveStamp(health.data.updatedAt)}` : lastUpdatedStamp()}
               badge={
                 lastKnown ? (
                   <span className="desk-chip" style={{ background: "#fff4e5", color: "#7c2d12" }}>
                     Not live
+                  </span>
+                ) : liveReady ? (
+                  <span className="desk-chip" style={{ background: "#E5F4EB", color: "#1B7A45" }}>
+                    Live ESPN
                   </span>
                 ) : undefined
               }
@@ -359,8 +411,36 @@ export default function InjuryReport() {
               {stale ?? "Last-known editorial tags. This is not a live injury wire."}
             </p>
           ) : null}
+          {morningFallback ? (
+            <p className="hi-notice-warn text-sm" role="status" data-testid="injuries-morning-wire-note">
+              {MORNING_WIRE_LABEL}. Live ESPN availability is unavailable, so this page is showing this morning's editorial injury wire.
+            </p>
+          ) : null}
+          {incompleteFeed && liveReady ? (
+            <p className="hi-notice-warn text-sm" role="status" data-testid="injuries-incomplete-feed-note">
+              Injury feed unavailable. Listed players come from ESPN roster notes and may be incomplete.
+            </p>
+          ) : null}
+          {health.loading && !health.data ? (
+            <p className="text-sm" role="status" style={{ color: "var(--hi-muted,#686359)" }}>
+              Checking live ESPN availability…
+            </p>
+          ) : null}
+          <div className="flex flex-wrap gap-2">
+            {(["all", "out", "dtd"] as const).map((id) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setStatusFilter(id)}
+                className="desk-section-pill min-h-11"
+                data-active={statusFilter === id ? "true" : undefined}
+              >
+                {id === "all" ? "All listed" : id === "out" ? "Out" : "Day-to-Day"}
+              </button>
+            ))}
+          </div>
           <a
-            href="/player-health"
+            href={playerHealthHref(club !== "all" ? { team: club } : undefined)}
             className="text-sm font-semibold min-h-11 inline-flex items-center underline"
             style={{ color: "#C8102E" }}
           >
@@ -368,7 +448,28 @@ export default function InjuryReport() {
           </a>
         </div>
 
-        {injuryUpdates.length === 0 ? (
+        {liveReady && injuryUpdates.length > 0 ? (
+          <section className="enhanced-card p-4" data-testid="injuries-editorial-highlights">
+            <div className="section-label mb-2">Morning wire highlights</div>
+            <p className="text-sm mb-3" style={{ color: "var(--hi-muted,#686359)" }}>
+              Editorial notes from this morning's edition. Live ESPN statuses below are the current availability.
+            </p>
+            <ul className="list-none m-0 p-0 flex flex-col gap-2">
+              {injuryUpdates.map((injury) => (
+                <li key={`${injury.player}-${injury.team}`}>
+                  <a href={`/player/${slugify(injury.player)}`} className="min-h-11 inline-flex flex-col justify-center">
+                    <span className="text-sm font-semibold hi-title">{injury.player} · {injury.team}</span>
+                    <span className="text-sm" style={{ color: "var(--hi-muted,#686359)" }}>
+                      {injury.status} · {injury.injury}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        {!liveReady && injuryUpdates.length === 0 ? (
           <CampDeskEmpty
             title={wireHeld ? "Injury wire is last-known only" : "No injury tags on this edition"}
             body={
@@ -388,29 +489,50 @@ export default function InjuryReport() {
             compact
           />
         ) : (
-          <div className="flex flex-col gap-2">
-            {rows.map((injury) => (
-              <a
-                key={`${injury.player}-${injury.team}`}
-                href={`/player/${slugify(injury.player)}`}
-                className="enhanced-card flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4 p-3.5 min-w-0 overflow-hidden"
-              >
-                <div className="w-full sm:w-[220px] shrink-0 min-w-0">
-                  <p className="text-base font-semibold leading-6 hi-title text-[var(--hi-text,#0a0a0a)]">{injury.player}</p>
-                  <p className="text-sm font-bold tracking-[0.6px] leading-5 hi-accent-text">
-                    {injury.team}
-                  </p>
+          <div className="flex flex-col gap-4" data-testid="injuries-live-list">
+            {grouped.map(([team, teamRows]) => (
+              <section key={team} className="flex flex-col gap-2">
+                <div className="flex items-center justify-between gap-3 min-w-0">
+                  <h2 className="text-base font-semibold hi-title">{team}</h2>
+                  <a
+                    href={playerHealthHref({ team })}
+                    className="text-sm font-semibold min-h-11 inline-flex items-center underline"
+                    style={{ color: "#C8102E" }}
+                  >
+                    {team} health
+                  </a>
                 </div>
-                <div className="self-start">
-                  <InjuryChip status={injury.status} />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-base font-medium leading-6 hi-title text-[var(--hi-text,#0a0a0a)]">{injury.injury}</p>
-                  <p className="editorial-body mobile-readable mt-1" style={{ color: "var(--hi-muted,#5c5c58)" }}>
-                    {injury.timeline}
-                  </p>
-                </div>
-              </a>
+                {teamRows.map((injury) => (
+                  <a
+                    key={`${injury.player}-${injury.team}`}
+                    href={`/player/${slugify(injury.player)}`}
+                    className="enhanced-card flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4 p-3.5 min-w-0 overflow-hidden min-h-11"
+                  >
+                    <div className="w-full sm:w-[220px] shrink-0 min-w-0">
+                      <p className="text-base font-semibold leading-6 hi-title text-[var(--hi-text,#0a0a0a)]">{injury.player}</p>
+                      <p className="text-sm font-bold tracking-[0.6px] leading-5 hi-accent-text">
+                        {injury.team}
+                      </p>
+                    </div>
+                    <div className="self-start">
+                      <InjuryChip status={injury.status} />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-base font-medium leading-6 hi-title text-[var(--hi-text,#0a0a0a)]">{injury.injury}</p>
+                      {injury.timeline ? (
+                        <p className="editorial-body mobile-readable mt-1" style={{ color: "var(--hi-muted,#5c5c58)" }}>
+                          {injury.timeline}
+                        </p>
+                      ) : null}
+                      {"returnDate" in injury && injury.returnDate ? (
+                        <p className="text-sm mt-1" style={{ color: "var(--hi-muted,#686359)" }}>
+                          Expected return {injury.returnDate}
+                        </p>
+                      ) : null}
+                    </div>
+                  </a>
+                ))}
+              </section>
             ))}
           </div>
         )}

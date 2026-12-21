@@ -17,6 +17,7 @@ export function useTeamDesk(input: {
   name: string;
   edition: EditionRecord | null;
   injuries: { player: string; status: string; injury: string }[];
+  injurySource?: "live" | "morning-wire";
 }): TeamDeskModel {
   const abbr = input.abbr;
   const name = input.name;
@@ -145,6 +146,7 @@ export function useTeamDesk(input: {
     picture: pictureKey === runKey ? picture : null,
     picturePending: Boolean(runKey) && pictureKey !== runKey,
     injuries: input.injuries,
+    injurySource: input.injurySource,
   });
 }
 

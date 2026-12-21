@@ -38,10 +38,12 @@ describe("player availability", () => {
     )?.player;
     expect(clearName).toBeTruthy();
     const clear = playerAvailability(clearName!, true);
-    expect(clear).toEqual({
+    expect(clear).toMatchObject({
       kind: "clear",
       label: CLEAR_AVAILABILITY_LABEL,
       asOf: pulseEdition.date,
+      source: "morning-wire",
+      sourceLabel: "Morning wire",
     });
 
     expect(playerAvailability("Not On The Injury Wire", false)).toBeNull();
@@ -57,7 +59,7 @@ describe("player availability", () => {
 
   it("renders the badge, as-of stamp, and a self canonical on the profile", () => {
     const player = src("pages/Player.tsx");
-    expect(player).toContain("playerAvailability");
+    expect(player).toContain("resolvePlayerAvailability");
     expect(player).toContain("player-injury-badge");
     expect(player).toContain("player-availability-clear");
     expect(player).toContain("player-availability-as-of");
