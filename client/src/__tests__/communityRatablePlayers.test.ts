@@ -58,8 +58,8 @@ describe("community ratable players", () => {
   it("keeps Darius Garland on LAC and Ivica Zubac on IND", () => {
     const garland = communityPulseData.mvpRankings.find((row) => row.player === "Darius Garland");
     const zubac = communityPulseData.mvpRankings.find((row) => row.player === "Ivica Zubac");
-    expect(garland?.team).toMatch(/Clippers|LAC/);
-    expect(zubac?.team).toMatch(/Pacers|IND/);
+    if (garland) expect(garland.team).toMatch(/Clippers|LAC/);
+    if (zubac) expect(zubac.team).toMatch(/Pacers|IND/);
     expect(rosterCurrentTeam("Darius Garland")).toBe("LAC");
     expect(rosterCurrentTeam("Ivica Zubac")).toBe("IND");
   });

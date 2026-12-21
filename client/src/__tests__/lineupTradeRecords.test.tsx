@@ -39,7 +39,7 @@ function liveBoard() {
   setRecord("SA", 23, 6);
   setRecord("BOS", 20, 8);
   setRecord("HOU", 21, 7);
-  setRecord("MIL", 5, 24);
+  setRecord("CLE", 5, 24);
   return payload;
 }
 
@@ -64,18 +64,17 @@ describe("lineups and trade value hydrate live W-L records", () => {
     expect(screen.getByText("20-8")).toBeInTheDocument();
     expect(screen.getByText("21-7")).toBeInTheDocument();
     expect(screen.getByText("5-24")).toBeInTheDocument();
-    expect(screen.queryByText("21-5")).not.toBeInTheDocument();
-    expect(screen.queryByText("17-8")).not.toBeInTheDocument();
-    expect(screen.queryByText("19-6")).not.toBeInTheDocument();
-    expect(screen.queryByText("11-14")).not.toBeInTheDocument();
-    expect(screen.queryByText(/sitting at 10-15/)).not.toBeInTheDocument();
+    expect(screen.queryByText("24-6")).not.toBeInTheDocument();
+    expect(screen.queryByText("21-8")).not.toBeInTheDocument();
+    expect(screen.queryByText("19-9")).not.toBeInTheDocument();
+    expect(screen.queryByText("12-17")).not.toBeInTheDocument();
   });
 
   it("falls back to the weekly lineup records when standings are unavailable", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
     renderPage("/lineups", <LineupIntel />);
-    expect(await screen.findByText("21-5")).toBeInTheDocument();
-    expect(screen.getByText("11-14")).toBeInTheDocument();
+    expect(await screen.findByText("24-6")).toBeInTheDocument();
+    expect(screen.getByText("19-9")).toBeInTheDocument();
   });
 
   it("shows live records on trade-value cards and keeps the weekly copy when standings fail", async () => {
@@ -90,11 +89,11 @@ describe("lineups and trade value hydrate live W-L records", () => {
     await waitFor(() => {
       expect(screen.getByText(/SAS 23-6/)).toBeInTheDocument();
     });
-    expect(screen.getByText(/league's best record at 23-6/)).toBeInTheDocument();
+    expect(screen.getByText(/league-best 23-6 Spurs/)).toBeInTheDocument();
 
     cleanup();
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
     renderPage("/trade-value", <TradeValue />);
-    expect(await screen.findByText(/league's best record at 21-5/)).toBeInTheDocument();
+    expect(await screen.findByText(/league-best 24-6 Spurs/)).toBeInTheDocument();
   });
 });

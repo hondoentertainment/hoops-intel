@@ -9,7 +9,7 @@ describe("TeamHubBoard", () => {
     const preview = gamePreviews.find((game) => game.gameId);
     expect(preview?.gameId).toBeTruthy();
     expect(getGameCenterById(preview!.gameId!)).toBeTruthy();
-    expect(getGameCenterById("PHX-MIN-20261221")).toBeNull();
+    expect(getGameCenterById("PHX-MIN-20990101")).toBeNull();
 
     render(
       <TeamHubBoard
@@ -27,7 +27,7 @@ describe("TeamHubBoard", () => {
             backToBack: false,
           },
           {
-            id: "PHX-MIN-20261221",
+            id: "PHX-MIN-20990101",
             date: "2026-12-21",
             opponent: "PHX",
             home: true,
