@@ -112,7 +112,7 @@ function SortButton({
 
 function StackCell({ cell }: { cell: RaceStackCell }) {
   return (
-    <td className="px-1.5 py-1 align-middle">
+    <td className="standings-race-col px-1.5 py-1 align-middle">
       <span className="flex flex-col justify-center min-h-11 leading-tight">
         <span className="mono-data text-[13px] font-semibold whitespace-nowrap" style={{ color: "var(--hi-text, #14120B)" }}>
           {cell.primary}
@@ -123,6 +123,16 @@ function StackCell({ cell }: { cell: RaceStackCell }) {
       </span>
     </td>
   );
+}
+
+function raceInlineLine(race: TeamRace): { cuts: string; rest: string } {
+  const six = topSixRaceCell(race);
+  const ten = topTenRaceCell(race);
+  const magic = magicRaceCell(race);
+  return {
+    cuts: `${six.primary} · ${ten.primary}`,
+    rest: `Magic ${magic.primary} · ${formatRemaining(race.remaining)} left · ${formatSosCell(race)} SOS`,
+  };
 }
 
 function ConferenceTable({
@@ -154,7 +164,7 @@ function ConferenceTable({
         data-testid="standings-table"
         style={{ borderColor: "var(--hi-control-border, #827C70)", background: "var(--hi-surface, #FFFFFF)" }}
       >
-        <table className="w-full max-w-full text-sm border-collapse table-fixed">
+        <table className={`w-full max-w-full text-sm border-collapse table-fixed${race ? " standings-race-table" : ""}`}>
           <caption className="sr-only">
             {title}. Seeds 1 through 6 are playoff berths, 7 through 10 are the play-in, and 11 through 15 are out.
             {race ? ` ${STANDINGS_RACE_LEGEND}` : ""}
@@ -169,11 +179,11 @@ function ConferenceTable({
             <col style={{ width: "6%" }} />
             {race ? (
               <>
-                <col style={{ width: "12%" }} />
-                <col style={{ width: "12%" }} />
-                <col style={{ width: "10%" }} />
-                <col style={{ width: "6%" }} />
-                <col style={{ width: "11%" }} />
+                <col className="standings-race-col" style={{ width: "12%" }} />
+                <col className="standings-race-col" style={{ width: "12%" }} />
+                <col className="standings-race-col" style={{ width: "10%" }} />
+                <col className="standings-race-col" style={{ width: "6%" }} />
+                <col className="standings-race-col" style={{ width: "11%" }} />
               </>
             ) : (
               <>
@@ -237,30 +247,30 @@ function ConferenceTable({
               </th>
               {race ? (
                 <>
-                  <th scope="col" className="text-left px-1.5">
+                  <th scope="col" className="standings-race-col text-left px-1.5">
                     <span className="section-label inline-flex flex-col justify-center min-h-11 leading-tight" title="Cushion or games behind the 6th seed, with the elimination number">
                       <span>TOP 6</span>
                       <span className="font-normal normal-case tracking-normal">cushion / GB</span>
                     </span>
                   </th>
-                  <th scope="col" className="text-left px-1.5">
+                  <th scope="col" className="standings-race-col text-left px-1.5">
                     <span className="section-label inline-flex flex-col justify-center min-h-11 leading-tight" title="Cushion or games behind the 10th seed, with the elimination number">
                       <span>TOP 10</span>
                       <span className="font-normal normal-case tracking-normal">cushion / GB</span>
                     </span>
                   </th>
-                  <th scope="col" className="text-left px-1.5">
+                  <th scope="col" className="standings-race-col text-left px-1.5">
                     <span className="section-label inline-flex flex-col justify-center min-h-11 leading-tight" title="Pre-tiebreaker magic numbers for top 6 and top 10">
                       <span>MAGIC NO.</span>
                       <span className="font-normal normal-case tracking-normal">top 6 · top 10</span>
                     </span>
                   </th>
-                  <th scope="col" className="text-center">
+                  <th scope="col" className="standings-race-col text-center">
                     <span className="section-label inline-flex items-center justify-center min-h-11 px-1 whitespace-nowrap" title="Remaining regular-season games">
                       LEFT
                     </span>
                   </th>
-                  <th scope="col" className="text-center">
+                  <th scope="col" className="standings-race-col text-center">
                     <span
                       className="section-label inline-flex items-center justify-center min-h-11 px-1 whitespace-nowrap"
                       title="Strength of remaining schedule: average current win% of remaining opponents"
@@ -334,8 +344,14 @@ function ConferenceRows({
             style={{ color: "var(--hi-text, #14120B)", outlineColor: "var(--hi-focus, #1D4E89)" }}
           >
             <TeamLogo team={row.team} size={24} />
-            <span className="whitespace-nowrap min-w-0 truncate font-semibold">{row.shortName}</span>
+            <span className="min-w-0 font-semibold leading-5">{row.shortName}</span>
           </a>
+          {showRace && race ? (
+            <p className="standings-race-inline px-2 pb-2 text-[12px] leading-4" style={{ color: "var(--hi-muted, #686359)" }}>
+              <span className="block">{raceInlineLine(race).cuts}</span>
+              <span className="block">{raceInlineLine(race).rest}</span>
+            </p>
+          ) : null}
         </th>
         <td className="text-center mono-data px-1 whitespace-nowrap font-semibold" style={{ color: "var(--hi-text, #14120B)" }}>
           {formatWinLoss(row.wins, row.losses)}
@@ -364,10 +380,10 @@ function ConferenceRows({
             <StackCell cell={topSixRaceCell(race)} />
             <StackCell cell={topTenRaceCell(race)} />
             <StackCell cell={magicRaceCell(race)} />
-            <td className="text-center mono-data px-1 whitespace-nowrap" style={{ color: "var(--hi-text, #14120B)" }}>
+            <td className="standings-race-col text-center mono-data px-1 whitespace-nowrap" style={{ color: "var(--hi-text, #14120B)" }}>
               {formatRemaining(race.remaining)}
             </td>
-            <td className="text-center px-1">
+            <td className="standings-race-col text-center px-1">
               <span className="inline-flex flex-col items-center justify-center min-h-11 leading-tight">
                 <span className="mono-data whitespace-nowrap" style={{ color: "var(--hi-text, #14120B)" }}>
                   {formatSosCell(race).split(" · ")[0]}
@@ -382,11 +398,11 @@ function ConferenceRows({
           </>
         ) : showRace ? (
           <>
-            <td className="text-center px-1" style={{ color: "var(--hi-muted, #686359)" }}>—</td>
-            <td className="text-center px-1" style={{ color: "var(--hi-muted, #686359)" }}>—</td>
-            <td className="text-center px-1" style={{ color: "var(--hi-muted, #686359)" }}>—</td>
-            <td className="text-center px-1" style={{ color: "var(--hi-muted, #686359)" }}>—</td>
-            <td className="text-center px-1" style={{ color: "var(--hi-muted, #686359)" }}>—</td>
+            <td className="standings-race-col text-center px-1" style={{ color: "var(--hi-muted, #686359)" }}>—</td>
+            <td className="standings-race-col text-center px-1" style={{ color: "var(--hi-muted, #686359)" }}>—</td>
+            <td className="standings-race-col text-center px-1" style={{ color: "var(--hi-muted, #686359)" }}>—</td>
+            <td className="standings-race-col text-center px-1" style={{ color: "var(--hi-muted, #686359)" }}>—</td>
+            <td className="standings-race-col text-center px-1" style={{ color: "var(--hi-muted, #686359)" }}>—</td>
           </>
         ) : (
           <>

@@ -149,7 +149,7 @@ export function TeamNextEightStrip({
     <section
       data-testid="team-next-eight"
       aria-labelledby={`${abbr}-next-eight-heading`}
-      style={{ minWidth: 0, padding: compact ? "12px 16px 16px" : "16px 28px 20px" }}
+      style={{ minWidth: 0, padding: compact ? "10px 14px 14px" : "16px 28px 20px" }}
     >
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
         <h2
@@ -203,8 +203,10 @@ export function TeamNextEightStrip({
       {scheduleStatus === "ready" && games.length > 0 ? (
         <ol
           data-testid="team-next-eight-scroller"
+          className={compact ? "hi-h-scroll" : undefined}
           style={{
-            display: "flex",
+            display: compact ? "flex" : "grid",
+            gridTemplateColumns: compact ? undefined : "repeat(auto-fill, minmax(118px, 1fr))",
             gap: compact ? 8 : 10,
             listStyle: "none",
             margin: "12px 0 0",
@@ -213,7 +215,9 @@ export function TeamNextEightStrip({
             overflowY: "hidden",
             WebkitOverflowScrolling: "touch",
             scrollSnapType: compact ? "x mandatory" : undefined,
+            scrollPaddingInline: compact ? 0 : undefined,
             minWidth: 0,
+            maxWidth: "100%",
           }}
         >
           {games.map((game) => {
@@ -221,10 +225,10 @@ export function TeamNextEightStrip({
             const rest = formatRestOutlook(game.restDays);
             const body = (
               <>
-                <span style={{ display: "block", fontWeight: 650, fontSize: 15, lineHeight: "20px", color: ink, whiteSpace: "nowrap" }}>
+                <span style={{ display: "block", fontWeight: 650, fontSize: 15, lineHeight: "20px", color: ink }}>
                   {formatHomeAway(game.home, game.opponent)}
                 </span>
-                <span style={{ display: "block", marginTop: 4, fontSize: 12, lineHeight: "16px", color: muted, whiteSpace: "nowrap" }}>
+                <span style={{ display: "block", marginTop: 4, fontSize: 12, lineHeight: "16px", color: muted }}>
                   {formatTipDate(game.date)}
                 </span>
                 <span
@@ -235,7 +239,6 @@ export function TeamNextEightStrip({
                     lineHeight: "16px",
                     fontWeight: 650,
                     color: game.backToBack || game.restDays === 0 ? brand : muted,
-                    whiteSpace: "nowrap",
                   }}
                 >
                   {rest}
@@ -243,7 +246,6 @@ export function TeamNextEightStrip({
               </>
             );
             const compactSlot = "calc((100% - 8px) / 2)";
-            const wideSlot = 118;
             const cardStyle: CSSProperties = {
               display: "block",
               width: "100%",
@@ -260,8 +262,8 @@ export function TeamNextEightStrip({
               <li
                 key={game.id}
                 style={{
-                  flex: compact ? `0 0 ${compactSlot}` : `1 0 ${wideSlot}px`,
-                  minWidth: compact ? compactSlot : wideSlot,
+                  flex: compact ? `0 0 ${compactSlot}` : undefined,
+                  minWidth: compact ? compactSlot : 118,
                   width: compact ? compactSlot : undefined,
                   scrollSnapAlign: compact ? "start" : undefined,
                 }}
@@ -279,6 +281,9 @@ export function TeamNextEightStrip({
             );
           })}
         </ol>
+      ) : null}
+      {compact && scheduleStatus === "ready" && games.length > 2 ? (
+        <p className="hi-score-cue">Swipe for the rest of the slate</p>
       ) : null}
     </section>
   );
@@ -384,7 +389,7 @@ export function TeamHubActionBar({
         flexWrap: "wrap",
         gap: compact ? 8 : 10,
         alignItems: "center",
-        padding: compact ? "12px" : "14px 28px",
+        padding: compact ? "10px 12px" : "14px 28px",
         minWidth: 0,
       }}
     >
@@ -464,7 +469,7 @@ export function TeamHubHeader({
           display: "flex",
           gap: compact ? 14 : 24,
           alignItems: compact ? "flex-start" : "center",
-          padding: compact ? 16 : "24px 28px 20px",
+          padding: compact ? "12px 14px" : "24px 28px 20px",
           flexWrap: "wrap",
         }}
       >
@@ -560,7 +565,7 @@ export function TeamHubHeader({
             display: "grid",
             gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
             margin: 0,
-            padding: "0 16px 12px",
+            padding: "0 14px 10px",
           }}
         >
           {stats.map(([label, value, losing], index) => (
@@ -595,16 +600,33 @@ export function TeamHubHeader({
           ))}
         </dl>
       ) : null}
-      <div style={{ height: 1, background: hairline }} />
-      <TeamHubActionBar abbr={abbr} fullName={fullName} sharePayload={sharePayload} compact={compact} />
-      <div style={{ height: 1, background: hairline }} />
-      <TeamNextEightStrip
-        abbr={abbr}
-        upcoming={upcoming}
-        scheduleStatus={scheduleStatus}
-        compact={compact}
-        onFullSchedule={onFullSchedule}
-      />
+      {compact ? (
+        <>
+          <div style={{ height: 1, background: hairline }} />
+          <TeamNextEightStrip
+            abbr={abbr}
+            upcoming={upcoming}
+            scheduleStatus={scheduleStatus}
+            compact={compact}
+            onFullSchedule={onFullSchedule}
+          />
+          <div style={{ height: 1, background: hairline }} />
+          <TeamHubActionBar abbr={abbr} fullName={fullName} sharePayload={sharePayload} compact={compact} />
+        </>
+      ) : (
+        <>
+          <div style={{ height: 1, background: hairline }} />
+          <TeamHubActionBar abbr={abbr} fullName={fullName} sharePayload={sharePayload} compact={compact} />
+          <div style={{ height: 1, background: hairline }} />
+          <TeamNextEightStrip
+            abbr={abbr}
+            upcoming={upcoming}
+            scheduleStatus={scheduleStatus}
+            compact={compact}
+            onFullSchedule={onFullSchedule}
+          />
+        </>
+      )}
     </div>
   );
 }
@@ -1055,8 +1077,8 @@ export function PlayerHubHeader({
               </span>
             ) : null}
           </div>
-          <p style={{ margin: "6px 0 0", fontSize: compact ? 13 : 14, lineHeight: "20px", color: muted, overflowWrap: "break-word" }}>
-            {teamLine}
+          <p style={{ margin: "6px 0 0", fontSize: compact ? 13 : 14, lineHeight: "20px", color: muted }}>
+            {teamLine.replace(/(\d{4})-(\d{2})-(\d{2})/g, "$1\u2011$2\u2011$3")}
           </p>
         </div>
         {!compact ? (

@@ -246,12 +246,12 @@ export function TonightGamesEntry({ games }: { games: TonightGameLink[] }) {
           Full slate →
         </a>
       </div>
-      <ul className="flex gap-3 overflow-x-auto pb-1 m-0 p-0 list-none w-full max-w-full [scrollbar-width:thin]">
+      <ul className="hi-tonight-grid">
         {games.map((game) => {
           const preview = previewFor(game.gameId, game.awayTeam, game.homeTeam);
           const notes = backToBackBadges(rest.byGameId.get(game.gameId));
           return (
-            <li key={game.gameId} data-testid="tonight-game-link" className="w-[208px] min-w-[208px] shrink-0">
+            <li key={game.gameId} data-testid="tonight-game-link" className="min-w-0">
               <a
                 href={game.href}
                 className="flex flex-col gap-2 rounded-xl border px-4 py-3 min-h-[137px]"
@@ -507,7 +507,7 @@ export default function EnhancedDesk({ showMyPulse }: { showMyPulse: boolean }) 
                       <span className="font-semibold" style={{ color: "var(--hi-text,#14120B)" }}>
                         {leader.category}
                       </span>
-                      <span className="min-w-0 truncate" style={{ color: "var(--hi-muted,#686359)" }}>
+                      <span className="min-w-0 leading-5" style={{ color: "var(--hi-muted,#686359)" }}>
                         {leader.player} · {leader.team} · {leader.value}
                         {leader.context ? ` · ${leader.context}` : ""}
                       </span>
