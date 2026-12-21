@@ -504,6 +504,7 @@ export const playerHeadshotIds: Record<string, number> = {
   "tyler herro": 4395725,
   "tyler kolek": 4433225,
   "tyler nickel": 4838721,
+  "tyreke key": 4279143,
   "tyrese haliburton": 4396993,
   "tyrese maxey": 4431678,
   "tyrese proctor": 5023693,
