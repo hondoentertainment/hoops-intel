@@ -140,8 +140,10 @@ describe("site-review leftover discoverability", () => {
   it("deep-links a compare CTA from the player profile", () => {
     const player = src("pages/Player.tsx");
     expect(player).toContain('data-testid="player-compare-cta"');
-    expect(player).toContain("/compare-players?a=");
-    expect(player).toContain("encodeURIComponent(player.name)");
+    expect(player).toContain("/tools/compare?a=");
+    expect(player).toContain("encodeURIComponent(slug)");
+    expect(player).toContain("ShareKit");
+    expect(player).toContain("Copy Reddit player card");
   });
 
   it("surfaces Pick 'Em and Badges from My Pulse, the More menu, and the footer", () => {

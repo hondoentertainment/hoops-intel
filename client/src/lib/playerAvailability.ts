@@ -68,6 +68,7 @@ function liveAsOf(payload: PlayerHealthPayload): string {
   const parsed = new Date(payload.updatedAt);
   if (Number.isNaN(parsed.getTime())) return payload.updatedAt;
   return parsed.toLocaleString("en-US", {
+    timeZone: "America/New_York",
     month: "short",
     day: "numeric",
     hour: "numeric",
