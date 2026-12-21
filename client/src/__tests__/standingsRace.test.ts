@@ -5,11 +5,20 @@ import {
   computeStandingsRace,
   cutlineSummary,
   formatElim,
+  formatGbOfSeed,
   formatMagic,
   formatRaceGames,
   formatSos,
+  formatSosCell,
+  formatUpOnSeed,
+  formatWinLoss,
+  magicRaceCell,
+  raceCutlineLines,
   raceForTeam,
+  raceSummaryLine,
   remainingGamesForRace,
+  topSixRaceCell,
+  topTenRaceCell,
 } from "../lib/standingsRace";
 import type { SeasonSchedule } from "../lib/seasonSchedule";
 
@@ -237,6 +246,43 @@ describe("standings race copy helpers", () => {
     expect(cutlineSummary(raceForTeam(race, "BOS")!)).toBe("+7 6 · +11 10");
     expect(cutlineSummary(raceForTeam(race, "ORL")!)).toBe("GB6 1 · +11 4");
     expect(cutlineSummary(raceForTeam(race, "CLE")!)).toBe("GB6 5 · GB10 1");
+  });
+
+  it("writes plain-English cutlines, grouped desktop cells, and a compact race summary", () => {
+    const games = [
+      game("ORL", "BOS"),
+      game("NYK", "CLE"),
+      game("IND", "MIL"),
+      game("TOR", "CHI"),
+    ];
+    const race = computeStandingsRace(board(), games);
+    const bos = raceForTeam(race, "BOS")!;
+    const nyk = raceForTeam(race, "NYK")!;
+    const orl = raceForTeam(race, "ORL")!;
+    const ind = raceForTeam(race, "IND")!;
+    const cle = raceForTeam(race, "CLE")!;
+
+    expect(formatWinLoss(20, 8)).toBe("20-8");
+    expect(formatUpOnSeed(6.5, 7)).toBe("+6.5 up on 7th");
+    expect(formatGbOfSeed(1.5, 6)).toBe("1.5 GB of 6th");
+    expect(formatGbOfSeed(2, 10)).toBe("2 GB of 10th");
+    expect(formatUpOnSeed(0, 7)).toBe("Level with 7th");
+
+    expect(raceCutlineLines(bos)).toEqual(["+6 up on 7th", "+10 up on 11th"]);
+    expect(raceCutlineLines(orl)).toEqual(["1 GB of 6th", "+4 up on 11th"]);
+    expect(raceCutlineLines(cle)).toEqual(["5 GB of 6th", "1 GB of 10th"]);
+
+    expect(topSixRaceCell(bos)).toEqual({ primary: "++6 cushion", secondary: "elimination 7" });
+    expect(topSixRaceCell(nyk)).toEqual({ primary: "++1 cushion", secondary: "holds 6th" });
+    expect(topSixRaceCell(orl)).toEqual({ primary: "1 GB", secondary: "elimination 1" });
+    expect(topTenRaceCell(ind)).toEqual({ primary: "++1 cushion", secondary: "holds 10th" });
+    expect(topTenRaceCell(cle)).toEqual({ primary: "1 GB", secondary: "elimination 1" });
+    expect(magicRaceCell(bos).secondary).toBe("top 6 · top 10");
+    expect(magicRaceCell(orl).primary.startsWith("—")).toBe(true);
+
+    expect(raceSummaryLine(bos)).toMatch(/^Magic .+ · Elim .+ · \d+ left · .+ SOS/);
+    expect(formatSosCell({ ...bos, sos: 0.526, sosCue: null })).toBe(".526");
+    expect(formatSosCell({ ...bos, sos: 0.534, sosCue: "hardest" })).toBe(".534 · Hardest");
   });
 
   it("rejects a conference that is missing a cutline seed", () => {

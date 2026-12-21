@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  backToBackBadges,
   buildMatchupRestContext,
   denseScheduleFlags,
   mergeTeamRestLogs,
@@ -90,6 +91,8 @@ describe("restContext", () => {
     expect(context.home.denseFlags).toEqual(["B2B"]);
     expect(context.restEdge).toBe("OKC +2d rest");
     expect(context.seasonSeries).toBe("OKC leads 1-0");
+    expect(backToBackBadges(context)).toEqual(["ATL B2B"]);
+    expect(backToBackBadges(null)).toEqual([]);
   });
 
   it("parses ESPN schedule documents into rest logs and skips postponed games", () => {

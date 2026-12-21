@@ -35,7 +35,7 @@ test("the phone team page shows the edition record, the wire, and a real slate o
   await page.goto("/team/sas", { waitUntil: "domcontentloaded" });
   const take = page.getByTestId("team-desk-take-phone");
   await expect(take.getByRole("heading", { name: "Desk take" })).toBeVisible();
-  await expect(take).toContainText(/San Antonio Spurs are \d+-\d+ on today's edition/);
+  await expect(take).toContainText(/San Antonio Spurs are \d+-\d+ on (today's edition|live ESPN standings)/);
   await expect(take.getByRole("heading", { name: "Injury wire" })).toBeVisible();
   const settled = take.getByText(/decided regular-season|schedule is unavailable|not averaging opponents|not estimating a seed|no remaining regular-season/i);
   await expect(settled.first()).toBeVisible({ timeout: 40_000 });

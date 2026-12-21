@@ -97,6 +97,7 @@ export default function MobileTeam({
   playoff,
   unavailable,
   updatedLabel,
+  recordSourceLabel = "",
   desk,
   upcoming = [],
   recent = [],
@@ -118,6 +119,7 @@ export default function MobileTeam({
   playoff: MobileTeamPlayoff | null;
   unavailable: boolean;
   updatedLabel: string;
+  recordSourceLabel?: string;
   desk?: ReactNode;
   upcoming?: readonly TeamUpcomingGame[];
   recent?: readonly TeamRecentResult[];
@@ -311,6 +313,14 @@ export default function MobileTeam({
             {updatedLabel ? (
               <p style={{ margin: "2px 0 0", fontSize: 13, lineHeight: "18px", color: muted }}>{updatedLabel}</p>
             ) : null}
+            {recordSourceLabel ? (
+              <p
+                data-testid="mobile-team-record-source"
+                style={{ margin: "2px 0 0", fontSize: 13, lineHeight: "18px", color: muted }}
+              >
+                {recordSourceLabel}
+              </p>
+            ) : null}
           </div>
         </div>
 
@@ -336,6 +346,7 @@ export default function MobileTeam({
             ).map(([label, value]) => (
               <div key={label} style={{ padding: "10px 2px", textAlign: "center", minWidth: 0 }}>
                 <dd
+                  data-testid={label === "Home" ? "mobile-team-home" : label === "Away" ? "mobile-team-away" : undefined}
                   style={{
                     margin: 0,
                     fontFamily: display,
@@ -597,6 +608,18 @@ export default function MobileTeam({
             scheduleStatus={scheduleStatus}
             resultsStatus={resultsStatus}
             compact
+            record={
+              standing
+                ? {
+                    record: phoneRecord(standing),
+                    streak: standing.streak,
+                    last10: standing.last10,
+                    homeRecord: phoneSplitOrDash(standing.home),
+                    awayRecord: phoneSplitOrDash(standing.away),
+                  }
+                : null
+            }
+            sourceLabel={recordSourceLabel}
           />
           <section>
             <SectionHead title="Tonight" />

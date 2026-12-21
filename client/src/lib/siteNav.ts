@@ -19,14 +19,31 @@ export function headerNavLinks(_date = new Date()): MainNavLink[] {
   return [
     { label: "Today", href: "/" },
     { label: "Scores", href: "/scores" },
-    { label: "Pulse Index", href: "/pulse" },
-    { label: "Teams", href: "/standings" },
+    { label: "Standings", href: "/standings" },
     { label: "Players", href: "/players" },
-    { label: "Betting Intel", href: "/betting-intel" },
-    { label: "Pick 'Em", href: "/pick-em" },
-    { label: "Tools", href: "/tools" },
+    { label: "Injuries", href: "/injuries" },
     { label: "Archive", href: "/archive" },
+  ];
+}
+
+/** Overflow destinations behind the masthead More menu. */
+export function headerMoreNavLinks(_date = new Date()): MainNavLink[] {
+  return [
+    { label: "Pulse Index", href: "/pulse" },
+    { label: "Tools", href: "/tools" },
+    { label: "Compare", href: "/tools/compare" },
+    { label: "Power rankings", href: "/power-rankings" },
+    { label: "Awards", href: "/awards" },
+    { label: "League leaders", href: "/league-leaders" },
+    { label: "Pick 'Em", href: "/pick-em" },
+    { label: "Widgets", href: "/widgets" },
     { label: "Ask", href: "/ask" },
+    { label: "Playoffs", href: PLAYOFFS_NAV_HREF },
+    { label: "Playoff picture", href: "/tools/playoff-picture" },
+    { label: "Player health", href: "/player-health" },
+    { label: "Betting intel", href: "/betting-intel" },
+    { label: "Tonight", href: "/tonight" },
+    { label: "My Pulse", href: "/my-pulse" },
   ];
 }
 
@@ -58,6 +75,7 @@ export function navItemActive(href: string, pathname: string): boolean {
   if (href === "/scores" || href === "/tonight") return path === "/scores" || path === "/tonight" || path.startsWith("/game/");
   if (href === "/players") return path === "/players" || path.startsWith("/player/");
   if (href === "/standings" || href === "/#standings") return path === "/standings" || path.startsWith("/team/");
+  if (href === "/injuries") return path === "/injuries" || path.startsWith("/injuries/");
   if (href === "/pulse" || href === "/pulse-history") {
     return path === "/pulse" || path === "/pulse-history" || path.startsWith("/pulse-");
   }
@@ -84,6 +102,9 @@ export function mainNavLinks(date = new Date()): MainNavLink[] {
     { label: "Player health", href: "/player-health" },
     { label: "Players", href: "/players" },
     { label: "Tools", href: "/tools" },
+    { label: "Pick 'Em", href: "/pick-em" },
+    { label: "Widgets", href: "/widgets" },
+    { label: "Ask", href: "/ask" },
     { label: "Projections", href: offseasonPrimaryHref(date) },
     { label: "Pulse compare", href: "/compare-players" },
     { label: "Performance", href: "/performance" },

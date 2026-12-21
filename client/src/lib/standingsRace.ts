@@ -251,3 +251,109 @@ export function cutlineSummary(row: TeamRace): string {
   }
   return `GB6 ${formatRaceGames(row.gb6)} · GB10 ${formatRaceGames(row.gb10)}`;
 }
+
+export function formatWinLoss(wins: number, losses: number): string {
+  return `${wins}-${losses}`;
+}
+
+function seedOrdinal(seed: number): string {
+  return `${seed}th`;
+}
+
+export function formatUpOnSeed(value: number | null, seed: number): string {
+  if (value == null) return "—";
+  if (value === 0) return `Level with ${seedOrdinal(seed)}`;
+  return `+${formatRaceGames(value)} up on ${seedOrdinal(seed)}`;
+}
+
+export function formatGbOfSeed(value: number | null, seed: number): string {
+  if (value == null) return "—";
+  if (value === 0) return `Level with ${seedOrdinal(seed)}`;
+  return `${formatRaceGames(value)} GB of ${seedOrdinal(seed)}`;
+}
+
+/** Two plain-English cutline lines for a mobile race card. */
+export function raceCutlineLines(row: TeamRace): [string, string] {
+  if (row.seed <= PLAYOFF_CUTOFF_SEED) {
+    return [formatUpOnSeed(row.cushion7, MAGIC_PLAYOFF_SEED), formatUpOnSeed(row.cushion11, MAGIC_PLAYIN_SEED)];
+  }
+  if (row.seed <= PLAYIN_CUTOFF_SEED) {
+    return [formatGbOfSeed(row.gb6, PLAYOFF_CUTOFF_SEED), formatUpOnSeed(row.cushion11, MAGIC_PLAYIN_SEED)];
+  }
+  return [formatGbOfSeed(row.gb6, PLAYOFF_CUTOFF_SEED), formatGbOfSeed(row.gb10, PLAYIN_CUTOFF_SEED)];
+}
+
+function primaryMagic(row: TeamRace): number | null {
+  return row.seed <= PLAYIN_CUTOFF_SEED ? row.magicPlayoff : row.magicPlayIn;
+}
+
+function primaryElim(row: TeamRace): number | null {
+  return row.seed <= PLAYIN_CUTOFF_SEED ? row.elimPlayoff : row.elimPlayIn;
+}
+
+/** Compact mobile summary: Magic, elimination, games left, SOS. */
+export function raceSummaryLine(row: TeamRace): string {
+  const sos = formatSos(row.sos);
+  const cue = row.sosCue === "hardest" ? " · Hardest" : row.sosCue === "easiest" ? " · Easiest" : "";
+  return `Magic ${formatMagic(primaryMagic(row))} · Elim ${formatElim(primaryElim(row))} · ${formatRemaining(row.remaining)} left · ${sos} SOS${cue}`;
+}
+
+export interface RaceStackCell {
+  primary: string;
+  secondary: string;
+}
+
+function cushionPrimary(value: number | null): string {
+  const games = formatRaceGames(value);
+  return games === "—" ? "—" : `++${games} cushion`;
+}
+
+function gbPrimary(value: number | null): string {
+  const games = formatRaceGames(value);
+  return games === "—" ? "—" : `${games} GB`;
+}
+
+function eliminationSecondary(value: number | null): string {
+  if (value == null) return "—";
+  return `elimination ${formatElim(value)}`;
+}
+
+export function topSixRaceCell(row: TeamRace): RaceStackCell {
+  if (row.seed <= PLAYOFF_CUTOFF_SEED) {
+    return {
+      primary: cushionPrimary(row.cushion7),
+      secondary: row.seed === PLAYOFF_CUTOFF_SEED ? "holds 6th" : eliminationSecondary(row.elimPlayoff),
+    };
+  }
+  return {
+    primary: gbPrimary(row.gb6),
+    secondary: eliminationSecondary(row.elimPlayoff),
+  };
+}
+
+export function topTenRaceCell(row: TeamRace): RaceStackCell {
+  if (row.seed <= PLAYIN_CUTOFF_SEED) {
+    return {
+      primary: cushionPrimary(row.cushion11),
+      secondary: row.seed === PLAYIN_CUTOFF_SEED ? "holds 10th" : eliminationSecondary(row.elimPlayIn),
+    };
+  }
+  return {
+    primary: gbPrimary(row.gb10),
+    secondary: eliminationSecondary(row.elimPlayIn),
+  };
+}
+
+export function magicRaceCell(row: TeamRace): RaceStackCell {
+  return {
+    primary: `${formatMagic(row.magicPlayoff)} · ${formatMagic(row.magicPlayIn)}`,
+    secondary: "top 6 · top 10",
+  };
+}
+
+export function formatSosCell(row: TeamRace): string {
+  const sos = formatSos(row.sos);
+  if (row.sosCue === "hardest") return `${sos} · Hardest`;
+  if (row.sosCue === "easiest") return `${sos} · Easiest`;
+  return sos;
+}
