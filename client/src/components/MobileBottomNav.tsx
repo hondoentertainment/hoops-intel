@@ -13,6 +13,13 @@ function TabIcon({ href, active }: { href: string; active: boolean }) {
       </svg>
     );
   }
+  if (href === "/standings") {
+    return (
+      <svg {...common}>
+        <path d="M5 18V10M12 18V6M19 18v-5" />
+      </svg>
+    );
+  }
   if (href === "/tonight" || href === "/scores") {
     return (
       <svg {...common}>
@@ -47,6 +54,10 @@ function TabIcon({ href, active }: { href: string; active: boolean }) {
 
 export default function MobileBottomNav() {
   const [location] = useLocation();
+  const path = (location.split("?")[0] ?? "/").split("#")[0] || "/";
+  const links = mobileBottomNavLinks().map((link) =>
+    link.href === "/scores" && path === "/standings" ? { label: "Standings", href: "/standings" } : link,
+  );
 
   return (
     <nav
@@ -62,7 +73,7 @@ export default function MobileBottomNav() {
       aria-label="Primary mobile navigation"
     >
       <div className="grid grid-cols-5 h-16 px-1">
-        {mobileBottomNavLinks().map((link) => {
+        {links.map((link) => {
           const active = navItemActive(link.href, location);
           return (
             <a
