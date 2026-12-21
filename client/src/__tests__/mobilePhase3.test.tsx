@@ -338,6 +338,8 @@ describe("phase 3 page wiring", () => {
     const css = readFileSync(join(repoRoot, "client/src/styles/index.css"), "utf8");
     expect(standings).toContain("hi-narrow-only");
     expect(standings.indexOf("<StandingsBoard")).toBeGreaterThan(standings.indexOf("hi-wide-only"));
+    expect(standings).toContain("setSchedule(null)");
+    expect(standings).toContain("remainingGamesForRace(schedule)");
     expect(player).toContain("<MobilePlayer");
     expect(player).toContain("profileSeoIndexable");
     expect(player).toContain('data-testid="player-thin-next"');

@@ -9,7 +9,9 @@ import {
   formatRaceGames,
   formatSos,
   raceForTeam,
+  remainingGamesForRace,
 } from "../lib/standingsRace";
+import type { SeasonSchedule } from "../lib/seasonSchedule";
 
 const EAST = ["BOS", "PHI", "MIA", "ATL", "DET", "NYK", "ORL", "TOR", "CHI", "IND", "CLE", "BRK", "WAS", "CHA", "MIL"];
 const WEST = ["SAS", "LAL", "HOU", "MIN", "MEM", "POR", "DAL", "DEN", "OKC", "GSW", "PHX", "NOP", "UTA", "LAC", "SAC"];
@@ -165,6 +167,23 @@ describe("computeStandingsRace magic and elimination", () => {
     expect(bos.elimPlayIn).toBeNull();
     expect(bos.sos).toBeNull();
     expect(bos.cushion7).toBe(6);
+  });
+
+  it("ignores an incomplete schedule instead of treating an outage as zero games left", () => {
+    const incomplete: SeasonSchedule = {
+      seasonLabel: "2026-27",
+      fetchedAt: 1,
+      complete: false,
+      teamsReporting: 12,
+      games: [],
+    };
+    expect(remainingGamesForRace(null)).toBeNull();
+    expect(remainingGamesForRace(incomplete)).toBeNull();
+    const race = computeStandingsRace(board(), remainingGamesForRace(incomplete));
+    expect(race.scheduleReady).toBe(false);
+    expect(raceForTeam(race, "BOS")?.remaining).toBeNull();
+    expect(raceForTeam(race, "BOS")?.elimPlayoff).toBeNull();
+    expect(raceForTeam(race, "ORL")?.gb6).toBe(1);
   });
 });
 

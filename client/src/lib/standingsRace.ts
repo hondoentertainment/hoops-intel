@@ -1,4 +1,5 @@
 import type { RemainingGame } from "./playoffPicture";
+import type { SeasonSchedule } from "./seasonSchedule";
 import {
   PLAYIN_CUTOFF_SEED,
   PLAYOFF_CUTOFF_SEED,
@@ -173,6 +174,12 @@ function applySosCues(teams: TeamRace[]): TeamRace[] {
     if (row.sos === easiest) return { ...row, sosCue: "easiest" };
     return row;
   });
+}
+
+/** Incomplete or missing slates stay unused so remaining-game math does not treat an outage as zero games left. */
+export function remainingGamesForRace(schedule: SeasonSchedule | null): RemainingGame[] | null {
+  if (!schedule?.complete) return null;
+  return schedule.games;
 }
 
 /** Build play-in cutlines, simple magic/elimination numbers, remaining games, and SOS. */

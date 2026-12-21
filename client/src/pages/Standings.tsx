@@ -6,7 +6,7 @@ import MobileStandings from "../components/mobile/MobileStandings";
 import ShareKit from "../components/ShareKit";
 import { fetchSeasonSchedule, type SeasonSchedule } from "../lib/seasonSchedule";
 import { standingsShare } from "../lib/shareKit";
-import { computeStandingsRace } from "../lib/standingsRace";
+import { computeStandingsRace, remainingGamesForRace } from "../lib/standingsRace";
 import { useStandings } from "../lib/useStandings";
 
 export default function Standings() {
@@ -20,6 +20,9 @@ export default function Standings() {
       return;
     }
     let active = true;
+    // Drop the previous slate before the new one arrives. A fresh standings
+    // table already includes games that finished while this tab was hidden.
+    setSchedule(null);
     fetchSeasonSchedule()
       .then((next) => {
         if (active) setSchedule(next);
@@ -33,7 +36,7 @@ export default function Standings() {
   }, [standingsStamp]);
 
   const race = useMemo(
-    () => (data ? computeStandingsRace(data, schedule ? schedule.games : null) : null),
+    () => (data ? computeStandingsRace(data, remainingGamesForRace(schedule)) : null),
     [data, schedule],
   );
   const sharePayload = data ? standingsShare(data, race) : null;
