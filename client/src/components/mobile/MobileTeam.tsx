@@ -1,17 +1,17 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
 import ErrorBlock from "../ErrorBlock";
-import { TeamFollowLinks, TeamHubBoard } from "../TeamHubBoard";
+import { HubTabs, TeamHubBoard, TeamHubHeader } from "../TeamHubBoard";
 import type { TeamRecentResult, TeamUpcomingGame } from "../../lib/teamSchedule";
 import type { FeedStatus } from "../../lib/useTeamHubFeeds";
 import { slugify } from "../../lib/searchUtils";
-import { addFavoriteTeam, getPreferences, removeFavoriteTeam } from "../../lib/userPreferences";
+import type { ShareKitPayload } from "../../lib/shareKit";
+import { phoneSplitOrDash } from "../../lib/mobileDesk";
 import {
   phoneArchiveItems,
   phoneConferencePlace,
   phoneConferenceRace,
   phoneGameHref,
   phoneRecord,
-  phoneSplitOrDash,
   phoneTeamResult,
   type PhoneStandingSlice,
   type PhoneTeamGameInput,
@@ -103,7 +103,7 @@ export default function MobileTeam({
   recent = [],
   scheduleStatus = "loading",
   resultsStatus = "loading",
-  share,
+  sharePayload,
 }: {
   abbr: string;
   fullName: string;
@@ -125,13 +125,9 @@ export default function MobileTeam({
   recent?: readonly TeamRecentResult[];
   scheduleStatus?: FeedStatus;
   resultsStatus?: FeedStatus;
-  share?: ReactNode;
+  sharePayload: ShareKitPayload;
 }) {
   const [tab, setTab] = useState<TabId>("overview");
-  const [following, setFollowing] = useState(() =>
-    getPreferences().favoriteTeams.some((team) => team.toUpperCase() === abbr.toUpperCase()),
-  );
-  const [followNote, setFollowNote] = useState("");
   const [shareNote, setShareNote] = useState("");
   const results = recentGames
     .map((game) => phoneTeamResult(abbr, game))
@@ -159,25 +155,6 @@ export default function MobileTeam({
     } catch {
       setShareNote(shareUrl);
     }
-  }
-
-  function onFollow() {
-    const code = abbr.toUpperCase();
-    const prefs = getPreferences();
-    const stored = prefs.favoriteTeams.find((team) => team.toUpperCase() === code);
-    if (stored) {
-      removeFavoriteTeam(stored);
-      setFollowing(false);
-      setFollowNote("");
-      return;
-    }
-    if (prefs.favoriteTeams.length >= 5) {
-      setFollowNote("You already follow five teams.");
-      return;
-    }
-    addFavoriteTeam(code);
-    setFollowing(true);
-    setFollowNote("");
   }
 
   const tabs: { id: TabId; label: string }[] = [
@@ -253,223 +230,38 @@ export default function MobileTeam({
             />
           </div>
         ) : null}
-        <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
-          <div
-            aria-hidden
-            style={{
-              width: 64,
-              height: 64,
-              flex: "0 0 64px",
-              borderRadius: 14,
-              background: ink,
-              color: "#fff",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontFamily: display,
-              fontWeight: 700,
-              fontSize: 18,
-              letterSpacing: "0.04em",
-            }}
-          >
-            {abbr}
-          </div>
-          <div style={{ minWidth: 0 }}>
-            <p
-              style={{
-                margin: 0,
-                fontSize: 12,
-                lineHeight: "16px",
-                fontWeight: 700,
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: muted,
-              }}
-            >
-              Team profile
-            </p>
-            <h1
-              style={{
-                margin: "2px 0 0",
-                fontFamily: display,
-                fontSize: 30,
-                lineHeight: "34px",
-                fontWeight: 650,
-                letterSpacing: "-0.4px",
-                color: ink,
-              }}
-            >
-              {fullName}
-            </h1>
-            {standing ? (
-              <p style={{ margin: "2px 0 0", fontSize: 15, lineHeight: "20px", color: muted }}>
-                {phoneConferencePlace(standing)}
-              </p>
-            ) : (
-              <p style={{ margin: "2px 0 0", fontSize: 15, lineHeight: "20px", color: muted }}>
-                Conference place is not on this edition.
-              </p>
-            )}
-            {updatedLabel ? (
-              <p style={{ margin: "2px 0 0", fontSize: 13, lineHeight: "18px", color: muted }}>{updatedLabel}</p>
-            ) : null}
-            {recordSourceLabel ? (
-              <p
-                data-testid="mobile-team-record-source"
-                style={{ margin: "2px 0 0", fontSize: 13, lineHeight: "18px", color: muted }}
-              >
-                {recordSourceLabel}
-              </p>
-            ) : null}
-          </div>
-        </div>
-
-        {standing ? (
-          <dl
-            data-testid="mobile-team-splits"
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(5, minmax(0, 1fr))",
-              margin: "16px 0 0",
-              borderTop: `1px solid ${hairline}`,
-              borderBottom: `1px solid ${hairline}`,
-            }}
-          >
-            {(
-              [
-                ["Record", phoneRecord(standing)],
-                ["Streak", standing.streak || "—"],
-                ["Last 10", standing.last10 || "—"],
-                ["Home", phoneSplitOrDash(standing.home)],
-                ["Away", phoneSplitOrDash(standing.away)],
-              ] as const
-            ).map(([label, value]) => (
-              <div key={label} style={{ padding: "10px 2px", textAlign: "center", minWidth: 0 }}>
-                <dd
-                  data-testid={label === "Home" ? "mobile-team-home" : label === "Away" ? "mobile-team-away" : undefined}
-                  style={{
-                    margin: 0,
-                    fontFamily: display,
-                    fontSize: 20,
-                    lineHeight: "24px",
-                    fontWeight: 700,
-                    color: label === "Streak" ? streakColor(value) : ink,
-                  }}
-                >
-                  {value}
-                </dd>
-                <dt
-                  style={{
-                    margin: "2px 0 0",
-                    fontSize: 11,
-                    lineHeight: "14px",
-                    fontWeight: 700,
-                    letterSpacing: "0.04em",
-                    textTransform: "uppercase",
-                    color: muted,
-                  }}
-                >
-                  {label}
-                </dt>
-              </div>
-            ))}
-          </dl>
-        ) : null}
-
-        <div style={{ display: "flex", gap: 8, marginTop: 14 }}>
-          <button
-            type="button"
-            onClick={onFollow}
-            className={focusRing}
-            aria-pressed={following}
-            style={{
-              flex: 1,
-              minHeight: 44,
-              border: 0,
-              borderRadius: 999,
-              background: following ? surface : ink,
-              color: following ? ink : "#fff",
-              boxShadow: following ? `inset 0 0 0 1.5px ${ink}` : undefined,
-              fontSize: 15,
-              fontWeight: 650,
-            }}
-          >
-            {following ? "Following" : "Follow team"}
-          </button>
-          <button
-            type="button"
-            onClick={() => void onShare()}
-            className={focusRing}
-            style={{
-              flex: 1,
-              minHeight: 44,
-              borderRadius: 999,
-              border: `1.5px solid ${line}`,
-              background: surface,
-              color: ink,
-              fontSize: 15,
-              fontWeight: 650,
-            }}
-          >
-            Share
-          </button>
-        </div>
-        {followNote ? (
-          <p role="status" style={{ margin: "8px 0 0", fontSize: 13, color: muted }}>
-            {followNote}
-          </p>
-        ) : null}
+        <TeamHubHeader
+          abbr={abbr}
+          fullName={fullName}
+          conferenceLabel={standing ? phoneConferencePlace(standing) : "Conference place is not on this edition."}
+          updatedLabel={updatedLabel}
+          sourceLabel={recordSourceLabel}
+          record={standing ? phoneRecord(standing) : undefined}
+          streak={standing?.streak}
+          last10={standing?.last10}
+          home={standing ? phoneSplitOrDash(standing.home) : undefined}
+          away={standing ? phoneSplitOrDash(standing.away) : undefined}
+          gb={standing?.gb}
+          sharePayload={sharePayload}
+          upcoming={upcoming}
+          scheduleStatus={scheduleStatus}
+          compact
+          onFullSchedule={() => setTab("schedule")}
+        />
         {shareNote ? (
           <p role="status" style={{ margin: "8px 0 0", fontSize: 13, color: muted, overflowWrap: "anywhere" }}>
             {shareNote}
           </p>
         ) : null}
-        <div style={{ marginTop: 8 }}>
-          <TeamFollowLinks abbr={abbr} fullName={fullName} />
-        </div>
-        {share}
       </header>
 
-      <div
-        role="tablist"
-        aria-label="Team sections"
-        style={{
-          display: "flex",
-          gap: 4,
-          margin: "16px 16px 0",
-          padding: 3,
-          borderRadius: 12,
-          background: "var(--hi-surface-2,#EFEBE2)",
-        }}
-      >
-        {tabs.map((item) => {
-          const selected = tab === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={selected}
-              className={focusRing}
-              style={{
-                flex: 1,
-                minHeight: 44,
-                minWidth: 0,
-                border: 0,
-                borderRadius: 9,
-                padding: "0 6px",
-                background: selected ? surface : "transparent",
-                color: selected ? ink : "var(--hi-ink-secondary,#4A4740)",
-                fontSize: 13,
-                fontWeight: 650,
-                boxShadow: selected ? "0 1px 1px rgba(20,20,20,0.12)" : undefined,
-              }}
-              onClick={() => setTab(item.id)}
-            >
-              {item.label}
-            </button>
-          );
-        })}
+      <div style={{ margin: "16px 16px 0" }}>
+        <HubTabs
+          label="Team sections"
+          value={tab}
+          onChange={(id) => setTab(id as TabId)}
+          tabs={tabs}
+        />
       </div>
 
       {tab === "overview" ? (

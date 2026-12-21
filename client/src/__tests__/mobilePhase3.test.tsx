@@ -7,6 +7,7 @@ import { Router } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
 import MobileBottomNav from "../components/MobileBottomNav";
 import MobilePlayer, { type MobilePlayerEdition } from "../components/mobile/MobilePlayer";
+import { playerShare } from "../lib/shareKit";
 import MobileStandings from "../components/mobile/MobileStandings";
 import { pulseIndex } from "../lib/pulseData";
 import { playerHasEspnProfileData } from "../lib/espnRoster";
@@ -168,6 +169,7 @@ describe("mobile player screen", () => {
         updatedLabel="December 8, 2026"
         intelUnavailable={false}
         topAwards={1}
+        sharePayload={playerShare({ name: "Victor Wembanyama", slug: "victor-wembanyama", team: "SAS" })}
       />,
     );
     const header = screen.getByTestId("mobile-player-header");
@@ -179,7 +181,7 @@ describe("mobile player screen", () => {
     expect(pulse).toHaveTextContent("98.5");
     expect(pulse).toHaveTextContent("Rank #1");
     expect(pulse).toHaveTextContent("Fixture pulse note.");
-    expect(screen.getByRole("link", { name: /San Antonio Spurs/ })).toHaveAttribute("href", "/team/sas");
+    expect(screen.getByRole("link", { name: "Team · SAS" })).toHaveAttribute("href", "/team/sas");
     expect(screen.getByText("Counting line")).toBeInTheDocument();
     expect(screen.getAllByText("35").length).toBeGreaterThan(0);
     expect(screen.getByRole("link", { name: "SAS 109, MEM 91" })).toHaveAttribute("href", "/game/SAS-MEM-20261208");
@@ -187,6 +189,8 @@ describe("mobile player screen", () => {
       "href",
       "/tools/compare?a=victor-wembanyama",
     );
+    expect(screen.queryByText("Share Card")).toBeNull();
+    expect(screen.getByRole("button", { name: "Share ▾" })).toBeInTheDocument();
     expect(screen.queryByTestId("player-thin-next")).toBeNull();
   });
 
@@ -233,6 +237,7 @@ describe("mobile player screen", () => {
         updatedLabel="December 8, 2026"
         intelUnavailable={false}
         topAwards={0}
+        sharePayload={playerShare({ name: "Devin Vassell", slug: "devin-vassell", team: "SAS" })}
       />,
     );
     expect(screen.getByRole("link", { name: /SAS 109 @ MEM 91/ })).toHaveAttribute("href", "/game/SAS-MEM-20261208");
@@ -283,6 +288,7 @@ describe("mobile player screen", () => {
         updatedLabel="December 8, 2026"
         intelUnavailable={false}
         topAwards={1}
+        sharePayload={playerShare({ name: "Victor Wembanyama", slug: "victor-wembanyama", team: "SAS" })}
       />,
     );
     expect(screen.getAllByRole("link", { name: /SAS 109/ })).toHaveLength(1);
@@ -323,6 +329,7 @@ describe("mobile player screen", () => {
         updatedLabel="December 8, 2026"
         intelUnavailable={false}
         topAwards={0}
+        sharePayload={playerShare({ name: "Kawhi Leonard", slug: "kawhi-leonard", team: "LAC" })}
       />,
     );
     expect(screen.getByRole("heading", { level: 1, name: "Kawhi Leonard" })).toBeInTheDocument();

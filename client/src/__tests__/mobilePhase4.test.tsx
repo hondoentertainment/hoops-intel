@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import PickEm from "../components/PickEm";
 import MobilePro from "../components/mobile/MobilePro";
 import MobileTeam from "../components/mobile/MobileTeam";
+import { teamShare } from "../lib/shareKit";
 import {
   phoneArchiveItems,
   phoneConferenceRace,
@@ -75,6 +76,7 @@ describe("phone team helpers", () => {
         unavailable={false}
         updatedLabel=""
         recordSourceLabel="Live ESPN · updated Dec 21, 12:13 PM PST"
+        sharePayload={teamShare({ abbr: "OKC", name: "Oklahoma City Thunder", record: "15-13" })}
       />,
     );
     expect(screen.getByTestId("mobile-team-home")).toHaveTextContent("8-4");
@@ -194,6 +196,7 @@ describe("mobile team screen", () => {
         playoff={null}
         unavailable={false}
         updatedLabel=""
+        sharePayload={teamShare({ abbr: "SAS", name: "San Antonio Spurs", record: "21-5" })}
       />,
     );
     expect(screen.getByRole("heading", { level: 1, name: "San Antonio Spurs" })).toBeInTheDocument();
@@ -207,8 +210,8 @@ describe("mobile team screen", () => {
     fireEvent.click(screen.getByRole("tab", { name: /Editions/ }));
     expect(screen.getByRole("tab", { name: /Editions/ })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("link", { name: /Spurs rout the Warriors/ })).toHaveAttribute("href", "/edition/2026-11-14");
-    fireEvent.click(screen.getByRole("button", { name: "Follow team" }));
-    expect(screen.getByRole("button", { name: "Following" })).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Follow SAS" }));
+    expect(screen.getByRole("button", { name: "Unfollow SAS" })).toHaveAttribute("aria-pressed", "true");
   });
 
   it("shows tonight when the edition has a preview and no final", () => {
@@ -234,6 +237,7 @@ describe("mobile team screen", () => {
         playoff={null}
         unavailable={false}
         updatedLabel=""
+        sharePayload={teamShare({ abbr: "SAS", name: "San Antonio Spurs" })}
       />,
     );
     expect(screen.getByRole("heading", { name: "Tonight" })).toBeInTheDocument();
