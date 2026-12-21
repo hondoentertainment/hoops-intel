@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import StandingsBoard from "../components/StandingsBoard";
+import { computeStandingsRace, formatRaceGames, raceForTeam } from "../lib/standingsRace";
 import {
   cutoffAfter,
   parseEspnStandings,
@@ -146,6 +147,22 @@ describe("StandingsBoard", () => {
     expect(screen.getByRole("link", { name: /BRK/ })).toHaveAttribute("href", "/team/brk");
     expect(screen.getByRole("link", { name: /UTA/ })).toHaveAttribute("href", "/team/uta");
     expect(screen.getByText(/2026-27 records from ESPN/)).toBeInTheDocument();
+  });
+
+  it("adds play-in cutlines, magic numbers, remaining games, and SOS when race data is present", () => {
+    const data = board();
+    const race = computeStandingsRace(data, [
+      { id: "NYK-BOS-20270101", date: "2027-01-01", away: "NYK", home: "BOS" },
+      { id: "SAS-LAL-20270101", date: "2027-01-01", away: "SAS", home: "LAL" },
+    ]);
+    render(<StandingsBoard data={data} loading={false} error={null} onRetry={() => undefined} race={race} />);
+    expect(screen.getAllByText("GB6").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("M7").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("REM").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("SOS").length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/pre-tiebreaker/i).length).toBeGreaterThan(0);
+    const orlando = document.querySelector("[data-testid='standings-row'][data-team='ORL']");
+    expect(orlando?.textContent).toContain(formatRaceGames(raceForTeam(race, "ORL")!.gb6));
   });
 
   it("leaves the table empty when the feed fails", () => {

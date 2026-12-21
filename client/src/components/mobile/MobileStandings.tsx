@@ -5,6 +5,17 @@ import {
   type PhoneStandingsRow,
 } from "../../lib/mobileDesk";
 import type { ConferenceId, NbaStandings, StandingZone } from "../../lib/standings";
+import {
+  STANDINGS_RACE_LEGEND,
+  cutlineSummary,
+  formatElim,
+  formatMagic,
+  formatRemaining,
+  formatSos,
+  raceForTeam,
+  type StandingsRace,
+  type TeamRace,
+} from "../../lib/standingsRace";
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--hi-focus,#1D4E89)]";
@@ -42,11 +53,13 @@ export default function MobileStandings({
   loading,
   error,
   onRetry,
+  race = null,
 }: {
   data: NbaStandings | null;
   loading: boolean;
   error: string | null;
   onRetry: () => void;
+  race?: StandingsRace | null;
 }) {
   const [conference, setConference] = useState<ConferenceId>("east");
   const source = data ? (conference === "east" ? data.east : data.west) : [];
@@ -81,6 +94,11 @@ export default function MobileStandings({
             ? `Live from ESPN · updated ${formatUpdated(data.fetchedAt)}`
             : "Both conferences. Seeds 1–6 are playoff berths, 7–10 are the play-in."}
         </p>
+        {race ? (
+          <p style={{ margin: "8px 0 0", fontSize: 12, lineHeight: "16px", color: "var(--hi-muted,#686359)" }}>
+            {STANDINGS_RACE_LEGEND}
+          </p>
+        ) : null}
         <div
           role="tablist"
           aria-label="Conference"
@@ -208,13 +226,21 @@ export default function MobileStandings({
       ) : null}
 
       {data ? (
-        <ConferenceTable title={title} rows={rows} />
+        <ConferenceTable title={title} rows={rows} race={race} />
       ) : null}
     </div>
   );
 }
 
-function ConferenceTable({ title, rows }: { title: string; rows: PhoneStandingsRow[] }) {
+function ConferenceTable({
+  title,
+  rows,
+  race,
+}: {
+  title: string;
+  rows: PhoneStandingsRow[];
+  race: StandingsRace | null;
+}) {
   return (
     <div style={{ overflowX: "hidden" }} data-testid="mobile-standings-table">
       <h2
@@ -240,6 +266,7 @@ function ConferenceTable({ title, rows }: { title: string; rows: PhoneStandingsR
       >
         <caption className="sr-only">
           {title}. Rank, team, wins and losses, games behind, last 10, and streak. The playoff cut follows seed 6 and the play-in cut follows seed 10.
+          {race ? ` ${STANDINGS_RACE_LEGEND}` : ""}
         </caption>
         <colgroup>
           <col style={{ width: 32 }} />
@@ -274,7 +301,7 @@ function ConferenceTable({ title, rows }: { title: string; rows: PhoneStandingsR
         </thead>
         <tbody>
           {rows.map((row) => (
-            <TableRow key={row.abbr} row={row} />
+            <TableRow key={row.abbr} row={row} race={race ? raceForTeam(race, row.abbr) : null} />
           ))}
         </tbody>
       </table>
@@ -282,7 +309,7 @@ function ConferenceTable({ title, rows }: { title: string; rows: PhoneStandingsR
   );
 }
 
-function TableRow({ row }: { row: PhoneStandingsRow }) {
+function TableRow({ row, race }: { row: PhoneStandingsRow; race: TeamRace | null }) {
   const wash = ZONE_WASH[row.zone];
   return (
     <>
@@ -350,6 +377,29 @@ function TableRow({ row }: { row: PhoneStandingsRow }) {
           {row.streak}
         </td>
       </tr>
+      {race ? (
+        <tr data-testid="mobile-standings-race" data-team={row.abbr} style={{ background: wash }}>
+          <td
+            colSpan={6}
+            style={{
+              padding: "0 12px 8px 12px",
+              fontSize: 11,
+              lineHeight: "15px",
+              color: "var(--hi-muted,#686359)",
+            }}
+          >
+            <span style={{ display: "block" }}>{cutlineSummary(race)}</span>
+            <span style={{ display: "block" }}>
+              M7 {formatMagic(race.magicPlayoff)} · M11 {formatMagic(race.magicPlayIn)} · E6 {formatElim(race.elimPlayoff)} · E10{" "}
+              {formatElim(race.elimPlayIn)}
+            </span>
+            <span style={{ display: "block" }}>
+              REM {formatRemaining(race.remaining)} · SOS {formatSos(race.sos)}
+              {race.sosCue === "hardest" ? " · Hardest" : race.sosCue === "easiest" ? " · Easiest" : ""}
+            </span>
+          </td>
+        </tr>
+      ) : null}
       {row.cutAfter ? (
         <tr data-testid="mobile-standings-cut" data-cut={row.cutAfter}>
           <th
