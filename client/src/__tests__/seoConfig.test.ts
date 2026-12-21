@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { gamePageMeta, isPageLevelSeoRoute, NOINDEX_PATHS, playerPageMeta, playerProfileCanonicalUrl, resolveRouteSeo, STATIC_SITEMAP_PATHS, toMetaTags } from "../lib/seoConfig";
+import { gamePageMeta, isPageLevelSeoRoute, NOINDEX_PATHS, playerHealthOgImage, playerPageMeta, playerProfileCanonicalUrl, resolveRouteSeo, STATIC_SITEMAP_PATHS, toMetaTags } from "../lib/seoConfig";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 
@@ -186,6 +186,9 @@ describe("soft-launch and desk SEO", () => {
     expect(toMetaTags(resolveRouteSeo("/standings")!).ogImage).toBe("https://hoopsintel.net/api/og?type=standings");
     expect(toMetaTags(resolveRouteSeo("/playoffs")!).ogImage).toBe("https://hoopsintel.net/api/og?type=playoffs");
     expect(toMetaTags(resolveRouteSeo("/injuries")!).ogImage).toBe("https://hoopsintel.net/api/og?type=injuries");
+    expect(toMetaTags(resolveRouteSeo("/player-health")!).ogImage).toBe("https://hoopsintel.net/api/og?type=player-health");
+    expect(playerHealthOgImage("2026-12-25")).toBe("https://hoopsintel.net/api/og?type=player-health&date=2026-12-25");
+    expect(playerHealthOgImage("20261225")).toBe("https://hoopsintel.net/api/og?type=player-health&date=2026-12-25");
     expect(toMetaTags(resolveRouteSeo("/tonight")!).ogImage).toBe("https://hoopsintel.net/api/og?type=tonight");
     expect(toMetaTags(resolveRouteSeo("/scores")!).ogImage).toBe("https://hoopsintel.net/api/og?type=scores");
     expect(toMetaTags(resolveRouteSeo("/archive")!).ogImage).toBe("https://hoopsintel.net/api/og?type=archive");

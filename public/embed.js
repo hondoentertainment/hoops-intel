@@ -31,7 +31,8 @@
     "awards-ladder": { width: 360, height: 560 },
     "league-leaders": { width: 360, height: 540 },
     "conference-standings": { width: 420, height: 640 },
-    "playoff-picture": { width: 440, height: 680 }
+    "playoff-picture": { width: 440, height: 680 },
+    "player-health": { width: 400, height: 620 }
   };
 
   var EXTRA_ATTRS = ["count", "race", "category", "conference"];

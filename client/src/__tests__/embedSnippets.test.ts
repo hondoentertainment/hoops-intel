@@ -50,6 +50,18 @@ describe("embed snippets", () => {
     expect(extras.count).toBe(15);
   });
 
+  it("ships a player-health snippet with a desk backlink", () => {
+    const script = scriptEmbedSnippet("player-health", "light", "medium");
+    expect(script).toContain('data-hoops-intel="player-health"');
+    expect(script).toContain("Powered by Hoops Intel");
+    expect(script).toContain('href="https://hoopsintel.net/player-health"');
+    const iframe = iframeEmbedSnippet("player-health", "dark", "large", "Hoops Intel Player Health");
+    expect(iframe).toContain("https://hoopsintel.net/embed/player-health?theme=dark&size=large");
+    expect(iframe).toContain('width="560"');
+    expect(embedPageUrl("player-health", "light", "small")).toContain("/embed/player-health?");
+    expect(widgetsPageHref("player-health")).toBe("/widgets?widget=player-health");
+  });
+
   it("lets the script loader grow past the old 1200px cap for tall season cards", () => {
     const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "../../..");
     const loader = readFileSync(join(repoRoot, "public/embed.js"), "utf8");
@@ -58,6 +70,9 @@ describe("embed snippets", () => {
     for (const id of ["power-rankings", "awards-ladder", "league-leaders", "conference-standings", "playoff-picture"]) {
       expect(migration).toContain(`'${id}'`);
     }
+    const healthMigration = readFileSync(join(repoRoot, "supabase/migrations/20261220_embed_player_health_widget.sql"), "utf8");
+    expect(healthMigration).toContain("'player-health'");
+    expect(loader).toContain('"player-health"');
   });
 });
 

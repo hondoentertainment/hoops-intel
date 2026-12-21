@@ -1,6 +1,6 @@
 import { widgetsPageHref, type SeasonWidgetId } from "../lib/seasonWidgetOptions";
 
-export default function EmbedThisLink({ widget }: { widget: SeasonWidgetId }) {
+export default function EmbedThisLink({ widget }: { widget: SeasonWidgetId | "player-health" }) {
   return (
     <a
       href={widgetsPageHref(widget)}

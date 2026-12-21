@@ -4,10 +4,17 @@ import { displayDateToIso, isoToDisplayDate } from "./dataTrust";
 import { awardRacesItemListJsonLd, teamItemListJsonLd } from "./deskItemLists";
 import { isFinalsActive, isPlayoffsActive, playoffSeries, type PlayoffRound } from "./playoffData";
 import { LEAGUE_LEADERS_JSON_LD } from "./leagueLeaders";
+import { isoFromYyyymmdd, parseDateQuery } from "./playerHealth";
 
 export const SITE_ORIGIN = "https://hoopsintel.net";
 export const SITE_NAME = "Hoops Intel";
 export const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/og/desk.png`;
+
+export function playerHealthOgImage(dateRaw?: string | null): string {
+  const date = parseDateQuery(dateRaw ?? null);
+  if (!date) return `${SITE_ORIGIN}/api/og?type=player-health`;
+  return `${SITE_ORIGIN}/api/og?type=player-health&date=${isoFromYyyymmdd(date)}`;
+}
 export const TWITTER_SITE = "@hoopsintel";
 
 export interface PageSeo {
@@ -129,6 +136,7 @@ const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
     description:
       "Live NBA player availability by game, team, and full active roster. Healthy counts, listed injuries, and ESPN slate health for all 30 teams.",
     canonicalPath: "/player-health",
+    ogImage: `${SITE_ORIGIN}/api/og?type=player-health`,
   },
   "/standings": {
     title: "NBA Standings | Hoops Intel",

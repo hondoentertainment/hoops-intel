@@ -1,14 +1,19 @@
 import { buildMorningCoffee } from "../client/src/lib/morningRecap.js";
 import { renderRecapCardPng } from "../client/src/lib/recapPng.js";
+import { handlePlayerHealthRequest } from "./_lib/playerHealthProxy.js";
 import {
   FLAGSHIP_OG_TYPES,
   liveFlagshipCardModel,
   gameCardModel,
+  isPlayerHealthPayload,
   playerCardModel,
+  playerHealthCardModel,
   renderOgCardPng,
+  repoPlayerHealthCardModel,
   teamCardModel,
   type FlagshipOgType,
 } from "../client/src/lib/ogCards.js";
+import { nbaTodayYyyymmdd, parseDateQuery } from "../client/src/lib/playerHealth.js";
 import { gamePreviews, gameResults, pulseEdition, pulseIndex, statLeaders } from "../client/src/lib/pulseData.js";
 import { encodePng, createRaster, fillRect, strokeRect, RED, RULE } from "../client/src/lib/ogRaster.js";
 import { drawText } from "../client/src/lib/ogFont.js";
@@ -70,6 +75,23 @@ export default async function handler(req: Request) {
     }
     if (isFlagship(type)) {
       const png = await renderOgCardPng(await liveFlagshipCardModel(type), origin);
+      return new Response(png, { headers: pngHeaders() });
+    }
+    if (type === "player-health") {
+      const date = parseDateQuery(url.searchParams.get("date")) ?? nbaTodayYyyymmdd();
+      let model = repoPlayerHealthCardModel(date);
+      try {
+        const health = await handlePlayerHealthRequest(
+          new Request(`https://hoopsintel.net/api/player-health?date=${encodeURIComponent(date)}`),
+        );
+        if (health.ok) {
+          const payload: unknown = await health.json();
+          if (isPlayerHealthPayload(payload)) model = playerHealthCardModel(payload);
+        }
+      } catch {
+        // Keep the published slate counts when the live ESPN pull is unavailable.
+      }
+      const png = await renderOgCardPng(model, origin);
       return new Response(png, { headers: pngHeaders() });
     }
     if ((type === "game" || gameId) && gameId) {

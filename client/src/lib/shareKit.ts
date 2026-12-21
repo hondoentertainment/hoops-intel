@@ -3,6 +3,11 @@ import type { GameStory } from "./gameNarrative";
 import type { LeaderBoard } from "./leagueLeaders";
 import type { PlayoffSeries } from "./playoffData";
 import {
+  displayDateFromYyyymmdd,
+  isoFromYyyymmdd,
+  type PlayerHealthPayload,
+} from "./playerHealth";
+import {
   encodePictureSearch,
   formatMeanWins,
   formatShare,
@@ -456,6 +461,82 @@ export function seasonCompareShare(input: {
     xLines: [lineFor(input.aName, input.aStats), lineFor(input.bName, input.bStats)],
     filename: shareFilename(`${input.aSlug}-vs-${input.bSlug}`),
     ogPath: `/api/og?type=compare&a=${encodeURIComponent(input.aSlug)}&b=${encodeURIComponent(input.bSlug)}`,
+  };
+}
+
+export function playerHealthShare(payload: PlayerHealthPayload): ShareKitPayload {
+  const date = payload.slateDate || payload.requestedDate;
+  const iso = isoFromYyyymmdd(date);
+  const dateLabel = displayDateFromYyyymmdd(date);
+  const title = `Hoops Intel player health · ${dateLabel}`;
+  const gameRows = payload.games.flatMap((game) => [
+    [
+      `${game.away.abbr} @ ${game.home.abbr}`,
+      game.away.abbr,
+      String(game.away.outCount),
+      String(game.away.dtdCount),
+      String(game.away.injuredCount),
+      String(game.away.healthyCount),
+    ],
+    [
+      `${game.away.abbr} @ ${game.home.abbr}`,
+      game.home.abbr,
+      String(game.home.outCount),
+      String(game.home.dtdCount),
+      String(game.home.injuredCount),
+      String(game.home.healthyCount),
+    ],
+  ]);
+  const listedRows = payload.games.flatMap((game) =>
+    [...game.away.listedPlayers, ...game.home.listedPlayers].map((player) => [
+      player.name,
+      player.teamAbbr,
+      player.status,
+      player.injuryType || player.shortComment || "Listed",
+    ]),
+  );
+  const tables: ShareTable[] = [];
+  if (gameRows.length) {
+    tables.push({
+      caption: `Tonight's slate · ${dateLabel}`,
+      headers: ["Game", "Team", "Out", "Day-to-Day", "Listed", "Healthy"],
+      rows: gameRows,
+    });
+  }
+  if (listedRows.length) {
+    tables.push({
+      caption: "Listed players on tonight's slate",
+      headers: ["Player", "Team", "Status", "Injury"],
+      rows: listedRows,
+    });
+  }
+  if (tables.length === 0) {
+    tables.push({
+      caption: `Availability · ${dateLabel}`,
+      headers: ["Active", "Healthy", "Listed", "Out", "Day-to-Day"],
+      rows: [[
+        String(payload.summary.totalActive),
+        String(payload.summary.healthy),
+        String(payload.summary.listed),
+        String(payload.summary.out),
+        String(payload.summary.dayToDay),
+      ]],
+    });
+  }
+  return {
+    title,
+    route: `/player-health?date=${iso}&view=games`,
+    tables,
+    xHeadline: title,
+    xLines: [
+      `${payload.summary.totalActive} active · ${payload.summary.listed} listed · ${payload.summary.out} out · ${payload.summary.dayToDay} day-to-day`,
+      ...payload.games.slice(0, 6).map(
+        (game) =>
+          `${game.away.abbr} @ ${game.home.abbr}: ${game.away.abbr} ${game.away.outCount} out/${game.away.dtdCount} DTD, ${game.home.abbr} ${game.home.outCount} out/${game.home.dtdCount} DTD`,
+      ),
+    ],
+    filename: shareFilename(`player-health-${iso}`),
+    ogPath: `/api/og?type=player-health&date=${iso}`,
   };
 }
 

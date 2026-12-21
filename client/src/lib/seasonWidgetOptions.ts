@@ -57,7 +57,7 @@ export function isSeasonWidgetId(value: string | undefined): value is SeasonWidg
   return SEASON_WIDGET_IDS.includes(value as SeasonWidgetId);
 }
 
-export function widgetsPageHref(id: SeasonWidgetId): string {
+export function widgetsPageHref(id: SeasonWidgetId | "player-health"): string {
   return `/widgets?widget=${id}`;
 }
 
