@@ -13,6 +13,7 @@ import {
 } from "../lib/standings";
 import { TEAM_NAMES } from "../lib/identity";
 import { STANDINGS_SESSION_KEY, writeStoredStandings } from "../lib/standingsFeed";
+import { emptySsrLiveSnapshot, resetSsrLiveSnapshot, setSsrLiveSnapshot } from "../lib/ssrLiveData";
 import { useStandings } from "../lib/useStandings";
 
 const EAST = ["BOS", "PHI", "DET", "ATL", "MIA", "NY", "CLE", "TOR", "ORL", "IND", "CHA", "WSH", "BKN", "CHI", "MIL"];
@@ -241,6 +242,7 @@ describe("fetchStandings", () => {
 describe("useStandings fallback", () => {
   beforeEach(() => {
     sessionStorage.removeItem(STANDINGS_SESSION_KEY);
+    resetSsrLiveSnapshot();
   });
 
   it("shows the table after a failed attempt recovers", async () => {
@@ -262,6 +264,33 @@ describe("useStandings fallback", () => {
       expect(calls).toBeGreaterThanOrEqual(2);
     } finally {
       vi.unstubAllGlobals();
+    }
+  });
+
+  it("keeps prerendered standings on first paint when the live refresh fails", async () => {
+    setSsrLiveSnapshot({
+      ...emptySsrLiveSnapshot(),
+      standings: board(),
+      standingsAttempted: true,
+      standingsFailed: false,
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        status: 503,
+        json: () => Promise.resolve({ error: "standings_unavailable" }),
+      })),
+    );
+    try {
+      render(<Harness />);
+      expect(screen.getAllByTestId("standings-row")).toHaveLength(30);
+      expect(screen.queryByText("Loading the league table from ESPN.")).toBeNull();
+      await waitFor(() => expect(screen.getByRole("alert")).toBeTruthy());
+      expect(screen.getAllByTestId("standings-row")).toHaveLength(30);
+    } finally {
+      vi.unstubAllGlobals();
+      resetSsrLiveSnapshot();
     }
   });
 

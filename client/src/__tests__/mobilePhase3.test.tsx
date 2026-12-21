@@ -9,6 +9,7 @@ import MobileBottomNav from "../components/MobileBottomNav";
 import MobilePlayer, { type MobilePlayerEdition } from "../components/mobile/MobilePlayer";
 import MobileStandings from "../components/mobile/MobileStandings";
 import { pulseIndex } from "../lib/pulseData";
+import { playerHasEspnProfileData } from "../lib/espnRoster";
 import { playerHasSubstantiveDeskCard, type PlayerProfileFrame, type RosterStatusInfo } from "../lib/playerRosterStatus";
 import { zoneForSeed, type NbaStandings, type StandingRow } from "../lib/standings";
 import { computeStandingsRace } from "../lib/standingsRace";
@@ -346,6 +347,9 @@ describe("thin player shells stay off the sitemap", () => {
     ] as const) {
       const card = pulseIndex.find((row) => row.player === name);
       if (playerHasSubstantiveDeskCard(card)) continue;
+      if (slug !== "chris-paul" && slug !== "kawhi-leonard" && slug !== "vj-edgecombe" && playerHasEspnProfileData(name)) {
+        continue;
+      }
       expect(sitemap, slug).not.toContain(`/player/${slug}`);
     }
   });

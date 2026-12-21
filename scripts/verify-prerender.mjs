@@ -113,6 +113,13 @@ else if (!playersPage.html.includes("A.J. Green") || !playersPage.html.includes(
   fail("/players must prerender the Active directory tab");
 } else if (!playersPage.html.includes("https://hoopsintel.net/api/og?type=players")) {
   fail("/players must prerender the dynamic players OG card");
+} else if (playersPage.html.includes("loading live availability")) {
+  fail("/players prerender still says loading live availability");
+} else if (
+  !/\d+ healthy · \d+ listed/.test(playersPage.html) &&
+  !playersPage.html.includes("live availability unavailable")
+) {
+  fail("/players prerender must include a live availability summary or a clean fallback");
 }
 if (pages.some((row) => row.route.startsWith("/players/"))) {
   fail("directory rows must not be separate prerender paths");
@@ -221,10 +228,24 @@ try {
   if (wolves.status !== 200) fail(`/team/min returned ${wolves.status}`);
   if (!wolvesHtml.includes('data-hi-team-rss="1"')) fail("/team/min prerender is missing the team RSS ownership marker");
   if (!wolvesHtml.includes("https://hoopsintel.net/team/min/feed.xml")) fail("/team/min prerender is missing the team RSS alternate");
+  if (wolvesHtml.includes("Checking standings and the remaining slate.")) {
+    fail("/team/min prerender still says Checking standings and the remaining slate.");
+  }
+  if (wolvesHtml.includes("Checking the ESPN schedule for the season arc.")) {
+    fail("/team/min prerender still says Checking the ESPN schedule for the season arc.");
+  }
   const standings = await fetch(`http://127.0.0.1:${port}/standings`);
   const standingsHtml = await standings.text();
   if (standings.status !== 200) fail(`/standings returned ${standings.status}`);
   if (!standingsHtml.includes("NBA Standings | Hoops Intel")) fail("/standings title was not prerendered");
+  if (standingsHtml.includes("Loading the league table from ESPN.")) {
+    fail("/standings prerender still says Loading the league table from ESPN.");
+  }
+  const standingsHasTeamLinks = /href="\/team\/[a-z]{2,3}"/i.test(standingsHtml);
+  const standingsFallback = standingsHtml.includes("Live standings are unavailable");
+  if (!standingsHasTeamLinks && !standingsFallback) {
+    fail("/standings prerender must include team links or a clean unavailable fallback");
+  }
   const home = await fetch(`http://127.0.0.1:${port}/`);
   const homeHtml = await home.text();
   if (homeHtml.includes("<title>NBA Standings | Hoops Intel</title>")) fail("home reused the standings title");

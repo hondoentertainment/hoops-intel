@@ -130,24 +130,24 @@ describe("standings-backed team records", () => {
 
   it("rewrites stale weekly W-L tokens without touching box-score lines", () => {
     const stale = weeklyStaleRecords();
-    expect(stale.get("SAS")?.has("21-5")).toBe(true);
+    expect(stale.get("SAS")?.has("24-6")).toBe(true);
     const wemby = tradeValueData.players.find((row) => row.player === "Victor Wembanyama")?.rationale ?? "";
-    expect(wemby).toContain("21-5");
+    expect(wemby).toContain("24-6");
     const hydrated = hydrateRecordCopy(wemby, "SAS", "23-6", stale.get("SAS"));
     expect(hydrated).toContain("23-6");
-    expect(hydrated).not.toContain("21-5");
-    expect(hydrated).toContain("46-15-8-3-3");
+    expect(hydrated).not.toContain("24-6");
+    expect(hydrated).toContain("27-point, 12-rebound, 4-block");
     expect(hydrateRecordCopy(wemby, "SAS", undefined, stale.get("SAS"))).toBe(wemby);
     const surprise = lineupData.biggestSurprise.description;
-    expect(surprise).toContain("10-15");
-    expect(hydrateRecordCopy(surprise, "IND", "11-16", stale.get("IND"))).toContain("11-16");
-    expect(hydrateRecordCopy(surprise, "IND", "11-16", stale.get("IND"))).not.toContain("10-15");
+    expect(surprise).toContain("17-11");
+    expect(hydrateRecordCopy(surprise, "ATL", "18-11", stale.get("ATL"))).toContain("18-11");
+    expect(hydrateRecordCopy(surprise, "ATL", "18-11", stale.get("ATL"))).not.toContain("17-11");
   });
 
   it("keeps the weekly lineup fallback records available for offline rendering", () => {
     const sas = lineupData.teams.find((row) => row.team === "SAS");
-    const mil = lineupData.teams.find((row) => row.team === "MIL");
-    expect(sas?.teamRecord).toBe("21-5");
-    expect(mil?.teamRecord).toBe("11-14");
+    const mia = lineupData.teams.find((row) => row.team === "MIA");
+    expect(sas?.teamRecord).toBe("24-6");
+    expect(mia?.teamRecord).toBe("19-9");
   });
 });

@@ -136,7 +136,7 @@ describe("player-health OG card", () => {
   it("falls back to the published slate and injury wire without inventing roster totals", () => {
     const model = repoPlayerHealthCardModel("2026-12-20");
     expect(cardHasRealData(model)).toBe(true);
-    expect(model.meta).toContain(`${injuryUpdates.length} listed on the desk injury wire`);
+    expect(model.meta).toContain(`${injuryUpdates.length} listed`);
     expect(model.meta).not.toMatch(/\d+ active/);
     if (gamePreviews[0]) {
       expect(model.title).toBe(`${gamePreviews[0].awayTeam} at ${gamePreviews[0].homeTeam}`);

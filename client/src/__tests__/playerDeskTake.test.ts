@@ -90,7 +90,9 @@ describe("player desk take", () => {
     expect(text).toContain("Today's card says: A complete night.");
     expect(text).toContain("Pulse rank 1, and the card is trending up");
     expect(text).toContain("The card lists 39 PTS · 12 REB.");
-    expect(text).toContain("points are 34.0 against a 2026-27 average of 30.0 (4.0 above that average)");
+    expect(text).toContain("Averaging 34.0 points over the last 4 games, 4.0 above the 30.0 2026-27 season average.");
+    expect(text).not.toContain("against a 2026-27 average");
+    expect(text).not.toContain("level with that average");
     expect(model.chart?.key).toBe("pts");
     expect(model.rows.map((row) => row.recent)).toEqual(["34.0", "11.0", "3.0"]);
     expect(text).not.toMatch(/odds|moneyline|wager|spread/i);
@@ -129,5 +131,54 @@ describe("player desk take", () => {
     expect(text).toContain("season line is unavailable");
     expect(text).not.toMatch(/\d+\.\d/);
     expect(profileSeoIndexable("Kawhi Leonard", { substantive: false })).toBe(false);
+  });
+
+  it("says the recent window is right on a matching season average", () => {
+    const games = [1, 2, 3, 4].map((day) => line({ date: `2026-12-0${day}`, pts: 33.3, reb: 4.8, ast: 3.5 }));
+    const model = buildPlayerDeskModel({
+      name: "Anthony Edwards",
+      pulse: null,
+      injury: { status: "Out", injury: "Knee", source: "live" },
+      formStatus: "ready",
+      games,
+      formSeasonLabel: "2026-27",
+      seasonStatus: "ready",
+      season: { ...season, pts: 20, reb: 4.8, ast: 8 },
+      seasonLabel: "2026-27",
+    });
+    const text = model.paragraphs.join(" ");
+    expect(model.chart?.key).toBe("pts");
+    expect(text).toContain("Averaging 33.3 points over the last 4 games, 13.3 above the 20.0 2026-27 season average.");
+
+    const matched = buildPlayerDeskModel({
+      name: "Anthony Edwards",
+      pulse: null,
+      injury: { status: "Out", injury: "Knee", source: "live" },
+      formStatus: "ready",
+      games,
+      formSeasonLabel: "2026-27",
+      seasonStatus: "ready",
+      season: { ...season, pts: 33.3, reb: 4.8, ast: 3.5 },
+      seasonLabel: "2026-27",
+    });
+    const matchedText = matched.paragraphs.join(" ");
+    expect(matchedText).toContain("Right on the 33.3 2026-27 season average over the last 4 games.");
+    expect(matchedText).not.toMatch(/against a 2026-27 average/);
+    expect(matchedText).not.toMatch(/level with that average/);
+    expect(matchedText).not.toMatch(/rebounds are 4\.8/);
+
+    const rebounds = buildPlayerDeskModel({
+      name: "Anthony Edwards",
+      pulse: null,
+      injury: null,
+      formStatus: "ready",
+      games: [1, 2, 3, 4].map((day) => line({ date: `2026-12-0${day}`, pts: null, reb: 4.8, ast: null })),
+      formSeasonLabel: "2026-27",
+      seasonStatus: "ready",
+      season: { ...season, pts: null, reb: 4.8, ast: null },
+      seasonLabel: "2026-27",
+    });
+    expect(rebounds.chart?.key).toBe("reb");
+    expect(rebounds.paragraphs.join(" ")).toContain("Right on the 4.8 2026-27 season average over the last 4 games.");
   });
 });

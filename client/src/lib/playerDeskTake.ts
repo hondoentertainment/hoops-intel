@@ -68,10 +68,20 @@ function oneDecimal(value: number): string {
   return tenth(value).toFixed(1);
 }
 
-function deltaPhrase(recent: number, season: number): string {
-  const gap = tenth(tenth(recent) - tenth(season));
-  if (gap === 0) return "level with that average";
-  return `${Math.abs(gap).toFixed(1)} ${gap > 0 ? "above" : "below"} that average`;
+function recentFormSentence(chart: StoryChart, seasonName: string): string {
+  const recent = oneDecimal(chart.recent);
+  const games = `the last ${chart.sample} game${chart.sample === 1 ? "" : "s"}`;
+  if (chart.average == null) {
+    return `Averaging ${recent} ${chart.unit} over ${games}. The ESPN overview has no season average, so the chart has no comparison line.`;
+  }
+  const average = oneDecimal(chart.average);
+  const gap = tenth(tenth(chart.recent) - tenth(chart.average));
+  const seasonBit = seasonName.trim() ? `${seasonName.trim()} ` : "";
+  if (gap === 0) {
+    return `Right on the ${average} ${seasonBit}season average over ${games}.`;
+  }
+  const direction = gap > 0 ? "above" : "below";
+  return `Averaging ${recent} ${chart.unit} over ${games}, ${Math.abs(gap).toFixed(1)} ${direction} the ${average} ${seasonBit}season average.`;
 }
 
 function rankSentence(name: string, pulse: DeskPulse | null): string | null {
@@ -155,14 +165,8 @@ export function buildPlayerDeskModel(input: {
   const label = input.seasonLabel || input.formSeasonLabel;
   const seasonName = label ? `${label} ` : "";
 
-  if (chart && chart.average != null) {
-    paragraphs.push(
-      `Over the last ${chart.sample} games with a ${chart.unit} total, ${chart.unit} are ${oneDecimal(chart.recent)} against a ${seasonName}average of ${oneDecimal(chart.average)} (${deltaPhrase(chart.recent, chart.average)}).`,
-    );
-  } else if (chart) {
-    paragraphs.push(
-      `Over the last ${chart.sample} games with a ${chart.unit} total, the log shows ${oneDecimal(chart.recent)} ${chart.unit}. The season average is not on the ESPN overview, so the chart has no comparison line.`,
-    );
+  if (chart) {
+    paragraphs.push(recentFormSentence(chart, seasonName));
   } else if (input.formStatus === "ready" && input.games.length > 0) {
     paragraphs.push(
       `The ESPN log has ${input.games.length} recent game${input.games.length === 1 ? "" : "s"} with a counting line. The chart starts at ${CHART_MIN_GAMES} games, so it is not drawn.`,

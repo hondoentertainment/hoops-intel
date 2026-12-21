@@ -203,7 +203,7 @@ export function playerCoverageEmptyState(
   };
 }
 
-/** Live desk card (injury wire / edition) that still has no Pulse counting line. */
+/** Live desk card (injury wire / edition) that still has no Pulse card. */
 export function playerLiveEmptyState(
   name: string,
   injury?: { status: string; injury: string } | null,
@@ -211,16 +211,16 @@ export function playerLiveEmptyState(
   if (injury) {
     return {
       kicker: "Availability",
-      title: `${name} is ${injury.status} — no Pulse counting line today`,
-      body: `${injury.injury}. This profile stays on the desk for availability, not an empty stat shell — Hoops Intel is not inventing counting stats while there is no Pulse Index card.`,
+      title: `${name} is ${injury.status}`,
+      body: `${injury.injury}. The desk is tracking availability here. There is no Pulse card for this name.`,
       pill: injury.status.toUpperCase(),
     };
   }
   return {
     kicker: "Desk coverage",
-    title: `No Pulse counting line for ${name}`,
-    body: "This player is on today's desk but does not have a Pulse Index card. Archive mentions and injury notes (if any) are the coverage — not a blank stat panel.",
-    pill: "NO PULSE LINE",
+    title: `${name} is on today's desk`,
+    body: "There is no Pulse card for this name. Archive mentions and injury notes, when the desk has them, are the coverage.",
+    pill: "DESK ONLY",
   };
 }
 
