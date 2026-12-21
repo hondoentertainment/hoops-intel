@@ -141,8 +141,9 @@ describe("StandingsBoard", () => {
   it("renders every team, the cut lines, and team-page links", () => {
     render(<StandingsBoard data={board()} loading={false} error={null} onRetry={() => undefined} />);
     expect(screen.getAllByTestId("standings-row")).toHaveLength(30);
-    expect(screen.getAllByText("Play-in · seeds 7–10")).toHaveLength(2);
-    expect(screen.getAllByText("Out · seeds 11–15")).toHaveLength(2);
+    expect(screen.getAllByText("Playoff cut · seeds 7–10 play in")).toHaveLength(2);
+    expect(screen.getAllByText("Play-in cut · seeds 11–15 out")).toHaveLength(2);
+    expect(screen.getAllByRole("columnheader", { name: /W-L/ }).length).toBeGreaterThan(0);
     expect(screen.getByRole("link", { name: /NYK/ })).toHaveAttribute("href", "/team/nyk");
     expect(screen.getByRole("link", { name: /BRK/ })).toHaveAttribute("href", "/team/brk");
     expect(screen.getByRole("link", { name: /UTA/ })).toHaveAttribute("href", "/team/uta");
@@ -156,13 +157,17 @@ describe("StandingsBoard", () => {
       { id: "SAS-LAL-20270101", date: "2027-01-01", away: "SAS", home: "LAL" },
     ]);
     render(<StandingsBoard data={data} loading={false} error={null} onRetry={() => undefined} race={race} />);
-    expect(screen.getAllByText("GB6").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("M7").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("REM").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("TOP 6").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("MAGIC NO.").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("LEFT").length).toBeGreaterThan(0);
     expect(screen.getAllByText("SOS").length).toBeGreaterThan(0);
     expect(screen.getAllByText(/pre-tiebreaker/i).length).toBeGreaterThan(0);
+    expect(document.querySelector(".min-w-\\[1180px\\]")).toBeNull();
+    for (const table of screen.getAllByTestId("standings-table")) {
+      expect(table.className).toContain("overflow-x-hidden");
+    }
     const orlando = document.querySelector("[data-testid='standings-row'][data-team='ORL']");
-    expect(orlando?.textContent).toContain(formatRaceGames(raceForTeam(race, "ORL")!.gb6));
+    expect(orlando?.textContent).toContain(`${formatRaceGames(raceForTeam(race, "ORL")!.gb6)} GB`);
   });
 
   it("leaves the table empty when the feed fails", () => {
@@ -180,7 +185,7 @@ describe("StandingsBoard", () => {
     render(<StandingsBoard data={board()} loading={false} error={null} onRetry={() => undefined} />);
     const east = document.getElementById("standings-east");
     expect(east?.querySelector("[data-testid='standings-row']")?.getAttribute("data-team")).toBe("BOS");
-    await user.click(screen.getAllByRole("button", { name: "W" })[0]);
+    await user.click(screen.getAllByRole("button", { name: "W-L" })[0]);
     expect(east?.querySelector("[data-testid='standings-row']")?.getAttribute("data-team")).toBe("MIL");
   });
 });

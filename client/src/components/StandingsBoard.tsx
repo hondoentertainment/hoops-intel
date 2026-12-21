@@ -13,51 +13,28 @@ import {
 } from "../lib/standings";
 import {
   STANDINGS_RACE_LEGEND,
-  formatElim,
-  formatMagic,
-  formatRaceGames,
   formatRemaining,
-  formatSos,
+  formatSosCell,
+  formatWinLoss,
+  magicRaceCell,
   raceForTeam,
+  topSixRaceCell,
+  topTenRaceCell,
+  type RaceStackCell,
   type StandingsRace,
   type TeamRace,
 } from "../lib/standingsRace";
 
-const COLUMNS: { key: StandingSortKey | "last10" | "home" | "away"; label: string; sortable: boolean; title: string }[] = [
-  { key: "rank", label: "#", sortable: true, title: "Playoff seed" },
-  { key: "wins", label: "W", sortable: true, title: "Wins" },
-  { key: "losses", label: "L", sortable: true, title: "Losses" },
-  { key: "pct", label: "PCT", sortable: true, title: "Win percentage" },
-  { key: "gb", label: "GB", sortable: true, title: "Games behind the conference leader" },
-  { key: "streak", label: "STRK", sortable: true, title: "Current streak" },
-  { key: "last10", label: "L10", sortable: false, title: "Record over the last 10 games" },
-  { key: "home", label: "HOME", sortable: false, title: "Home record" },
-  { key: "away", label: "AWAY", sortable: false, title: "Road record" },
-];
-
-const RACE_COLUMNS: { label: string; title: string }[] = [
-  { label: "GB6", title: "Games behind the 6th seed" },
-  { label: "+7", title: "Games ahead of the 7th seed" },
-  { label: "GB10", title: "Games behind the 10th seed" },
-  { label: "+11", title: "Games ahead of the 11th seed" },
-  { label: "M7", title: "Pre-tiebreaker magic number to finish ahead of 7th" },
-  { label: "M11", title: "Pre-tiebreaker magic number to finish ahead of 11th" },
-  { label: "E6", title: "Pre-tiebreaker elimination number against 6th" },
-  { label: "E10", title: "Pre-tiebreaker elimination number against 10th" },
-  { label: "REM", title: "Remaining regular-season games" },
-  { label: "SOS", title: "Strength of remaining schedule: average current win% of remaining opponents" },
-];
-
 const ZONE_RULE: Record<StandingZone, string> = {
   playoff: "var(--hi-success, #1B7A45)",
-  "play-in": "var(--hi-warn, #7C2D12)",
+  "play-in": "var(--hi-brand, #C8102E)",
   out: "var(--hi-control-border, #827C70)",
 };
 
 const ZONE_WASH: Record<StandingZone, string> = {
   playoff: "var(--hi-surface, #FFFFFF)",
-  "play-in": "var(--hi-brand-soft, #F8E6E8)",
-  out: "var(--hi-surface-2, #EFECE4)",
+  "play-in": "var(--hi-surface, #FFFFFF)",
+  out: "var(--hi-surface, #FFFFFF)",
 };
 
 function formatUpdated(fetchedAt: number): string {
@@ -123,7 +100,7 @@ function SortButton({
       type="button"
       title={title}
       onClick={onClick}
-      className="section-label min-h-11 min-w-11 px-1 inline-flex items-center justify-center rounded-lg focus-visible:outline focus-visible:ring-2"
+      className="section-label min-h-11 px-0.5 inline-flex items-center justify-center rounded-lg focus-visible:outline focus-visible:ring-2"
       style={{ outlineColor: "var(--hi-focus, #1D4E89)" }}
       aria-pressed={active}
     >
@@ -133,13 +110,15 @@ function SortButton({
   );
 }
 
-function RaceCell({ value, cue }: { value: string; cue?: TeamRace["sosCue"] }) {
+function StackCell({ cell }: { cell: RaceStackCell }) {
   return (
-    <td className="text-center px-2 whitespace-nowrap">
-      <span className="inline-flex flex-col items-center justify-center min-h-11 mono-data" style={{ color: "var(--hi-text, #14120B)" }}>
-        <span>
-          {value}
-          {cue ? ` ${cue === "hardest" ? "Hard" : "Easy"}` : ""}
+    <td className="px-1.5 py-1 align-middle">
+      <span className="flex flex-col justify-center min-h-11 leading-tight">
+        <span className="mono-data text-[13px] font-semibold whitespace-nowrap" style={{ color: "var(--hi-text, #14120B)" }}>
+          {cell.primary}
+        </span>
+        <span className="text-[11px] whitespace-nowrap" style={{ color: "var(--hi-muted, #686359)" }}>
+          {cell.secondary}
         </span>
       </span>
     </td>
@@ -164,70 +143,146 @@ function ConferenceTable({
   race: StandingsRace | null;
 }) {
   const ordered = sortStandings(rows, sortKey, direction);
-  const colSpan = race ? 20 : 10;
+  const colSpan = race ? 12 : 9;
   return (
     <div id={tableId} className="min-w-0">
       <h3 className="editorial-heading text-xl mb-3" style={{ color: "var(--hi-text, #14120B)" }}>
         {title}
       </h3>
       <div
-        className="overflow-x-auto rounded-2xl border"
+        className="overflow-x-hidden rounded-[14px] border"
+        data-testid="standings-table"
         style={{ borderColor: "var(--hi-control-border, #827C70)", background: "var(--hi-surface, #FFFFFF)" }}
       >
-        <table className={`w-full text-sm border-collapse ${race ? "min-w-[1180px]" : ""}`}>
+        <table className="w-full max-w-full text-sm border-collapse table-fixed">
           <caption className="sr-only">
             {title}. Seeds 1 through 6 are playoff berths, 7 through 10 are the play-in, and 11 through 15 are out.
             {race ? ` ${STANDINGS_RACE_LEGEND}` : ""}
           </caption>
+          <colgroup>
+            <col style={{ width: "4%" }} />
+            <col style={{ width: race ? "15%" : "18%" }} />
+            <col style={{ width: "7%" }} />
+            <col style={{ width: "6%" }} />
+            <col style={{ width: "5%" }} />
+            <col style={{ width: "6%" }} />
+            <col style={{ width: "6%" }} />
+            {race ? (
+              <>
+                <col style={{ width: "12%" }} />
+                <col style={{ width: "12%" }} />
+                <col style={{ width: "10%" }} />
+                <col style={{ width: "6%" }} />
+                <col style={{ width: "11%" }} />
+              </>
+            ) : (
+              <>
+                <col style={{ width: "8%" }} />
+                <col style={{ width: "8%" }} />
+              </>
+            )}
+          </colgroup>
           <thead>
             <tr style={{ background: "var(--hi-surface-2, #EFECE4)" }}>
-              <th scope="col" aria-sort={sortKey === "rank" ? (direction === "asc" ? "ascending" : "descending") : "none"} className="sticky left-0 z-30 w-14 min-w-14 text-left" style={{ background: "var(--hi-surface-2, #EFECE4)" }}>
+              <th scope="col" aria-sort={sortKey === "rank" ? (direction === "asc" ? "ascending" : "descending") : "none"} className="text-left">
                 <SortButton label="#" title="Playoff seed" active={sortKey === "rank"} direction={direction} onClick={() => onSort("rank")} />
+              </th>
+              <th scope="col" className="text-left px-2 py-2 section-label">
+                Team
               </th>
               <th
                 scope="col"
-                className={`sticky left-14 z-20 text-left px-2 py-2 section-label ${race ? "w-40 min-w-40 max-w-40" : ""}`}
-                style={{ background: "var(--hi-surface-2, #EFECE4)" }}
+                aria-sort={sortKey === "wins" ? (direction === "asc" ? "ascending" : "descending") : "none"}
+                className="text-center"
               >
-                Team
+                <SortButton
+                  label="W-L"
+                  title="Wins and losses"
+                  active={sortKey === "wins"}
+                  direction={direction}
+                  onClick={() => onSort("wins")}
+                />
               </th>
-              {COLUMNS.slice(1).map((column) => (
-                <th
-                  key={column.label}
-                  scope="col"
-                  aria-sort={
-                    column.sortable && sortKey === column.key
-                      ? direction === "asc"
-                        ? "ascending"
-                        : "descending"
-                      : undefined
-                  }
-                  className="text-center"
-                >
-                  {column.sortable && column.key !== "last10" && column.key !== "home" && column.key !== "away" ? (
-                    <SortButton
-                      label={column.label}
-                      title={column.title}
-                      active={sortKey === column.key}
-                      direction={direction}
-                      onClick={() => onSort(column.key as StandingSortKey)}
-                    />
-                  ) : (
-                    <span className="section-label inline-flex items-center justify-center min-h-11 px-2 whitespace-nowrap" title={column.title}>
-                      {column.label}
+              <th
+                scope="col"
+                aria-sort={sortKey === "pct" ? (direction === "asc" ? "ascending" : "descending") : "none"}
+                className="text-center"
+              >
+                <SortButton label="PCT" title="Win percentage" active={sortKey === "pct"} direction={direction} onClick={() => onSort("pct")} />
+              </th>
+              <th
+                scope="col"
+                aria-sort={sortKey === "gb" ? (direction === "asc" ? "ascending" : "descending") : "none"}
+                className="text-center"
+              >
+                <SortButton
+                  label="GB"
+                  title="Games behind the conference leader"
+                  active={sortKey === "gb"}
+                  direction={direction}
+                  onClick={() => onSort("gb")}
+                />
+              </th>
+              <th scope="col" className="text-center">
+                <span className="section-label inline-flex items-center justify-center min-h-11 px-1 whitespace-nowrap" title="Record over the last 10 games">
+                  L10
+                </span>
+              </th>
+              <th
+                scope="col"
+                aria-sort={sortKey === "streak" ? (direction === "asc" ? "ascending" : "descending") : "none"}
+                className="text-center"
+              >
+                <SortButton label="STRK" title="Current streak" active={sortKey === "streak"} direction={direction} onClick={() => onSort("streak")} />
+              </th>
+              {race ? (
+                <>
+                  <th scope="col" className="text-left px-1.5">
+                    <span className="section-label inline-flex flex-col justify-center min-h-11 leading-tight" title="Cushion or games behind the 6th seed, with the elimination number">
+                      <span>TOP 6</span>
+                      <span className="font-normal normal-case tracking-normal">cushion / GB</span>
                     </span>
-                  )}
-                </th>
-              ))}
-              {race
-                ? RACE_COLUMNS.map((column) => (
-                    <th key={column.label} scope="col" className="text-center">
-                      <span className="section-label inline-flex items-center justify-center min-h-11 px-2 whitespace-nowrap" title={column.title}>
-                        {column.label}
-                      </span>
-                    </th>
-                  ))
-                : null}
+                  </th>
+                  <th scope="col" className="text-left px-1.5">
+                    <span className="section-label inline-flex flex-col justify-center min-h-11 leading-tight" title="Cushion or games behind the 10th seed, with the elimination number">
+                      <span>TOP 10</span>
+                      <span className="font-normal normal-case tracking-normal">cushion / GB</span>
+                    </span>
+                  </th>
+                  <th scope="col" className="text-left px-1.5">
+                    <span className="section-label inline-flex flex-col justify-center min-h-11 leading-tight" title="Pre-tiebreaker magic numbers for top 6 and top 10">
+                      <span>MAGIC NO.</span>
+                      <span className="font-normal normal-case tracking-normal">top 6 · top 10</span>
+                    </span>
+                  </th>
+                  <th scope="col" className="text-center">
+                    <span className="section-label inline-flex items-center justify-center min-h-11 px-1 whitespace-nowrap" title="Remaining regular-season games">
+                      LEFT
+                    </span>
+                  </th>
+                  <th scope="col" className="text-center">
+                    <span
+                      className="section-label inline-flex items-center justify-center min-h-11 px-1 whitespace-nowrap"
+                      title="Strength of remaining schedule: average current win% of remaining opponents"
+                    >
+                      SOS
+                    </span>
+                  </th>
+                </>
+              ) : (
+                <>
+                  <th scope="col" className="text-center">
+                    <span className="section-label inline-flex items-center justify-center min-h-11 px-1 whitespace-nowrap" title="Home record">
+                      HOME
+                    </span>
+                  </th>
+                  <th scope="col" className="text-center">
+                    <span className="section-label inline-flex items-center justify-center min-h-11 px-1 whitespace-nowrap" title="Road record">
+                      AWAY
+                    </span>
+                  </th>
+                </>
+              )}
             </tr>
           </thead>
           <tbody>
@@ -240,6 +295,7 @@ function ConferenceTable({
                   cut={cut}
                   race={race ? raceForTeam(race, row.team) : null}
                   colSpan={colSpan}
+                  showRace={Boolean(race)}
                 />
               );
             })}
@@ -255,95 +311,103 @@ function ConferenceRows({
   cut,
   race,
   colSpan,
+  showRace,
 }: {
   row: StandingRow;
   cut: "play-in" | "out" | null;
   race: TeamRace | null;
   colSpan: number;
+  showRace: boolean;
 }) {
   const wash = ZONE_WASH[row.zone];
   return (
     <>
       <tr data-testid="standings-row" data-team={row.team} data-zone={row.zone} className="border-t" style={{ borderColor: "var(--hi-hairline, #E4E0D6)", background: wash }}>
-        <td className="sticky left-0 z-20 w-14 min-w-14 p-0 mono-data text-center" style={{ background: wash, color: "var(--hi-text, #14120B)", boxShadow: `inset 3px 0 0 ${ZONE_RULE[row.zone]}` }}>
-          <span className="inline-flex items-center justify-center min-h-11 w-14">{row.seed}</span>
+        <td className="p-0 mono-data text-center" style={{ color: "var(--hi-text, #14120B)", boxShadow: `inset 4px 0 0 ${ZONE_RULE[row.zone]}` }}>
+          <span className="inline-flex items-center justify-center min-h-11 w-full">{row.seed}</span>
         </td>
-        <th
-          scope="row"
-          className={`sticky left-14 z-10 text-left font-normal ${race ? "w-40 min-w-40 max-w-40" : ""}`}
-          style={{ background: wash }}
-        >
+        <th scope="row" className="text-left font-normal" style={{ background: wash }}>
           <a
             href={`/team/${row.team.toLowerCase()}`}
+            aria-label={`${row.team} ${row.shortName}`}
             className="flex items-center gap-2 min-h-11 px-2 underline-offset-2 hover:underline focus-visible:outline focus-visible:ring-2 rounded-lg min-w-0"
             style={{ color: "var(--hi-text, #14120B)", outlineColor: "var(--hi-focus, #1D4E89)" }}
           >
             <TeamLogo team={row.team} size={24} />
-            <span className="whitespace-nowrap min-w-0 truncate">
-              <span className="font-semibold hidden sm:inline">{race ? row.team : row.shortName}</span>
-              <span
-                className="mono-data text-xs sm:font-normal font-semibold"
-                style={{ marginLeft: race ? 0 : 8, color: "var(--hi-muted, #686359)" }}
-              >
-                <span className="sm:hidden" style={{ color: "var(--hi-text, #14120B)" }}>
-                  {row.team}
-                </span>
-                <span className={race ? "hidden" : "hidden sm:inline"}>{row.team}</span>
-              </span>
-            </span>
+            <span className="whitespace-nowrap min-w-0 truncate font-semibold">{row.shortName}</span>
           </a>
         </th>
-        <td className="text-center mono-data px-2 whitespace-nowrap" style={{ color: "var(--hi-text, #14120B)" }}>{row.wins}</td>
-        <td className="text-center mono-data px-2 whitespace-nowrap" style={{ color: "var(--hi-text, #14120B)" }}>{row.losses}</td>
-        <td className="text-center mono-data px-2 whitespace-nowrap" style={{ color: "var(--hi-text, #14120B)" }}>{row.pct}</td>
-        <td className="text-center mono-data px-2 whitespace-nowrap" style={{ color: "var(--hi-text, #14120B)" }}>{row.gb}</td>
-        <td className="text-center px-2 whitespace-nowrap">
+        <td className="text-center mono-data px-1 whitespace-nowrap font-semibold" style={{ color: "var(--hi-text, #14120B)" }}>
+          {formatWinLoss(row.wins, row.losses)}
+        </td>
+        <td className="text-center mono-data px-1 whitespace-nowrap" style={{ color: "var(--hi-text, #14120B)" }}>{row.pct}</td>
+        <td className="text-center mono-data px-1 whitespace-nowrap" style={{ color: "var(--hi-text, #14120B)" }}>{row.gb}</td>
+        <td className="text-center mono-data px-1 whitespace-nowrap" style={{ color: "var(--hi-text, #14120B)" }}>{row.last10}</td>
+        <td className="text-center px-1 whitespace-nowrap">
           {row.streak === "—" ? (
             <span className="mono-data" style={{ color: "var(--hi-muted, #686359)" }}>—</span>
           ) : (
             <span
-              className="inline-flex items-center justify-center min-h-7 px-1.5 rounded mono-data text-xs font-semibold"
+              className="inline-flex items-center justify-center min-h-7 px-1 rounded mono-data text-xs font-semibold"
               style={
                 row.streak.startsWith("W")
-                  ? { background: "#E5F4EC", color: "var(--hi-success, #1B7A45)" }
-                  : { background: "#F8E8E8", color: "var(--hi-danger, #9B2C2C)" }
+                  ? { color: "var(--hi-success, #1B7A45)" }
+                  : { color: "var(--hi-brand, #C8102E)" }
               }
             >
               {row.streak}
             </span>
           )}
         </td>
-        <td className="text-center mono-data px-2 whitespace-nowrap" style={{ color: "var(--hi-text, #14120B)" }}>{row.last10}</td>
-        <td className="text-center mono-data px-2 whitespace-nowrap" style={{ color: "var(--hi-text, #14120B)" }}>{row.home}</td>
-        <td className="text-center mono-data px-2 whitespace-nowrap" style={{ color: "var(--hi-text, #14120B)" }}>{row.away}</td>
-        {race ? (
+        {showRace && race ? (
           <>
-            <RaceCell value={formatRaceGames(race.gb6)} />
-            <RaceCell value={formatRaceGames(race.cushion7)} />
-            <RaceCell value={formatRaceGames(race.gb10)} />
-            <RaceCell value={formatRaceGames(race.cushion11)} />
-            <RaceCell value={formatMagic(race.magicPlayoff)} />
-            <RaceCell value={formatMagic(race.magicPlayIn)} />
-            <RaceCell value={formatElim(race.elimPlayoff)} />
-            <RaceCell value={formatElim(race.elimPlayIn)} />
-            <RaceCell value={formatRemaining(race.remaining)} />
-            <RaceCell value={formatSos(race.sos)} cue={race.sosCue} />
+            <StackCell cell={topSixRaceCell(race)} />
+            <StackCell cell={topTenRaceCell(race)} />
+            <StackCell cell={magicRaceCell(race)} />
+            <td className="text-center mono-data px-1 whitespace-nowrap" style={{ color: "var(--hi-text, #14120B)" }}>
+              {formatRemaining(race.remaining)}
+            </td>
+            <td className="text-center px-1">
+              <span className="inline-flex flex-col items-center justify-center min-h-11 leading-tight">
+                <span className="mono-data whitespace-nowrap" style={{ color: "var(--hi-text, #14120B)" }}>
+                  {formatSosCell(race).split(" · ")[0]}
+                </span>
+                {race.sosCue ? (
+                  <span className="text-[10px] font-semibold" style={{ color: "var(--hi-muted, #686359)" }}>
+                    {race.sosCue === "hardest" ? "Hardest" : "Easiest"}
+                  </span>
+                ) : null}
+              </span>
+            </td>
           </>
-        ) : null}
+        ) : showRace ? (
+          <>
+            <td className="text-center px-1" style={{ color: "var(--hi-muted, #686359)" }}>—</td>
+            <td className="text-center px-1" style={{ color: "var(--hi-muted, #686359)" }}>—</td>
+            <td className="text-center px-1" style={{ color: "var(--hi-muted, #686359)" }}>—</td>
+            <td className="text-center px-1" style={{ color: "var(--hi-muted, #686359)" }}>—</td>
+            <td className="text-center px-1" style={{ color: "var(--hi-muted, #686359)" }}>—</td>
+          </>
+        ) : (
+          <>
+            <td className="text-center mono-data px-1 whitespace-nowrap" style={{ color: "var(--hi-text, #14120B)" }}>{row.home}</td>
+            <td className="text-center mono-data px-1 whitespace-nowrap" style={{ color: "var(--hi-text, #14120B)" }}>{row.away}</td>
+          </>
+        )}
       </tr>
       {cut ? (
-        <tr>
+        <tr data-testid="standings-cut" data-cut={cut}>
           <td
             colSpan={colSpan}
-            className="text-left px-3 py-2 text-xs font-semibold"
+            className="text-left px-3 py-2 text-[11px] font-bold tracking-[0.08em] uppercase"
             style={{
-              background: "var(--hi-surface-2, #EFECE4)",
-              color: "var(--hi-text, #14120B)",
-              borderTop: "2px solid var(--hi-control-border, #827C70)",
+              background: cut === "play-in" ? "#E6F0E9" : "#FBE9EC",
+              color: cut === "play-in" ? "var(--hi-success, #1B7A45)" : "var(--hi-brand, #C8102E)",
             }}
           >
-            <span className="sticky left-3 inline-block whitespace-nowrap">
-              {cut === "play-in" ? "Play-in · seeds 7–10" : "Out · seeds 11–15"}
+            <span className="inline-flex items-center gap-2 whitespace-nowrap">
+              <span aria-hidden className="inline-block w-1 h-3.5 rounded-sm" style={{ background: cut === "play-in" ? "var(--hi-success, #1B7A45)" : "var(--hi-brand, #C8102E)" }} />
+              {cut === "play-in" ? "Playoff cut · seeds 7–10 play in" : "Play-in cut · seeds 11–15 out"}
             </span>
           </td>
         </tr>
@@ -382,8 +446,6 @@ export default function StandingsBoard({
   const headingId = framed ? "standings-heading" : undefined;
 
   return (
-    // Mobile stacks Related tools under this board. Reserving the loaded
-    // height keeps that aside from jumping when the ESPN table arrives.
     <div
       data-testid="standings-board"
       className={framed ? "min-w-0 max-w-full" : "min-w-0 max-w-full max-lg:min-h-[1774px]"}
@@ -471,10 +533,10 @@ export default function StandingsBoard({
             <ConferenceTable title="Eastern Conference" rows={data.east} sortKey={sortKey} direction={direction} onSort={onSort} tableId="standings-east" race={race} />
             <ConferenceTable title="Western Conference" rows={data.west} sortKey={sortKey} direction={direction} onSort={onSort} tableId="standings-west" race={race} />
           </div>
-          <p className="text-xs mt-4" style={{ color: "var(--hi-muted, #686359)" }}>
+          <p className="text-xs mt-4 max-w-4xl" style={{ color: "var(--hi-muted, #686359)" }}>
             {race
-              ? "Swipe the table for cutlines, magic and elimination numbers, remaining games, and SOS. "
-              : "Swipe the table for streak, last 10, home, and away. "}
+              ? "Cushion is games ahead of the team just below the cut. Elimination numbers count losses by the teams chasing. SOS is the average current win percentage of remaining opponents. "
+              : "Home and away records sit beside last 10 and streak. "}
             <a href="https://www.espn.com/nba/standings" className="underline underline-offset-2" style={{ color: "var(--hi-accent-text, #1D4E89)" }} rel="noopener noreferrer" target="_blank">
               ESPN standings
             </a>
