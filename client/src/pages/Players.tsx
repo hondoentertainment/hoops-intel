@@ -1,6 +1,9 @@
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import ToolPageLayout from "../components/ToolPageLayout";
 import { DeskFilterChip, DeskSearchField, EmptyState } from "../components/enhanced/EnhancedUi";
+import { useBodyScrollLock } from "../hooks/useBodyScrollLock";
+import { useFocusTrap } from "../hooks/useFocusTrap";
+import { useNarrowViewport } from "../hooks/useNarrowViewport";
 import { lastUpdatedStamp } from "../lib/dataTrust";
 import {
   directoryAvailabilityLabel,
@@ -30,12 +33,40 @@ import { usePlayerHealth } from "../lib/usePlayerHealth";
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 const DECADES = [1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020];
 const POSITIONS = ["PG", "SG", "SF", "PF", "C", "G", "F", "G-F", "F-G", "F-C", "C-F"];
+const SCOPES = [
+  { key: "active", label: "Active" },
+  { key: "all", label: "All-time" },
+  { key: "retired", label: "Retired" },
+] as const;
 
 const TEAM_OPTIONS = [...new Set(activeDirectoryPlayers.flatMap((player) => player.teams))].sort((a, b) =>
   a.localeCompare(b),
 );
 
+type DirectoryScope = (typeof SCOPES)[number]["key"];
+
+export function directoryFilterCount(input: {
+  scope: DirectoryScope;
+  decade: string;
+  team: string;
+  position: string;
+  availability: DirectoryAvailabilityFilter;
+  letter: string;
+  sort: DirectorySort;
+}): number {
+  let count = 0;
+  if (input.scope !== "active") count += 1;
+  if (input.decade) count += 1;
+  if (input.team) count += 1;
+  if (input.position) count += 1;
+  if (input.availability !== "all") count += 1;
+  if (input.letter) count += 1;
+  if (input.sort !== "name") count += 1;
+  return count;
+}
+
 export default function Players() {
+  const narrow = useNarrowViewport();
   const [view, setView] = useState<"active" | "all">("active");
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<"all" | "active" | "retired">("all");
@@ -48,9 +79,12 @@ export default function Players() {
   const [page, setPage] = useState(0);
   const [allTime, setAllTime] = useState<DirectoryPlayer[] | null>(null);
   const [allTimeError, setAllTimeError] = useState("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const health = usePlayerHealth();
   const healthIndex = useMemo(() => indexDirectoryHealth(health.data?.players), [health.data]);
   const injuryFeedIncomplete = playerHealthInjuryFeedIncomplete(health.data);
+  const scope: DirectoryScope = view === "active" ? "active" : status === "retired" ? "retired" : "all";
+  const activeFilterCount = directoryFilterCount({ scope, decade, team, position, availability, letter, sort });
 
   useEffect(() => {
     if (view !== "all" || allTime || allTimeError) return;
@@ -66,6 +100,10 @@ export default function Players() {
       cancelled = true;
     };
   }, [view, allTime, allTimeError]);
+
+  useEffect(() => {
+    if (!narrow) setFiltersOpen(false);
+  }, [narrow]);
 
   const catalog = view === "active" ? activeDirectoryPlayers : allTime;
   const rows = useMemo(() => {
@@ -96,6 +134,57 @@ export default function Players() {
     setPage(0);
   }
 
+  function applyScope(next: DirectoryScope) {
+    if (next === "active") {
+      setView("active");
+      setStatus("all");
+    } else if (next === "retired") {
+      setView("all");
+      setStatus("retired");
+    } else {
+      setView("all");
+      setStatus("all");
+    }
+    resetPage();
+  }
+
+  const filterFields = (
+    <DirectoryFilterFields
+      scope={scope}
+      decade={decade}
+      team={team}
+      position={position}
+      availability={availability}
+      sort={sort}
+      letter={letter}
+      onScope={applyScope}
+      onDecade={(value) => {
+        setDecade(value);
+        resetPage();
+      }}
+      onTeam={(value) => {
+        setTeam(value);
+        resetPage();
+      }}
+      onPosition={(value) => {
+        setPosition(value);
+        resetPage();
+      }}
+      onAvailability={(value) => {
+        setAvailability(value);
+        resetPage();
+      }}
+      onSort={(value) => {
+        setSort(value);
+        resetPage();
+      }}
+      onLetter={(value) => {
+        setLetter(value);
+        resetPage();
+      }}
+    />
+  );
+
   return (
     <ToolPageLayout
       subtitle="PLAYERS"
@@ -110,179 +199,58 @@ export default function Players() {
         { label: "Players" },
       ]}
     >
-      <div className="mb-4 flex flex-wrap gap-2" role="tablist" aria-label="Directory view">
-        <DeskFilterChip
-          active={view === "active"}
-          onClick={() => {
-            setView("active");
-            resetPage();
-          }}
-        >
-          Active
-        </DeskFilterChip>
-        <DeskFilterChip
-          active={view === "all"}
-          onClick={() => {
-            setView("all");
-            resetPage();
-          }}
-        >
-          All-time
-        </DeskFilterChip>
-      </div>
-
-      <div className="mb-4">
-        <DeskSearchField
-          id="players-filter"
-          label="Search players"
-          value={query}
-          onChange={(value) => {
-            setQuery(value);
-            resetPage();
-          }}
-          placeholder="Name, team, college, or country"
-        />
-      </div>
-
-      <div className="mb-4 flex flex-wrap gap-2">
-        {(["all", "active", "retired"] as const).map((key) => (
-          <DeskFilterChip
-            key={key}
-            active={(view === "active" ? "active" : status) === key}
-            onClick={() => {
-              if (key === "active") setView("active");
-              else setView("all");
-              setStatus(key === "active" ? "all" : key);
-              resetPage();
-            }}
-          >
-            {key === "all" ? "Any status" : key === "active" ? "Active" : "Retired"}
-          </DeskFilterChip>
-        ))}
-      </div>
-
-      <div className="mb-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
-        <label className="block text-sm" style={{ color: "var(--hi-muted,#686359)" }}>
-          Decade
-          <select
-            className="desk-field mt-1 w-full min-h-11 px-3"
-            value={decade}
-            onChange={(event) => {
-              setDecade(event.target.value);
-              resetPage();
-            }}
-          >
-            <option value="">Any decade</option>
-            {DECADES.map((year) => (
-              <option key={year} value={year}>
-                {year}s
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="block text-sm" style={{ color: "var(--hi-muted,#686359)" }}>
-          Team
-          <select
-            className="desk-field mt-1 w-full min-h-11 px-3"
-            value={team}
-            onChange={(event) => {
-              setTeam(event.target.value);
-              resetPage();
-            }}
-          >
-            <option value="">Any team</option>
-            {TEAM_OPTIONS.map((abbr) => (
-              <option key={abbr} value={abbr}>
-                {abbr}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="block text-sm" style={{ color: "var(--hi-muted,#686359)" }}>
-          Position
-          <select
-            className="desk-field mt-1 w-full min-h-11 px-3"
-            value={position}
-            onChange={(event) => {
-              setPosition(event.target.value);
-              resetPage();
-            }}
-          >
-            <option value="">Any position</option>
-            {POSITIONS.map((pos) => (
-              <option key={pos} value={pos}>
-                {pos}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-
-      <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Availability">
-        {(["all", "Healthy", "Day-to-Day", "Out"] as const).map((key) => (
-          <DeskFilterChip
-            key={key}
-            active={availability === key}
-            onClick={() => {
-              setAvailability(key);
-              resetPage();
-            }}
-          >
-            {key === "all" ? "All availability" : key}
-          </DeskFilterChip>
-        ))}
-      </div>
-
-      <div className="mb-4 flex flex-wrap items-center gap-2">
-        <label className="text-sm" style={{ color: "var(--hi-muted,#686359)" }}>
-          Sort
-          <select
-            className="desk-field ml-2 min-h-11 px-3"
-            value={sort}
-            aria-label="Sort players"
-            onChange={(event) => {
-              setSort(event.target.value as DirectorySort);
-              resetPage();
-            }}
-          >
-            <option value="name">Name</option>
-            <option value="fromYear">First year</option>
-            <option value="toYear">Last year</option>
-            <option value="pos">Position</option>
-            <option value="team">Team</option>
-          </select>
-        </label>
-      </div>
-
-      <nav className="mb-4 flex flex-wrap gap-1" aria-label="Jump to letter">
-        <button
-          type="button"
-          className="min-h-11 min-w-11 px-2 text-sm font-semibold"
-          style={letterButtonStyle(letter === "")}
-          aria-pressed={letter === ""}
-          onClick={() => {
-            setLetter("");
-            resetPage();
-          }}
-        >
-          All
-        </button>
-        {LETTERS.map((item) => (
+      {narrow ? (
+        <div className="mb-4 flex items-center gap-2" data-testid="players-mobile-filter-bar">
+          <div className="min-w-0 flex-1">
+            <DeskSearchField
+              id="players-filter"
+              label="Search players"
+              value={query}
+              onChange={(value) => {
+                setQuery(value);
+                resetPage();
+              }}
+              placeholder="Name, team, college, or country"
+            />
+          </div>
           <button
-            key={item}
             type="button"
-            className="min-h-11 min-w-11 text-sm font-semibold"
-            style={letterButtonStyle(letter === item)}
-            aria-pressed={letter === item}
-            onClick={() => {
-              setLetter(item);
-              resetPage();
-            }}
+            className="desk-field shrink-0 min-h-11 px-3 text-sm font-semibold"
+            style={{ width: "auto", minHeight: 44 }}
+            aria-haspopup="dialog"
+            aria-expanded={filtersOpen}
+            aria-controls="players-filter-sheet"
+            onClick={() => setFiltersOpen(true)}
           >
-            {item}
+            Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
           </button>
-        ))}
-      </nav>
+        </div>
+      ) : (
+        <>
+          <div className="mb-4">
+            <DeskSearchField
+              id="players-filter"
+              label="Search players"
+              value={query}
+              onChange={(value) => {
+                setQuery(value);
+                resetPage();
+              }}
+              placeholder="Name, team, college, or country"
+            />
+          </div>
+          {filterFields}
+        </>
+      )}
+
+      {narrow && filtersOpen ? (
+        <PlayersFilterSheet
+          count={activeFilterCount}
+          onClose={() => setFiltersOpen(false)}
+        >
+          {filterFields}
+        </PlayersFilterSheet>
+      ) : null}
 
       <p className="text-sm mb-3" style={{ color: "var(--hi-muted,#686359)" }} role="status">
         {view === "all" && !catalog
@@ -392,6 +360,210 @@ export default function Players() {
         {originNote}. Active status is the ESPN {nbaDirectoryMeta.season} roster ({nbaDirectoryMeta.espnRosterCount.toLocaleString()} names, {nbaDirectoryMeta.espnMatched.toLocaleString()} matched to Wikidata). Regen with <span className="font-mono">{nbaDirectoryMeta.regen}</span>.
       </p>
     </ToolPageLayout>
+  );
+}
+
+function DirectoryFilterFields({
+  scope,
+  decade,
+  team,
+  position,
+  availability,
+  sort,
+  letter,
+  onScope,
+  onDecade,
+  onTeam,
+  onPosition,
+  onAvailability,
+  onSort,
+  onLetter,
+}: {
+  scope: DirectoryScope;
+  decade: string;
+  team: string;
+  position: string;
+  availability: DirectoryAvailabilityFilter;
+  sort: DirectorySort;
+  letter: string;
+  onScope: (value: DirectoryScope) => void;
+  onDecade: (value: string) => void;
+  onTeam: (value: string) => void;
+  onPosition: (value: string) => void;
+  onAvailability: (value: DirectoryAvailabilityFilter) => void;
+  onSort: (value: DirectorySort) => void;
+  onLetter: (value: string) => void;
+}) {
+  return (
+    <>
+      <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Directory scope">
+        {SCOPES.map((item) => (
+          <DeskFilterChip key={item.key} active={scope === item.key} onClick={() => onScope(item.key)}>
+            {item.label}
+          </DeskFilterChip>
+        ))}
+      </div>
+
+      <div className="mb-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <label className="block text-sm" style={{ color: "var(--hi-muted,#686359)" }}>
+          Decade
+          <select
+            className="desk-field mt-1 w-full min-h-11 px-3"
+            value={decade}
+            onChange={(event) => onDecade(event.target.value)}
+          >
+            <option value="">Any decade</option>
+            {DECADES.map((year) => (
+              <option key={year} value={year}>
+                {year}s
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="block text-sm" style={{ color: "var(--hi-muted,#686359)" }}>
+          Team
+          <select
+            className="desk-field mt-1 w-full min-h-11 px-3"
+            value={team}
+            onChange={(event) => onTeam(event.target.value)}
+          >
+            <option value="">Any team</option>
+            {TEAM_OPTIONS.map((abbr) => (
+              <option key={abbr} value={abbr}>
+                {abbr}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="block text-sm" style={{ color: "var(--hi-muted,#686359)" }}>
+          Position
+          <select
+            className="desk-field mt-1 w-full min-h-11 px-3"
+            value={position}
+            onChange={(event) => onPosition(event.target.value)}
+          >
+            <option value="">Any position</option>
+            {POSITIONS.map((pos) => (
+              <option key={pos} value={pos}>
+                {pos}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Availability">
+        {(["all", "Healthy", "Day-to-Day", "Out"] as const).map((key) => (
+          <DeskFilterChip key={key} active={availability === key} onClick={() => onAvailability(key)}>
+            {key === "all" ? "All availability" : key}
+          </DeskFilterChip>
+        ))}
+      </div>
+
+      <div className="mb-4 flex flex-wrap items-center gap-2">
+        <label className="text-sm" style={{ color: "var(--hi-muted,#686359)" }}>
+          Sort
+          <select
+            className="desk-field ml-2 min-h-11 px-3"
+            value={sort}
+            aria-label="Sort players"
+            onChange={(event) => onSort(event.target.value as DirectorySort)}
+          >
+            <option value="name">Name</option>
+            <option value="fromYear">First year</option>
+            <option value="toYear">Last year</option>
+            <option value="pos">Position</option>
+            <option value="team">Team</option>
+          </select>
+        </label>
+      </div>
+
+      <nav className="mb-4 flex flex-wrap gap-1" aria-label="Jump to letter">
+        <button
+          type="button"
+          className="min-h-11 min-w-11 px-2 text-sm font-semibold"
+          style={letterButtonStyle(letter === "")}
+          aria-pressed={letter === ""}
+          onClick={() => onLetter("")}
+        >
+          All
+        </button>
+        {LETTERS.map((item) => (
+          <button
+            key={item}
+            type="button"
+            className="min-h-11 min-w-11 text-sm font-semibold"
+            style={letterButtonStyle(letter === item)}
+            aria-pressed={letter === item}
+            onClick={() => onLetter(item)}
+          >
+            {item}
+          </button>
+        ))}
+      </nav>
+    </>
+  );
+}
+
+function PlayersFilterSheet({
+  count,
+  onClose,
+  children,
+}: {
+  count: number;
+  onClose: () => void;
+  children: ReactNode;
+}) {
+  const sheetRef = useRef<HTMLDivElement>(null);
+  useBodyScrollLock(true);
+  useFocusTrap(true, sheetRef);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  return (
+    <div className="fixed inset-0 z-[80]" data-testid="players-filter-sheet">
+      <button
+        type="button"
+        className="absolute inset-0"
+        style={{ background: "rgba(20, 18, 11, 0.4)" }}
+        aria-label="Close filters"
+        onClick={onClose}
+      />
+      <div
+        ref={sheetRef}
+        id="players-filter-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="players-filter-sheet-title"
+        className="absolute inset-x-0 bottom-0 max-h-[85dvh] overflow-y-auto rounded-t-2xl"
+        style={{
+          background: "var(--hi-mobile-sheet,#FBF9F4)",
+          padding: "16px 16px calc(1.5rem + env(safe-area-inset-bottom, 0px))",
+          borderTop: "1px solid var(--hi-pill-border,#827C70)",
+        }}
+      >
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <h2 id="players-filter-sheet-title" className="text-lg font-semibold" style={{ color: "var(--hi-text,#14120B)", fontFamily: "var(--hi-font-display)" }}>
+            Filters{count > 0 ? ` (${count})` : ""}
+          </h2>
+          <button
+            type="button"
+            className="desk-field min-h-11 px-4 text-sm font-semibold"
+            style={{ width: "auto", minHeight: 44 }}
+            onClick={onClose}
+          >
+            Done
+          </button>
+        </div>
+        {children}
+      </div>
+    </div>
   );
 }
 

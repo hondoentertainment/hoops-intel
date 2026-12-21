@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { fetchSeasonSchedule, type SeasonSchedule } from "./seasonSchedule";
 import { lastDecidedDate, teamRecentResults, teamUpcomingOutlook, type TeamRecentResult, type TeamUpcomingGame } from "./teamSchedule";
-import { peekSsrTeamResults } from "./ssrLiveData";
+import { peekSsrSchedule, peekSsrTeamResults } from "./ssrLiveData";
 import { readTeamResults, type TeamResultsPayload } from "./teamResults";
 
 export type FeedStatus = "loading" | "ready" | "error";
@@ -16,11 +16,14 @@ export interface TeamHubFeeds {
 
 export function useTeamHubFeeds(abbr: string): TeamHubFeeds {
   const seededResults = abbr ? peekSsrTeamResults(abbr) : null;
-  const [scheduleStatus, setScheduleStatus] = useState<FeedStatus>(abbr ? "loading" : "error");
+  const seededSchedule = peekSsrSchedule();
+  const [scheduleStatus, setScheduleStatus] = useState<FeedStatus>(
+    !abbr ? "error" : seededSchedule.status === "ready" ? "ready" : seededSchedule.status === "error" ? "error" : "loading",
+  );
   const [resultsStatus, setResultsStatus] = useState<FeedStatus>(
     !abbr ? "error" : seededResults?.status === "ready" ? "ready" : seededResults?.status === "error" ? "error" : "loading",
   );
-  const [schedule, setSchedule] = useState<SeasonSchedule | null>(null);
+  const [schedule, setSchedule] = useState<SeasonSchedule | null>(seededSchedule.payload);
   const [results, setResults] = useState<TeamResultsPayload | null>(seededResults?.payload ?? null);
 
   useEffect(() => {
@@ -32,10 +35,11 @@ export function useTeamHubFeeds(abbr: string): TeamHubFeeds {
       return;
     }
     let active = true;
-    setScheduleStatus("loading");
     const seeded = peekSsrTeamResults(abbr);
+    const nextSchedule = peekSsrSchedule();
+    setScheduleStatus(nextSchedule.status === "ready" ? "ready" : nextSchedule.status === "error" ? "error" : "loading");
     setResultsStatus(seeded.status === "ready" ? "ready" : seeded.status === "error" ? "error" : "loading");
-    setSchedule(null);
+    setSchedule(nextSchedule.payload);
     setResults(seeded.payload);
 
     fetchSeasonSchedule()

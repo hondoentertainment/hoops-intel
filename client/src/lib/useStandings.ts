@@ -1,14 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { fetchStandings } from "./espnApi";
+import { peekSsrStandings } from "./ssrLiveData";
 import type { NbaStandings } from "./standings";
 
 const REFRESH_MS = 5 * 60 * 1000;
 
 export function useStandings() {
-  const [data, setData] = useState<NbaStandings | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const fetchedAt = useRef(0);
+  const ssr = peekSsrStandings();
+  const [data, setData] = useState<NbaStandings | null>(() => ssr.data);
+  const [loading, setLoading] = useState(() => (ssr.data ? false : ssr.loading));
+  const [error, setError] = useState<string | null>(() => (ssr.data ? null : ssr.error));
+  const fetchedAt = useRef(ssr.data ? Date.now() : 0);
   const mounted = useRef(true);
 
   const refresh = useCallback(async () => {

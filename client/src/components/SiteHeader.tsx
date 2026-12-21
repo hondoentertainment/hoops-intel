@@ -550,7 +550,12 @@ export default function SiteHeader({
       >
         <div className="container max-md:px-4">
           <div className="flex md:hidden items-center justify-between h-14 min-h-[56px] min-w-0">
-            <a href="/" className="min-w-0 min-h-11 flex flex-col justify-center">
+            <a
+              href="/"
+              data-testid="site-logo"
+              className="min-w-0 min-h-11 flex flex-col justify-center"
+              style={{ minHeight: 44, minWidth: 44 }}
+            >
               <span className="block text-[21px] leading-6 font-bold tracking-[-0.21px]" style={{ fontFamily: "var(--hi-font-display)", color: "var(--hi-text,#141414)" }}>
                 Hoops Intel
               </span>
@@ -611,7 +616,12 @@ export default function SiteHeader({
               </div>
             </div>
 
-            <a href="/" className="hi-masthead-word shrink-0 text-center text-[1.75rem]">
+            <a
+              href="/"
+              data-testid="site-logo-desktop"
+              className="hi-masthead-word shrink-0 text-center text-[1.75rem] inline-flex items-center justify-center min-h-11 min-w-11 px-2"
+              style={{ minHeight: 44, minWidth: 44 }}
+            >
               Hoops Intel
             </a>
 

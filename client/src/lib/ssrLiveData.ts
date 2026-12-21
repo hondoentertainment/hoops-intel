@@ -1,8 +1,11 @@
-/** Live ESPN snapshot baked into prerendered player and team HTML. */
+/** Live ESPN snapshot baked into prerendered player, directory, and team HTML. */
 
 import type { PlayerFormPayload } from "./playerForm";
 import type { PlayerHealthPayload } from "./playerHealth";
 import type { SeasonStatPayload } from "./playerSeasonStats";
+import { readSeasonSchedule, type SeasonSchedule } from "./seasonSchedule";
+import { isCompleteStandings } from "./standingsFeed";
+import type { NbaStandings } from "./standings";
 import type { TeamResultsPayload } from "./teamResults";
 
 export const SSR_LIVE_SCRIPT_ID = "hi-ssr-live";
@@ -17,6 +20,12 @@ export interface SsrLiveSnapshot {
   seasonFailed: Record<string, true>;
   teamResults: Record<string, TeamResultsPayload>;
   teamResultsFailed: Record<string, true>;
+  standings: NbaStandings | null;
+  standingsAttempted: boolean;
+  standingsFailed: boolean;
+  schedule: SeasonSchedule | null;
+  scheduleAttempted: boolean;
+  scheduleFailed: boolean;
 }
 
 const EMPTY: SsrLiveSnapshot = {
@@ -29,6 +38,12 @@ const EMPTY: SsrLiveSnapshot = {
   seasonFailed: {},
   teamResults: {},
   teamResultsFailed: {},
+  standings: null,
+  standingsAttempted: false,
+  standingsFailed: false,
+  schedule: null,
+  scheduleAttempted: false,
+  scheduleFailed: false,
 };
 
 let snapshot: SsrLiveSnapshot = EMPTY;
@@ -48,6 +63,12 @@ export function emptySsrLiveSnapshot(): SsrLiveSnapshot {
     seasonFailed: {},
     teamResults: {},
     teamResultsFailed: {},
+    standings: null,
+    standingsAttempted: false,
+    standingsFailed: false,
+    schedule: null,
+    scheduleAttempted: false,
+    scheduleFailed: false,
   };
 }
 
@@ -83,6 +104,13 @@ export function readSsrLiveSnapshot(raw: unknown): SsrLiveSnapshot | null {
   if (isRecord(raw.teamResultsFailed)) {
     for (const key of Object.keys(raw.teamResultsFailed)) next.teamResultsFailed[key] = true;
   }
+  next.standingsAttempted = raw.standingsAttempted === true;
+  next.standingsFailed = raw.standingsFailed === true;
+  if (isCompleteStandings(raw.standings)) next.standings = raw.standings;
+  next.scheduleAttempted = raw.scheduleAttempted === true;
+  next.scheduleFailed = raw.scheduleFailed === true;
+  const schedule = readSeasonSchedule(raw.schedule);
+  if (schedule?.complete) next.schedule = schedule;
   return next;
 }
 
@@ -159,5 +187,30 @@ export function peekSsrTeamResults(abbr: string): {
   const payload = snapshot.teamResults[key];
   if (payload) return { status: "ready", payload };
   if (snapshot.teamResultsFailed[key]) return { status: "error", payload: null };
+  return { status: "loading", payload: null };
+}
+
+export function peekSsrStandings(): {
+  data: NbaStandings | null;
+  loading: boolean;
+  error: string | null;
+} {
+  if (snapshot.standings) return { data: snapshot.standings, loading: false, error: null };
+  if (snapshot.standingsAttempted) {
+    return {
+      data: null,
+      loading: false,
+      error: snapshot.standingsFailed ? "Live standings are unavailable" : null,
+    };
+  }
+  return { data: null, loading: true, error: null };
+}
+
+export function peekSsrSchedule(): {
+  status: "ready" | "error" | "loading";
+  payload: SeasonSchedule | null;
+} {
+  if (snapshot.schedule?.complete) return { status: "ready", payload: snapshot.schedule };
+  if (snapshot.scheduleAttempted) return { status: "error", payload: null };
   return { status: "loading", payload: null };
 }

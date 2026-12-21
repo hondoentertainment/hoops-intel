@@ -79,12 +79,15 @@ describe("playerRosterStatus", () => {
     });
     expect(injured.kicker).toBe("Availability");
     expect(injured.pill).toBe("OUT");
-    expect(injured.title).toMatch(/no Pulse counting line/i);
-    expect(injured.body.toLowerCase()).toContain("not inventing counting stats");
+    expect(injured.title).toBe("Kawhi Leonard is Out");
+    expect(injured.title).not.toMatch(/Pulse counting line/i);
+    expect(injured.body.toLowerCase()).toContain("no pulse card");
+    expect(injured.body.toLowerCase()).toContain("tracking availability");
 
     const deskOnly = playerLiveEmptyState("Joel Embiid");
-    expect(deskOnly.pill).toBe("NO PULSE LINE");
-    expect(deskOnly.title).toMatch(/Joel Embiid/);
+    expect(deskOnly.pill).toBe("DESK ONLY");
+    expect(deskOnly.title).toBe("Joel Embiid is on today's desk");
+    expect(deskOnly.title).not.toMatch(/Pulse counting line/i);
   });
 
   it("uses honest empty-state copy for prospects and retired names", () => {
