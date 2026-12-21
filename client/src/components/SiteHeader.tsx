@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { useTheme } from "../contexts/ThemeContext";
-import { headerNavLinks, mainNavLinks, navItemActive, PLAYOFFS_NAV_HREF, playoffsNavLabel } from "../lib/siteNav";
+import { headerMoreNavLinks, headerNavLinks, navItemActive, PLAYOFFS_NAV_HREF, playoffsNavLabel } from "../lib/siteNav";
 import type { SearchResult } from "../lib/searchUtils";
 import AuthModal from "./AuthModal";
 import { getUser, type User } from "../lib/supabaseClient";
@@ -17,7 +17,8 @@ import {
 import { SeasonChip } from "./enhanced/EnhancedUi";
 import { ENHANCED_ACCENT, headerDateLabel, mobileMastheadKicker, seasonChipLabel } from "../lib/editionChrome";
 import { pulseEdition } from "../lib/pulseEditionMeta";
-import { editionHourLabel } from "../lib/pacificTime";
+import { editionHourLabel, editionPublishLabel } from "../lib/pacificTime";
+import { editionContextDeskLabel } from "../lib/deskMode";
 
 export type SiteHeaderProps = {
   /** Secondary line under brand (e.g. ARCHIVE, DAILY INTELLIGENCE). */
@@ -355,7 +356,7 @@ function SearchDialog({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search players, teams, pages, stories..."
+            placeholder="Search teams, players, editions"
             className="flex-1 min-w-[40%] min-h-[44px] bg-transparent text-[var(--hi-text,#0a0a0a)] text-base sm:text-sm outline-none sm:min-h-0"
             autoCapitalize="off"
             autoCorrect="off"
@@ -514,6 +515,17 @@ export default function SiteHeader({
   }, [locationPath]);
 
   useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      document.querySelectorAll<HTMLDetailsElement>("header details[open]").forEach((d) => {
+        d.open = false;
+      });
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
       const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (e.target as HTMLElement)?.isContentEditable;
@@ -550,7 +562,12 @@ export default function SiteHeader({
       >
         <div className="container max-md:px-4">
           <div className="flex md:hidden items-center justify-between h-14 min-h-[56px] min-w-0">
-            <a href="/" className="min-w-0 min-h-11 flex flex-col justify-center">
+            <a
+              href="/"
+              data-testid="site-logo"
+              className="min-w-0 min-h-11 flex flex-col justify-center"
+              style={{ minHeight: 44, minWidth: 44 }}
+            >
               <span className="block text-[21px] leading-6 font-bold tracking-[-0.21px]" style={{ fontFamily: "var(--hi-font-display)", color: "var(--hi-text,#141414)" }}>
                 Hoops Intel
               </span>
@@ -601,21 +618,23 @@ export default function SiteHeader({
               )}
             </div>
           </div>
-          <div className="hidden md:flex items-center justify-between gap-3 h-14 min-h-[56px] min-w-0">
-            <div className="flex items-center gap-1 min-w-0 flex-1">
-              <div className="flex flex-col min-w-0">
-                <span className="enhanced-kicker">Daily NBA Intelligence</span>
-                <span className="text-xs truncate" style={{ color: "var(--hi-muted,#686359)" }}>
-                  {pulseEdition.edition} · {headerDateLabel(editionBadge ?? pulseEdition.date)}
-                </span>
-              </div>
+          <div className="hidden md:flex items-center justify-between gap-3 h-16 min-h-[64px] min-w-0">
+            <div className="flex items-baseline gap-3 min-w-0">
+              <a
+                href="/"
+                data-testid="site-logo-desktop"
+                className="hi-masthead-word shrink-0 text-[1.75rem] leading-none inline-flex items-center min-h-11 min-w-11"
+                style={{ minHeight: 44, minWidth: 44 }}
+              >
+                Hoops Intel
+              </a>
+              <span className="sr-only">Daily NBA Intelligence</span>
+              <span className="text-xs truncate uppercase tracking-[0.06em]" style={{ color: "var(--hi-muted,#686359)", fontFamily: "var(--hi-font-mono, ui-monospace)" }}>
+                {headerDateLabel(editionBadge ?? pulseEdition.date)} · {pulseEdition.edition.replace(/^Vol\.\s*\d+\s*·\s*/i, "")}
+              </span>
             </div>
 
-            <a href="/" className="hi-masthead-word shrink-0 text-center text-[1.75rem]">
-              Hoops Intel
-            </a>
-
-            <div className="flex items-center justify-end gap-1 min-w-0 flex-1">
+            <div className="flex items-center justify-end gap-2 min-w-0">
               {seasonChip ? (
                 <span className="hidden xl:inline-flex">
                   <SeasonChip>{seasonChip}</SeasonChip>
@@ -625,15 +644,23 @@ export default function SiteHeader({
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="hi-pill hidden md:flex items-center gap-2 min-h-11 px-3 text-xs whitespace-nowrap shrink-0"
+                className="hidden md:flex items-center justify-between gap-3 min-h-11 w-[min(100%,18.75rem)] px-3.5 rounded-full text-sm whitespace-nowrap shrink-0"
+                style={{
+                  background: "var(--hi-surface,#fff)",
+                  border: "1px solid var(--hi-control-border,#827C70)",
+                  color: "var(--hi-muted,#686359)",
+                }}
                 aria-haspopup="dialog"
-                aria-label="Open search"
+                aria-label="Search teams, players, editions"
               >
-                <span>Search</span>
+                <span>Search teams, players, editions</span>
+                <kbd
+                  className="hidden lg:inline-flex items-center justify-center min-h-[22px] px-1.5 rounded text-[11px] font-semibold"
+                  style={{ background: "var(--hi-surface-2,#EFECE4)", color: "var(--hi-muted,#686359)" }}
+                >
+                  ⌘K
+                </kbd>
               </button>
-              <a href="/pro" className="hi-pill-primary hidden md:inline-flex items-center justify-center min-h-11 px-4 text-[13px] whitespace-nowrap shrink-0">
-                Explore Pro
-              </a>
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -676,36 +703,41 @@ export default function SiteHeader({
             </div>
           </div>
 
-          <nav className="hidden md:flex flex-wrap items-center justify-center gap-x-1 border-t" style={{ borderColor: "var(--hi-hairline,#E4E0D6)" }} aria-label="Primary">
-            {headerNavLinks().map(({ label, href }) => {
-              const navLabel = href === PLAYOFFS_NAV_HREF ? playoffsNavLabel() : label;
-              return (
-                <a key={label} href={href} className={navLinkClass} {...navAriaCurrent(href, locationPath)}>
-                  {navLabel}
-                </a>
-              );
-            })}
-            <details className="relative">
-              <summary className={`${navLinkClass} list-none cursor-pointer [&::-webkit-details-marker]:hidden`}>
-                More
-              </summary>
-              <div
-                className="absolute right-0 top-full mt-2 min-w-[12rem] max-h-[calc(100dvh-7.5rem)] overflow-y-auto overscroll-contain rounded-xl py-2 z-[60]"
-                style={{ background: "var(--hi-surface,#ffffff)", border: "1px solid var(--hi-hairline,#E4E0D6)", boxShadow: "0 8px 24px rgba(20,18,11,0.08)" }}
-              >
-                {mainNavLinks().filter((l) => !headerNavLinks().some((h) => h.href === l.href)).map(({ label, href }) => (
-                  <a
-                    key={`more-${label}`}
-                    href={href}
-                    className="flex items-center min-h-11 px-4 text-sm font-medium hover:bg-black/5"
-                    style={{ color: navItemActive(href, locationPath) ? "var(--hi-brand,#C8102E)" : "var(--hi-text,#14120B)" }}
-                    {...navAriaCurrent(href, locationPath)}
-                  >
-                    {label}
+          <nav className="hidden md:flex flex-wrap items-center justify-between gap-x-3 border-t" style={{ borderColor: "var(--hi-hairline,#E4E0D6)" }} aria-label="Primary">
+            <div className="flex flex-wrap items-center gap-x-1">
+              {headerNavLinks().map(({ label, href }) => {
+                const navLabel = href === PLAYOFFS_NAV_HREF ? playoffsNavLabel() : label;
+                return (
+                  <a key={label} href={href} className={navLinkClass} {...navAriaCurrent(href, locationPath)}>
+                    {navLabel}
                   </a>
-                ))}
-              </div>
-            </details>
+                );
+              })}
+              <details className="relative">
+                <summary className={`${navLinkClass} list-none cursor-pointer [&::-webkit-details-marker]:hidden`}>
+                  More
+                </summary>
+                <div
+                  className="absolute left-0 top-full mt-2 min-w-[12rem] max-h-[calc(100dvh-7.5rem)] overflow-y-auto overscroll-contain rounded-xl py-2 z-[60]"
+                  style={{ background: "var(--hi-surface,#ffffff)", border: "1px solid var(--hi-hairline,#E4E0D6)", boxShadow: "0 8px 24px rgba(20,18,11,0.08)" }}
+                >
+                  {headerMoreNavLinks().map(({ label, href }) => (
+                    <a
+                      key={`more-${label}`}
+                      href={href}
+                      className="flex items-center min-h-11 px-4 text-sm font-medium hover:bg-black/5"
+                      style={{ color: navItemActive(href, locationPath) ? "var(--hi-brand,#C8102E)" : "var(--hi-text,#14120B)" }}
+                      {...navAriaCurrent(href, locationPath)}
+                    >
+                      {href === PLAYOFFS_NAV_HREF ? playoffsNavLabel() : label}
+                    </a>
+                  ))}
+                </div>
+              </details>
+            </div>
+            <p className="hidden lg:block text-xs pr-1" style={{ color: "var(--hi-muted,#686359)" }}>
+              {editionContextDeskLabel()} · Updated {editionPublishLabel()}
+            </p>
           </nav>
         </div>
       </header>

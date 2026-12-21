@@ -197,16 +197,34 @@ async function main() {
   try {
     liveCatalog = await mod.prepareSsrLiveCatalog(paths);
     console.log(
-      `[prerender] live ESPN catalog health=${liveCatalog.health ? "ok" : "fallback"} form=${liveCatalog.form.size} teams=${liveCatalog.teamResults.size}`,
+      `[prerender] live ESPN catalog health=${liveCatalog.health ? "ok" : "fallback"} form=${liveCatalog.form.size} teams=${liveCatalog.teamResults.size} standings=${liveCatalog.standings ? "ok" : "fallback"} schedule=${liveCatalog.schedule ? "ok" : "fallback"}`,
     );
   } catch (err) {
     console.warn(`[prerender] live ESPN catalog unavailable: ${err?.stack || err}`);
+    liveCatalog = {
+      health: null,
+      healthAttempted: true,
+      healthFailed: true,
+      form: new Map(),
+      season: new Map(),
+      teamResults: new Map(),
+      standings: null,
+      standingsAttempted: true,
+      standingsFailed: true,
+      schedule: null,
+      scheduleAttempted: true,
+      scheduleFailed: true,
+    };
   }
   let failed = 0;
   for (const route of paths) {
     try {
       const live =
-        liveCatalog && (route.startsWith("/player/") || route.startsWith("/team/"))
+        liveCatalog &&
+        (route === "/players" ||
+          route === "/standings" ||
+          route.startsWith("/player/") ||
+          route.startsWith("/team/"))
           ? mod.snapshotForRoute(route, liveCatalog)
           : null;
       const body = await mod.render(route, live);

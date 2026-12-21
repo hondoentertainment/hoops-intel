@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { formatShare, simulatePlayoffPicture, teamsFromStandings, type SeedShare } from "../lib/playoffPicture";
+import { formatShare, simulatePlayoffPicture, teamsFromStandings } from "../lib/playoffPicture";
 import { fetchSeasonSchedule, type SeasonSchedule } from "../lib/seasonSchedule";
 import { scheduleDifficulty } from "../lib/scheduleDifficulty";
 import {
@@ -8,7 +8,7 @@ import {
   type FeedStatus,
   type TeamDeskModel,
 } from "../lib/teamDesk";
-import { peekSsrTeamResults } from "../lib/ssrLiveData";
+import { peekSsrSchedule, peekSsrStandings, peekSsrTeamResults } from "../lib/ssrLiveData";
 import { readTeamResults, type TeamResultsPayload } from "../lib/teamResults";
 import { useStandings } from "../lib/useStandings";
 import { DeskChart, deskBorder, deskBrand, deskDisplay, deskFocus, deskInk, deskLine, deskMuted, deskSurface } from "./DeskChart";
@@ -24,34 +24,40 @@ export function useTeamDesk(input: {
   const name = input.name;
   const standings = useStandings();
   const seededArc = abbr ? peekSsrTeamResults(abbr) : null;
+  const seededSlate = peekSsrSchedule();
+  const seededStandingsStamp = peekSsrStandings().data?.fetchedAt ?? 0;
   const [tracked, setTracked] = useState(abbr);
   const [arcStatus, setArcStatus] = useState<FeedStatus>(
     !abbr ? "error" : seededArc?.status === "ready" ? "ready" : seededArc?.status === "error" ? "error" : "loading",
   );
   const [arc, setArc] = useState<TeamResultsPayload | null>(seededArc?.payload ?? null);
-  const [slateStatus, setSlateStatus] = useState<FeedStatus | "incomplete">(abbr ? "loading" : "error");
-  const [slate, setSlate] = useState<SeasonSchedule | null>(null);
-  const [slateStamp, setSlateStamp] = useState(0);
-  const [picture, setPicture] = useState<SeedShare | null>(null);
-  const [pictureKey, setPictureKey] = useState("");
+  const [slateStatus, setSlateStatus] = useState<FeedStatus | "incomplete">(
+    !abbr ? "error" : seededSlate.status === "ready" ? "ready" : seededSlate.status === "error" ? "error" : "loading",
+  );
+  const [slate, setSlate] = useState<SeasonSchedule | null>(seededSlate.payload);
+  const [slateStamp, setSlateStamp] = useState(
+    seededSlate.status === "ready" && seededStandingsStamp ? seededStandingsStamp : 0,
+  );
   const standingsStamp = standings.data?.fetchedAt ?? 0;
 
   if (tracked !== abbr) {
     setTracked(abbr);
-    setSlate(null);
-    setPicture(null);
-    setPictureKey("");
     const nextArc = abbr ? peekSsrTeamResults(abbr) : null;
+    const nextSlate = peekSsrSchedule();
+    const canSeedSlate =
+      nextSlate.status === "ready" && seededStandingsStamp !== 0 && standingsStamp === seededStandingsStamp;
     setArc(nextArc?.payload ?? null);
     setArcStatus(!abbr ? "error" : nextArc?.status === "ready" ? "ready" : nextArc?.status === "error" ? "error" : "loading");
-    setSlateStatus(abbr ? "loading" : "error");
+    setSlate(canSeedSlate ? nextSlate.payload : null);
+    setSlateStatus(
+      !abbr ? "error" : canSeedSlate ? "ready" : nextSlate.status === "error" ? "error" : "loading",
+    );
+    setSlateStamp(canSeedSlate ? seededStandingsStamp : 0);
   }
 
   if (slateStamp !== standingsStamp) {
     setSlateStamp(standingsStamp);
     setSlate(null);
-    setPicture(null);
-    setPictureKey("");
     if (standingsStamp) setSlateStatus(abbr ? "loading" : "error");
   }
 
@@ -90,8 +96,15 @@ export function useTeamDesk(input: {
     let active = true;
     // Drop the previous slate before the new one arrives. A fresh standings
     // table already includes games that finished while this tab was hidden.
-    setSlate(null);
-    setSlateStatus("loading");
+    // Keep the baked slate only while the board is still the build-time table.
+    const keepSeededSlate =
+      peekSsrSchedule().status === "ready" &&
+      seededStandingsStamp !== 0 &&
+      standingsStamp === seededStandingsStamp;
+    if (!keepSeededSlate) {
+      setSlate(null);
+      setSlateStatus("loading");
+    }
     fetchSeasonSchedule()
       .then((schedule) => {
         if (!active) return;
@@ -112,21 +125,12 @@ export function useTeamDesk(input: {
   const arcReady = arcStatus === "ready" && arc?.team === abbr;
   const slateReady = slateStatus === "ready" && slate?.complete === true;
 
-  const runKey = slateReady && standings.data && slate ? `${abbr}:${standings.data.fetchedAt}:${slate.fetchedAt}` : "";
-
-  useEffect(() => {
-    if (!runKey || !standings.data || !slate) return;
-    let active = true;
+  const picture = useMemo(() => {
+    if (!slateReady || boardStatus !== "ready" || !standings.data || !slate) return null;
     const teams = teamsFromStandings(standings.data);
     const result = teams ? simulatePlayoffPicture({ teams, games: slate.games, pins: {} }) : null;
-    const row = result ? ([...result.east, ...result.west].find((item) => item.team === abbr) ?? null) : null;
-    if (!active) return;
-    setPicture(row);
-    setPictureKey(runKey);
-    return () => {
-      active = false;
-    };
-  }, [abbr, runKey, slate, standings.data]);
+    return result ? ([...result.east, ...result.west].find((item) => item.team === abbr) ?? null) : null;
+  }, [abbr, boardStatus, slate, slateReady, standings.data]);
 
   const difficulty = useMemo(() => {
     if (!slateReady || boardStatus !== "ready" || !standings.data || !slate) return null;
@@ -148,8 +152,8 @@ export function useTeamDesk(input: {
     slateStatus: !abbr ? "error" : slateReady ? "ready" : slateStatus,
     boardStatus,
     difficulty,
-    picture: pictureKey === runKey ? picture : null,
-    picturePending: Boolean(runKey) && pictureKey !== runKey,
+    picture,
+    picturePending: false,
     injuries: input.injuries,
     injurySource: input.injurySource,
   });

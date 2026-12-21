@@ -19,7 +19,7 @@ describe("TeamHubBoard", () => {
     const preview = gamePreviews.find((game) => game.gameId);
     expect(preview?.gameId).toBeTruthy();
     expect(getGameCenterById(preview!.gameId!)).toBeTruthy();
-    expect(getGameCenterById("PHX-MIN-20261221")).toBeNull();
+    expect(getGameCenterById("PHX-MIN-20990101")).toBeNull();
 
     render(
       <TeamHubBoard
@@ -37,7 +37,7 @@ describe("TeamHubBoard", () => {
             backToBack: false,
           },
           {
-            id: "PHX-MIN-20261221",
+            id: "PHX-MIN-20990101",
             date: "2026-12-21",
             opponent: "PHX",
             home: true,
@@ -66,6 +66,31 @@ describe("TeamHubBoard", () => {
     expect(subscribe).toHaveStyle({ minHeight: "44px" });
     expect(download).toHaveStyle({ minHeight: "44px" });
     expect(screen.getByTestId("team-rss-link")).toHaveAttribute("href", "/team/min/feed.xml");
+  });
+
+  it("shows live Home and Away splits on the hub record strip", () => {
+    render(
+      <TeamHubBoard
+        abbr="OKC"
+        scheduleStatus="ready"
+        resultsStatus="ready"
+        recent={[]}
+        upcoming={[]}
+        record={{
+          record: "15-13",
+          streak: "W1",
+          last10: "5-5",
+          homeRecord: "8-4",
+          awayRecord: "7-9",
+        }}
+        sourceLabel="Live ESPN · updated Dec 21, 12:13 PM PST"
+      />,
+    );
+    const strip = screen.getByTestId("team-hub-record");
+    expect(strip).toHaveTextContent("15-13");
+    expect(strip).toHaveTextContent("8-4");
+    expect(strip).toHaveTextContent("7-9");
+    expect(screen.getByTestId("team-hub-record-source")).toHaveTextContent("Live ESPN · updated");
   });
 
   it("keeps calendar links on the canonical team slug", () => {

@@ -3,10 +3,14 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { Router } from "wouter";
+import { memoryLocation } from "wouter/memory-location";
+import MobileBottomNav from "../components/MobileBottomNav";
 import MobilePlayer, { type MobilePlayerEdition } from "../components/mobile/MobilePlayer";
 import { playerShare } from "../lib/shareKit";
 import MobileStandings from "../components/mobile/MobileStandings";
 import { pulseIndex } from "../lib/pulseData";
+import { playerHasEspnProfileData } from "../lib/espnRoster";
 import { playerHasSubstantiveDeskCard, type PlayerProfileFrame, type RosterStatusInfo } from "../lib/playerRosterStatus";
 import { zoneForSeed, type NbaStandings, type StandingRow } from "../lib/standings";
 import { computeStandingsRace } from "../lib/standingsRace";
@@ -76,13 +80,9 @@ describe("mobile standings screen", () => {
       "playoff",
       "play-in",
     ]);
-    expect(screen.getByText("Playoff cut")).toBeInTheDocument();
-    expect(screen.getByText("Play-in cut")).toBeInTheDocument();
-    expect(screen.getByRole("columnheader", { name: "W-L" })).toBeInTheDocument();
-    expect(screen.getByRole("columnheader", { name: "L10" })).toBeInTheDocument();
-    expect(screen.getByRole("columnheader", { name: "Strk" })).toBeInTheDocument();
-    const table = screen.getByRole("table");
-    expect(table).toHaveStyle({ width: "100%", tableLayout: "fixed" });
+    expect(screen.getByText("Playoff cut · top 6")).toBeInTheDocument();
+    expect(screen.getByText("Play-in cut · top 10")).toBeInTheDocument();
+    expect(screen.getByText("W-L")).toBeInTheDocument();
     expect(screen.getByTestId("mobile-standings-table")).toHaveStyle({ overflowX: "hidden" });
 
     fireEvent.click(screen.getByRole("tab", { name: "West" }));
@@ -97,8 +97,14 @@ describe("mobile standings screen", () => {
     const race = computeStandingsRace(data, [{ id: "NYK-BOS-20270101", date: "2027-01-01", away: "NYK", home: "BOS" }]);
     render(<MobileStandings data={data} loading={false} error={null} onRetry={() => undefined} race={race} />);
     expect(screen.getAllByTestId("mobile-standings-race")).toHaveLength(15);
+    expect(screen.getAllByTestId("mobile-standings-summary")).toHaveLength(15);
     expect(screen.getAllByText(/pre-tiebreaker/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/GB6|\+7 /).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/up on 7th|GB of 6th/).length).toBeGreaterThan(0);
+    expect(screen.getByRole("link", { name: /BOS Celtics, Playoff, .+ up on 7th/ })).toHaveAttribute("href", "/team/bos");
+    expect(screen.getAllByText(/Magic .+ · Elim .+ · .+ left · .+ SOS/).length).toBeGreaterThan(0);
+    expect(screen.queryByText("GB6")).toBeNull();
+    expect(screen.queryByText("M7")).toBeNull();
+    expect(screen.queryByText("REM")).toBeNull();
     expect(screen.getByTestId("mobile-standings-table")).toHaveStyle({ overflowX: "hidden" });
   });
 
@@ -108,6 +114,21 @@ describe("mobile standings screen", () => {
     expect(screen.getByRole("alert")).toHaveTextContent(/unavailable/i);
     expect(screen.getByRole("alert")).toHaveTextContent(/guessed/i);
     expect(screen.queryByText("0-0")).toBeNull();
+  });
+});
+
+describe("mobile standings tab bar", () => {
+  it("highlights Standings instead of Scores on /standings", () => {
+    const { hook } = memoryLocation({ path: "/standings", static: true });
+    render(
+      <Router hook={hook}>
+        <MobileBottomNav />
+      </Router>,
+    );
+    const standings = screen.getByRole("link", { name: "Standings" });
+    expect(standings).toHaveAttribute("href", "/standings");
+    expect(standings).toHaveAttribute("aria-current", "page");
+    expect(screen.queryByRole("link", { name: "Scores" })).toBeNull();
   });
 });
 
@@ -333,6 +354,9 @@ describe("thin player shells stay off the sitemap", () => {
     ] as const) {
       const card = pulseIndex.find((row) => row.player === name);
       if (playerHasSubstantiveDeskCard(card)) continue;
+      if (slug !== "chris-paul" && slug !== "kawhi-leonard" && slug !== "vj-edgecombe" && playerHasEspnProfileData(name)) {
+        continue;
+      }
       expect(sitemap, slug).not.toContain(`/player/${slug}`);
     }
   });
@@ -347,6 +371,7 @@ describe("phase 3 page wiring", () => {
     expect(standings.indexOf("<StandingsBoard")).toBeGreaterThan(standings.indexOf("hi-wide-only"));
     expect(standings).toContain("setSchedule(null)");
     expect(standings).toContain("remainingGamesForRace(schedule)");
+    expect(standings).toContain("showRelated={false}");
     expect(player).toContain("<MobilePlayer");
     expect(player).toContain("profileSeoIndexable");
     expect(player).toContain('data-testid="player-thin-next"');

@@ -1,19 +1,18 @@
 import { useState } from "react";
 import { DeskCallRecord } from "../DeskRecordBadge";
-import MorningCoffee from "../MorningCoffee";
-import { deskKickerLine } from "../../lib/enhancedDesk";
+import TeamLogo from "../TeamLogo";
 import { playerSlug } from "../../lib/identity";
 import {
   compactCountingLine,
   editionStandingLines,
   editionStories,
-  finalScoreChips,
-  tonightScoreChips,
-  type ScoreChip,
 } from "../../lib/mobileDesk";
 import { editionPublishLabel } from "../../lib/pacificTime";
+import { editionContextDeskLabel } from "../../lib/deskMode";
 import { gamePreviews, gameResults, narrative, pulseIndex, statLeaders } from "../../lib/pulseData";
 import { SEASON_DESK_LINKS } from "../../lib/siteNav";
+import { useRestContext } from "../../lib/useRestContext";
+import { backToBackBadges } from "../../lib/restContext";
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--hi-focus,#1D4E89)]";
@@ -51,39 +50,26 @@ function SectionRule({
   );
 }
 
-function ScoreChipLink({ chip }: { chip: ScoreChip }) {
-  const tonight = !chip.awayScore && !chip.homeScore;
-  const awayWon = chip.winner === "away";
-  const homeWon = chip.winner === "home" || tonight;
-  return (
-    <a
-      href={chip.href}
-      className={`shrink-0 min-w-[104px] h-16 rounded-[10px] border px-2.5 py-2 flex flex-col justify-between overflow-hidden ${focusRing}`}
-      style={{ background: "var(--hi-surface,#fff)", borderColor: "var(--hi-hairline,#E2DDD1)" }}
-    >
-      <span className="flex items-center justify-between gap-2 text-sm">
-        <span className={awayWon ? "font-bold" : "font-medium"} style={{ color: awayWon ? "var(--hi-text,#141414)" : "var(--hi-muted,#686359)" }}>
-          {chip.away}
-        </span>
-        {chip.awayScore ? (
-          <span className={awayWon ? "font-bold" : "font-medium"} style={{ color: awayWon ? "var(--hi-text,#141414)" : "var(--hi-muted,#686359)" }}>
-            {chip.awayScore}
-          </span>
-        ) : null}
-      </span>
-      <span className="flex items-center justify-between gap-2 text-sm">
-        <span className={homeWon ? "font-bold" : "font-medium"} style={{ color: homeWon ? "var(--hi-text,#141414)" : "var(--hi-muted,#686359)" }}>
-          {chip.home}
-        </span>
-        <span
-          className={chip.homeScore ? (homeWon ? "font-bold" : "font-medium") : "font-medium text-[12px]"}
-          style={{ color: chip.homeScore && homeWon ? "var(--hi-text,#141414)" : "var(--hi-muted,#686359)" }}
-        >
-          {chip.homeScore || chip.caption}
-        </span>
-      </span>
-    </a>
-  );
+async function shareMorningRecap(): Promise<string> {
+  const payload = {
+    title: "Hoops Intel morning edition",
+    text: narrative.headline,
+    url: "https://hoopsintel.net/",
+  };
+  if (typeof navigator.share === "function") {
+    try {
+      await navigator.share(payload);
+      return "";
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") return "";
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(payload.url);
+    return "Link copied.";
+  } catch {
+    return "Could not copy the link on this device.";
+  }
 }
 
 export default function MobileHomeDesk({
@@ -93,117 +79,172 @@ export default function MobileHomeDesk({
   onSetMyPulse: () => void;
   showMyPulse: boolean;
 }) {
-  const [board, setBoard] = useState<"finals" | "tonight">("finals");
-  const finals = finalScoreChips();
-  const tonight = tonightScoreChips();
-  const chips = board === "finals" ? finals : tonight;
+  const [shareNote, setShareNote] = useState("");
   const stories = editionStories();
   const pulseRows = pulseIndex.slice(0, 3);
   const picks = gamePreviews.slice(0, 2);
   const leaders = statLeaders.slice(0, 4);
   const west = editionStandingLines().filter((row) => row.conf === "west").slice(0, 3);
   const east = editionStandingLines().filter((row) => row.conf === "east").slice(0, 3);
+  const tonightPreview = gamePreviews.slice(0, 4);
+  const rest = useRestContext(tonightPreview.map((game) => game.gameId).filter(Boolean));
 
   return (
     <div data-testid="mobile-home">
-      <section className="border-b pt-3 pb-3.5" style={{ borderColor: "var(--hi-hairline,#E2DDD1)" }} aria-label="Scoreboard">
-        <div className="flex items-center gap-3 px-4 min-h-11">
-          <div
-            className="flex h-11 flex-1 max-w-[236px] p-[3px] rounded-xl"
-            style={{ background: "var(--hi-surface-2,#EFEBE2)" }}
-            role="tablist"
-            aria-label="Scoreboard day"
-          >
-            {(
-              [
-                ["finals", `Last night · ${finals.length}`],
-                ["tonight", `Tonight · ${tonight.length}`],
-              ] as const
-            ).map(([id, label]) => {
-              const selected = board === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  className={`flex-1 rounded-[9px] text-sm font-semibold min-h-11 ${focusRing}`}
-                  style={{
-                    background: selected ? "var(--hi-surface,#fff)" : "transparent",
-                    color: selected ? "var(--hi-text,#141414)" : "var(--hi-ink-secondary,#4A4740)",
-                    boxShadow: selected ? "0 1px 1px rgba(20,20,20,0.12)" : undefined,
-                  }}
-                  onClick={() => setBoard(id)}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
-          <a href="/tonight" className={`ml-auto text-sm font-semibold min-h-11 inline-flex items-center ${focusRing}`} style={{ color: "var(--hi-brand,#C8102E)" }}>
-            All scores
-          </a>
-        </div>
-        {chips.length > 0 ? (
-          <div className="flex gap-2 overflow-x-auto px-4 pt-1.5 [scrollbar-width:none]" data-testid="mobile-score-chips">
-            {chips.map((chip) => (
-              <ScoreChipLink key={chip.id} chip={chip} />
-            ))}
-          </div>
-        ) : (
-          <p className="px-4 pt-2 text-sm" style={{ color: "var(--hi-muted,#686359)" }}>
-            No games on this board.
-          </p>
-        )}
-      </section>
-
-      <div className="px-4 pt-4">
-        <MorningCoffee />
-      </div>
-
-      <section className="px-4 pt-5 flex flex-col gap-2.5">
+      <section className="px-4 pt-5 pb-4 flex flex-col gap-3">
         <p className="text-xs font-bold uppercase tracking-[0.08em]" style={{ color: "var(--hi-brand,#C8102E)" }}>
-          {deskKickerLine()}
+          {editionContextDeskLabel()} · Morning edition
         </p>
         <h1
-          className="text-[30px] leading-[35px] font-bold tracking-[-0.45px]"
+          className="text-[32px] leading-9 font-bold tracking-[-0.45px]"
           style={{ fontFamily: "var(--hi-font-display)", color: "var(--hi-text,#141414)" }}
         >
           {narrative.headline}
         </h1>
-        <p className="text-[17px] leading-[26px]" style={{ fontFamily: "var(--hi-font-display)", color: "var(--hi-ink-secondary,#4A4740)" }}>
+        <p className="text-[17px] leading-[25px]" style={{ fontFamily: "var(--hi-font-display)", color: "var(--hi-muted,#686359)" }}>
           {narrative.subhead}
         </p>
         <p className="text-[13px] leading-[18px] font-medium" style={{ color: "var(--hi-muted,#686359)" }}>
-          Will Henderson · {editionPublishLabel()} · {stories.length} {stories.length === 1 ? "story" : "stories"}
+          By Will Henderson · Updated {editionPublishLabel()}
         </p>
-        <div className="flex flex-wrap gap-2.5 pt-1">
+        <div className="flex gap-2.5 pt-1">
           <a
             href="#mobile-edition"
-            className={`inline-flex items-center justify-center h-12 px-5 rounded-full text-[15px] font-semibold whitespace-nowrap ${focusRing}`}
+            className={`inline-flex flex-1 items-center justify-center min-h-11 px-4 rounded-full text-[14px] font-semibold whitespace-nowrap ${focusRing}`}
             style={{ background: "var(--hi-cta,#14120B)", color: "var(--hi-cta-ink,#ffffff)" }}
           >
             Read the brief
           </a>
-          {showMyPulse ? (
-            <a
-              href="/my-pulse"
-              className={`inline-flex items-center justify-center h-12 px-5 rounded-full text-[15px] font-semibold whitespace-nowrap border ${focusRing}`}
-              style={{ borderColor: "var(--hi-control-border,#827C70)", color: "var(--hi-text,#141414)" }}
-            >
-              My Pulse
-            </a>
-          ) : (
-            <button
-              type="button"
-              onClick={onSetMyPulse}
-              className={`inline-flex items-center justify-center h-12 px-5 rounded-full text-[15px] font-semibold whitespace-nowrap border ${focusRing}`}
-              style={{ borderColor: "var(--hi-control-border,#827C70)", color: "var(--hi-text,#141414)" }}
-            >
-              Set My Pulse
-            </button>
-          )}
+          <button
+            type="button"
+            data-testid="share-recap"
+            className={`inline-flex items-center justify-center min-h-11 px-4 rounded-full text-[14px] font-semibold whitespace-nowrap border ${focusRing}`}
+            style={{ borderColor: "var(--hi-control-border,#827C70)", color: "var(--hi-text,#141414)", background: "var(--hi-surface,#fff)" }}
+            onClick={() => {
+              void shareMorningRecap().then(setShareNote);
+            }}
+          >
+            Share recap
+          </button>
         </div>
+        {shareNote ? (
+          <p className="text-xs" style={{ color: "var(--hi-muted,#686359)" }} aria-live="polite">
+            {shareNote}
+          </p>
+        ) : null}
+        {showMyPulse ? (
+          <a href="/my-pulse" className={`text-sm font-semibold min-h-11 inline-flex items-center ${focusRing}`} style={{ color: "var(--hi-brand,#C8102E)" }}>
+            My Pulse
+          </a>
+        ) : (
+          <button
+            type="button"
+            onClick={onSetMyPulse}
+            className={`text-sm font-semibold min-h-11 inline-flex items-center self-start ${focusRing}`}
+            style={{ color: "var(--hi-brand,#C8102E)" }}
+          >
+            Set My Pulse
+          </button>
+        )}
+      </section>
+
+      <section className="px-4 pb-4" aria-labelledby="mobile-last-night-title">
+        <div className="flex items-center justify-between gap-3 min-h-11">
+          <h2 id="mobile-last-night-title" className="text-xs font-bold uppercase tracking-[0.1em]" style={{ color: "var(--hi-text,#141414)" }}>
+            Last night · {gameResults.length} {gameResults.length === 1 ? "final" : "finals"}
+          </h2>
+          <a href="/scores" className={`text-sm font-semibold min-h-11 min-w-11 inline-flex items-center shrink-0 ${focusRing}`} style={{ color: "var(--hi-brand,#C8102E)" }}>
+            All scores →
+          </a>
+        </div>
+        {gameResults.length > 0 ? (
+          <ul
+            className="m-0 p-0 list-none rounded-xl border overflow-hidden"
+            style={{ background: "var(--hi-surface,#fff)", borderColor: "var(--hi-control-border,#827C70)" }}
+            data-testid="mobile-last-night"
+          >
+            {gameResults.map((game) => {
+              const awayWon = game.awayScore > game.homeScore;
+              const homeWon = game.homeScore > game.awayScore;
+              return (
+                <li key={game.gameId} className="border-b last:border-b-0" style={{ borderColor: "var(--hi-hairline,#E4E0D6)" }}>
+                  <a href={`/game/${game.gameId}`} className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 min-h-12 px-3 ${focusRing}`}>
+                    <span className="flex items-center gap-1.5 min-w-0 overflow-hidden">
+                      <TeamLogo team={game.awayTeam} size={22} />
+                      <span className={`text-[14px] ${awayWon ? "font-bold" : "font-medium"}`}>{game.awayTeam}</span>
+                      <span className={`text-[14px] tabular-nums ${awayWon ? "font-bold" : "font-medium"}`}>{game.awayScore}</span>
+                      <span style={{ color: "var(--hi-muted,#686359)" }}>·</span>
+                      <span className={`text-[14px] tabular-nums ${homeWon ? "font-bold" : "font-medium"}`}>{game.homeScore}</span>
+                      <span className={`text-[14px] ${homeWon ? "font-bold" : "font-medium"}`}>{game.homeTeam}</span>
+                      <TeamLogo team={game.homeTeam} size={22} />
+                    </span>
+                    <span className="text-xs shrink-0" style={{ color: "var(--hi-muted,#686359)" }}>
+                      Final
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p className="text-sm" style={{ color: "var(--hi-muted,#686359)" }}>
+            No finals in this edition.
+          </p>
+        )}
+      </section>
+
+      <section className="px-4 pb-5" aria-labelledby="mobile-tonight-title">
+        <div className="flex items-center justify-between gap-3 min-h-11">
+          <h2
+            id="mobile-tonight-title"
+            className="text-[22px] leading-7 font-bold"
+            style={{ fontFamily: "var(--hi-font-display)", color: "var(--hi-text,#141414)" }}
+          >
+            Tonight · {gamePreviews.length} {gamePreviews.length === 1 ? "game" : "games"}
+          </h2>
+          <a href="/tonight" className={`text-sm font-semibold min-h-11 min-w-11 inline-flex items-center shrink-0 ${focusRing}`} style={{ color: "var(--hi-brand,#C8102E)" }}>
+            Full slate →
+          </a>
+        </div>
+        {tonightPreview.length > 0 ? (
+          <ul
+            className="m-0 p-0 list-none rounded-xl border overflow-hidden"
+            style={{ background: "var(--hi-surface,#fff)", borderColor: "var(--hi-control-border,#827C70)" }}
+            data-testid="mobile-tonight-strip"
+          >
+            {tonightPreview.map((game) => (
+              <li key={game.gameId} className="border-b last:border-b-0" style={{ borderColor: "var(--hi-hairline,#E4E0D6)" }}>
+                <a href={`/game/${game.gameId}`} className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 min-h-14 px-3 ${focusRing}`}>
+                  <span className="flex items-center gap-1.5 min-w-0 overflow-hidden">
+                    <TeamLogo team={game.awayTeam} size={22} />
+                    <span className="text-[14px] font-semibold">{game.awayTeam}</span>
+                    <span style={{ color: "var(--hi-muted,#686359)" }}>@</span>
+                    <span className="text-[14px] font-semibold">{game.homeTeam}</span>
+                    <TeamLogo team={game.homeTeam} size={22} />
+                    {game.featured ? (
+                      <span className="inline-flex items-center min-h-[19px] px-2 rounded-full text-[11px] font-semibold shrink-0" style={{ background: "var(--hi-surface-2,#EFECE4)", color: "var(--hi-muted,#686359)" }}>
+                        Marquee
+                      </span>
+                    ) : (
+                      backToBackBadges(rest.byGameId.get(game.gameId)).map((note) => (
+                        <span key={note} className="inline-flex items-center min-h-[19px] px-2 rounded-full text-[11px] font-semibold shrink-0" style={{ background: "#FBE9EC", color: "var(--hi-brand,#C8102E)" }}>
+                          {note}
+                        </span>
+                      ))
+                    )}
+                  </span>
+                  <span className="text-xs shrink-0 tabular-nums" style={{ color: "var(--hi-muted,#686359)" }}>
+                    {game.time.replace(/\s*ET$/i, "")}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-sm" style={{ color: "var(--hi-muted,#686359)" }}>
+            No games on tonight&apos;s slate.
+          </p>
+        )}
       </section>
 
       <section id="mobile-edition" className="px-4 pt-6 scroll-mt-20">
@@ -473,10 +514,10 @@ export default function MobileHomeDesk({
       <footer className="px-4 pt-6 pb-8 text-[13px] leading-5" style={{ color: "var(--hi-muted,#686359)" }}>
         <p>Daily NBA intelligence. Scores via ESPN.</p>
         <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
-          <a href="/about" className={`min-h-11 inline-flex items-center underline ${focusRing}`}>About</a>
-          <a href="/methodology" className={`min-h-11 inline-flex items-center underline ${focusRing}`}>Methodology</a>
-          <a href="/privacy" className={`min-h-11 inline-flex items-center underline ${focusRing}`}>Privacy</a>
-          <a href="/terms" className={`min-h-11 inline-flex items-center underline ${focusRing}`}>Terms</a>
+          <a href="/about" className={`min-h-11 min-w-11 inline-flex items-center justify-center underline ${focusRing}`}>About</a>
+          <a href="/methodology" className={`min-h-11 min-w-11 inline-flex items-center justify-center underline ${focusRing}`}>Methodology</a>
+          <a href="/privacy" className={`min-h-11 min-w-11 inline-flex items-center justify-center underline ${focusRing}`}>Privacy</a>
+          <a href="/terms" className={`min-h-11 min-w-11 inline-flex items-center justify-center underline ${focusRing}`}>Terms</a>
         </p>
       </footer>
     </div>

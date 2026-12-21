@@ -114,15 +114,16 @@ describe("RFC 5545 calendar formatting", () => {
     expect(body).toContain("UID:LAL-MIN-20261216@hoopsintel.net");
     expect(body).toContain("UID:PHX-MIN-20261221@hoopsintel.net");
     expect(body).toContain("URL:https://hoopsintel.net/team/min");
-    expect(body).not.toContain("URL:https://hoopsintel.net/game/PHX-MIN-20261221");
+    expect(body).toContain("URL:https://hoopsintel.net/game/PHX-MIN-20261221");
     expect(body).not.toContain("URL:https://hoopsintel.net/game/LAL-MIN-20261216");
     expect(body).not.toContain("DTSTART:");
   });
 
   it("links Game Center only when that page exists on the current desk", () => {
-    expect(calendarEventUrl("PHX-MIN-20261221", "MIN")).toBe("https://hoopsintel.net/team/min");
-    expect(calendarEventUrl("LAL-DEN-20261219", "LAL")).toBe("https://hoopsintel.net/game/LAL-DEN-20261219");
-    expect(calendarEventUrl("CHI-DAL-20261219", "DAL")).toBe("https://hoopsintel.net/game/CHI-DAL-20261219");
+    expect(calendarEventUrl("PHX-MIN-20261221", "MIN")).toBe("https://hoopsintel.net/game/PHX-MIN-20261221");
+    expect(calendarEventUrl("PHX-MIN-20990101", "MIN")).toBe("https://hoopsintel.net/team/min");
+    expect(calendarEventUrl("SAC-MIA-20261220", "MIA")).toBe("https://hoopsintel.net/game/SAC-MIA-20261220");
+    expect(calendarEventUrl("OKC-ATL-20261220", "ATL")).toBe("https://hoopsintel.net/game/OKC-ATL-20261220");
   });
 
   it("builds a league-wide upcoming feed with matchup summaries", () => {

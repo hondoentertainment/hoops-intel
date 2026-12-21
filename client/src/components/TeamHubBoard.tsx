@@ -406,6 +406,7 @@ export function TeamHubHeader({
   conferenceLabel,
   placeLabel,
   updatedLabel,
+  sourceLabel,
   record,
   streak,
   last10,
@@ -423,6 +424,7 @@ export function TeamHubHeader({
   conferenceLabel: string;
   placeLabel?: string;
   updatedLabel?: string;
+  sourceLabel?: string;
   record?: string;
   streak?: string;
   last10?: string;
@@ -511,6 +513,14 @@ export function TeamHubHeader({
           <p style={{ margin: "4px 0 0", fontSize: compact ? 13 : 14, lineHeight: "20px", color: muted }}>
             {[conferenceLabel, placeLabel, updatedLabel].filter(Boolean).join(" · ")}
           </p>
+          {sourceLabel ? (
+            <p
+              data-testid={compact ? "mobile-team-record-source" : "team-record-source"}
+              style={{ margin: "4px 0 0", fontSize: 13, lineHeight: "18px", color: muted }}
+            >
+              {sourceLabel}
+            </p>
+          ) : null}
         </div>
         {!compact ? (
           <dl
@@ -521,6 +531,7 @@ export function TeamHubHeader({
               <div key={label}>
                 <dd
                   className="mono-data"
+                  data-testid={label === "Record" ? "team-header-record" : undefined}
                   style={{ margin: 0, fontSize: 20, fontWeight: 650, color: losing ? brand : ink }}
                 >
                   {value}
@@ -563,6 +574,7 @@ export function TeamHubHeader({
             >
               <dd
                 className="mono-data"
+                data-testid={label === "Home" ? "mobile-team-home" : label === "Away" ? "mobile-team-away" : undefined}
                 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: losing ? brand : ink }}
               >
                 {value}
@@ -597,6 +609,14 @@ export function TeamHubHeader({
   );
 }
 
+export interface TeamHubRecordStrip {
+  record: string;
+  streak: string;
+  last10: string;
+  homeRecord: string;
+  awayRecord: string;
+}
+
 export function TeamHubBoard({
   abbr,
   upcoming,
@@ -604,6 +624,8 @@ export function TeamHubBoard({
   scheduleStatus,
   resultsStatus,
   compact = false,
+  record = null,
+  sourceLabel = "",
 }: {
   abbr: string;
   upcoming: readonly TeamUpcomingGame[];
@@ -611,6 +633,8 @@ export function TeamHubBoard({
   scheduleStatus: FeedStatus;
   resultsStatus: FeedStatus;
   compact?: boolean;
+  record?: TeamHubRecordStrip | null;
+  sourceLabel?: string;
 }) {
   return (
     <div
@@ -622,6 +646,80 @@ export function TeamHubBoard({
         padding: compact ? 0 : "4px 4px 0",
       }}
     >
+      {record ? (
+        <section aria-labelledby={`${abbr}-record-heading`} data-testid="team-hub-record">
+          <h2
+            id={`${abbr}-record-heading`}
+            style={{
+              margin: 0,
+              paddingBottom: 10,
+              borderBottom: `1px solid ${ink}`,
+              fontFamily: display,
+              fontSize: compact ? 22 : 24,
+              lineHeight: "28px",
+              fontWeight: 650,
+              color: ink,
+            }}
+          >
+            Season record
+          </h2>
+          {sourceLabel ? (
+            <p
+              data-testid="team-hub-record-source"
+              style={{ margin: "10px 0 0", fontSize: 13, lineHeight: "18px", color: muted }}
+            >
+              {sourceLabel}
+            </p>
+          ) : null}
+          <dl
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(5, minmax(0, 1fr))",
+              margin: "12px 0 0",
+              borderTop: `1px solid ${hairline}`,
+              borderBottom: `1px solid ${hairline}`,
+            }}
+          >
+            {(
+              [
+                ["Record", record.record],
+                ["Streak", record.streak || "—"],
+                ["Last 10", record.last10 || "—"],
+                ["Home", record.homeRecord || "—"],
+                ["Away", record.awayRecord || "—"],
+              ] as const
+            ).map(([label, value]) => (
+              <div key={label} style={{ padding: "10px 2px", textAlign: "center", minWidth: 0 }}>
+                <dd
+                  className="mono-data"
+                  style={{
+                    margin: 0,
+                    fontSize: compact ? 18 : 20,
+                    lineHeight: "24px",
+                    fontWeight: 700,
+                    color: ink,
+                  }}
+                >
+                  {value}
+                </dd>
+                <dt
+                  style={{
+                    margin: "2px 0 0",
+                    fontSize: 11,
+                    lineHeight: "14px",
+                    fontWeight: 700,
+                    letterSpacing: "0.04em",
+                    textTransform: "uppercase",
+                    color: muted,
+                  }}
+                >
+                  {label}
+                </dt>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ) : null}
       <section aria-labelledby={`${abbr}-upcoming-heading`}>
         <h2
           id={`${abbr}-upcoming-heading`}

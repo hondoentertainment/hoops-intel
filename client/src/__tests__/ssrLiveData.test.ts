@@ -2,10 +2,13 @@ import { describe, expect, it } from "vitest";
 import { buildPlayerDeskModel } from "../lib/playerDeskTake";
 import { resolvePlayerAvailability, resolveTeamInjuries } from "../lib/playerAvailability";
 import {
+  emptySsrLiveSnapshot,
   hydrateSsrLiveFromDocument,
   peekSsrForm,
   peekSsrHealth,
+  peekSsrSchedule,
   peekSsrSeason,
+  peekSsrStandings,
   peekSsrTeamResults,
   resetSsrLiveSnapshot,
   serializeSsrLiveSnapshot,
@@ -53,6 +56,7 @@ const health: PlayerHealthPayload = {
 describe("SSR live snapshot", () => {
   it("seeds availability, season lines, and game logs without a loading placeholder", () => {
     setSsrLiveSnapshot({
+      ...emptySsrLiveSnapshot(),
       health,
       healthAttempted: true,
       healthFailed: false,
@@ -141,15 +145,17 @@ describe("SSR live snapshot", () => {
 
   it("falls back cleanly when the live pull failed", () => {
     setSsrLiveSnapshot({
+      ...emptySsrLiveSnapshot(),
       health: null,
       healthAttempted: true,
       healthFailed: true,
-      form: {},
       formFailed: { "4594268": true },
-      season: {},
       seasonFailed: { "4594268": true },
-      teamResults: {},
       teamResultsFailed: { MIN: true },
+      standingsAttempted: true,
+      standingsFailed: true,
+      scheduleAttempted: true,
+      scheduleFailed: true,
     });
     expect(peekSsrHealth()).toEqual({
       data: null,
@@ -159,19 +165,20 @@ describe("SSR live snapshot", () => {
     expect(peekSsrForm(4594268).status).toBe("error");
     expect(peekSsrSeason(4594268).status).toBe("error");
     expect(peekSsrTeamResults("MIN").status).toBe("error");
+    expect(peekSsrStandings()).toEqual({
+      data: null,
+      loading: false,
+      error: "Live standings are unavailable",
+    });
+    expect(peekSsrSchedule().status).toBe("error");
   });
 
   it("reads the baked JSON from the document for hydration", () => {
     const snapshot = {
+      ...emptySsrLiveSnapshot(),
       health,
       healthAttempted: true,
       healthFailed: false,
-      form: {},
-      formFailed: {},
-      season: {},
-      seasonFailed: {},
-      teamResults: {},
-      teamResultsFailed: {},
     };
     document.body.innerHTML = ssrLiveScriptTag(snapshot);
     resetSsrLiveSnapshot();
@@ -200,8 +207,21 @@ describe("SSR live snapshot", () => {
       form: new Map(),
       season: new Map(),
       teamResults: new Map(),
+      standings: null,
+      standingsAttempted: true,
+      standingsFailed: true,
+      schedule: null,
+      scheduleAttempted: true,
+      scheduleFailed: true,
     };
     const min = snapshotForRoute("/team/min", catalog);
+    const directory = snapshotForRoute("/players", catalog);
+    const standings = snapshotForRoute("/standings", catalog);
+    expect(directory.health?.players).toHaveLength(2);
+    expect(directory.healthAttempted).toBe(true);
+    expect(standings.standingsAttempted).toBe(true);
+    expect(standings.standingsFailed).toBe(true);
+    expect(standings.standings).toBeNull();
     expect(min.health?.players.map((player) => player.teamAbbr).sort()).toEqual(["LAL", "MIN"]);
     const injuries = resolveTeamInjuries({
       team: "LAL",

@@ -20,6 +20,7 @@ export interface EditionRecord {
   conf: "east" | "west" | null;
   streak: string | null;
   last10: string | null;
+  source?: "live" | "edition";
 }
 
 export interface DeskInjuryRow {
@@ -49,6 +50,9 @@ export interface TeamDeskModel {
 export const TEAM_DESK_SOURCE =
   "The edition record is today's standings table. The arc is decided games on the ESPN regular-season schedule, without the NBA Cup championship. Opponent records are the ESPN standings table. The picture is the same log5 run as the playoff picture tool, with no games pinned. It is not a betting line.";
 
+export const TEAM_DESK_LIVE_SOURCE =
+  "The record is the live ESPN standings table. The arc is decided games on the ESPN regular-season schedule, without the NBA Cup championship. Opponent records are the ESPN standings table. The picture is the same log5 run as the playoff picture tool, with no games pinned. It is not a betting line.";
+
 function ordinal(n: number): string {
   const mod100 = n % 100;
   if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
@@ -68,7 +72,8 @@ export function editionRecordSentence(name: string, edition: EditionRecord | nul
   if (!edition) return `Today's edition does not list a standings row for ${name}.`;
   const conf = edition.conf === "east" ? "East" : edition.conf === "west" ? "West" : null;
   const place = edition.rank != null && conf ? `, ${ordinal(edition.rank)} in the ${conf}` : "";
-  let text = `${name} are ${edition.wins}-${edition.losses} on today's edition${place}.`;
+  const table = edition.source === "live" ? "live ESPN standings" : "today's edition";
+  let text = `${name} are ${edition.wins}-${edition.losses} on ${table}${place}.`;
   if (edition.streak?.trim()) text += ` The standings streak is ${edition.streak.trim()}.`;
   if (edition.last10?.trim()) text += ` The last 10 on that table are ${edition.last10.trim()}.`;
   return text;
@@ -85,7 +90,8 @@ export function arcMismatchSentence(edition: EditionRecord | null, games: Decide
   if (!edition || games.length === 0) return null;
   const record = arcRecord(games);
   if (record.wins === edition.wins && record.losses === edition.losses) return null;
-  return `That schedule record does not match today's edition table (${edition.wins}-${edition.losses}). Both are shown as reported. This page does not change either number.`;
+  const table = edition.source === "live" ? "live ESPN standings" : "today's edition table";
+  return `That schedule record does not match ${table} (${edition.wins}-${edition.losses}). Both are shown as reported. This page does not change either number.`;
 }
 
 export function pictureSentence(name: string, row: SeedShare, iterations = PLAYOFF_PICTURE_RUNS): string {
@@ -193,6 +199,6 @@ export function buildTeamDeskModel(input: {
     difficulty,
     picture,
     injuries: { sentence: injurySentence(name, rows.length, input.injurySource), rows },
-    source: TEAM_DESK_SOURCE,
+    source: input.edition?.source === "live" ? TEAM_DESK_LIVE_SOURCE : TEAM_DESK_SOURCE,
   };
 }

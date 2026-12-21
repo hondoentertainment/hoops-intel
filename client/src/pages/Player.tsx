@@ -462,7 +462,7 @@ export default function Player() {
               <div data-testid="player-thin-state">
                 <EmptyState
                   kicker={liveEmpty?.kicker ?? "Desk coverage"}
-                  title={liveEmpty?.title ?? `No Pulse counting line for ${player.name}`}
+                  title={liveEmpty?.title ?? `${player.name} is on today's desk`}
                   body={
                     liveEmpty?.body ??
                     "This name is on the desk without a Pulse card. Hoops Intel is not inventing counting stats or a context blurb."

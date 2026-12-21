@@ -1,8 +1,10 @@
-/** Build-time ESPN pulls for player and team prerender. Failures stay local to the snapshot. */
+/** Build-time ESPN pulls for player, directory, standings, and team prerender. Failures stay local to the snapshot. */
 
 import { handlePlayerFormRequest } from "../../../api/_lib/playerFormProxy.js";
 import { handlePlayerHealthRequest } from "../../../api/_lib/playerHealthProxy.js";
 import { handlePlayerSeasonRequest } from "../../../api/_lib/playerSeasonProxy.js";
+import { handleSeasonScheduleRequest } from "../../../api/_lib/seasonScheduleProxy.js";
+import { handleStandingsRequest } from "../../../api/_lib/standingsProxy.js";
 import { handleTeamResultsRequest } from "../../../api/_lib/teamResultsProxy.js";
 import { compareCandidateBySlug } from "./compareCatalog";
 import { espnRosterProfile } from "./espnRoster";
@@ -10,7 +12,10 @@ import { resolveTeamAbbr } from "./identity";
 import { readPlayerForm, type PlayerFormPayload } from "./playerForm";
 import type { PlayerHealthPayload } from "./playerHealth";
 import { readSeasonStatPayload, type SeasonStatPayload } from "./playerSeasonStats";
+import { readSeasonSchedule, type SeasonSchedule } from "./seasonSchedule";
 import { emptySsrLiveSnapshot, type SsrLiveSnapshot } from "./ssrLiveData";
+import type { NbaStandings } from "./standings";
+import { isCompleteStandings } from "./standingsFeed";
 import { readTeamResults, type TeamResultsPayload } from "./teamResults";
 
 const POOL = 6;
@@ -22,6 +27,12 @@ export interface SsrLiveCatalog {
   form: Map<number, PlayerFormPayload | null>;
   season: Map<number, SeasonStatPayload | null>;
   teamResults: Map<string, TeamResultsPayload | null>;
+  standings: NbaStandings | null;
+  standingsAttempted: boolean;
+  standingsFailed: boolean;
+  schedule: SeasonSchedule | null;
+  scheduleAttempted: boolean;
+  scheduleFailed: boolean;
 }
 
 function espnIdForSlug(slug: string): number | null {
@@ -86,6 +97,28 @@ async function loadSeason(espnId: number): Promise<SeasonStatPayload | null> {
   }
 }
 
+export async function loadSsrStandings(): Promise<NbaStandings | null> {
+  try {
+    const response = await handleStandingsRequest(new Request("https://hoopsintel.net/api/standings"));
+    const body = await response.json().catch(() => null);
+    return isCompleteStandings(body) ? body : null;
+  } catch (err) {
+    console.warn("[ssr-live] standings", err instanceof Error ? err.message : err);
+    return null;
+  }
+}
+
+export async function loadSsrSchedule(): Promise<SeasonSchedule | null> {
+  try {
+    const response = await handleSeasonScheduleRequest(new Request("https://hoopsintel.net/api/season-schedule"));
+    const schedule = readSeasonSchedule(await response.json().catch(() => null));
+    return schedule?.complete ? schedule : null;
+  } catch (err) {
+    console.warn("[ssr-live] season-schedule", err instanceof Error ? err.message : err);
+    return null;
+  }
+}
+
 async function loadTeamResults(abbr: string): Promise<TeamResultsPayload | null> {
   try {
     const response = await handleTeamResultsRequest(
@@ -100,7 +133,12 @@ async function loadTeamResults(abbr: string): Promise<TeamResultsPayload | null>
 }
 
 export async function prepareSsrLiveCatalog(routes: string[]): Promise<SsrLiveCatalog> {
-  const health = await loadSsrHealth().catch(() => null);
+  const needsTeamBoard = routes.some((route) => route === "/standings" || /^\/team\//i.test(route));
+  const [health, standings, schedule] = await Promise.all([
+    loadSsrHealth().catch(() => null),
+    needsTeamBoard ? loadSsrStandings().catch(() => null) : Promise.resolve(null),
+    needsTeamBoard ? loadSsrSchedule().catch(() => null) : Promise.resolve(null),
+  ]);
   const catalog: SsrLiveCatalog = {
     health,
     healthAttempted: true,
@@ -108,6 +146,12 @@ export async function prepareSsrLiveCatalog(routes: string[]): Promise<SsrLiveCa
     form: new Map(),
     season: new Map(),
     teamResults: new Map(),
+    standings,
+    standingsAttempted: needsTeamBoard,
+    standingsFailed: needsTeamBoard && !standings,
+    schedule,
+    scheduleAttempted: needsTeamBoard,
+    scheduleFailed: needsTeamBoard && !schedule,
   };
 
   const espnIds = new Set<number>();
@@ -138,16 +182,32 @@ export async function prepareSsrLiveCatalog(routes: string[]): Promise<SsrLiveCa
   return catalog;
 }
 
+function attachBoard(snapshot: SsrLiveSnapshot, catalog: SsrLiveCatalog): void {
+  snapshot.standingsAttempted = catalog.standingsAttempted;
+  snapshot.standingsFailed = catalog.standingsFailed;
+  snapshot.standings = catalog.standings;
+  snapshot.scheduleAttempted = catalog.scheduleAttempted;
+  snapshot.scheduleFailed = catalog.scheduleFailed;
+  snapshot.schedule = catalog.schedule;
+}
+
 export function snapshotForRoute(route: string, catalog: SsrLiveCatalog): SsrLiveSnapshot {
   const snapshot = emptySsrLiveSnapshot();
   snapshot.healthAttempted = catalog.healthAttempted;
   snapshot.healthFailed = catalog.healthFailed;
+  snapshot.health = catalog.health;
+
+  if (route === "/players") return snapshot;
+
+  if (route === "/standings") {
+    attachBoard(snapshot, catalog);
+    return snapshot;
+  }
 
   const player = /^\/player\/([^/]+)$/i.exec(route);
   if (player) {
     const slug = decodeURIComponent(player[1] ?? "").toLowerCase();
     const espnId = espnIdForSlug(slug);
-    snapshot.health = catalog.health;
     if (espnId != null) {
       const form = catalog.form.get(espnId);
       const season = catalog.season.get(espnId);
@@ -162,7 +222,7 @@ export function snapshotForRoute(route: string, catalog: SsrLiveCatalog): SsrLiv
   const team = /^\/team\/([^/]+)$/i.exec(route);
   if (team) {
     const abbr = resolveTeamAbbr(team[1] ?? "") ?? "";
-    snapshot.health = catalog.health;
+    attachBoard(snapshot, catalog);
     if (abbr) {
       const results = catalog.teamResults.get(abbr);
       if (results) snapshot.teamResults[abbr] = results;

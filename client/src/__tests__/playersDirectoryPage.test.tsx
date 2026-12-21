@@ -3,7 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Router } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
 import { ToastProvider } from "../contexts/ToastContext";
-import Players from "../pages/Players";
+import Players, { directoryFilterCount } from "../pages/Players";
+import { emptySsrLiveSnapshot, setSsrLiveSnapshot } from "../lib/ssrLiveData";
 import type { PlayerHealthPayload, PlayerHealthPlayer } from "../lib/playerHealth";
 import { resetPlayerHealthCache } from "../lib/usePlayerHealth";
 
@@ -145,5 +146,134 @@ describe("Players directory page", () => {
     fireEvent.click(screen.getByRole("button", { name: "Healthy" }));
     expect(screen.getByRole("link", { name: "Alexandre Sarr" })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Aaron Wiggins" })).toBeNull();
+  });
+
+  it("does not repeat Active as both a view tab and a status chip", async () => {
+    renderPage();
+    await screen.findByRole("link", { name: "Aaron Wiggins" });
+    expect(screen.getAllByRole("button", { name: "Active" })).toHaveLength(1);
+    expect(screen.queryByRole("button", { name: "Any status" })).toBeNull();
+    expect(screen.getByRole("button", { name: "All-time" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Retired" })).toBeInTheDocument();
+  });
+
+  it("bakes live availability into the first paint when the SSR snapshot is present", async () => {
+    setSsrLiveSnapshot({
+      ...emptySsrLiveSnapshot(),
+      health: PAYLOAD,
+      healthAttempted: true,
+      healthFailed: false,
+    });
+    renderPage();
+    expect(screen.getByRole("status")).toHaveTextContent("1 healthy · 2 listed");
+    expect(screen.queryByText(/loading live availability/)).toBeNull();
+    const table = screen.getByRole("table");
+    expect(within(table).getByText("Out")).toBeInTheDocument();
+  });
+
+  it("uses a clean fallback instead of a loading placeholder when live health failed at build", () => {
+    setSsrLiveSnapshot({
+      ...emptySsrLiveSnapshot(),
+      health: null,
+      healthAttempted: true,
+      healthFailed: true,
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockRejectedValue(new Error("offline")),
+    );
+    renderPage();
+    expect(screen.getByRole("status")).toHaveTextContent("live availability unavailable");
+    expect(screen.queryByText(/loading live availability/)).toBeNull();
+  });
+});
+
+function mockNarrowViewport() {
+  vi.stubGlobal(
+    "matchMedia",
+    (query: string) => ({
+      matches: query.includes("max-width: 767px"),
+      media: query,
+      onchange: null,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+      addListener: () => undefined,
+      removeListener: () => undefined,
+      dispatchEvent: () => false,
+    }),
+  );
+}
+
+describe("Players directory mobile filters", () => {
+  beforeEach(() => {
+    resetPlayerHealthCache();
+    mockNarrowViewport();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => PAYLOAD,
+      }),
+    );
+  });
+
+  afterEach(() => {
+    cleanup();
+    resetPlayerHealthCache();
+    vi.unstubAllGlobals();
+  });
+
+  it("collapses the filter stack into search plus a Filters sheet", async () => {
+    renderPage();
+    expect(screen.getByTestId("players-mobile-filter-bar")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Filters" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "All availability" })).toBeNull();
+    expect(screen.queryByLabelText("Decade")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Filters" }));
+    const sheet = await screen.findByRole("dialog", { name: /Filters/ });
+    expect(within(sheet).getAllByRole("button", { name: "Active" })).toHaveLength(1);
+    expect(within(sheet).queryByRole("button", { name: "Any status" })).toBeNull();
+    expect(within(sheet).getByRole("button", { name: "Healthy" })).toBeInTheDocument();
+    expect(within(sheet).getByRole("button", { name: "Day-to-Day" })).toBeInTheDocument();
+    expect(within(sheet).getByRole("button", { name: "Out" })).toBeInTheDocument();
+    expect(within(sheet).getByLabelText("Decade")).toBeInTheDocument();
+    expect(within(sheet).getByLabelText("Team")).toBeInTheDocument();
+    expect(within(sheet).getByLabelText("Position")).toBeInTheDocument();
+    fireEvent.click(within(sheet).getByRole("button", { name: "Out" }));
+    fireEvent.click(within(sheet).getByRole("button", { name: "Done" }));
+    expect(screen.getByRole("button", { name: "Filters (1)" })).toBeInTheDocument();
+    expect(await screen.findByRole("link", { name: "Aaron Wiggins" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Alexandre Sarr" })).toBeNull();
+  });
+
+  it("counts only non-default directory filters", () => {
+    expect(
+      directoryFilterCount({
+        scope: "active",
+        decade: "",
+        team: "",
+        position: "",
+        availability: "all",
+        letter: "",
+        sort: "name",
+      }),
+    ).toBe(0);
+    expect(
+      directoryFilterCount({
+        scope: "retired",
+        decade: "1990",
+        team: "MIN",
+        position: "G",
+        availability: "Out",
+        letter: "A",
+        sort: "team",
+      }),
+    ).toBe(7);
+  });
+
+  it("keeps the players logo tap target at least 44px", async () => {
+    renderPage();
+    const logo = screen.getByTestId("site-logo");
+    expect(logo).toHaveStyle({ minHeight: "44px", minWidth: "44px" });
   });
 });

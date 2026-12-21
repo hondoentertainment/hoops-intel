@@ -97,6 +97,7 @@ export default function MobileTeam({
   playoff,
   unavailable,
   updatedLabel,
+  recordSourceLabel = "",
   desk,
   upcoming = [],
   recent = [],
@@ -118,6 +119,7 @@ export default function MobileTeam({
   playoff: MobileTeamPlayoff | null;
   unavailable: boolean;
   updatedLabel: string;
+  recordSourceLabel?: string;
   desk?: ReactNode;
   upcoming?: readonly TeamUpcomingGame[];
   recent?: readonly TeamRecentResult[];
@@ -233,6 +235,7 @@ export default function MobileTeam({
           fullName={fullName}
           conferenceLabel={standing ? phoneConferencePlace(standing) : "Conference place is not on this edition."}
           updatedLabel={updatedLabel}
+          sourceLabel={recordSourceLabel}
           record={standing ? phoneRecord(standing) : undefined}
           streak={standing?.streak}
           last10={standing?.last10}
@@ -397,6 +400,18 @@ export default function MobileTeam({
             scheduleStatus={scheduleStatus}
             resultsStatus={resultsStatus}
             compact
+            record={
+              standing
+                ? {
+                    record: phoneRecord(standing),
+                    streak: standing.streak,
+                    last10: standing.last10,
+                    homeRecord: phoneSplitOrDash(standing.home),
+                    awayRecord: phoneSplitOrDash(standing.away),
+                  }
+                : null
+            }
+            sourceLabel={recordSourceLabel}
           />
           <section>
             <SectionHead title="Tonight" />

@@ -1,13 +1,13 @@
 // Generated from pulseData.ts by scripts/generate-sitemap.mjs.
 // The shell imports this stamp so the morning edition is not in the entry bundle.
 export const pulseEdition = {
-  "date": "December 20, 2026",
-  "edition": "Vol. 2026 · No. 326",
-  "subtitle": "Cooper Flagg Erupts for 48 in Dallas Blowout · Ja Morant's 31 Leads Portland Past Charlotte in OT · Lakers Win at Denver Behind Reaves-Grimes Duo",
+  "date": "December 21, 2026",
+  "edition": "Vol. 2026 · No. 327",
+  "subtitle": "Giannis & Bam Dismantle Sacramento · SGA Drops 34 in OKC Road Win · Spurs Roll Past Pelicans Behind Wemby's Double-Double",
   "editionContext": "regular"
 } as const;
 
 export const narrative = {
-  "headline": "Cooper Flagg Posts 48-Point Masterpiece as Dallas Routs Chicago, Ja Morant Drops 31 in OT to Push Portland Past Charlotte, and the Lakers Win in Denver Without a Superstar Carrying the Load",
-  "subhead": "Cooper Flagg authored the night's defining individual statement with 48 points, 7 rebounds, 8 assists, and a +31 differential in Dallas's 128-107 demolition of Chicago, while Ja Morant's 31-point performance led Portland past Charlotte 119-108 in overtime at Spectrum Center. Los Angeles won at Ball Arena 114-106 behind a balanced offensive attack headlined by Austin Reaves's 27 points and Quentin Grimes's 25."
+  "headline": "Giannis Posts 33-Point, 10-Rebound, 6-Block Masterpiece as Miami Cruises Past Sacramento, SGA Leads OKC Past Atlanta, and San Antonio's Wembanyama Dominates New Orleans",
+  "subhead": "Giannis Antetokounmpo authored a dominant two-way performance with 33 points, 10 rebounds, 6 assists, 3 steals, and 6 blocks as Miami dismantled Sacramento 119-107 at Kaseya Center, while Shai Gilgeous-Alexander's 34-point effort carried OKC past Atlanta 120-110. Victor Wembanyama posted 27 points, 12 rebounds, and 4 blocks as San Antonio improved to 24-6 with a road win at New Orleans."
 } as const;

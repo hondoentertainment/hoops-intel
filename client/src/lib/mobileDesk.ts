@@ -504,7 +504,7 @@ export function phoneRecord(row: Pick<PhoneStandingSlice, "wins" | "losses">): s
   return `${row.wins}-${row.losses}`;
 }
 
-/** Home/road splits are not on the edition table. A blank cell stays a dash. */
+/** A blank Home/Away cell stays a dash. Live ESPN standings fill these when the table is in. */
 export function phoneSplitOrDash(value?: string): string {
   const clean = (value ?? "").trim();
   return clean || "—";

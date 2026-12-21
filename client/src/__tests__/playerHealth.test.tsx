@@ -5,8 +5,7 @@ import { memoryLocation } from "wouter/memory-location";
 import { ToastProvider } from "../contexts/ToastContext";
 import RouteSeo from "../components/RouteSeo";
 import PlayerHealth from "../pages/PlayerHealth";
-import type { PlayerHealthPayload, PlayerHealthPlayer } from "../lib/playerHealth";
-import { nbaTodayYyyymmdd, shiftYyyymmdd } from "../lib/playerHealth";
+import { nbaTodayYyyymmdd, shiftYyyymmdd, type PlayerHealthPayload, type PlayerHealthPlayer } from "../lib/playerHealth";
 import { resetPlayerHealthCache } from "../lib/usePlayerHealth";
 
 function player(partial: Partial<PlayerHealthPlayer> & Pick<PlayerHealthPlayer, "id" | "name" | "teamAbbr" | "status">): PlayerHealthPlayer {
@@ -270,7 +269,7 @@ describe("PlayerHealth page", () => {
         return Promise.resolve({ ok: true, json: async () => todayPayload });
       }),
     );
-    renderPage();
+    renderPage("/player-health?date=20261220");
     expect(await screen.findByText("ATL @ BOS")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Tomorrow" }));
     fireEvent.click(await screen.findByRole("button", { name: "Today" }));
