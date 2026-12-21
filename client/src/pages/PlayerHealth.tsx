@@ -262,8 +262,8 @@ function GameCard({ game }: { game: PlayerHealthGame }) {
 
 function Kpi({ label, value }: { label: string; value: number | string }) {
   return (
-    <div className="min-w-0 rounded-xl" style={{ background: CARD, border: `1px solid ${BORDER}`, ...cardPad }}>
-      <p className="text-[11px] font-bold uppercase tracking-[0.08em]" style={{ color: MUTED }}>
+    <div className="min-w-0 min-h-[5.5rem] rounded-xl flex flex-col justify-between" style={{ background: CARD, border: `1px solid ${BORDER}`, ...cardPad }}>
+      <p className="text-[11px] font-bold uppercase tracking-[0.08em] leading-4" style={{ color: MUTED }}>
         {label}
       </p>
       <p className="text-2xl font-semibold tabular-nums" style={{ fontFamily: "var(--hi-font-display)", color: INK }}>

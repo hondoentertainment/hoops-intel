@@ -210,7 +210,7 @@ export default function Players() {
                 setQuery(value);
                 resetPage();
               }}
-              placeholder="Name, team, college, or country"
+              placeholder={narrow ? "Search players" : "Name, team, college, or country"}
             />
           </div>
           <button
@@ -236,7 +236,7 @@ export default function Players() {
                 setQuery(value);
                 resetPage();
               }}
-              placeholder="Name, team, college, or country"
+              placeholder={narrow ? "Search players" : "Name, team, college, or country"}
             />
           </div>
           {filterFields}
@@ -282,18 +282,27 @@ export default function Players() {
         />
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse" style={{ borderColor: "var(--hi-pill-border,#827C70)" }}>
+          <table className="players-directory-table w-full text-left border-collapse" style={{ borderColor: "var(--hi-pill-border,#827C70)" }}>
             <caption className="sr-only">
               {view === "active" ? "Active NBA players" : "All-time NBA players"}
             </caption>
+            <colgroup>
+              <col style={{ width: "22%" }} />
+              <col className="hidden sm:table-column" style={{ width: "8%" }} />
+              <col className="hidden sm:table-column" style={{ width: "14%" }} />
+              <col className="hidden sm:table-column" style={{ width: "12%" }} />
+              <col className="hidden lg:table-column" style={{ width: "16%" }} />
+              <col className="hidden lg:table-column" style={{ width: "8%" }} />
+              <col style={{ width: "24%" }} />
+            </colgroup>
             <thead>
               <tr className="text-xs uppercase tracking-wide" style={{ color: "var(--hi-muted,#686359)" }}>
                 <th scope="col" className="py-2 pr-3 font-semibold">Name</th>
                 <th scope="col" className="py-2 pr-3 font-semibold hidden sm:table-cell">Pos</th>
                 <th scope="col" className="py-2 pr-3 font-semibold hidden sm:table-cell">Years</th>
                 <th scope="col" className="py-2 pr-3 font-semibold hidden sm:table-cell">Teams</th>
-                <th scope="col" className="py-2 pr-3 font-semibold hidden sm:table-cell">College / country</th>
-                <th scope="col" className="py-2 pr-3 font-semibold hidden md:table-cell">Height</th>
+                <th scope="col" className="py-2 pr-3 font-semibold hidden lg:table-cell">College / country</th>
+                <th scope="col" className="py-2 pr-3 font-semibold hidden lg:table-cell">Height</th>
                 <th scope="col" className="py-2 font-semibold">Status</th>
               </tr>
             </thead>
@@ -321,9 +330,9 @@ export default function Players() {
                     <td className="py-3 pr-3 text-sm hidden sm:table-cell" style={{ color: "var(--hi-text,#14120B)" }}>{player.pos || ""}</td>
                     <td className="py-3 pr-3 text-sm whitespace-nowrap hidden sm:table-cell" style={{ color: "var(--hi-text,#14120B)" }}>{years}</td>
                     <td className="py-3 pr-3 text-sm hidden sm:table-cell" style={{ color: "var(--hi-text,#14120B)" }}>{player.teams.join(" ")}</td>
-                    <td className="py-3 pr-3 text-sm hidden sm:table-cell" style={{ color: "var(--hi-muted,#686359)" }}>{origin}</td>
-                    <td className="py-3 pr-3 text-sm hidden md:table-cell whitespace-nowrap" style={{ color: "var(--hi-muted,#686359)" }}>{player.height || ""}</td>
-                    <td className="py-3 text-sm" style={{ color: "var(--hi-text,#14120B)" }}>
+                    <td className="py-3 pr-3 text-sm hidden lg:table-cell" style={{ color: "var(--hi-muted,#686359)" }}>{origin}</td>
+                    <td className="py-3 pr-3 text-sm hidden lg:table-cell whitespace-nowrap" style={{ color: "var(--hi-muted,#686359)" }}>{player.height || ""}</td>
+                    <td className="py-3 text-sm min-w-0" style={{ color: "var(--hi-text,#14120B)" }}>
                       <DirectoryStatusCell
                         player={player}
                         live={live}
@@ -615,7 +624,7 @@ function DirectoryStatusCell({
           {label}
         </span>
         {note ? (
-          <span className="text-xs leading-4 max-w-[16rem]" style={{ color: "var(--hi-muted,#686359)" }}>
+          <span className="text-xs leading-4 max-w-full" style={{ color: "var(--hi-muted,#686359)" }}>
             {note}
           </span>
         ) : null}

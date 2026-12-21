@@ -91,17 +91,17 @@ export default function MobileHomeDesk({
 
   return (
     <div data-testid="mobile-home">
-      <section className="px-4 pt-5 pb-4 flex flex-col gap-3">
+      <section className="px-4 pt-5 pb-5 flex flex-col gap-3">
         <p className="text-xs font-bold uppercase tracking-[0.08em]" style={{ color: "var(--hi-brand,#C8102E)" }}>
           {editionContextDeskLabel()} · Morning edition
         </p>
         <h1
-          className="text-[32px] leading-9 font-bold tracking-[-0.45px]"
+          className="text-[26px] leading-8 font-bold tracking-[-0.35px]"
           style={{ fontFamily: "var(--hi-font-display)", color: "var(--hi-text,#141414)" }}
         >
           {narrative.headline}
         </h1>
-        <p className="text-[17px] leading-[25px]" style={{ fontFamily: "var(--hi-font-display)", color: "var(--hi-muted,#686359)" }}>
+        <p className="text-[16px] leading-6" style={{ fontFamily: "var(--hi-font-display)", color: "var(--hi-muted,#686359)" }}>
           {narrative.subhead}
         </p>
         <p className="text-[13px] leading-[18px] font-medium" style={{ color: "var(--hi-muted,#686359)" }}>

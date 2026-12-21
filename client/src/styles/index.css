@@ -192,6 +192,16 @@ html {
 
 body {
   max-width: 100%;
+  overflow-x: hidden;
+}
+
+main,
+.hi-desk-pad-x,
+.desk-page-main,
+#tonights-games,
+[data-testid="morning-desk"] {
+  max-width: 100%;
+  min-width: 0;
 }
 
 body {
@@ -1345,11 +1355,31 @@ html.light [class*="text-sky-"] {
   border-bottom-color: var(--hi-brand, #C8102E);
 }
 
+.hi-h-scroll {
+  display: flex;
+  gap: 12px;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+
+.hi-h-scroll > * {
+  scroll-snap-align: start;
+}
+
 .hi-score-rail {
   display: flex;
   gap: 12px;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
   -webkit-overflow-scrolling: touch;
   padding-bottom: 4px;
 }
@@ -1371,6 +1401,94 @@ html.light [class*="text-sky-"] {
 
 .hi-score-cue {
   display: none;
+}
+
+@media (max-width: 767px) {
+  .hi-score-cue {
+    display: block;
+    margin: 8px 0 0;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--hi-muted, #686359);
+  }
+}
+
+.hi-tonight-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (min-width: 640px) {
+  .hi-tonight-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .hi-tonight-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.standings-race-table .standings-race-col {
+  display: none;
+}
+
+.standings-race-inline {
+  display: block;
+}
+
+@media (max-width: 1279px) {
+  .standings-race-table col:nth-child(1) { width: 8%; }
+  .standings-race-table col:nth-child(2) { width: 30%; }
+  .standings-race-table col:nth-child(3) { width: 14%; }
+  .standings-race-table col:nth-child(4) { width: 12%; }
+  .standings-race-table col:nth-child(5) { width: 10%; }
+  .standings-race-table col:nth-child(6) { width: 13%; }
+  .standings-race-table col:nth-child(7) { width: 13%; }
+}
+
+@media (min-width: 1280px) {
+  .standings-race-table .standings-race-col {
+    display: table-cell;
+  }
+
+  .standings-race-table col.standings-race-col {
+    display: table-column;
+  }
+
+  .standings-race-inline {
+    display: none;
+  }
+}
+
+.players-directory-table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+@media (max-width: 639px) {
+  .players-directory-table {
+    table-layout: auto;
+  }
+}
+
+.players-directory-table th,
+.players-directory-table td {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.players-directory-table thead th {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 .hi-pro-card {

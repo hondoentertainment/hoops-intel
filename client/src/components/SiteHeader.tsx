@@ -629,7 +629,7 @@ export default function SiteHeader({
                 Hoops Intel
               </a>
               <span className="sr-only">Daily NBA Intelligence</span>
-              <span className="text-xs truncate uppercase tracking-[0.06em]" style={{ color: "var(--hi-muted,#686359)", fontFamily: "var(--hi-font-mono, ui-monospace)" }}>
+              <span className="hidden lg:inline text-xs uppercase tracking-[0.06em] whitespace-nowrap" style={{ color: "var(--hi-muted,#686359)", fontFamily: "var(--hi-font-mono, ui-monospace)" }}>
                 {headerDateLabel(editionBadge ?? pulseEdition.date)} · {pulseEdition.edition.replace(/^Vol\.\s*\d+\s*·\s*/i, "")}
               </span>
             </div>
@@ -644,7 +644,7 @@ export default function SiteHeader({
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="hidden md:flex items-center justify-between gap-3 min-h-11 w-[min(100%,18.75rem)] px-3.5 rounded-full text-sm whitespace-nowrap shrink-0"
+                className="hidden md:flex items-center justify-between gap-3 min-h-11 w-[min(100%,18.75rem)] min-w-0 max-w-[18.75rem] px-3.5 rounded-full text-sm whitespace-nowrap shrink"
                 style={{
                   background: "var(--hi-surface,#fff)",
                   border: "1px solid var(--hi-control-border,#827C70)",

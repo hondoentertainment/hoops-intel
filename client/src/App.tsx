@@ -216,6 +216,9 @@ export default function App() {
             <Route path="/power-rankings" component={PowerRankings} />
             <Route path="/awards" component={AwardRaces} />
             <Route path="/league-leaders" component={LeagueLeaders} />
+            <Route path="/leaders">
+              <RedirectTo href="/league-leaders" />
+            </Route>
             <Route path="/tonight" component={Tonight} />
             <Route path="/players" component={Players} />
             <Route path="/card/:player" component={PlayerCard} />
