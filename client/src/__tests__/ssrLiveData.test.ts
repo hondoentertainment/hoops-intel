@@ -14,6 +14,7 @@ import {
   SSR_LIVE_SCRIPT_ID,
 } from "../lib/ssrLiveData";
 import type { PlayerHealthPayload } from "../lib/playerHealth";
+import { snapshotForRoute, type SsrLiveCatalog } from "../lib/ssrLiveFetch";
 
 const health: PlayerHealthPayload = {
   updatedAt: "2026-12-21T01:25:02.604Z",
@@ -179,5 +180,37 @@ describe("SSR live snapshot", () => {
     expect(document.getElementById(SSR_LIVE_SCRIPT_ID)).toBeTruthy();
     expect(peekSsrHealth().data?.players[0]?.name).toBe("Anthony Edwards");
     expect(serializeSsrLiveSnapshot(snapshot)).not.toContain("<");
+  });
+
+  it("keeps the full health roster so later team pages are not scoped to the first club", () => {
+    const lakers = {
+      ...health.players[0]!,
+      id: "3945274",
+      name: "Luka Doncic",
+      slug: "luka-doncic",
+      teamAbbr: "LAL",
+      teamName: "Los Angeles Lakers",
+      status: "Day-to-Day" as const,
+      injuryType: "Calf",
+    };
+    const catalog: SsrLiveCatalog = {
+      health: { ...health, players: [...health.players, lakers] },
+      healthAttempted: true,
+      healthFailed: false,
+      form: new Map(),
+      season: new Map(),
+      teamResults: new Map(),
+    };
+    const min = snapshotForRoute("/team/min", catalog);
+    expect(min.health?.players.map((player) => player.teamAbbr).sort()).toEqual(["LAL", "MIN"]);
+    const injuries = resolveTeamInjuries({
+      team: "LAL",
+      morning: [],
+      live: min.health,
+      liveLoading: false,
+      liveFailed: false,
+    });
+    expect(injuries.source).toBe("live");
+    expect(injuries.rows.map((row) => row.player)).toEqual(["Luka Doncic"]);
   });
 });

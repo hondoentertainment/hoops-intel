@@ -138,24 +138,6 @@ export async function prepareSsrLiveCatalog(routes: string[]): Promise<SsrLiveCa
   return catalog;
 }
 
-function slimHealth(payload: PlayerHealthPayload, opts: { team?: string; slug?: string; espnId?: number | null }): PlayerHealthPayload {
-  const team = opts.team?.trim().toUpperCase() ?? "";
-  const slug = opts.slug?.trim().toLowerCase() ?? "";
-  const espnId = opts.espnId != null ? String(opts.espnId) : "";
-  const players = payload.players.filter((player) => {
-    if (team && player.teamAbbr === team) return true;
-    if (slug && player.slug === slug) return true;
-    if (espnId && player.id === espnId) return true;
-    return false;
-  });
-  return {
-    ...payload,
-    games: [],
-    teams: payload.teams.filter((row) => !team || row.abbr === team),
-    players,
-  };
-}
-
 export function snapshotForRoute(route: string, catalog: SsrLiveCatalog): SsrLiveSnapshot {
   const snapshot = emptySsrLiveSnapshot();
   snapshot.healthAttempted = catalog.healthAttempted;
@@ -165,8 +147,7 @@ export function snapshotForRoute(route: string, catalog: SsrLiveCatalog): SsrLiv
   if (player) {
     const slug = decodeURIComponent(player[1] ?? "").toLowerCase();
     const espnId = espnIdForSlug(slug);
-    const team = espnRosterProfile(slug)?.team || compareCandidateBySlug(slug)?.team || "";
-    snapshot.health = catalog.health ? slimHealth(catalog.health, { team, slug, espnId }) : null;
+    snapshot.health = catalog.health;
     if (espnId != null) {
       const form = catalog.form.get(espnId);
       const season = catalog.season.get(espnId);
@@ -181,7 +162,7 @@ export function snapshotForRoute(route: string, catalog: SsrLiveCatalog): SsrLiv
   const team = /^\/team\/([^/]+)$/i.exec(route);
   if (team) {
     const abbr = resolveTeamAbbr(team[1] ?? "") ?? "";
-    snapshot.health = catalog.health && abbr ? slimHealth(catalog.health, { team: abbr }) : catalog.health;
+    snapshot.health = catalog.health;
     if (abbr) {
       const results = catalog.teamResults.get(abbr);
       if (results) snapshot.teamResults[abbr] = results;
