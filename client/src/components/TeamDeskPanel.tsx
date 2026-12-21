@@ -8,7 +8,7 @@ import {
   type FeedStatus,
   type TeamDeskModel,
 } from "../lib/teamDesk";
-import { peekSsrSchedule, peekSsrTeamResults } from "../lib/ssrLiveData";
+import { peekSsrSchedule, peekSsrStandings, peekSsrTeamResults } from "../lib/ssrLiveData";
 import { readTeamResults, type TeamResultsPayload } from "../lib/teamResults";
 import { useStandings } from "../lib/useStandings";
 import { DeskChart, deskBorder, deskBrand, deskDisplay, deskFocus, deskInk, deskLine, deskMuted, deskSurface } from "./DeskChart";
@@ -25,6 +25,7 @@ export function useTeamDesk(input: {
   const standings = useStandings();
   const seededArc = abbr ? peekSsrTeamResults(abbr) : null;
   const seededSlate = peekSsrSchedule();
+  const seededStandingsStamp = peekSsrStandings().data?.fetchedAt ?? 0;
   const [tracked, setTracked] = useState(abbr);
   const [arcStatus, setArcStatus] = useState<FeedStatus>(
     !abbr ? "error" : seededArc?.status === "ready" ? "ready" : seededArc?.status === "error" ? "error" : "loading",
@@ -34,28 +35,30 @@ export function useTeamDesk(input: {
     !abbr ? "error" : seededSlate.status === "ready" ? "ready" : seededSlate.status === "error" ? "error" : "loading",
   );
   const [slate, setSlate] = useState<SeasonSchedule | null>(seededSlate.payload);
-  const [slateStamp, setSlateStamp] = useState(0);
+  const [slateStamp, setSlateStamp] = useState(
+    seededSlate.status === "ready" && seededStandingsStamp ? seededStandingsStamp : 0,
+  );
   const standingsStamp = standings.data?.fetchedAt ?? 0;
 
   if (tracked !== abbr) {
     setTracked(abbr);
     const nextArc = abbr ? peekSsrTeamResults(abbr) : null;
     const nextSlate = peekSsrSchedule();
+    const canSeedSlate =
+      nextSlate.status === "ready" && seededStandingsStamp !== 0 && standingsStamp === seededStandingsStamp;
     setArc(nextArc?.payload ?? null);
     setArcStatus(!abbr ? "error" : nextArc?.status === "ready" ? "ready" : nextArc?.status === "error" ? "error" : "loading");
-    setSlate(nextSlate.payload);
-    setSlateStatus(!abbr ? "error" : nextSlate.status === "ready" ? "ready" : nextSlate.status === "error" ? "error" : "loading");
+    setSlate(canSeedSlate ? nextSlate.payload : null);
+    setSlateStatus(
+      !abbr ? "error" : canSeedSlate ? "ready" : nextSlate.status === "error" ? "error" : "loading",
+    );
+    setSlateStamp(canSeedSlate ? seededStandingsStamp : 0);
   }
 
   if (slateStamp !== standingsStamp) {
     setSlateStamp(standingsStamp);
-    if (standingsStamp) {
-      const nextSlate = peekSsrSchedule();
-      if (nextSlate.status !== "ready") {
-        setSlate(null);
-        setSlateStatus(abbr ? "loading" : "error");
-      }
-    }
+    setSlate(null);
+    if (standingsStamp) setSlateStatus(abbr ? "loading" : "error");
   }
 
   useEffect(() => {
@@ -93,8 +96,12 @@ export function useTeamDesk(input: {
     let active = true;
     // Drop the previous slate before the new one arrives. A fresh standings
     // table already includes games that finished while this tab was hidden.
-    // Keep a baked prerender slate on screen until the live pull replaces it.
-    if (peekSsrSchedule().status !== "ready") {
+    // Keep the baked slate only while the board is still the build-time table.
+    const keepSeededSlate =
+      peekSsrSchedule().status === "ready" &&
+      seededStandingsStamp !== 0 &&
+      standingsStamp === seededStandingsStamp;
+    if (!keepSeededSlate) {
       setSlate(null);
       setSlateStatus("loading");
     }

@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { TeamDeskView, useTeamDesk } from "../components/TeamDeskPanel";
 import { emptySsrLiveSnapshot, setSsrLiveSnapshot } from "../lib/ssrLiveData";
@@ -89,6 +89,45 @@ describe("team desk prerender snapshot", () => {
     expect(screen.queryByText(/Checking the ESPN schedule for the season arc/)).toBeNull();
     expect(screen.getByTestId("desk-slate")).toHaveTextContent("at BOS");
     expect(screen.getByText(/1 decided regular-season game/)).toBeInTheDocument();
+  });
+
+  it("drops the seeded slate when live standings advance past the build", async () => {
+    const seeded = board();
+    setSsrLiveSnapshot({
+      ...emptySsrLiveSnapshot(),
+      standings: seeded,
+      standingsAttempted: true,
+      standingsFailed: false,
+      schedule: SCHEDULE,
+      scheduleAttempted: true,
+      scheduleFailed: false,
+      teamResults: {
+        SAS: {
+          team: "SAS",
+          seasonLabel: "2026-27",
+          games: [{ date: "2026-12-19", opponent: "MIN", home: true, teamScore: 110, oppScore: 100, win: true }],
+        },
+      },
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes("/api/standings")) {
+          return new Response(JSON.stringify({ ...seeded, fetchedAt: seeded.fetchedAt + 60_000 }), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          });
+        }
+        return new Promise(() => undefined);
+      }),
+    );
+    render(<Probe />);
+    expect(screen.getByTestId("desk-slate")).toHaveTextContent("at BOS");
+    await waitFor(() => {
+      expect(screen.queryByTestId("desk-slate")).toBeNull();
+      expect(screen.getByText(/Checking standings and the remaining slate/)).toBeInTheDocument();
+    });
   });
 
   it("uses the unavailable copy when the build-time board pull failed", () => {
