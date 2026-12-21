@@ -604,6 +604,14 @@
       "destination": "/api/team-feed?team=:abbr"
     },
     {
+      "source": "/team/:abbr/schedule.ics",
+      "destination": "/api/team-calendar?team=:abbr"
+    },
+    {
+      "source": "/schedule.ics",
+      "destination": "/api/team-calendar"
+    },
+    {
       "source": "/team/atl",
       "destination": "/spa.html"
     },
@@ -1125,6 +1133,32 @@
         {
           "key": "Content-Type",
           "value": "application/rss+xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, s-maxage=3600"
+        }
+      ]
+    },
+    {
+      "source": "/team/:abbr/schedule.ics",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/calendar; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, s-maxage=3600"
+        }
+      ]
+    },
+    {
+      "source": "/schedule.ics",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/calendar; charset=utf-8"
         },
         {
           "key": "Cache-Control",
@@ -1760,6 +1794,9 @@
     },
     "api/team-feed.ts": {
       "maxDuration": 10
+    },
+    "api/team-calendar.ts": {
+      "maxDuration": 30
     }
   }
 }

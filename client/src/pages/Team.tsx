@@ -11,7 +11,7 @@ import { TEAM_NAMES, canonicalTeamPath, resolveTeamAbbr } from "../lib/identity"
 import ToolPageLayout from "../components/ToolPageLayout";
 import NotFound from "./NotFound";
 import ShareKit from "../components/ShareKit";
-import { TeamHubBoard, TeamRssLink } from "../components/TeamHubBoard";
+import { TeamFollowLinks, TeamHubBoard } from "../components/TeamHubBoard";
 import { useTeamHubFeeds } from "../lib/useTeamHubFeeds";
 import { formatRestOutlook } from "../lib/teamSchedule";
 import { teamShare } from "../lib/shareKit";
@@ -322,7 +322,7 @@ export default function Team() {
             resultsStatus={hub.resultsStatus}
           />
           <div style={{ marginTop: 8 }}>
-            <TeamRssLink abbr={abbr} fullName={fullName} />
+            <TeamFollowLinks abbr={abbr} fullName={fullName} />
           </div>
         </div>
 

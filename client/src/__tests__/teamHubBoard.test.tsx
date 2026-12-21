@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { TeamHubBoard } from "../components/TeamHubBoard";
+import { TeamCalendarLinks, TeamFollowLinks, TeamHubBoard } from "../components/TeamHubBoard";
 import { getGameCenterById } from "../lib/gameCenter";
 import { gamePreviews } from "../lib/pulseData";
 
@@ -43,5 +43,26 @@ describe("TeamHubBoard", () => {
     expect(rows[0]).toHaveAttribute("href", `/game/${preview!.gameId}`);
     expect(rows[1]?.tagName).toBe("DIV");
     expect(rows[1]).not.toHaveAttribute("href");
+  });
+
+  it("offers subscribe and download calendar actions with 44px targets", () => {
+    render(<TeamFollowLinks abbr="MIN" fullName="Minnesota Timberwolves" />);
+    const subscribe = screen.getByTestId("team-calendar-subscribe");
+    const download = screen.getByTestId("team-calendar-download");
+    expect(subscribe).toHaveAttribute("href", "webcal://hoopsintel.net/team/min/schedule.ics");
+    expect(download).toHaveAttribute("href", "https://hoopsintel.net/team/min/schedule.ics");
+    expect(subscribe).toHaveTextContent("Subscribe (.ics)");
+    expect(download).toHaveTextContent("Download .ics");
+    expect(subscribe).toHaveStyle({ minHeight: "44px" });
+    expect(download).toHaveStyle({ minHeight: "44px" });
+    expect(screen.getByTestId("team-rss-link")).toHaveAttribute("href", "/team/min/feed.xml");
+  });
+
+  it("keeps calendar links on the canonical team slug", () => {
+    render(<TeamCalendarLinks abbr="lal" />);
+    expect(screen.getByTestId("team-calendar-subscribe")).toHaveAttribute(
+      "href",
+      "webcal://hoopsintel.net/team/lal/schedule.ics",
+    );
   });
 });

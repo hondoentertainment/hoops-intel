@@ -107,6 +107,7 @@ const DESK_APIS = {
   "/api/player-health": { entry: "api/_lib/playerHealthProxy.ts", exportName: "handlePlayerHealthRequest" },
   "/api/og": { entry: "api/og.ts", exportName: "default" },
   "/api/team-feed": { entry: "api/_lib/teamFeed.ts", exportName: "handleTeamFeedRequest" },
+  "/api/team-calendar": { entry: "api/_lib/teamCalendar.ts", exportName: "handleTeamCalendarRequest" },
   "/api/team-intel": { entry: "api/team-intel.ts", exportName: "handleTeamIntelRequest" },
   "/api/rest-context": { entry: "api/_lib/restContextProxy.ts", exportName: "handleRestContextRequest" },
 };
@@ -141,13 +142,21 @@ function teamFeedPath(pathname: string): string | null {
   return match ? `/api/team-feed?team=${encodeURIComponent(match[1] ?? "")}` : null;
 }
 
+function teamCalendarPath(pathname: string): string | null {
+  if (pathname === "/schedule.ics") return "/api/team-calendar";
+  const match = /^\/team\/([^/]+)\/schedule\.ics$/i.exec(pathname);
+  return match ? `/api/team-calendar?team=${encodeURIComponent(match[1] ?? "")}` : null;
+}
+
 function deskDevApi() {
   return async (req, res, next) => {
     const raw = req.url || "";
     const pathOnly = raw.split("?")[0];
     const feed = teamFeedPath(pathOnly);
-    const apiPath = feed ? "/api/team-feed" : pathOnly;
-    const apiUrl = feed ? feed : raw;
+    const calendar = teamCalendarPath(pathOnly);
+    const rewritten = feed ?? calendar;
+    const apiPath = rewritten ? rewritten.split("?")[0] : pathOnly;
+    const apiUrl = rewritten ?? raw;
     if ((req.method !== "GET" && req.method !== "HEAD") || !DESK_APIS[apiPath]) {
       next();
       return;
