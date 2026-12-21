@@ -1,8 +1,17 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { TeamCalendarLinks, TeamFollowLinks, TeamHubBoard } from "../components/TeamHubBoard";
+import {
+  TeamCalendarLinks,
+  TeamFollowLinks,
+  TeamHubBoard,
+  PlayerHubHeader,
+  TeamHubHeader,
+  TeamNextEightStrip,
+} from "../components/TeamHubBoard";
+import { playerShare } from "../lib/shareKit";
 import { getGameCenterById } from "../lib/gameCenter";
 import { gamePreviews } from "../lib/pulseData";
+import { teamShare } from "../lib/shareKit";
 
 describe("TeamHubBoard", () => {
   it("links upcoming games only when a Game Center page exists", () => {
@@ -51,7 +60,7 @@ describe("TeamHubBoard", () => {
     const download = screen.getByTestId("team-calendar-download");
     expect(subscribe).toHaveAttribute("href", "webcal://hoopsintel.net/team/min/schedule.ics");
     expect(download).toHaveAttribute("href", "https://hoopsintel.net/team/min/schedule.ics");
-    expect(subscribe).toHaveTextContent("Subscribe (.ics)");
+    expect(subscribe).toHaveTextContent("Subscribe .ics");
     expect(download).toHaveTextContent("Download .ics");
     expect(subscribe).toHaveStyle({ minHeight: "44px" });
     expect(download).toHaveStyle({ minHeight: "44px" });
@@ -64,5 +73,138 @@ describe("TeamHubBoard", () => {
       "href",
       "webcal://hoopsintel.net/team/lal/schedule.ics",
     );
+  });
+
+  it("puts the next eight games above the fold with rest and back-to-back labels", () => {
+    render(
+      <TeamNextEightStrip
+        abbr="MIN"
+        scheduleStatus="ready"
+        upcoming={[
+          {
+            id: "PHX-MIN-20261221",
+            date: "2026-12-21",
+            opponent: "PHX",
+            home: true,
+            restDays: 2,
+            backToBack: false,
+          },
+          {
+            id: "MIN-DEN-20261228",
+            date: "2026-12-28",
+            opponent: "DEN",
+            home: false,
+            restDays: 0,
+            backToBack: true,
+          },
+        ]}
+      />,
+    );
+    expect(screen.getByRole("heading", { name: /Next 8 games/i })).toBeInTheDocument();
+    expect(screen.getByText("vs PHX")).toBeInTheDocument();
+    expect(screen.getByText("2 days rest")).toBeInTheDocument();
+    expect(screen.getByText("at DEN")).toBeInTheDocument();
+    expect(screen.getByText("Back-to-back")).toBeInTheDocument();
+    const scroller = screen.getByTestId("team-next-eight-scroller");
+    expect(scroller).toHaveStyle({ overflowX: "visible" });
+  });
+
+  it("keeps compact next-eight cards wide enough for rest labels", () => {
+    render(
+      <TeamNextEightStrip
+        abbr="MIN"
+        compact
+        scheduleStatus="ready"
+        upcoming={[
+          {
+            id: "MIN-MIL-20261223",
+            date: "2026-12-23",
+            opponent: "MIL",
+            home: false,
+            restDays: 1,
+            backToBack: false,
+          },
+        ]}
+      />,
+    );
+    const card = screen.getByTestId("team-next-eight-game");
+    expect(card).toHaveStyle({ width: "100%" });
+    expect(card.parentElement).toHaveStyle({ width: "calc((100% - 8px) / 2)" });
+    expect(screen.getByText("1 day rest")).toBeInTheDocument();
+    expect(screen.getByTestId("team-next-eight-scroller")).toHaveStyle({ overflowX: "auto" });
+  });
+
+  it("renders one team action bar with follow, calendar, share, compare, and RSS", () => {
+    render(
+      <TeamHubHeader
+        abbr="MIN"
+        fullName="Minnesota Timberwolves"
+        conferenceLabel="Western Conference"
+        record="20-9"
+        streak="L2"
+        last10="7-3"
+        sharePayload={teamShare({ abbr: "MIN", name: "Minnesota Timberwolves", record: "20-9" })}
+        upcoming={[]}
+        scheduleStatus="ready"
+      />,
+    );
+    expect(screen.getByTestId("team-hub-header")).toBeInTheDocument();
+    expect(screen.getByTestId("team-hub-action-bar")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Follow MIN" })).toHaveStyle({ minHeight: "44px" });
+    expect(screen.getByTestId("team-calendar-subscribe")).toHaveStyle({ minHeight: "44px" });
+    expect(screen.getByRole("button", { name: "Share ▾" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Season compare" })).toHaveAttribute("href", "/tools/compare");
+    expect(screen.getByTestId("team-rss-link")).toHaveAttribute("href", "/team/min/feed.xml");
+    fireEvent.click(screen.getByRole("button", { name: "Share ▾" }));
+    expect(screen.getByRole("menuitem", { name: "Copy Reddit team snapshot" })).toBeInTheDocument();
+  });
+});
+
+describe("PlayerHubHeader", () => {
+  it("keeps compare, share, team hub, and player health in one action bar", () => {
+    render(
+      <PlayerHubHeader
+        name="Anthony Edwards"
+        slug="anthony-edwards"
+        kicker="Player profile"
+        teamLine="Minnesota Timberwolves · MIN"
+        teamCode="MIN"
+        availability={{
+          kind: "listed",
+          label: "Out",
+          injury: "Knee",
+          asOf: "December 20, 2026",
+          source: "live",
+          sourceLabel: "Live ESPN",
+          healthHref: "/player-health?team=MIN",
+        }}
+        season={{
+          pts: 27.1,
+          reb: 5.4,
+          ast: 4.2,
+          stl: null,
+          blk: null,
+          to: null,
+          min: null,
+          fg: null,
+          tp: null,
+          ft: null,
+          gp: null,
+          pf: null,
+        }}
+        showCompare
+        showTeamHub
+        healthHref="/player-health?team=MIN"
+        sharePayload={playerShare({ name: "Anthony Edwards", slug: "anthony-edwards", team: "MIN" })}
+      />,
+    );
+    expect(screen.getByRole("heading", { level: 1, name: "Anthony Edwards" })).toBeInTheDocument();
+    expect(screen.getByTestId("player-injury-badge")).toHaveTextContent("Out");
+    expect(screen.getByTestId("player-hub-season-line")).toHaveTextContent("27.1");
+    expect(screen.getByTestId("player-compare-cta")).toHaveAttribute("href", "/tools/compare?a=anthony-edwards");
+    expect(screen.getByRole("link", { name: "Team hub · MIN" })).toHaveAttribute("href", "/team/min");
+    expect(screen.getByRole("link", { name: "Player health" })).toHaveAttribute("href", "/player-health?team=MIN");
+    expect(screen.getByRole("button", { name: "Share ▾" })).toHaveStyle({ minHeight: "44px" });
+    expect(screen.queryByText("Share Card")).toBeNull();
   });
 });

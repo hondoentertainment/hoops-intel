@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from "react";
-import PlayerAvatar from "../PlayerAvatar";
+import { PlayerHubHeader } from "../TeamHubBoard";
 import { PlayerToolLinks } from "../PlayerToolLinks";
+import type { ShareKitPayload } from "../../lib/shareKit";
+import type { SeasonStatLine } from "../../lib/playerSeasonStats";
 import ErrorBlock from "../ErrorBlock";
 import { EmptyState, EnhancedButton } from "../enhanced/EnhancedUi";
 import { teamName } from "../../lib/identity";
@@ -73,7 +75,8 @@ export default function MobilePlayer({
   intelUnavailable,
   topAwards,
   desk,
-  shareKit,
+  season = null,
+  sharePayload,
 }: {
   name: string;
   slug: string;
@@ -98,7 +101,8 @@ export default function MobilePlayer({
   intelUnavailable: boolean;
   topAwards: number;
   desk?: ReactNode;
-  shareKit?: ReactNode;
+  season?: SeasonStatLine | null;
+  sharePayload: ShareKitPayload;
 }) {
   const card = frame?.live ? phonePulseCard(pulse) : null;
   const relatedGames = recentGames.filter((game) => game.href && game.href !== lastGame?.href);
@@ -189,72 +193,35 @@ export default function MobilePlayer({
             {roster.detail}
           </p>
         ) : null}
-        <div aria-hidden style={{ width: 64, height: 64 }}>
-          <PlayerAvatar name={name} team={teams[0]} size={64} />
-        </div>
-        <div style={{ minWidth: 0 }}>
-          <p
-            style={{
-              margin: 0,
-              fontSize: 12,
-              lineHeight: "16px",
-              fontWeight: 700,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              color: "var(--hi-brand,#C8102E)",
-            }}
-          >
-            {kicker}
+        <PlayerHubHeader
+          name={name}
+          slug={slug}
+          kicker={kicker}
+          teamLine={
+            frame?.showTeamLinks
+              ? `${teamName(teams[0] ?? "")}${teams[0] ? ` · ${teams[0]}` : ""}${availability?.kind === "listed" && availability.injury ? ` · ${availability.injury}` : ""}`
+              : (frame?.teamValue ?? "Not on a current NBA roster")
+          }
+          teamCode={frame?.showTeamLinks ? teams[0] : undefined}
+          availability={availability}
+          season={season}
+          showCompare={showCompare}
+          showTeamHub={Boolean(frame?.showTeamLinks && teams[0])}
+          healthHref={availability?.healthHref ?? "/player-health"}
+          sharePayload={sharePayload}
+          compact
+        />
+        {!frame?.showTeamLinks ? (
+          <span data-testid="mobile-player-team" style={{ fontSize: 15, lineHeight: "22px", color: muted }}>
+            {frame?.teamValue ?? "Not on a current NBA roster"}
+          </span>
+        ) : null}
+        {availability ? (
+          <p style={{ margin: 0, fontSize: 13, lineHeight: "18px", color: muted }}>
+            Availability as of {availability.asOf}
+            {availability.source === "morning-wire" ? " · Morning wire" : ""}
           </p>
-          <h1
-            style={{
-              margin: "4px 0 0",
-              fontFamily: "var(--hi-font-display)",
-              fontSize: 30,
-              lineHeight: "34px",
-              fontWeight: 700,
-              letterSpacing: "-0.4px",
-              color: ink,
-              overflowWrap: "break-word",
-            }}
-          >
-            {name}
-          </h1>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8 }}>
-            {frame?.showTeamLinks
-              ? teams.map((team) => (
-                  <a
-                    key={team}
-                    href={`/team/${team.toLowerCase()}`}
-                    className={focusRing}
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      minHeight: 44,
-                      padding: "0 2px",
-                      color: ink,
-                      fontSize: 15,
-                      fontWeight: 650,
-                      textDecoration: "underline",
-                      textUnderlineOffset: 3,
-                    }}
-                  >
-                    {teamName(team)} · {team}
-                  </a>
-                ))
-              : (
-                  <span data-testid="mobile-player-team" style={{ fontSize: 15, lineHeight: "22px", color: muted }}>
-                    {frame?.teamValue ?? "Not on a current NBA roster"}
-                  </span>
-                )}
-          </div>
-          {availability ? (
-            <p style={{ margin: "8px 0 0", fontSize: 14, lineHeight: "20px", color: ink }}>
-              <span style={{ fontWeight: 700 }}>{availability.label}</span>
-              <span style={{ color: muted }}>{` · ${availability.sourceLabel} · as of ${availability.asOf}`}</span>
-            </p>
-          ) : null}
-        </div>
+        ) : null}
       </header>
 
       {intelUnavailable ? (
@@ -372,32 +339,9 @@ export default function MobilePlayer({
       ) : null}
 
       {desk ? <div style={{ padding: "16px 16px 0" }}>{desk}</div> : null}
-      {shareKit ? <div style={{ padding: "0 16px" }}>{shareKit}</div> : null}
 
       <div data-testid="mobile-player-stats" style={{ display: "flex", flexDirection: "column", gap: 16, padding: "16px 16px 0" }}>
         {card && card.stats.length > 0 ? <StatGrid heading="Counting line" stats={card.stats} /> : null}
-
-        {showCompare ? (
-          <a
-            href={`/tools/compare?a=${encodeURIComponent(slug)}`}
-            className={focusRing}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              minHeight: 44,
-              borderRadius: 999,
-              background: "var(--hi-cta,#14120B)",
-              color: "var(--hi-cta-ink,#F6F4EF)",
-              fontSize: 15,
-              fontWeight: 650,
-              textDecoration: "underline",
-              textUnderlineOffset: 3,
-            }}
-          >
-            Compare {name}
-          </a>
-        ) : null}
 
         {lastGame ? (
           <section

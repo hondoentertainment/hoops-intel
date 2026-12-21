@@ -3,16 +3,14 @@ import { useLocation, useParams } from "wouter";
 import {
   seriesForTeam, playoffSeriesOpponent, playoffSeriesForMatchup } from "../lib/playoffData";
 import { nextPendingGame } from "../lib/playoffAnalytics";
-import { getTeamColor } from "../lib/teamColors";
-import TeamLogo from "../components/TeamLogo";
 import { slugify } from "../lib/searchUtils";
 import { useMetaTags } from "../lib/useMetaTags";
 import { TEAM_NAMES, canonicalTeamPath, resolveTeamAbbr } from "../lib/identity";
 import ToolPageLayout from "../components/ToolPageLayout";
 import NotFound from "./NotFound";
-import ShareKit from "../components/ShareKit";
-import { TeamFollowLinks, TeamHubBoard } from "../components/TeamHubBoard";
+import { HubTabs, TeamHubBoard, TeamHubHeader } from "../components/TeamHubBoard";
 import { useTeamHubFeeds } from "../lib/useTeamHubFeeds";
+import { useStandings } from "../lib/useStandings";
 import { formatRestOutlook } from "../lib/teamSchedule";
 import { teamShare } from "../lib/shareKit";
 import ErrorBlock from "../components/ErrorBlock";
@@ -28,7 +26,10 @@ import { TeamDeskView, useTeamDesk } from "../components/TeamDeskPanel";
 import type { EditionRecord } from "../lib/teamDesk";
 import type { PhoneStandingSlice } from "../lib/mobileDesk";
 
-function editionStanding(row: (typeof eastStandings)[number]): PhoneStandingSlice {
+function editionStanding(
+  row: (typeof eastStandings)[number],
+  splits?: { home?: string; away?: string },
+): PhoneStandingSlice {
   return {
     team: row.team,
     conf: row.conf === "east" ? "east" : "west",
@@ -39,6 +40,8 @@ function editionStanding(row: (typeof eastStandings)[number]): PhoneStandingSlic
     gb: row.gb,
     streak: row.streak,
     last10: row.last10,
+    home: splits?.home,
+    away: splits?.away,
   };
 }
 
@@ -66,6 +69,8 @@ export default function Team() {
   const teamIntel = fetchedIntel?.abbr === abbr ? fetchedIntel.data : localIntel;
   const [intelUnavailable, setIntelUnavailable] = useState(false);
   const health = usePlayerHealth();
+  const liveStandings = useStandings();
+  const [hubTab, setHubTab] = useState<"overview" | "schedule" | "editions">("overview");
 
   useEffect(() => {
     if (!abbr || !fullName) return;
@@ -163,9 +168,24 @@ export default function Team() {
     );
   }
 
-  const teamColor = getTeamColor(abbr);
   const updatedDisplay = isoToDisplayDate(teamIntel.updatedAt);
   const standing = teamIntel.standing;
+  const liveRow = liveStandings.data
+    ? [...liveStandings.data.east, ...liveStandings.data.west].find((row) => row.team === abbr)
+    : undefined;
+  const sharePayload = teamShare({
+    abbr,
+    name: fullName,
+    record: standing ? `${standing.wins}-${standing.losses}` : undefined,
+    seed: standing ? `${standing.conf === "east" ? "East" : "West"} #${standing.rank}` : undefined,
+    recent: hub.recent,
+    upcoming: hub.upcoming.map((game) => ({
+      date: game.date,
+      opponent: game.opponent,
+      home: game.home,
+      restLabel: formatRestOutlook(game.restDays),
+    })),
+  });
   const teamGames = teamIntel.recentGames;
   const teamPreviews = teamIntel.previews;
   const teamInjuries = resolvedInjuries.rows;
@@ -189,8 +209,8 @@ export default function Team() {
           <MobileTeam
             abbr={abbr}
             fullName={fullName}
-            standing={standing ? editionStanding(standing) : null}
-            conference={(standing?.conf === "east" ? eastStandings : westStandings).map(editionStanding)}
+            standing={standing ? editionStanding(standing, liveRow) : null}
+            conference={(standing?.conf === "east" ? eastStandings : westStandings).map((row) => editionStanding(row))}
             recentGames={teamGames}
             previews={teamPreviews}
             editions={teamEditions}
@@ -220,25 +240,7 @@ export default function Team() {
             recent={hub.recent}
             scheduleStatus={hub.scheduleStatus}
             resultsStatus={hub.resultsStatus}
-            share={
-              <ShareKit
-                payload={teamShare({
-                  abbr,
-                  name: fullName,
-                  record: standing ? `${standing.wins}-${standing.losses}` : undefined,
-                  seed: standing ? `${standing.conf === "east" ? "East" : "West"} #${standing.rank}` : undefined,
-                  recent: hub.recent,
-                  upcoming: hub.upcoming.map((game) => ({
-                    date: game.date,
-                    opponent: game.opponent,
-                    home: game.home,
-                    restLabel: formatRestOutlook(game.restDays),
-                  })),
-                })}
-                heading="Share this team"
-                redditLabel="Copy Reddit team snapshot"
-              />
-            }
+            sharePayload={sharePayload}
           />
         </div>
         <div className="hi-wide-only">
@@ -251,98 +253,75 @@ export default function Team() {
             />
           </div>
         )}
-        {/* Team Header */}
-        <div
-          className="enhanced-card p-6 mb-6"
-          style={{ borderLeft: `4px solid ${teamColor}` }}
-        >
-          <div className="flex items-start justify-between flex-wrap gap-4">
-            <div className="flex items-center gap-4">
-              <TeamLogo team={abbr} size={64} />
-              <div>
-                <p className="enhanced-kicker mb-1">Team profile</p>
-                <h1 className="editorial-heading text-[var(--hi-text,#0a0a0a)] text-3xl mb-1 max-md:text-[1.5rem]">{fullName}</h1>
-                <div className="text-sm" style={{ color: "var(--hi-muted,#5c5c58)" }}>
-                  {standing?.conf === "east" ? "Eastern" : "Western"} Conference
-                </div>
-                {updatedDisplay ? (
-                  <p
-                    className="text-xs mt-1"
-                    data-testid="team-last-updated"
-                    style={{ color: "var(--hi-text-secondary,#5c5c58)" }}
-                  >
-                    {lastUpdatedStamp(updatedDisplay)}
-                  </p>
-                ) : null}
-              </div>
-            </div>
-            {standing && (
-              <div className="text-right">
-                <div className="mono-data text-3xl font-bold text-white">
-                  {standing.wins}-{standing.losses}
-                </div>
-                <div className="section-label">
-                  {standing.conf === "east" ? "EAST" : "WEST"} #{standing.rank}
-                </div>
-                <div className="flex items-center gap-2 justify-end mt-1">
-                  <span
-                    className="mono-data text-xs"
-                    style={{
-                      color: standing.streak.startsWith("W") ? "#10B981" : "#F43F5E",
-                    }}
-                  >
-                    {standing.streak}
-                  </span>
-                  <span className="mono-data text-xs" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
-                    L10: {standing.last10}
-                  </span>
-                </div>
-              </div>
-            )}
-          </div>
+        <div className="mb-6" data-testid="team-last-updated">
+          <TeamHubHeader
+            abbr={abbr}
+            fullName={fullName}
+            conferenceLabel={`${standing?.conf === "east" ? "Eastern" : "Western"} Conference`}
+            placeLabel={standing ? `${standing.rank}${standing.rank === 1 ? "st" : standing.rank === 2 ? "nd" : standing.rank === 3 ? "rd" : "th"}` : undefined}
+            updatedLabel={updatedDisplay ? lastUpdatedStamp(updatedDisplay) : undefined}
+            record={standing ? `${standing.wins}-${standing.losses}` : undefined}
+            streak={standing?.streak}
+            last10={standing?.last10}
+            home={liveRow?.home}
+            away={liveRow?.away}
+            gb={standing?.gb}
+            sharePayload={sharePayload}
+            upcoming={hub.upcoming}
+            scheduleStatus={hub.scheduleStatus}
+            onFullSchedule={() => setHubTab("schedule")}
+          />
         </div>
 
         <div className="mb-6">
+          <HubTabs
+            label="Team sections"
+            value={hubTab}
+            onChange={(id) => setHubTab(id as "overview" | "schedule" | "editions")}
+            tabs={[
+              { id: "overview", label: "Overview" },
+              { id: "schedule", label: "Schedule" },
+              { id: "editions", label: `Editions · ${teamEditions.length}` },
+            ]}
+          />
+        </div>
+
+        {hubTab === "schedule" ? (
+          <div className="mb-6">
+            <TeamHubBoard
+              abbr={abbr}
+              upcoming={hub.upcoming}
+              recent={hub.recent}
+              scheduleStatus={hub.scheduleStatus}
+              resultsStatus={hub.resultsStatus}
+            />
+          </div>
+        ) : null}
+
+        {hubTab === "editions" ? (
+          <div className="mb-6">
+            <div className="section-label mb-3">
+              ARCHIVE ({teamEditions.length} edition{teamEditions.length !== 1 ? "s" : ""})
+            </div>
+            <div className="space-y-3">
+              {teamEditions.map((ed: { id: string; displayDate?: string; headline?: string; subheadline?: string }) => (
+                <div key={ed.id} className="enhanced-card p-4">
+                  <div className="section-label mb-1">{ed.displayDate}</div>
+                  <h3 className="text-sm font-semibold text-white mb-1">{ed.headline}</h3>
+                  <p className="text-xs" style={{ color: "var(--hi-muted,#5c5c58)" }}>
+                    {ed.subheadline}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : null}
+
+        {hubTab === "overview" ? (
+        <>
+        <div className="mb-6">
           <TeamDeskView model={desk} testId="team-desk-take-wide" />
         </div>
-
-        <div
-          className="enhanced-card mb-6"
-          style={{
-            background: "var(--hi-bg-page,#F6F4EF)",
-            border: "1px solid #827C70",
-            padding: "16px 20px 12px",
-          }}
-        >
-          <TeamHubBoard
-            abbr={abbr}
-            upcoming={hub.upcoming}
-            recent={hub.recent}
-            scheduleStatus={hub.scheduleStatus}
-            resultsStatus={hub.resultsStatus}
-          />
-          <div style={{ marginTop: 8 }}>
-            <TeamFollowLinks abbr={abbr} fullName={fullName} />
-          </div>
-        </div>
-
-        <ShareKit
-          payload={teamShare({
-            abbr,
-            name: fullName,
-            record: standing ? `${standing.wins}-${standing.losses}` : undefined,
-            seed: standing ? `${standing.conf === "east" ? "East" : "West"} #${standing.rank}` : undefined,
-            recent: hub.recent,
-            upcoming: hub.upcoming.map((game) => ({
-              date: game.date,
-              opponent: game.opponent,
-              home: game.home,
-              restLabel: formatRestOutlook(game.restDays),
-            })),
-          })}
-          heading="Share this team"
-          redditLabel="Copy Reddit team snapshot"
-        />
 
         {playoffRow && (
           <div
@@ -473,28 +452,6 @@ export default function Team() {
               </div>
             )}
 
-            {/* Edition History */}
-            <div>
-              <div className="section-label mb-3">
-                ARCHIVE ({teamEditions.length} edition{teamEditions.length !== 1 ? "s" : ""})
-              </div>
-              <div className="space-y-3">
-                {teamEditions.slice(0, 10).map((ed: any) => (
-                  <div key={ed.id} className="enhanced-card p-4">
-                    <div className="section-label mb-1">{ed.displayDate}</div>
-                    <h3 className="text-sm font-semibold text-white mb-1">{ed.headline}</h3>
-                    <p className="text-xs" style={{ color: "var(--hi-muted,#5c5c58)" }}>
-                      {ed.subheadline}
-                    </p>
-                  </div>
-                ))}
-                {teamEditions.length > 10 && (
-                  <p className="text-xs text-center" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
-                    + {teamEditions.length - 10} more editions
-                  </p>
-                )}
-              </div>
-            </div>
           </div>
 
           {/* Sidebar */}
@@ -658,6 +615,8 @@ export default function Team() {
             )}
           </div>
         </div>
+        </>
+        ) : null}
         </div>
     </ToolPageLayout>
   );

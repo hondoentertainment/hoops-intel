@@ -126,4 +126,18 @@ describe("ShareKit", () => {
     expect(screen.getByRole("button", { name: "Downloaded!" })).toBeTruthy();
     expect(screen.getByRole("status")).toHaveTextContent("Downloaded!");
   });
+
+  it("opens a share menu from the hub action bar without a standalone card", async () => {
+    vi.mocked(copyShareText).mockResolvedValue(true);
+    const user = userEvent.setup();
+    render(<ShareKit payload={powerRankingsShare([row], "2026-27")} variant="menu" heading="Share this board" />);
+    expect(screen.queryByRole("heading", { name: "Share this board" })).toBeNull();
+    const trigger = screen.getByRole("button", { name: "Share ▾" });
+    expect(trigger).toHaveStyle({ minHeight: "44px" });
+    await user.click(trigger);
+    expect(screen.getByRole("menu", { name: "Share this board" })).toBeInTheDocument();
+    await user.click(screen.getByRole("menuitem", { name: "Copy for X" }));
+    await waitFor(() => expect(copyShareText).toHaveBeenCalled());
+    expect(screen.getByRole("status")).toHaveTextContent("Copied!");
+  });
 });

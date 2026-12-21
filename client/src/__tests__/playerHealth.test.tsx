@@ -6,6 +6,7 @@ import { ToastProvider } from "../contexts/ToastContext";
 import RouteSeo from "../components/RouteSeo";
 import PlayerHealth from "../pages/PlayerHealth";
 import type { PlayerHealthPayload, PlayerHealthPlayer } from "../lib/playerHealth";
+import { nbaTodayYyyymmdd, shiftYyyymmdd } from "../lib/playerHealth";
 import { resetPlayerHealthCache } from "../lib/usePlayerHealth";
 
 function player(partial: Partial<PlayerHealthPlayer> & Pick<PlayerHealthPlayer, "id" | "name" | "teamAbbr" | "status">): PlayerHealthPlayer {
@@ -243,15 +244,17 @@ describe("PlayerHealth page", () => {
 
   it("ignores a slower response after the selected date changes", async () => {
     let resolveTomorrow: ((value: unknown) => void) | undefined;
-    const todayPayload = { ...PAYLOAD, requestedDate: "20261220" };
+    const today = nbaTodayYyyymmdd();
+    const tomorrow = shiftYyyymmdd(today, 1);
+    const todayPayload = { ...PAYLOAD, requestedDate: today, slateDate: today };
     const tomorrowPayload = {
       ...PAYLOAD,
-      requestedDate: "20261221",
-      slateDate: "20261221",
+      requestedDate: tomorrow,
+      slateDate: tomorrow,
       games: [
         {
           ...PAYLOAD.games[0]!,
-          id: "NYK-BOS-20261221",
+          id: `NYK-BOS-${tomorrow}`,
           away: { ...PAYLOAD.games[0]!.away, abbr: "NYK", name: "New York Knicks" },
         },
       ],
@@ -259,7 +262,7 @@ describe("PlayerHealth page", () => {
     vi.stubGlobal(
       "fetch",
       vi.fn().mockImplementation((url: string) => {
-        if (String(url).includes("date=20261221")) {
+        if (String(url).includes(`date=${tomorrow}`)) {
           return new Promise((resolve) => {
             resolveTomorrow = resolve;
           });
