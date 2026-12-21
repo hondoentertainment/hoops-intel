@@ -193,15 +193,32 @@ async function main() {
   const serverEntry = join(DIST, "server", "entry-server.js");
   const mod = await import(serverEntry);
   const paths = [...new Set([...staticPaths(), ...mod.dynamicPrerenderPaths()])];
+  let liveCatalog = null;
+  try {
+    liveCatalog = await mod.prepareSsrLiveCatalog(paths);
+    console.log(
+      `[prerender] live ESPN catalog health=${liveCatalog.health ? "ok" : "fallback"} form=${liveCatalog.form.size} teams=${liveCatalog.teamResults.size}`,
+    );
+  } catch (err) {
+    console.warn(`[prerender] live ESPN catalog unavailable: ${err?.stack || err}`);
+  }
   let failed = 0;
   for (const route of paths) {
     try {
-      const body = await mod.render(route);
+      const live =
+        liveCatalog && (route.startsWith("/player/") || route.startsWith("/team/"))
+          ? mod.snapshotForRoute(route, liveCatalog)
+          : null;
+      const body = await mod.render(route, live);
       const head = mod.headForRoute(route);
-      const page = revealPrerender(applyHead(template, head).replace(
+      let page = revealPrerender(applyHead(template, head).replace(
         '<div id="root"></div>',
         `<div id="root" data-prerendered="1">${body}</div>`,
       ));
+      if (live) {
+        const tag = mod.ssrLiveScriptTag(live);
+        page = page.includes("</body>") ? page.replace("</body>", `${tag}\n</body>`) : `${page}${tag}`;
+      }
       const file = outputFile(route);
       mkdirSync(dirname(file), { recursive: true });
       writeFileSync(file, page);

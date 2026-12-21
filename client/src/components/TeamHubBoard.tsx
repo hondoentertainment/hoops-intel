@@ -214,6 +214,67 @@ export function TeamRssLink({ abbr, fullName }: { abbr: string; fullName: string
   );
 }
 
+const calendarActionStyle: CSSProperties = {
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  minHeight: 44,
+  minWidth: 44,
+  padding: "0 14px",
+  border: `1px solid ${line}`,
+  borderRadius: 999,
+  background: surface,
+  color: ink,
+  fontSize: 13,
+  fontWeight: 650,
+  textDecoration: "none",
+};
+
+export function teamCalendarHttpsUrl(abbr: string): string {
+  return `https://hoopsintel.net/team/${abbr.toLowerCase()}/schedule.ics`;
+}
+
+export function teamCalendarWebcalUrl(abbr: string): string {
+  return `webcal://hoopsintel.net/team/${abbr.toLowerCase()}/schedule.ics`;
+}
+
+export function TeamCalendarLinks({ abbr }: { abbr: string }) {
+  const slug = abbr.toLowerCase();
+  return (
+    <div
+      data-testid="team-calendar-links"
+      style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}
+    >
+      <a
+        href={teamCalendarWebcalUrl(abbr)}
+        data-testid="team-calendar-subscribe"
+        className={focusRing}
+        style={calendarActionStyle}
+      >
+        Subscribe (.ics)
+      </a>
+      <a
+        href={teamCalendarHttpsUrl(abbr)}
+        download={`${slug}-schedule.ics`}
+        data-testid="team-calendar-download"
+        className={focusRing}
+        style={calendarActionStyle}
+      >
+        Download .ics
+      </a>
+    </div>
+  );
+}
+
+export function TeamFollowLinks({ abbr, fullName }: { abbr: string; fullName: string }) {
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
+      <TeamRssLink abbr={abbr} fullName={fullName} />
+      <TeamCalendarLinks abbr={abbr} />
+    </div>
+  );
+}
+
 export const teamHubSurface: CSSProperties = {
   background: surface,
   border: `1px solid ${line}`,

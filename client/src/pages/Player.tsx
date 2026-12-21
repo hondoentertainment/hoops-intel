@@ -25,9 +25,10 @@ import { PlayerToolLinks } from "../components/PlayerToolLinks";
 import ToolPageLayout from "../components/ToolPageLayout";
 import ErrorBlock from "../components/ErrorBlock";
 import { PlayerPageSkeleton } from "../components/PageSkeletons";
-import ShareButton from "../components/ShareButton";
+import ShareKit from "../components/ShareKit";
 import MobilePlayer from "../components/mobile/MobilePlayer";
 import { PlayerDeskView, usePlayerDesk } from "../components/PlayerDeskPanel";
+import { playerShare } from "../lib/shareKit";
 
 function findPlayer(slug: string) {
   return findPlayerBySlug(slug);
@@ -177,7 +178,7 @@ export default function Player() {
         : currentInjuryPreview
           ? { status: currentInjuryPreview.status, injury: currentInjuryPreview.injury }
           : null;
-  const desk = usePlayerDesk({
+  const deskFeed = usePlayerDesk({
     slug,
     name: player?.name ?? "",
     pulse: currentPulse
@@ -190,6 +191,7 @@ export default function Player() {
       : null,
     injury: deskInjury,
   });
+  const desk = deskFeed;
 
   if (!player) {
     return (
@@ -246,6 +248,20 @@ export default function Player() {
   const shareTweet = currentPulse
     ? `${currentPulse.player} — Pulse Rank #${currentPulse.rank} | ${currentPulse.keyStats} hoopsintel.net/player/${slug}`
     : `${player.name} on Hoops Intel hoopsintel.net/player/${slug}`;
+  const sharePayload = playerShare({
+    name: player.name,
+    slug,
+    team: teamCode,
+    availability: availability ? `${availability.label}${availability.injury ? ` · ${availability.injury}` : ""}` : null,
+    pulseRank: currentPulse?.rank ?? null,
+    pulseStats: currentPulse?.keyStats ?? null,
+    season: deskFeed.seasonPayload?.stats ?? null,
+    seasonLabel: deskFeed.seasonPayload?.seasonLabel ?? deskFeed.formPayload?.seasonLabel ?? null,
+    games: deskFeed.formPayload?.games ?? [],
+  });
+  const shareKit = (
+    <ShareKit payload={sharePayload} heading="Share this player" redditLabel="Copy Reddit player card" />
+  );
 
   return (
     <ToolPageLayout
@@ -279,7 +295,7 @@ export default function Player() {
               : null
           }
           thinShell={thinShell}
-          showCompare={Boolean(substantive || roster?.status === "retired")}
+          showCompare={Boolean(frame?.live || substantive || roster?.status === "retired")}
           lastGame={
             frame?.live && currentGame
               ? {
@@ -328,6 +344,7 @@ export default function Player() {
           intelUnavailable={intelUnavailable}
           topAwards={editions.filter((ed: { topPlayer?: string }) => ed.topPlayer === player.name).length}
           desk={<PlayerDeskView model={desk} testId="player-desk-take-phone" />}
+          shareKit={shareKit}
         />
       </div>
       <div className="hi-wide-only">
@@ -478,17 +495,13 @@ export default function Player() {
                 Share Card
               </a>
               )}
-              {/* Share button */}
-              <ShareButton
-                url={shareUrl}
-                tweetText={shareTweet}
-                size="md"
-              />
             </div>
           </div>
         </div>
 
-        {(substantive || roster?.status === "retired") && (
+        {shareKit}
+
+        {(frame?.live || substantive || roster?.status === "retired") && (
         <div
           className="enhanced-card p-4 mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
           data-testid="player-compare-cta"
@@ -497,12 +510,12 @@ export default function Player() {
             <p className="enhanced-kicker mb-1">Compare</p>
             <p className="text-sm" style={{ color: "var(--hi-muted,#5c5c58)" }}>
               {currentPulse
-                ? `${player.name} is on today's Pulse Index. Open a side-by-side with another card.`
-                : `Open the Pulse compare lab. ${player.name} is selected when they are on today's index.`}
+                ? `${player.name} is on today's Pulse Index. Open a season-stat side-by-side with another card.`
+                : `Open the season compare tool with ${player.name} selected.`}
             </p>
           </div>
           <EnhancedButton
-            href={`/compare-players?a=${encodeURIComponent(player.name)}`}
+            href={`/tools/compare?a=${encodeURIComponent(slug)}`}
             className="shrink-0"
           >
             Compare {player.name}

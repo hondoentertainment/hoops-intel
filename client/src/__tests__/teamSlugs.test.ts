@@ -44,6 +44,18 @@ describe("team slug normalization", () => {
     expect(vercel.rewrites.find((row: { source: string }) => row.source === "/team/:abbr/feed.xml")?.destination).toBe(
       "/api/team-feed?team=:abbr",
     );
+    expect(vercel.rewrites.find((row: { source: string }) => row.source === "/team/:abbr/schedule.ics")?.destination).toBe(
+      "/api/team-calendar?team=:abbr",
+    );
+    expect(vercel.rewrites.find((row: { source: string }) => row.source === "/schedule.ics")?.destination).toBe(
+      "/api/team-calendar",
+    );
     expect((vercel.headers || []).some((rule: { source: string }) => rule.source === "/assets/(.*)")).toBe(false);
+    const calendarHeaders = (vercel.headers as { source: string; headers: { key: string; value: string }[] }[]).find(
+      (rule) => rule.source === "/team/:abbr/schedule.ics",
+    );
+    expect(calendarHeaders?.headers.find((header) => header.key === "Content-Type")?.value).toBe(
+      "text/calendar; charset=utf-8",
+    );
   });
 });

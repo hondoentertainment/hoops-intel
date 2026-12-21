@@ -42,7 +42,7 @@ describe("shouldIntercept", () => {
   });
 
   it("skips static files and API routes", () => {
-    for (const path of ["/feed.xml", "/rss.xml", "/rss", "/sitemap.xml", "/news-sitemap.xml", "/robots.txt", "/embed.js", "/manifest.webmanifest", "/api/ask", "/og-image.svg"]) {
+    for (const path of ["/feed.xml", "/rss.xml", "/rss", "/schedule.ics", "/team/min/schedule.ics", "/sitemap.xml", "/news-sitemap.xml", "/robots.txt", "/embed.js", "/manifest.webmanifest", "/api/ask", "/og-image.svg"]) {
       expect(shouldIntercept(click(), anchor({ pathname: path }), ORIGIN), path).toBe(false);
     }
   });

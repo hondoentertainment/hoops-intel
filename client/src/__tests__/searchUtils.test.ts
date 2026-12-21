@@ -1,7 +1,11 @@
 import { describe, it, expect } from "vitest";
 import { searchContext } from "../lib/hoopsSearch";
-import { globalSearch, slugify } from "../lib/searchUtils";
+import { getAllTeams, globalSearch, slugify } from "../lib/searchUtils";
 import { pulseIndex } from "../lib/pulseData";
+import { archiveEditions } from "../lib/archiveData";
+import { TEAM_NAMES } from "../lib/identity";
+import { listActiveSearchPlayers } from "../lib/siteSearchCatalog";
+import { archiveEditionIso } from "../lib/editionPermalinks";
 
 describe("searchUtils", () => {
   describe("slugify", () => {
@@ -107,6 +111,89 @@ describe("searchUtils", () => {
         expect(ask).toContain(`#${edgeCard.rank}`);
       } else {
         expect(ask).toContain("No live counting line");
+      }
+    });
+
+    it("links every archive edition result to /edition/<id>", () => {
+      expect(archiveEditions.length).toBeGreaterThan(100);
+      for (const edition of archiveEditions) {
+        const iso = archiveEditionIso(edition);
+        expect(iso, edition.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        const hits = globalSearch(edition.id, 12);
+        const story = hits.find((hit) => hit.type === "story" && hit.link === `/edition/${iso}`);
+        expect(story, edition.id).toBeTruthy();
+        expect(story?.link).toBe(`/edition/${iso}`);
+      }
+
+      const headlineHit = globalSearch(archiveEditions[0]!.headline, 40).find(
+        (hit) => hit.type === "story" && hit.date === archiveEditions[0]!.displayDate,
+      );
+      expect(headlineHit?.link).toBe(`/edition/${archiveEditionIso(archiveEditions[0]!)}`);
+    });
+
+    it("returns all 30 NBA teams by abbreviation, nickname, city, and full name", () => {
+      expect(Object.keys(TEAM_NAMES)).toHaveLength(30);
+      expect(getAllTeams()).toHaveLength(30);
+
+      for (const abbr of Object.keys(TEAM_NAMES)) {
+        const hits = globalSearch(abbr);
+        expect(
+          hits.some((hit) => hit.type === "team" && hit.link === `/team/${abbr.toLowerCase()}`),
+          abbr,
+        ).toBe(true);
+      }
+
+      const nicknameCases: Array<[string, string]> = [
+        ["Wolves", "min"],
+        ["Timberwolves", "min"],
+        ["Dubs", "gsw"],
+        ["Cavs", "cle"],
+        ["Sixers", "phi"],
+        ["Blazers", "por"],
+      ];
+      for (const [query, slug] of nicknameCases) {
+        expect(globalSearch(query).some((hit) => hit.type === "team" && hit.link === `/team/${slug}`), query).toBe(true);
+      }
+
+      expect(globalSearch("Minnesota").some((hit) => hit.link === "/team/min")).toBe(true);
+      expect(globalSearch("Oklahoma City").some((hit) => hit.link === "/team/okc")).toBe(true);
+      expect(globalSearch("Minnesota Timberwolves").some((hit) => hit.link === "/team/min")).toBe(true);
+      expect(globalSearch("BKN").some((hit) => hit.link === "/team/brk")).toBe(true);
+    });
+
+    it("finds every active-roster player and links to /player/<slug>", () => {
+      const roster = listActiveSearchPlayers();
+      expect(roster.length).toBeGreaterThanOrEqual(530);
+
+      const missing: string[] = [];
+      for (const player of roster) {
+        const hits = globalSearch(player.name, 12);
+        if (!hits.some((hit) => hit.type === "player" && hit.link === `/player/${player.slug}`)) {
+          missing.push(player.name);
+        }
+      }
+      expect(missing).toEqual([]);
+
+      const thiero = globalSearch("Adou Thiero").find((hit) => hit.link === "/player/adou-thiero");
+      expect(thiero?.type).toBe("player");
+      expect(thiero?.subtitle).not.toMatch(/PPG|RPG|APG/);
+    });
+
+    it("surfaces desk page shortcuts", () => {
+      const shortcuts: Array<[string, string]> = [
+        ["standings", "/standings"],
+        ["player health", "/player-health"],
+        ["tonight", "/tonight"],
+        ["playoff picture", "/tools/playoff-picture"],
+        ["compare", "/tools/compare"],
+        ["power rankings", "/power-rankings"],
+        ["awards", "/awards"],
+        ["league leaders", "/league-leaders"],
+        ["widgets", "/widgets"],
+      ];
+      for (const [query, href] of shortcuts) {
+        const hits = globalSearch(query);
+        expect(hits.some((hit) => hit.type === "page" && hit.link === href), query).toBe(true);
       }
     });
   });

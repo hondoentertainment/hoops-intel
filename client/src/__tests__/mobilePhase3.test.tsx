@@ -164,7 +164,7 @@ describe("mobile player screen", () => {
     expect(screen.getByRole("link", { name: "SAS 109, MEM 91" })).toHaveAttribute("href", "/game/SAS-MEM-20261208");
     expect(screen.getByRole("link", { name: /Compare Victor Wembanyama/ })).toHaveAttribute(
       "href",
-      "/compare-players?a=Victor%20Wembanyama",
+      "/tools/compare?a=victor-wembanyama",
     );
     expect(screen.queryByTestId("player-thin-next")).toBeNull();
   });

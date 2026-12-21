@@ -21,6 +21,8 @@ describe("publisher dashboard SEO", () => {
     const seo = resolveRouteSeo("/widgets");
     expect(seo?.noindex).toBeUndefined();
     expect(seo?.canonicalPath).toBe("/widgets");
+    expect(seo?.description).toMatch(/player health/i);
+    expect(seo?.description).not.toMatch(/Pulse, injury, and ticker widgets/);
   });
 
   it("does not treat account as a widgets canonical", () => {
@@ -57,6 +59,7 @@ describe("soft-launch and desk SEO", () => {
     const items = seo?.jsonLd?.itemListElement as { name?: string }[] | undefined;
     expect(items?.length).toBeGreaterThan(400);
     expect(seo?.jsonLd?.numberOfItems).toBe(items?.length);
+    expect(toMetaTags(seo!).ogImage).toBe("https://hoopsintel.net/api/og?type=players");
   });
 
   it("does not let compare or browse hubs own a player profile canonical", () => {

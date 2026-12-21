@@ -75,5 +75,8 @@ describe("player season stats", () => {
     expect(searchCompareCandidates("wembanyama").map((player) => player.slug)).toContain("victor-wembanyama");
     expect(searchCompareCandidates("v")).toEqual([]);
     expect(compareCandidateBySlug("not-a-player")).toBeNull();
+    expect(compareCandidateBySlug("alex-sarr")?.espnId).toBe(5160992);
+    expect(compareCandidateBySlug("aj-green")?.espnId).toBe(4397475);
+    expect(compareCandidateBySlug("a-j-green")?.espnId).toBe(4397475);
   });
 });
