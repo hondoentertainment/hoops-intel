@@ -385,6 +385,15 @@ export function restContextByGameId(payload: RestContextPayload | null): Map<str
   return map;
 }
 
+/** Team-specific B2B chips. Empty when rest context is missing. */
+export function backToBackBadges(context: MatchupRestContext | null | undefined): string[] {
+  if (!context) return [];
+  const badges: string[] = [];
+  if (context.away.denseFlags.includes("B2B")) badges.push(`${context.away.abbr} B2B`);
+  if (context.home.denseFlags.includes("B2B")) badges.push(`${context.home.abbr} B2B`);
+  return badges;
+}
+
 export function availabilityFromHealth(
   payload: PlayerHealthPayload | null | undefined,
   abbr: string,

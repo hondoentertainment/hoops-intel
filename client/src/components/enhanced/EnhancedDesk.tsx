@@ -1,8 +1,9 @@
-import MorningCoffee from "../MorningCoffee";
-import { gamePreviews, pulseEdition, pulseIndex, injuryUpdates, narrative, statLeaders } from "../../lib/pulseData";
+import { useState } from "react";
+import { gamePreviews, gameResults, pulseEdition, pulseIndex, injuryUpdates, narrative, statLeaders } from "../../lib/pulseData";
 import { slugify } from "../../lib/searchUtils";
 import { AskInFlowCta } from "../AskHoopsIntel";
 import { isFinalsActive, finalistTeams } from "../../lib/playoffData";
+import TeamLogo from "../TeamLogo";
 import {
   campIntelCards,
   campScheduleStatus,
@@ -14,12 +15,10 @@ import {
 import {
   compactPulseStats,
   deskEyebrow,
-  deskKickerLine,
   formatPulseScore,
   formatPulseTenths,
   hasTonightSlate,
-  heroStats,
-  mobileHeroStats,
+  lastNameOf,
   padRank,
   pulseTrendMark,
   shortInjuryLine,
@@ -29,7 +28,7 @@ import {
 } from "../../lib/enhancedDesk";
 import { editionPublishLabel } from "../../lib/pacificTime";
 import { deskRailTools } from "../../lib/siteNav";
-import { liveWireMonthGateClosed } from "../../lib/deskMode";
+import { liveWireMonthGateClosed, editionContextDeskLabel } from "../../lib/deskMode";
 import {
   DeskFilterChip,
   DeskInset,
@@ -38,10 +37,11 @@ import {
   EnhancedButton,
   InjuryChip,
   SectionHeader,
-  StatCard,
   StatusPill,
 } from "./EnhancedUi";
 import { DeskCallRecord } from "../DeskRecordBadge";
+import { useRestContext } from "../../lib/useRestContext";
+import { backToBackBadges } from "../../lib/restContext";
 
 function PulseRow({
   rank,
@@ -157,50 +157,153 @@ function CampSlateCard({ game }: { game: CampScheduleRow }) {
   );
 }
 
+function finalCaption(game: (typeof gameResults)[number]): string {
+  const overtime = /\bOT\b|overtime/i.test(`${game.recap} ${game.topLine}`) ? "OT · " : "";
+  const points = game.topLine.match(/(\d+)\s*PTS/i)?.[1];
+  const star = lastNameOf(game.topPerformer);
+  const line = points ? `${star} ${points} PTS` : star;
+  return `Final · ${overtime}${line}`.trim();
+}
+
+function previewFor(gameId: string, away: string, home: string) {
+  return gamePreviews.find(
+    (game) => game.gameId === gameId || (game.awayTeam === away && game.homeTeam === home),
+  );
+}
+
+async function shareMorningRecap(): Promise<string> {
+  const payload = {
+    title: "Hoops Intel morning edition",
+    text: narrative.headline,
+    url: "https://hoopsintel.net/",
+  };
+  if (typeof navigator.share === "function") {
+    try {
+      await navigator.share(payload);
+      return "";
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") return "";
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(payload.url);
+    return "Link copied.";
+  } catch {
+    return "Could not copy the link on this device.";
+  }
+}
+
+function ShareRecapButton({ className = "" }: { className?: string }) {
+  const [note, setNote] = useState("");
+  return (
+    <span className={`inline-flex flex-col items-start gap-1 ${className}`}>
+      <button
+        type="button"
+        data-testid="share-recap"
+        className="inline-flex items-center justify-center min-h-11 px-4 rounded-full text-sm font-semibold border"
+        style={{ borderColor: "var(--hi-control-border,#827C70)", color: "var(--hi-text,#14120B)", background: "var(--hi-surface,#fff)" }}
+        onClick={() => {
+          void shareMorningRecap().then(setNote);
+        }}
+      >
+        Share recap
+      </button>
+      {note ? (
+        <span className="text-xs" style={{ color: "var(--hi-muted,#686359)" }} aria-live="polite">
+          {note}
+        </span>
+      ) : null}
+    </span>
+  );
+}
+
 export function TonightGamesEntry({ games }: { games: TonightGameLink[] }) {
+  const rest = useRestContext(games.map((game) => game.gameId));
   if (games.length === 0) return null;
   return (
     <section
       id="tonights-games"
       aria-labelledby="tonights-games-title"
       data-testid="tonights-games"
-      className="enhanced-card flex flex-col gap-3 p-4 md:p-6 min-w-0"
+      className="flex flex-col gap-3 min-w-0"
     >
       <div className="flex items-end justify-between gap-3 min-w-0">
-        <div className="min-w-0">
-          <p className="enhanced-kicker">On the board</p>
+        <div className="min-w-0 flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <h2
             id="tonights-games-title"
-            className="editorial-heading hi-title text-[var(--hi-text,#0a0a0a)] text-xl leading-6 md:text-2xl"
+            className="editorial-heading hi-title text-[var(--hi-text,#0a0a0a)] text-[1.75rem] leading-8"
           >
-            Tonight&apos;s Games
+            Tonight
           </h2>
+          <p className="text-sm" style={{ color: "var(--hi-muted,#686359)" }}>
+            {games.length} {games.length === 1 ? "game" : "games"} · {pulseEdition.date}
+          </p>
         </div>
         <a
           href="/tonight"
           className="hi-arrow-link text-sm shrink-0 inline-flex items-center min-h-11"
         >
-          Full slate
+          Full slate →
         </a>
       </div>
-      <ul className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2 m-0 p-0 list-none">
+      <ul className="flex gap-3 overflow-x-auto pb-1 m-0 p-0 list-none w-full max-w-full [scrollbar-width:thin]">
         {games.map((game) => {
-          const when = [game.time, game.tv].filter(Boolean).join(" · ");
+          const preview = previewFor(game.gameId, game.awayTeam, game.homeTeam);
+          const notes = backToBackBadges(rest.byGameId.get(game.gameId));
           return (
-            <li key={game.gameId} data-testid="tonight-game-link" className="min-w-0">
-              <DeskInset href={game.href} className="flex flex-col gap-1 px-3 py-2.5 min-h-11">
-                <span className="flex flex-wrap items-center gap-2 min-w-0">
-                  <span className="text-sm font-semibold hi-title text-[var(--hi-text,#0a0a0a)]">
-                    {game.awayTeam} @ {game.homeTeam}
+            <li key={game.gameId} data-testid="tonight-game-link" className="w-[208px] min-w-[208px] shrink-0">
+              <a
+                href={game.href}
+                className="flex flex-col gap-2 rounded-xl border px-4 py-3 min-h-[137px]"
+                style={{
+                  background: "var(--hi-surface,#fff)",
+                  borderColor: game.featured ? "var(--hi-brand,#C8102E)" : "var(--hi-control-border,#827C70)",
+                }}
+              >
+                <span className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-medium" style={{ color: "var(--hi-muted,#686359)" }}>
+                    {game.time || "Tip-off TBA"}
                   </span>
-                  {game.featured ? <StatusPill tone="accent">Featured</StatusPill> : null}
+                  {game.featured ? (
+                    <span className="text-[11px] font-bold uppercase tracking-[0.08em]" style={{ color: "var(--hi-brand,#C8102E)" }}>
+                      Featured
+                    </span>
+                  ) : null}
                 </span>
-                {when ? (
-                  <span className="text-xs leading-4 hi-title" style={{ color: "var(--hi-muted,#5c5c58)" }}>
-                    {when}
-                  </span>
-                ) : null}
-              </DeskInset>
+                <span className="sr-only">
+                  {game.awayTeam} @ {game.homeTeam}
+                </span>
+                <span className="flex items-center gap-2 min-w-0">
+                  <TeamLogo team={game.awayTeam} size={24} />
+                  <span className="text-[15px] font-semibold hi-title">{game.awayTeam}</span>
+                  {preview?.awayRecord ? (
+                    <span className="ml-auto text-xs tabular-nums" style={{ color: "var(--hi-muted,#686359)" }}>
+                      {preview.awayRecord}
+                    </span>
+                  ) : null}
+                </span>
+                <span className="flex items-center gap-2 min-w-0">
+                  <TeamLogo team={game.homeTeam} size={24} />
+                  <span className="text-[15px] font-semibold hi-title">{game.homeTeam}</span>
+                  {preview?.homeRecord ? (
+                    <span className="ml-auto text-xs tabular-nums" style={{ color: "var(--hi-muted,#686359)" }}>
+                      {preview.homeRecord}
+                    </span>
+                  ) : null}
+                </span>
+                <span className="flex flex-wrap gap-1.5">
+                  {game.featured ? (
+                    <span className="inline-flex items-center min-h-[19px] px-2 rounded-full text-[11px] font-semibold" style={{ background: "var(--hi-surface-2,#EFECE4)", color: "var(--hi-muted,#686359)" }}>
+                      Marquee
+                    </span>
+                  ) : null}
+                  {notes.map((note) => (
+                    <span key={note} className="inline-flex items-center min-h-[19px] px-2 rounded-full text-[11px] font-semibold" style={{ background: "#FBE9EC", color: "var(--hi-brand,#C8102E)" }}>
+                      {note}
+                    </span>
+                  ))}
+                </span>
+              </a>
               <DeskCallRecord
                 picked={game.picked}
                 homeTeam={game.homeTeam}
@@ -230,6 +333,68 @@ export function EnhancedTicker() {
   );
 }
 
+function LastNightRail() {
+  const finals = gameResults;
+  return (
+    <aside
+      id="scores"
+      data-testid="last-night-rail"
+      aria-labelledby="last-night-rail-title"
+      className="w-full lg:w-[400px] shrink-0 rounded-xl border overflow-hidden"
+      style={{ background: "var(--hi-surface,#fff)", borderColor: "var(--hi-control-border,#827C70)" }}
+    >
+      <div className="flex items-center justify-between gap-3 px-5 min-h-11 border-b" style={{ borderColor: "var(--hi-hairline,#E4E0D6)" }}>
+        <h2 id="last-night-rail-title" className="text-xs font-bold uppercase tracking-[0.1em]" style={{ color: "var(--hi-text,#14120B)" }}>
+          Last night · {finals.length} {finals.length === 1 ? "final" : "finals"}
+        </h2>
+        <a href="/scores" className="text-sm font-semibold min-h-11 inline-flex items-center" style={{ color: "var(--hi-brand,#C8102E)" }}>
+          All scores →
+        </a>
+      </div>
+      {finals.length > 0 ? (
+        <ul className="m-0 p-0 list-none">
+          {finals.map((game) => {
+            const awayWon = game.awayScore > game.homeScore;
+            const homeWon = game.homeScore > game.awayScore;
+            return (
+              <li key={game.gameId} className="border-b last:border-b-0" style={{ borderColor: "var(--hi-hairline,#E4E0D6)" }}>
+                <a href={`/game/${game.gameId}`} className="block px-5 py-3 min-h-[103px]">
+                  <span className="flex items-center justify-between gap-3 min-h-[26px]">
+                    <span className="flex items-center gap-2 min-w-0">
+                      <TeamLogo team={game.awayTeam} size={26} />
+                      <span className={`text-[15px] ${awayWon ? "font-bold" : "font-medium"}`}>{game.awayTeam}</span>
+                    </span>
+                    <span className={`hi-stat text-lg ${awayWon ? "font-bold" : ""}`}>{game.awayScore}</span>
+                  </span>
+                  <span className="flex items-center justify-between gap-3 min-h-[26px] mt-1">
+                    <span className="flex items-center gap-2 min-w-0">
+                      <TeamLogo team={game.homeTeam} size={26} />
+                      <span className={`text-[15px] ${homeWon ? "font-bold" : "font-medium"}`}>{game.homeTeam}</span>
+                    </span>
+                    <span className={`hi-stat text-lg ${homeWon ? "font-bold" : ""}`}>{game.homeScore}</span>
+                  </span>
+                  <span className="mt-2 flex items-center justify-between gap-3">
+                    <span className="text-xs" style={{ color: "var(--hi-muted,#686359)" }}>
+                      {finalCaption(game)}
+                    </span>
+                    <span className="text-xs font-semibold" style={{ color: "var(--hi-brand,#C8102E)" }}>
+                      Recap →
+                    </span>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <p className="px-5 py-6 text-sm" style={{ color: "var(--hi-muted,#686359)" }}>
+          No finals in this edition.
+        </p>
+      )}
+    </aside>
+  );
+}
+
 export default function EnhancedDesk({ showMyPulse }: { showMyPulse: boolean }) {
   const finalsOn = isFinalsActive();
   const finalists = finalistTeams();
@@ -240,244 +405,197 @@ export default function EnhancedDesk({ showMyPulse }: { showMyPulse: boolean }) 
   const desktopPulse = pulseRows.slice(0, 4);
   const mobilePulse = pulseRows.slice(0, 3);
   const railInjuries = injuryUpdates.slice(0, 4);
-  const desktopStats = heroStats();
-  const mobileStats = mobileHeroStats();
   const campMode = isCampDesk() && !hasTonightSlate();
   const intel = campIntelCards(3);
   const mobileIntel = intel.slice(0, 2);
   const schedule = campScheduleStatus();
+  const tonight = tonightGameLinks(gamePreviews, pulseEdition.date);
+
+  if (campMode) {
+    return (
+      <div className="hi-desk-pad-x py-6">
+        <div className="flex flex-col gap-[22px]">
+          <div id="today-desk" className="flex flex-col gap-2.5 max-w-[980px] min-w-0">
+            <p className="enhanced-kicker">{editionContextDeskLabel()} · Morning edition</p>
+            <h1 className="editorial-heading hi-title text-[var(--hi-text,#14120B)] text-[1.75rem] leading-tight md:text-[2.75rem] md:leading-[1.12]">
+              {narrative.headline}
+            </h1>
+            <p className="hi-lede">{narrative.subhead}</p>
+          </div>
+          <DeskPanel id="camp-intel" kicker="Before the slate" hint="Camp intel · storylines before tip-offs return">
+            <div className="hidden md:flex flex-col gap-3">
+              {intel.map((card) => (
+                <CampIntelRow key={`${card.kicker}-${card.title}`} card={card} />
+              ))}
+            </div>
+            <div className="flex flex-col gap-2 md:hidden">
+              {mobileIntel.map((card) => (
+                <CampIntelRow key={`${card.kicker}-${card.title}`} card={card} />
+              ))}
+            </div>
+          </DeskPanel>
+          <DeskPanel id="pulse-index" kicker="Pulse of the camp">
+            <div className="hidden md:flex flex-col gap-3">
+              {desktopPulse.map((row) => (
+                <CompactPulseRow key={row.rank} rank={row.rank} player={row.player} team={row.team} indexScore={row.indexScore} />
+              ))}
+            </div>
+            <div className="flex flex-col gap-2 md:hidden">
+              {mobilePulse.map((row) => (
+                <CompactPulseRow key={row.rank} rank={row.rank} player={row.player} team={row.team} indexScore={row.indexScore} />
+              ))}
+            </div>
+          </DeskPanel>
+          {schedule.kind !== "empty" ? (
+            <DeskPanel id="camp-schedule" kicker="ESPN camp-week slate" hint={schedule.sub}>
+              <div className="flex gap-2 overflow-x-auto pb-1">
+                {schedule.games.map((game) => (
+                  <CampSlateCard key={`${game.away}-${game.home}-${game.when}`} game={game} />
+                ))}
+              </div>
+            </DeskPanel>
+          ) : null}
+          <DeskPanel kicker="Tonight">
+            <DeskInset className="flex flex-col items-center justify-center gap-2 p-[18px] text-center">
+              <p className="text-sm font-semibold text-[var(--hi-text,#0a0a0a)]">Slate clear</p>
+              <p className="text-xs" style={{ color: "var(--hi-muted,#5c5c58)" }}>
+                No invented tip-offs. Camp opens Oct 3.
+              </p>
+              <StatusPill tone="accent">EMPTY · HONEST</StatusPill>
+            </DeskInset>
+          </DeskPanel>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className="hi-desk-pad-x py-6">
-      <div className="flex flex-col gap-[22px]">
-        <MorningCoffee />
-        <div id="today-desk" className="flex flex-col gap-2.5 max-w-[980px] min-w-0">
-          <p className="enhanced-kicker">
-            {deskKickerLine()}
-          </p>
-          <h1 className="editorial-heading hi-title text-[var(--hi-text,#14120B)] text-[1.75rem] leading-tight md:text-[2.75rem] md:leading-[1.12]">
-            {narrative.headline}
-          </h1>
-          <p className="hi-lede">
-            <span className="hidden md:inline">Will Henderson · Updated {editionPublishLabel()}</span>
-            <span className="md:hidden">
-              {campMode
-                ? `Camp opens Oct 3. Tonight stays empty.`
-                : `Will Henderson · ${editionPublishLabel()}${hasTonightSlate() ? "" : " · no games tonight"}`}
-            </span>
-          </p>
-          <div className="desk-hairline mt-1" />
-          {!campMode ? (
-            <div className="flex flex-wrap gap-2 items-center">
+    <div className="hi-desk-pad-x py-8" data-testid="morning-desk">
+      <div className="flex flex-col gap-8">
+        <section className="grid lg:grid-cols-[minmax(0,1fr)_400px] gap-8 items-start">
+          <div id="today-desk" className="flex flex-col gap-3 min-w-0">
+            <p className="enhanced-kicker" style={{ color: "var(--hi-brand,#C8102E)" }}>
+              {editionContextDeskLabel()} · Morning edition
+            </p>
+            <h1 className="editorial-heading hi-title text-[var(--hi-text,#14120B)] text-[2rem] leading-tight md:text-[2.75rem] md:leading-[1.12]">
+              {narrative.headline}
+            </h1>
+            <p className="hi-lede text-[1.05rem] leading-7" style={{ color: "var(--hi-muted,#686359)" }}>
+              {narrative.subhead}
+            </p>
+            <p className="text-sm" style={{ color: "var(--hi-muted,#686359)" }}>
+              By Will Henderson · Updated {editionPublishLabel()} · {pulseEdition.edition}
+            </p>
+            <div className="flex flex-wrap gap-2 items-center pt-1">
               <EnhancedButton href="#pulse-index">Read the brief</EnhancedButton>
+              <ShareRecapButton />
               <EnhancedButton href="/my-pulse" variant="ghost">
                 {showMyPulse ? "My Pulse" : "Set My Pulse"}
               </EnhancedButton>
             </div>
-          ) : null}
-        </div>
-
-        {!campMode ? (
-          <div className="grid md:grid-cols-2 gap-x-8">
-            {narrative.body.slice(0, 4).map((para, index) => (
-              <article key={index} className="border-t py-4" style={{ borderColor: "var(--hi-hairline,#E4E0D6)" }}>
-                <p className="enhanced-kicker">Edition</p>
-                <p className="text-sm leading-6 mt-2" style={{ color: "var(--hi-muted,#686359)" }}>
-                  {para}
-                </p>
-              </article>
-            ))}
+            {statLeaders.length > 0 ? (
+              <section aria-labelledby="quick-hits-title" className="mt-4 pt-4 border-t" style={{ borderColor: "var(--hi-hairline,#E4E0D6)" }}>
+                <h2 id="quick-hits-title" className="text-xs font-bold uppercase tracking-[0.1em] mb-3" style={{ color: "var(--hi-muted,#686359)" }}>
+                  Quick hits
+                </h2>
+                <ol className="m-0 p-0 list-none flex flex-col gap-2">
+                  {statLeaders.slice(0, 3).map((leader, index) => (
+                    <li key={leader.category} className="grid grid-cols-[1.5rem_5.5rem_minmax(0,1fr)] gap-x-2 text-sm min-w-0">
+                      <span className="font-bold" style={{ color: "var(--hi-brand,#C8102E)" }}>
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="font-semibold" style={{ color: "var(--hi-text,#14120B)" }}>
+                        {leader.category}
+                      </span>
+                      <span className="min-w-0 truncate" style={{ color: "var(--hi-muted,#686359)" }}>
+                        {leader.player} · {leader.team} · {leader.value}
+                        {leader.context ? ` · ${leader.context}` : ""}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            ) : null}
           </div>
-        ) : null}
+          <LastNightRail />
+        </section>
 
-        {!campMode && statLeaders.length > 0 ? (
-          <section aria-labelledby="quick-hits-title">
-            <h2 id="quick-hits-title" className="editorial-heading text-2xl mb-2">
-              Quick hits
-            </h2>
-            <ol className="m-0 p-0 list-none">
-              {statLeaders.slice(0, 4).map((leader, index) => (
-                <li key={leader.category} className="border-t py-3" style={{ borderColor: "var(--hi-hairline,#E4E0D6)" }}>
-                  <p className="text-sm">
-                    <span className="enhanced-kicker">{String(index + 1).padStart(2, "0")}</span>
-                    <span className="font-semibold text-[var(--hi-text,#14120B)]">
-                      {" "}
-                      {leader.category} · {leader.player}
-                    </span>
-                  </p>
-                  <p className="text-sm leading-6 mt-1" style={{ color: "var(--hi-muted,#686359)" }}>
-                    {leader.context}
-                  </p>
-                </li>
+        <TonightGamesEntry games={tonight} />
+
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_400px] gap-8 items-start">
+          <div id="pulse-index" data-anchor="pulse-index" className="flex flex-col gap-2 min-w-0" style={{ scrollMarginTop: "var(--hi-header-offset)" }}>
+            <SectionHeader eyebrow="Homepage module" title="Pulse Index" action="How Pulse works →" actionHref="/pulse-methodology" />
+            <div className="hidden md:flex flex-col">
+              {desktopPulse.map((row) => (
+                <PulseRow key={row.rank} {...row} />
               ))}
-            </ol>
-          </section>
-        ) : null}
-
-        <div className="md:hidden">
-          <EditorialProCard />
-        </div>
-
-        <div className="hidden md:grid grid-cols-3 gap-3 max-w-[936px]">
-          {desktopStats.slice(0, 3).map((card) => (
-            <StatCard key={card.kicker} {...card} />
-          ))}
-        </div>
-        <div className="grid grid-cols-2 gap-2 md:hidden">
-          {mobileStats.map((card) => (
-            <StatCard key={card.kicker} {...card} />
-          ))}
-        </div>
-
-        <TonightGamesEntry games={tonightGameLinks(gamePreviews, pulseEdition.date)} />
-
-        <div className="flex flex-col lg:flex-row gap-5 items-start">
-          <div className="flex-1 min-w-0 flex flex-col gap-4">
-            {campMode ? (
-              <DeskPanel id="camp-intel" kicker="Before the slate" hint="Camp intel · storylines before tip-offs return">
-                <div className="hidden md:flex flex-col gap-3">
-                  {intel.map((card) => (
-                    <CampIntelRow key={`${card.kicker}-${card.title}`} card={card} />
-                  ))}
-                </div>
-                <div className="flex flex-col gap-2 md:hidden">
-                  {mobileIntel.map((card) => (
-                    <CampIntelRow key={`${card.kicker}-${card.title}`} card={card} />
-                  ))}
-                </div>
-              </DeskPanel>
-            ) : null}
-
-            {campMode ? (
-              <DeskPanel id="pulse-index" kicker="Pulse of the camp">
-                <div className="hidden md:flex flex-col gap-3">
-                  {desktopPulse.map((row) => (
-                    <CompactPulseRow key={row.rank} rank={row.rank} player={row.player} team={row.team} indexScore={row.indexScore} />
-                  ))}
-                </div>
-                <div className="flex flex-col gap-2 md:hidden">
-                  {mobilePulse.map((row) => (
-                    <CompactPulseRow key={row.rank} rank={row.rank} player={row.player} team={row.team} indexScore={row.indexScore} />
-                  ))}
-                </div>
-              </DeskPanel>
-            ) : (
-              <div id="pulse-index" data-anchor="pulse-index" className="flex flex-col gap-2 min-w-0" style={{ scrollMarginTop: "var(--hi-header-offset)" }}>
-                <div className="hidden md:block">
-                  <SectionHeader eyebrow="HOMEPAGE MODULE" title="Pulse Index" action="How Pulse works →" actionHref="/pulse-methodology" />
-                </div>
-                <div className="md:hidden">
-                  <SectionHeader eyebrow="PULSE INDEX" title="Today's board" action="Full →" actionHref="/pulse-history" />
-                </div>
-                <div className="hidden md:flex flex-col gap-2">
-                  {desktopPulse.map((row) => (
-                    <PulseRow key={row.rank} {...row} />
-                  ))}
-                </div>
-                <div className="flex flex-col gap-2 md:hidden">
-                  {mobilePulse.map((row) => (
-                    <PulseRow key={row.rank} {...row} compact />
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <AskInFlowCta />
-
-            <DeskPanel
-              id="desk-rail"
-              kicker="Desk rail"
-              hint={
-                liveWireMonthGateClosed()
-                  ? "Labs that stay live through camp — not sitemap-only"
-                  : "82-0, clutch, and the trade sim stay one click from the desk"
-              }
-            >
-              <ul className="hidden md:grid grid-cols-2 gap-3">
-                {deskRailTools().map((tool) => (
-                  <li key={tool.href}>
-                    <DeskLinkCard href={tool.href} title={tool.label} description={tool.description} />
-                  </li>
-                ))}
-              </ul>
-              <div className="flex flex-wrap gap-2 md:hidden">
-                {deskRailTools().map((tool) => (
-                  <DeskFilterChip key={tool.href} href={tool.href}>
-                    {tool.label}
-                  </DeskFilterChip>
-                ))}
-                <DeskFilterChip href="/tools">All tools</DeskFilterChip>
-              </div>
-            </DeskPanel>
-          </div>
-
-          <aside id="injuries" className="hidden md:flex w-full lg:w-[420px] shrink-0 flex-col gap-4">
-            <EditorialProCard />
-            {campMode && schedule.kind !== "empty" ? (
-              <DeskPanel id="camp-schedule" kicker="ESPN camp-week slate" hint={schedule.sub}>
-                <div className="flex gap-2 overflow-x-auto pb-1">
-                  {schedule.games.map((game) => (
-                    <CampSlateCard key={`${game.away}-${game.home}-${game.when}`} game={game} />
-                  ))}
-                </div>
-              </DeskPanel>
-            ) : null}
-            <DeskPanel kicker={campMode ? "Camp Watch" : "Injury Wire"} hint={campMode ? "Last known" : "Desk tags"}>
-              <div className="flex flex-col gap-2.5">
-                {railInjuries.map((injury) => (
-                  <a
-                    key={injury.player}
-                    href={`/player/${slugify(injury.player)}`}
-                    className="desk-inset flex items-center gap-2 px-2.5 py-2 min-h-11 min-w-0"
-                  >
-                    <span className="flex-1 min-w-0 text-xs font-medium hi-title text-[var(--hi-text,#0a0a0a)]">
-                      {injury.player}
-                    </span>
-                    <span className="text-[11px] font-medium shrink-0" style={{ color: "var(--hi-muted,#5c5c58)" }}>
-                      {injury.team}
-                    </span>
-                    <InjuryChip status={injury.status} />
-                  </a>
-                ))}
-              </div>
-              {campMode ? (
-                <p className="sr-only">
-                  Editorial tags from today’s edition. The live injury cron stays dark through September. {railInjuries.map((i) => shortInjuryLine(i.injury)).join("; ")}
-                </p>
-              ) : null}
-            </DeskPanel>
-
-            {campMode ? (
-              <DeskPanel kicker="Tonight">
-                <DeskInset className="flex flex-col items-center justify-center gap-2 p-[18px] text-center">
-                  <p className="text-sm font-semibold text-[var(--hi-text,#0a0a0a)]">Slate clear</p>
-                  <p className="text-xs" style={{ color: "var(--hi-muted,#5c5c58)" }}>
-                    No invented tip-offs. Camp opens Oct 3.
-                  </p>
-                  <StatusPill tone="accent">EMPTY · HONEST</StatusPill>
-                </DeskInset>
-              </DeskPanel>
-            ) : null}
-          </aside>
-
-          {campMode ? (
-            <div className="md:hidden w-full flex flex-col gap-3">
-              <DeskPanel kicker="Tonight">
-                <p className="text-sm" style={{ color: "var(--hi-muted,#5c5c58)" }}>
-                  Slate clear · not tonight
-                </p>
-              </DeskPanel>
-              {schedule.kind !== "empty" ? (
-                <DeskPanel kicker="ESPN camp-week slate" hint={schedule.sub}>
-                  <div className="flex gap-2 overflow-x-auto pb-1">
-                    {schedule.games.slice(0, 3).map((game) => (
-                      <CampSlateCard key={`${game.away}-${game.home}-${game.when}`} game={game} />
-                    ))}
-                  </div>
-                </DeskPanel>
-              ) : null}
             </div>
-          ) : null}
+            <div className="flex flex-col md:hidden">
+              {mobilePulse.map((row) => (
+                <PulseRow key={row.rank} {...row} compact />
+              ))}
+            </div>
+          </div>
+          <aside id="injuries" className="flex w-full flex-col gap-3">
+            <div className="flex items-end justify-between gap-3">
+              <h2 className="editorial-heading hi-title text-[1.75rem] leading-8">Injury wire</h2>
+              <a href="/player-health" className="text-sm font-semibold min-h-11 inline-flex items-center" style={{ color: "var(--hi-brand,#C8102E)" }}>
+                Player health →
+              </a>
+            </div>
+            <div className="flex flex-col">
+              {railInjuries.map((injury) => (
+                <a
+                  key={injury.player}
+                  href={`/player/${slugify(injury.player)}`}
+                  className="flex items-center gap-3 min-h-11 py-3 border-b"
+                  style={{ borderColor: "var(--hi-hairline,#E4E0D6)" }}
+                >
+                  <span className="flex-1 min-w-0">
+                    <span className="block text-sm font-semibold hi-title">
+                      {injury.player} · {injury.team}
+                    </span>
+                    <span className="block text-xs mt-0.5" style={{ color: "var(--hi-muted,#686359)" }}>
+                      {shortInjuryLine(injury.injury)}
+                    </span>
+                  </span>
+                  <InjuryChip status={injury.status} />
+                </a>
+              ))}
+            </div>
+          </aside>
+        </div>
+
+        <AskInFlowCta />
+
+        <DeskPanel
+          id="desk-rail"
+          kicker="Desk rail"
+          hint={
+            liveWireMonthGateClosed()
+              ? "Labs that stay live through camp — not sitemap-only"
+              : "82-0, clutch, and the trade sim stay one click from the desk"
+          }
+        >
+          <ul className="hidden md:grid grid-cols-2 gap-3">
+            {deskRailTools().map((tool) => (
+              <li key={tool.href}>
+                <DeskLinkCard href={tool.href} title={tool.label} description={tool.description} />
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-wrap gap-2 md:hidden">
+            {deskRailTools().map((tool) => (
+              <DeskFilterChip key={tool.href} href={tool.href}>
+                {tool.label}
+              </DeskFilterChip>
+            ))}
+            <DeskFilterChip href="/tools">All tools</DeskFilterChip>
+          </div>
+        </DeskPanel>
+
+        <div className="hidden">
+          <EditorialProCard />
         </div>
       </div>
     </div>
