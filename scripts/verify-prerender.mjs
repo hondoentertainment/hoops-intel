@@ -237,6 +237,17 @@ try {
   if (edition.status !== 200) fail(`${editionPath} returned ${edition.status}`);
   if (!editionHtml.includes('data-prerendered="1"')) fail(`${editionPath} was not prerendered`);
   if (!editionHtml.includes(`https://hoopsintel.net${editionPath}`)) fail(`${editionPath} missing self canonical`);
+  const editionOg = `https://hoopsintel.net/api/og?type=edition&amp;date=${live?.date ?? ""}`;
+  const editionOgRaw = `https://hoopsintel.net/api/og?type=edition&date=${live?.date ?? ""}`;
+  if (!editionHtml.includes(editionOg) && !editionHtml.includes(editionOgRaw)) {
+    fail(`${editionPath} missing date-specific og:image`);
+  }
+  if (!editionHtml.includes('property="og:image:type" content="image/png"') && !editionHtml.includes("property=\"og:image:type\" content=\"image/png\"")) {
+    fail(`${editionPath} missing og:image:type image/png`);
+  }
+  if (!editionHtml.includes('content="1200"') || !editionHtml.includes('content="630"')) {
+    fail(`${editionPath} missing og:image dimensions`);
+  }
   if (!editionHtml.includes('"@type":"NewsArticle"') && !editionHtml.includes('"@type": "NewsArticle"')) {
     fail(`${editionPath} missing NewsArticle JSON-LD`);
   }

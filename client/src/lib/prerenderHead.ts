@@ -15,6 +15,7 @@ import { linkedPlayersForPrerender } from "./linkedPlayers";
 import {
   editionCanonicalUrl,
   editionNewsArticleJsonLd,
+  editionOgImageUrl,
   editionPageDescription,
   editionPageTitle,
   editionsForDate,
@@ -211,7 +212,7 @@ export function headForRoute(pathname: string): PrerenderHead {
         ? editionPageDescription(iso, editions)
         : "That date is not in the Hoops Intel archive. Browse published morning editions.",
       canonicalUrl: found ? editionCanonicalUrl(iso) : `https://hoopsintel.net/edition/${iso}`,
-      ogImage: DEFAULT_OG_IMAGE,
+      ogImage: found && isEditionDate(iso) ? editionOgImageUrl(iso) : DEFAULT_OG_IMAGE,
       ogType: "article",
       noindex: !found,
       jsonLd: found ? editionNewsArticleJsonLd(iso, editions) : undefined,
@@ -227,7 +228,7 @@ export function headForRoute(pathname: string): PrerenderHead {
         ? editionPageDescription(iso, editionsForDate(iso))
         : "That date is not in the Hoops Intel archive. Browse published morning editions.",
       canonicalUrl: found ? editionCanonicalUrl(iso) : "https://hoopsintel.net/archive",
-      ogImage: DEFAULT_OG_IMAGE,
+      ogImage: found && isEditionDate(iso) ? editionOgImageUrl(iso) : DEFAULT_OG_IMAGE,
       ogType: "article",
       noindex: !found,
       jsonLd: found ? editionNewsArticleJsonLd(iso, editionsForDate(iso)) : undefined,

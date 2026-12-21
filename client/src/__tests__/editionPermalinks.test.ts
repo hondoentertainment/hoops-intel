@@ -3,8 +3,10 @@ import {
   archiveEditionIso,
   editionIsoTimestamp,
   editionNewsArticleJsonLd,
+  editionOgImageUrl,
   editionPageTitle,
   editionsForDate,
+  isStrictIsoDate,
   liveEditionIso,
   uniqueEditionDatesNewestFirst,
 } from "../lib/editionPermalinks";
@@ -32,11 +34,22 @@ describe("edition permalinks", () => {
     expect(olderHead.canonicalUrl).toBe(`https://hoopsintel.net/edition/${older}`);
     expect(liveHead.jsonLd?.["@type"]).toBe("NewsArticle");
     expect(String(liveHead.jsonLd?.datePublished)).toBe(editionIsoTimestamp(live));
+    expect(liveHead.ogImage).toBe(editionOgImageUrl(live));
+    expect(olderHead.ogImage).toBe(editionOgImageUrl(older));
+    expect(liveHead.ogImage).not.toBe(olderHead.ogImage);
+    expect(editionNewsArticleJsonLd(live, editionsForDate(live)).image).toEqual([editionOgImageUrl(live)]);
     expect(dynamicPrerenderPaths()).toContain(`/edition/${live}`);
     expect(editionPageTitle(live, editionsForDate(live)).length).toBeGreaterThan(18);
     expect(editionNewsArticleJsonLd(live, editionsForDate(live)).dateModified).toMatch(
       /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/,
     );
+  });
+
+  it("accepts only calendar-valid YYYY-MM-DD edition dates", () => {
+    expect(isStrictIsoDate("2026-12-16")).toBe(true);
+    expect(isStrictIsoDate("2026-02-31")).toBe(false);
+    expect(isStrictIsoDate("12-16-2026")).toBe(false);
+    expect(isStrictIsoDate("yesterday")).toBe(false);
   });
 
   it("keeps ItemList JSON-LD on the season boards", () => {
