@@ -6,7 +6,7 @@ import { lineMovementForMatchup, spreadMoved } from "../lib/lineMovement";
 import { lineOpenersArchive } from "../lib/lineOpenersArchiveData";
 import { bookGamesMissingFromPreviews, booksForMatchup, oddsBooksGames, type OddsBooksGame } from "../lib/oddsBooks";
 import { slateMarketVsEditorialStats } from "../lib/editionPredictionStats";
-import { bettingDisclaimer, summarizeLineMovementEducation, slateLineMovementSummary } from "../lib/bettingLineStory";
+import { bettingDisclaimer, summarizeLineMovementEducation, slateLineMovementSummary, slateLineHonestyNotice } from "../lib/bettingLineStory";
 import { makeGameId } from "../lib/gameCenter";
 import { formatLineMovementBadge } from "../lib/spreadMovement";
 import { liveWireMonthGateClosed } from "../lib/deskMode";
@@ -51,6 +51,8 @@ export default function BettingIntel() {
     const lm = lineMovementForMatchup(away, home);
     return lm ? { openingSpread: lm.openingSpread, closingSpread: lm.closingSpread } : undefined;
   });
+  const hasExternalQuotes = oddsBooksGames.some((game) => game.books.length > 0);
+  const honesty = slateLineHonestyNotice(movement.rows, { hasExternalQuotes });
 
   return (
     <ToolPageLayout
@@ -66,6 +68,27 @@ export default function BettingIntel() {
       >
         {bettingDisclaimer()}
       </p>
+
+      {honesty ? (
+        <aside
+          role="status"
+          data-testid="betting-line-honesty-notice"
+          className="mb-8 max-w-3xl rounded-xl px-4 py-4"
+          style={{
+            background: "#F6F4EF",
+            border: "1px solid #827C70",
+            color: "#14120B",
+            fontFamily: 'var(--hi-font-display, "Source Serif 4", "Iowan Old Style", Palatino, serif)',
+          }}
+        >
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wide" style={{ color: "#C8102E" }}>
+            {honesty.title}
+          </p>
+          <p className="text-sm leading-relaxed" style={{ color: "#686359" }}>
+            {honesty.body}
+          </p>
+        </aside>
+      ) : null}
 
       {movement.comparable > 0 ? (
         <div

@@ -25,6 +25,18 @@ export function spreadFavoriteFlipped(opening: string, closing: string): boolean
   return Boolean(oFav && cFav && oFav !== cFav);
 }
 
+/**
+ * Signed change in the listed favorite's number (e.g. LAL -6.0 → LAL -6.5 = -0.5).
+ * Null when either side is unparseable or the favorite flipped.
+ */
+export function signedSpreadDelta(opening: string, closing: string): number | null {
+  const o = parseSpreadLine(opening);
+  const c = parseSpreadLine(closing);
+  if (!o || !c) return null;
+  if (o.team !== c.team) return null;
+  return Math.round((c.line - o.line) * 10) / 10;
+}
+
 export function formatLineMovementBadge(opening: string, closing: string): string | null {
   if (spreadFavoriteFlipped(opening, closing)) return "Line flipped";
   const pts = spreadPointsMoved(opening, closing);
