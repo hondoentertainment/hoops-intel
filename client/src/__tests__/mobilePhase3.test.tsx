@@ -98,6 +98,7 @@ describe("mobile standings screen", () => {
     expect(screen.getAllByTestId("mobile-standings-summary")).toHaveLength(15);
     expect(screen.getAllByText(/pre-tiebreaker/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/up on 7th|GB of 6th/).length).toBeGreaterThan(0);
+    expect(screen.getByRole("link", { name: /BOS Celtics, Playoff, .+ up on 7th/ })).toHaveAttribute("href", "/team/bos");
     expect(screen.getAllByText(/Magic .+ · Elim .+ · .+ left · .+ SOS/).length).toBeGreaterThan(0);
     expect(screen.queryByText("GB6")).toBeNull();
     expect(screen.queryByText("M7")).toBeNull();

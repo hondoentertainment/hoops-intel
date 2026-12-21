@@ -384,7 +384,11 @@ function RaceCard({
         <TeamLogo team={row.abbr} size={30} />
         <a
           href={row.href}
-          aria-label={`${row.abbr} ${row.name}`}
+          aria-label={
+            view === "race" && lines
+              ? `${row.abbr} ${row.name}, ${zoneLabel(row.zone)}, ${lines[0]}, ${lines[1]}`
+              : `${row.abbr} ${row.name}, ${zoneLabel(row.zone)}`
+          }
           className={focusRing}
           style={{
             display: "flex",
