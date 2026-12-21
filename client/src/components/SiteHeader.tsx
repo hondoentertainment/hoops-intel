@@ -321,8 +321,8 @@ function SearchDialog({
   return (
     <div
       id="site-search-root"
-      className="fixed inset-0 z-[100] flex items-start justify-center pt-16 sm:pt-24 px-4"
-      style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(4px)" }}
+      className="fixed inset-0 z-[100] flex items-start justify-center"
+      style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(4px)", padding: "4rem 1rem 1rem" }}
       role="presentation"
       onClick={onClose}
     >
@@ -339,8 +339,8 @@ function SearchDialog({
           Search Hoops Intel
         </h2>
         <div
-          className="flex flex-wrap items-center gap-3 px-4 py-3 border-b"
-          style={{ borderColor: "var(--hi-hairline,#E4E0D6)" }}
+          className="flex flex-wrap items-center gap-3 border-b"
+          style={{ borderColor: "var(--hi-hairline,#E4E0D6)", padding: "12px 16px" }}
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--hi-muted,#686359)" strokeWidth="2" aria-hidden>
             <circle cx="11" cy="11" r="8" />
@@ -362,15 +362,15 @@ function SearchDialog({
             spellCheck={false}
           />
           <span
-            className="text-xs px-1.5 py-1 rounded whitespace-nowrap"
-            style={{ background: "var(--hi-surface-2,#EFECE4)", color: "var(--hi-muted,#686359)" }}
+            className="text-xs rounded whitespace-nowrap"
+            style={{ background: "var(--hi-surface-2,#EFECE4)", color: "var(--hi-muted,#686359)", padding: "4px 6px" }}
           >
             ↑↓ · Esc
           </span>
         </div>
         <div className="max-h-[min(20rem,50vh)] overflow-y-auto overscroll-contain">
           {results.length === 0 && query.length >= 2 && (
-            <div className="px-4 py-6 text-center">
+            <div className="text-center" style={{ padding: "24px 16px" }}>
               <p className="text-sm mb-3" style={{ color: "var(--hi-muted,#686359)" }}>
                 No results for “{query.trim()}”. Try a player, team, page, or one of these:
               </p>
@@ -379,8 +379,8 @@ function SearchDialog({
                   <a
                     key={d.href}
                     href={d.href}
-                    className="text-xs px-3 py-2 rounded-lg min-h-11 inline-flex items-center"
-                    style={{ background: "var(--hi-surface-2,#EFECE4)", color: "var(--hi-muted,#686359)" }}
+                    className="text-xs rounded-lg min-h-11 inline-flex items-center"
+                    style={{ background: "var(--hi-surface-2,#EFECE4)", color: "var(--hi-muted,#686359)", padding: "8px 12px" }}
                     onClick={onClose}
                   >
                     {d.label}
@@ -400,7 +400,7 @@ function SearchDialog({
             </div>
           )}
           {results.length === 0 && query.length < 2 && (
-            <div className="px-4 py-4 space-y-4">
+            <div className="space-y-4" style={{ padding: "16px" }}>
               <div>
                 <div className="text-[10px] uppercase tracking-wider mb-2" style={{ color: "var(--hi-muted,#686359)" }}>
                   Popular
@@ -410,8 +410,8 @@ function SearchDialog({
                     <a
                       key={d.href}
                       href={d.href}
-                      className="text-xs px-3 py-2 rounded-lg min-h-11 inline-flex items-center"
-                      style={{ background: "var(--hi-surface-2,#EFECE4)", color: "var(--hi-muted,#686359)" }}
+                      className="text-xs rounded-lg min-h-11 inline-flex items-center"
+                      style={{ background: "var(--hi-surface-2,#EFECE4)", color: "var(--hi-muted,#686359)", padding: "8px 12px" }}
                       onClick={() => onClose()}
                     >
                       {d.label}
@@ -429,8 +429,8 @@ function SearchDialog({
                       <button
                         key={term}
                         type="button"
-                        className="block w-full text-left text-xs px-3 py-2 rounded-lg min-h-11 hover:bg-[var(--hi-surface-2,#EFECE4)]"
-                        style={{ color: "var(--hi-muted,#686359)" }}
+                        className="block w-full text-left text-xs rounded-lg min-h-11 hover:bg-[var(--hi-surface-2,#EFECE4)]"
+                        style={{ color: "var(--hi-muted,#686359)", padding: "8px 12px" }}
                         onClick={() => openRecent(term)}
                       >
                         {term}
@@ -448,8 +448,8 @@ function SearchDialog({
             <a
               key={i}
               href={r.link || "/"}
-              className="flex items-center gap-3 px-4 py-3 min-h-[48px] hover:bg-[var(--hi-surface-2,#EFECE4)] transition-colors cursor-pointer"
-              style={{ background: i === selectedIndex ? "var(--hi-brand-soft,#F8E6E8)" : undefined }}
+              className="flex items-center gap-3 min-h-[48px] hover:bg-[var(--hi-surface-2,#EFECE4)] transition-colors cursor-pointer"
+              style={{ background: i === selectedIndex ? "var(--hi-brand-soft,#F8E6E8)" : undefined, padding: "12px 16px" }}
               aria-current={i === selectedIndex ? "true" : undefined}
               onClick={() => {
                 if (r.link) {
@@ -459,8 +459,8 @@ function SearchDialog({
               }}
             >
               <span
-                className="text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded shrink-0"
-                style={{ background: "var(--hi-surface-2,#EFECE4)", color: "var(--hi-muted,#686359)" }}
+                className="text-[10px] uppercase tracking-wide rounded shrink-0"
+                style={{ background: "var(--hi-surface-2,#EFECE4)", color: "var(--hi-muted,#686359)", padding: "2px 6px" }}
               >
                 {labelForType(r.type)}
               </span>
