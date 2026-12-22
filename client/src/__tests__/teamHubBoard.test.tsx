@@ -230,6 +230,7 @@ describe("TeamHubBoard", () => {
     expect(screen.getByRole("menuitem", { name: "Season compare" })).toHaveAttribute("href", "/tools/compare");
     expect(screen.getByTestId("team-rss-link")).toHaveAttribute("href", "/team/min/feed.xml");
     expect(screen.getByRole("menuitem", { name: "Copy Reddit team snapshot" })).toBeInTheDocument();
+    expect(screen.getByRole("menu", { name: "Minnesota Timberwolves utilities" })).toHaveAttribute("data-placement");
   });
 
   it("keeps follow buttons in sync across the mounted mobile and desktop headers", () => {

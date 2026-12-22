@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import {
   formatHomeAway,
   formatRestOutlook,
@@ -384,9 +384,46 @@ function TeamHubMoreMenu({
 }) {
   const menuId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [note, setNote] = useState("");
+  const [placement, setPlacement] = useState<"up" | "down">("up");
+  const [menuMaxHeight, setMenuMaxHeight] = useState<number | undefined>();
   const slug = abbr.toLowerCase();
+
+  useLayoutEffect(() => {
+    if (!open) {
+      setMenuMaxHeight(undefined);
+      return;
+    }
+    const root = rootRef.current;
+    const menu = menuRef.current;
+    if (!root || !menu) return;
+    const scroller = root.closest(".hi-app-scroll");
+    const port = scroller?.getBoundingClientRect() ?? { top: 0, bottom: window.innerHeight };
+    const button = root.getBoundingClientRect();
+    const gap = 6;
+    const needed = menu.scrollHeight;
+    const spaceAbove = button.top - port.top - gap;
+    const spaceBelow = port.bottom - button.bottom - gap;
+    if (spaceBelow >= needed) {
+      setPlacement("down");
+      setMenuMaxHeight(undefined);
+      return;
+    }
+    if (spaceAbove >= needed) {
+      setPlacement("up");
+      setMenuMaxHeight(undefined);
+      return;
+    }
+    if (spaceBelow >= spaceAbove) {
+      setPlacement("down");
+      setMenuMaxHeight(Math.max(44, Math.floor(spaceBelow)));
+      return;
+    }
+    setPlacement("up");
+    setMenuMaxHeight(Math.max(44, Math.floor(spaceAbove)));
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -437,7 +474,15 @@ function TeamHubMoreMenu({
         More ▾
       </button>
       {open ? (
-        <div id={menuId} role="menu" aria-label={`${fullName} utilities`} className="hi-hub-more-menu">
+        <div
+          ref={menuRef}
+          id={menuId}
+          role="menu"
+          aria-label={`${fullName} utilities`}
+          className="hi-hub-more-menu"
+          data-placement={placement}
+          style={menuMaxHeight ? { maxHeight: menuMaxHeight } : undefined}
+        >
           <a
             href={teamCalendarWebcalUrl(abbr)}
             role="menuitem"

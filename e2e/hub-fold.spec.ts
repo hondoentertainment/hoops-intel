@@ -56,6 +56,37 @@ test("team hub mobile keeps one swipe cue and finishes the action bar above the 
   await expect(page.getByRole("menuitem", { name: "Season compare" })).toBeVisible();
 });
 
+test("team hub More menu stays inside the mobile scrollport after scrolling", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/team/min", { waitUntil: "domcontentloaded" });
+  await settle(page);
+
+  await page.evaluate(() => {
+    const scroller = document.querySelector(".hi-app-scroll");
+    const more = [...document.querySelectorAll("[data-testid='team-hub-more'] button")].find(
+      (button) => button.getBoundingClientRect().height > 0,
+    );
+    if (!(scroller instanceof HTMLElement) || !(more instanceof HTMLElement)) return;
+    scroller.scrollTop += more.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 8;
+  });
+
+  const more = page.getByRole("button", { name: "More ▾" }).filter({ visible: true });
+  await more.click();
+  const subscribe = page.getByRole("menuitem", { name: "Subscribe .ics" });
+  await expect(subscribe).toBeVisible();
+
+  const floor = await chromeFloor(page);
+  const scrollerTop = await page.evaluate(() => document.querySelector(".hi-app-scroll")?.getBoundingClientRect().top ?? 0);
+  for (const name of ["Subscribe .ics", "Download .ics", "Season compare", "RSS feed"]) {
+    const item = page.getByRole("menuitem", { name });
+    await expect(item).toBeVisible();
+    const box = await item.boundingBox();
+    expect(box, `${name} missing box`).toBeTruthy();
+    expect(box!.y, `${name} clipped above the scrollport`).toBeGreaterThanOrEqual(scrollerTop - 1);
+    expect(box!.y + box!.height, `${name} clipped below the scrollport`).toBeLessThanOrEqual(floor + 1);
+  }
+});
+
 test("player hub mobile restores availability card padding and clears the desk-take sliver", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/player/anthony-edwards", { waitUntil: "domcontentloaded" });
