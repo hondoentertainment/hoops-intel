@@ -186,7 +186,7 @@ export default function MobilePlayer({
         </button>
       </div>
 
-      <header data-testid="mobile-player-header" style={{ display: "flex", flexDirection: "column", gap: 12, padding: "20px 16px 0" }}>
+      <header data-testid="mobile-player-header" style={{ display: "flex", flexDirection: "column", gap: 8, padding: "8px 16px 0" }}>
         {roster && roster.status !== "active" ? (
           <p role="status" style={{ margin: 0, fontSize: 13, lineHeight: "18px", color: muted }}>
             <span style={{ fontWeight: 700, color: ink }}>{roster.label}. </span>
@@ -225,7 +225,7 @@ export default function MobilePlayer({
       </header>
 
       {intelUnavailable ? (
-        <div style={{ padding: "16px 16px 0" }}>
+        <div style={{ padding: "8px 16px 0" }}>
           <ErrorBlock
             message="Live player intelligence unavailable. Showing static generated fallback."
             fallbackHref={`/player/${slug}`}
@@ -304,7 +304,7 @@ export default function MobilePlayer({
       ) : null}
 
       {!frame?.live ? (
-        <div data-testid={thinShell ? "player-thin-state" : undefined} style={{ padding: "8px 8px 0" }}>
+        <div data-testid={thinShell ? "player-thin-state" : undefined} style={{ padding: "4px 16px 0" }}>
           <EmptyState
             kicker={coverageEmpty.kicker}
             title={coverageEmpty.title}
@@ -322,7 +322,7 @@ export default function MobilePlayer({
       ) : null}
 
       {thinShell && frame?.live ? (
-        <div data-testid="player-thin-state" style={{ padding: "8px 8px 0" }}>
+        <div data-testid="player-thin-state" style={{ padding: "4px 16px 0" }}>
           <EmptyState
             kicker={liveEmpty?.kicker ?? "Desk coverage"}
             title={liveEmpty?.title ?? `${name} is on today's desk`}
@@ -338,7 +338,7 @@ export default function MobilePlayer({
         </div>
       ) : null}
 
-      {desk ? <div style={{ padding: "16px 16px 0" }}>{desk}</div> : null}
+      {desk ? <div data-testid="player-desk-take-phone-wrap" style={{ padding: "20px 16px 0" }}>{desk}</div> : null}
 
       <div data-testid="mobile-player-stats" style={{ display: "flex", flexDirection: "column", gap: 16, padding: "16px 16px 0" }}>
         {card && card.stats.length > 0 ? <StatGrid heading="Counting line" stats={card.stats} /> : null}
@@ -523,7 +523,7 @@ const sectionHeading = {
 
 function ThinNext() {
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "center" }} data-testid="player-thin-next">
+    <div className="hi-hub-next" data-testid="player-thin-next">
       <EnhancedButton href="/players">Player index</EnhancedButton>
       <EnhancedButton href="/pulse-methodology" variant="ghost">
         How Pulse cards qualify

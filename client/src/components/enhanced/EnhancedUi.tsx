@@ -484,18 +484,14 @@ export function EmptyState({
   children?: ReactNode;
 }) {
   return (
-    <div
-      className={`flex flex-col items-center text-center gap-4 px-5 min-w-0 ${
-        compact ? "py-6 md:py-8" : "py-12 md:py-20"
-      }`}
-    >
+    <div className={`hi-empty-state min-w-0 ${compact ? "hi-empty-state--compact" : ""}`}>
       {kicker ? <p className="enhanced-kicker">{kicker}</p> : null}
       <h2 className="editorial-heading hi-title text-[var(--hi-text,#0a0a0a)] text-[32px] md:text-[40px] leading-tight max-md:text-[1.75rem]">
         {title}
       </h2>
       {body ? <p className="hi-empty-copy">{body}</p> : null}
       {pill || footnote ? (
-        <div className="enhanced-card flex flex-col items-center justify-center gap-2 px-8 py-6 w-full max-w-xl">
+        <div className="enhanced-card hi-empty-card">
           {pill ? <StatusPill tone={pillTone}>{pill}</StatusPill> : null}
           {footnote ? (
             <p className="text-sm" style={{ color: "var(--hi-muted,#5c5c58)" }}>

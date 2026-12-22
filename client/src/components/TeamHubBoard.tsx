@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import {
   formatHomeAway,
   formatRestOutlook,
@@ -10,7 +10,13 @@ import type { FeedStatus } from "../lib/useTeamHubFeeds";
 import { getGameCenterById } from "../lib/gameCenter";
 import { addFavoriteTeam, getPreferences, removeFavoriteTeam } from "../lib/userPreferences";
 import ShareKit from "./ShareKit";
-import type { ShareKitPayload } from "../lib/shareKit";
+import {
+  copyShareText,
+  downloadSharePng,
+  formatRedditShare,
+  formatXShare,
+  type ShareKitPayload,
+} from "../lib/shareKit";
 import TeamLogo from "./TeamLogo";
 import PlayerAvatar from "./PlayerAvatar";
 import { InjuryChip, StatusPill } from "./enhanced/EnhancedUi";
@@ -149,7 +155,7 @@ export function TeamNextEightStrip({
     <section
       data-testid="team-next-eight"
       aria-labelledby={`${abbr}-next-eight-heading`}
-      style={{ minWidth: 0, padding: compact ? "10px 14px 14px" : "16px 28px 20px" }}
+      style={{ minWidth: 0, padding: compact ? "8px 14px 10px" : "16px 28px 20px" }}
     >
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
         <h2
@@ -181,9 +187,9 @@ export function TeamNextEightStrip({
               padding: "0 4px",
             }}
           >
-            {compact ? "Swipe →" : "Full schedule →"}
+            {compact ? (games.length > 2 ? "Swipe →" : "Full schedule →") : "Full schedule →"}
           </button>
-        ) : compact ? (
+        ) : compact && games.length > 2 ? (
           <span style={{ fontSize: 12, color: muted }}>Swipe →</span>
         ) : null}
       </div>
@@ -225,10 +231,10 @@ export function TeamNextEightStrip({
             const rest = formatRestOutlook(game.restDays);
             const body = (
               <>
-                <span style={{ display: "block", fontWeight: 650, fontSize: 15, lineHeight: "20px", color: ink }}>
+                <span style={{ display: "block", fontWeight: 650, fontSize: 15, lineHeight: "20px", color: ink, overflowWrap: "anywhere" }}>
                   {formatHomeAway(game.home, game.opponent)}
                 </span>
-                <span style={{ display: "block", marginTop: 4, fontSize: 12, lineHeight: "16px", color: muted }}>
+                <span style={{ display: "block", marginTop: 4, fontSize: 12, lineHeight: "16px", color: muted, overflowWrap: "anywhere" }}>
                   {formatTipDate(game.date)}
                 </span>
                 <span
@@ -239,6 +245,7 @@ export function TeamNextEightStrip({
                     lineHeight: "16px",
                     fontWeight: 650,
                     color: game.backToBack || game.restDays === 0 ? brand : muted,
+                    overflowWrap: "anywhere",
                   }}
                 >
                   {rest}
@@ -281,9 +288,6 @@ export function TeamNextEightStrip({
             );
           })}
         </ol>
-      ) : null}
-      {compact && scheduleStatus === "ready" && games.length > 2 ? (
-        <p className="hi-score-cue">Swipe for the rest of the slate</p>
       ) : null}
     </section>
   );
@@ -353,8 +357,7 @@ export function TeamFollowButton({
           ...(following
             ? { ...hubActionButton, background: surface, color: ink, boxShadow: `inset 0 0 0 1.5px ${ink}` }
             : hubPrimaryButton),
-          flex: compact ? 1 : undefined,
-          width: compact ? "100%" : undefined,
+          flex: compact ? "0 0 auto" : undefined,
         }}
       >
         {following ? "Following" : compact ? "Follow" : "Follow team"}
@@ -365,6 +368,121 @@ export function TeamFollowButton({
         </span>
       ) : null}
     </span>
+  );
+}
+
+function TeamHubMoreMenu({
+  abbr,
+  fullName,
+  sharePayload,
+  redditLabel,
+}: {
+  abbr: string;
+  fullName: string;
+  sharePayload: ShareKitPayload;
+  redditLabel: string;
+}) {
+  const menuId = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  const [note, setNote] = useState("");
+  const slug = abbr.toLowerCase();
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (event: MouseEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  async function runShare(kind: "reddit" | "x" | "png") {
+    try {
+      if (kind === "reddit") {
+        const ok = await copyShareText(formatRedditShare(sharePayload));
+        if (!ok) throw new Error("copy");
+        setNote("Copied Reddit snapshot");
+      } else if (kind === "x") {
+        const ok = await copyShareText(formatXShare(sharePayload));
+        if (!ok) throw new Error("copy");
+        setNote("Copied for X");
+      } else {
+        await downloadSharePng(sharePayload.ogPath, sharePayload.filename);
+        setNote("PNG downloaded");
+      }
+    } catch {
+      setNote(kind === "png" ? "The PNG could not be downloaded." : "The copy did not land on the clipboard.");
+    }
+  }
+
+  return (
+    <div ref={rootRef} className="hi-hub-more" data-testid="team-hub-more">
+      <button
+        type="button"
+        className={focusRing}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={menuId}
+        onClick={() => setOpen((value) => !value)}
+        style={hubActionButton}
+      >
+        More ▾
+      </button>
+      {open ? (
+        <div id={menuId} role="menu" aria-label={`${fullName} utilities`} className="hi-hub-more-menu">
+          <a
+            href={teamCalendarWebcalUrl(abbr)}
+            role="menuitem"
+            data-testid="team-calendar-subscribe"
+            className={`hi-hub-more-item ${focusRing}`}
+          >
+            Subscribe .ics
+          </a>
+          <a
+            href={teamCalendarHttpsUrl(abbr)}
+            download={`${slug}-schedule.ics`}
+            role="menuitem"
+            data-testid="team-calendar-download"
+            className={`hi-hub-more-item ${focusRing}`}
+          >
+            Download .ics
+          </a>
+          <a href="/tools/compare" role="menuitem" className={`hi-hub-more-item ${focusRing}`}>
+            Season compare
+          </a>
+          <a
+            href={`/team/${slug}/feed.xml`}
+            role="menuitem"
+            data-testid="team-rss-link"
+            className={`hi-hub-more-item ${focusRing}`}
+          >
+            RSS feed
+          </a>
+          <button type="button" role="menuitem" className={`hi-hub-more-item ${focusRing}`} onClick={() => void runShare("reddit")}>
+            {redditLabel}
+          </button>
+          <button type="button" role="menuitem" className={`hi-hub-more-item ${focusRing}`} onClick={() => void runShare("x")}>
+            Copy for X
+          </button>
+          <button type="button" role="menuitem" className={`hi-hub-more-item ${focusRing}`} onClick={() => void runShare("png")}>
+            Download PNG
+          </button>
+        </div>
+      ) : null}
+      {note ? (
+        <span role="status" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>
+          {note}
+        </span>
+      ) : null}
+    </div>
   );
 }
 
@@ -381,25 +499,36 @@ export function TeamHubActionBar({
   redditLabel?: string;
   compact?: boolean;
 }) {
+  if (compact) {
+    return (
+      <div data-testid="team-hub-action-bar" className="hi-hub-action-compact">
+        <TeamFollowButton abbr={abbr} compact />
+        <span style={{ marginLeft: "auto" }}>
+          <TeamHubMoreMenu abbr={abbr} fullName={fullName} sharePayload={sharePayload} redditLabel={redditLabel} />
+        </span>
+      </div>
+    );
+  }
+
   return (
     <div
       data-testid="team-hub-action-bar"
       style={{
         display: "flex",
         flexWrap: "wrap",
-        gap: compact ? 8 : 10,
+        gap: 10,
         alignItems: "center",
-        padding: compact ? "10px 12px" : "14px 28px",
+        padding: "14px 28px",
         minWidth: 0,
       }}
     >
-      <TeamFollowButton abbr={abbr} compact={compact} />
-      <TeamCalendarLinks abbr={abbr} compact={compact} />
+      <TeamFollowButton abbr={abbr} />
+      <TeamCalendarLinks abbr={abbr} />
       <ShareKit payload={sharePayload} heading={`Share ${fullName}`} redditLabel={redditLabel} variant="menu" />
-      <a href="/tools/compare" className={focusRing} style={{ ...hubActionButton, flex: compact ? "1 1 auto" : undefined }}>
+      <a href="/tools/compare" className={focusRing} style={hubActionButton}>
         Season compare
       </a>
-      <span style={{ flex: compact ? "1 1 100%" : 1 }} />
+      <span style={{ flex: 1 }} />
       <TeamRssLink abbr={abbr} fullName={fullName} />
     </div>
   );

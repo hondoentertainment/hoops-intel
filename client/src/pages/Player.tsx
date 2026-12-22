@@ -452,7 +452,7 @@ export default function Player() {
                       : `${player.mentions} archive mention${player.mentions !== 1 ? "s" : ""}`
                   }
                 />
-                <div className="flex flex-wrap gap-2 justify-center" data-testid="player-thin-next">
+                <div className="hi-hub-next" data-testid="player-thin-next">
                   <EnhancedButton href="/players">Player index</EnhancedButton>
                   <EnhancedButton href="/pulse-methodology" variant="ghost">How Pulse cards qualify</EnhancedButton>
                 </div>
@@ -471,7 +471,7 @@ export default function Player() {
                   footnote={currentInjury?.timeline ?? "No Pulse score, counting stats, or context blurb on this page."}
                   compact
                 />
-                <div className="flex flex-wrap gap-2 justify-center" data-testid="player-thin-next">
+                <div className="hi-hub-next" data-testid="player-thin-next">
                   <EnhancedButton href="/players">Player index</EnhancedButton>
                   <EnhancedButton href="/pulse-methodology" variant="ghost">How Pulse cards qualify</EnhancedButton>
                 </div>

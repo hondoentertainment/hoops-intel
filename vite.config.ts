@@ -109,6 +109,7 @@ const DESK_APIS = {
   "/api/team-feed": { entry: "api/_lib/teamFeed.ts", exportName: "handleTeamFeedRequest" },
   "/api/team-calendar": { entry: "api/_lib/teamCalendar.ts", exportName: "handleTeamCalendarRequest" },
   "/api/team-intel": { entry: "api/team-intel.ts", exportName: "handleTeamIntelRequest" },
+  "/api/player-intel": { entry: "api/player-intel.ts", exportName: "default" },
   "/api/rest-context": { entry: "api/_lib/restContextProxy.ts", exportName: "handleRestContextRequest" },
 };
 
