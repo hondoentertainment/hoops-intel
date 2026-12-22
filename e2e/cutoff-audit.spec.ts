@@ -299,33 +299,66 @@ test.describe("mobile tab-bar overlap guard @ 375px", () => {
 
       const report = await page.evaluate(() => {
         const nav = document.querySelector(".mobile-bottom-nav");
-        if (!(nav instanceof HTMLElement)) return { missingNav: true, sliced: [] as string[], overflow: false };
+        const scroller = document.querySelector(".hi-app-scroll");
+        if (!(nav instanceof HTMLElement)) {
+          return { missingNav: true, scrollportOverlap: true, sliced: [] as string[], overflow: false, headingClear: false };
+        }
         const navBox = nav.getBoundingClientRect();
+        const scrollBox = scroller?.getBoundingClientRect();
+        const floor = Math.min(navBox.top, scrollBox?.bottom ?? navBox.top);
         const shown = (el: Element) => {
           const style = getComputedStyle(el);
           if (style.display === "none" || style.visibility === "hidden") return false;
           const rect = el.getBoundingClientRect();
           return rect.width >= 8 && rect.height >= 8;
         };
-        const sliced = [...document.querySelectorAll("a, button")]
-          .filter((el) => shown(el) && !nav.contains(el) && !el.closest(".mobile-bottom-nav"))
+        const sliced = [...document.querySelectorAll("main a, main button, h1")]
+          .filter((el) => shown(el) && !nav.contains(el))
           .filter((el) => {
             const rect = el.getBoundingClientRect();
-            const intersects = rect.top < navBox.bottom - 1 && rect.bottom > navBox.top + 1;
-            const fullyCovered = rect.top >= navBox.top - 1 && rect.bottom <= navBox.bottom + 1;
-            return intersects && !fullyCovered;
+            const visibleTop = Math.max(rect.top, scrollBox?.top ?? 0);
+            const visibleBottom = Math.min(rect.bottom, floor);
+            const visibleHeight = visibleBottom - visibleTop;
+            // Rows that only peek into the fold are still scrolling into view.
+            // Flag a control when most of it is on screen and the tab bar still cuts it.
+            if (visibleHeight < Math.min(24, rect.height * 0.5)) return false;
+            return rect.top < floor - 1 && rect.bottom > floor + 8;
           })
           .map((el) => (el.textContent || el.getAttribute("aria-label") || el.tagName).trim().slice(0, 40));
+        const heading = document.querySelector("h1");
+        const headingBox = heading?.getBoundingClientRect();
         return {
           missingNav: false,
+          scrollportOverlap: Boolean(scrollBox && scrollBox.bottom > navBox.top + 1),
           sliced,
           overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+          headingClear: Boolean(headingBox && headingBox.bottom <= floor - 4),
         };
       });
 
       expect(report.missingNav, `${route} missing mobile tab bar`).toBe(false);
+      expect(report.scrollportOverlap, `${route} scrollport overlaps the tab bar`).toBe(false);
+      expect(report.headingClear, `${route} h1 is sliced by the tab bar`).toBe(true);
       expect(report.sliced, `${route} mid-control slice under tab bar: ${report.sliced.join(" | ")}`).toEqual([]);
       expect(report.overflow, `${route} horizontal overflow`).toBe(false);
+
+      if (route === "/player-health") {
+        const today = page.getByRole("button", { name: "Today" });
+        const tomorrow = page.getByRole("button", { name: "Tomorrow" });
+        await expect(today).toBeVisible();
+        await expect(tomorrow).toBeVisible();
+        const floor = await page.evaluate(() => {
+          const nav = document.querySelector(".mobile-bottom-nav");
+          const scroller = document.querySelector(".hi-app-scroll");
+          return Math.min(nav?.getBoundingClientRect().top ?? window.innerHeight, scroller?.getBoundingClientRect().bottom ?? window.innerHeight);
+        });
+        for (const control of [today, tomorrow]) {
+          const box = await control.boundingBox();
+          expect(box).toBeTruthy();
+          expect(box!.height).toBeGreaterThanOrEqual(44);
+          expect(box!.y + box!.height, "player-health date controls must finish above the tab bar").toBeLessThanOrEqual(floor - 4);
+        }
+      }
 
       await page.evaluate(() => {
         const scroller = document.querySelector(".hi-app-scroll");
@@ -336,19 +369,21 @@ test.describe("mobile tab-bar overlap guard @ 375px", () => {
 
       const end = await page.evaluate(() => {
         const nav = document.querySelector(".mobile-bottom-nav");
+        const scroller = document.querySelector(".hi-app-scroll");
         const navTop = nav?.getBoundingClientRect().top ?? window.innerHeight;
-        const last = [...document.querySelectorAll("footer, [data-ask-inflow-cta], [data-mobile-desk-end], main")]
+        const floor = Math.min(navTop, scroller?.getBoundingClientRect().bottom ?? navTop);
+        const last = [...document.querySelectorAll("footer, [data-ask-inflow-cta], [data-mobile-desk-end]")]
           .filter((el) => {
             const rect = el.getBoundingClientRect();
             return rect.width > 0 && rect.height > 0;
           })
           .at(-1);
         return {
-          navTop,
+          floor,
           lastBottom: last?.getBoundingClientRect().bottom ?? 0,
         };
       });
-      expect(end.lastBottom, `${route} last content under tab bar`).toBeLessThanOrEqual(end.navTop + 1);
+      expect(end.lastBottom, `${route} last content under tab bar`).toBeLessThanOrEqual(end.floor + 1);
     });
   }
 });

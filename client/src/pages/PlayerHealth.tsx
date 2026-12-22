@@ -42,6 +42,7 @@ const ACCENT = "#C8102E";
 const INK = "#14120B";
 const CARD = "#FFFFFF";
 const cardPad = { padding: "14px 16px" } as const;
+const kpiPad = { padding: "10px 14px" } as const;
 const controlPad = { padding: "0 14px" } as const;
 
 function readSearch(): URLSearchParams {
@@ -273,7 +274,7 @@ function GameCard({ game }: { game: PlayerHealthGame }) {
 
 function Kpi({ label, value }: { label: string; value: number | string }) {
   return (
-    <div className="min-w-0 min-h-[5.5rem] rounded-xl flex flex-col justify-between" style={{ background: CARD, border: `1px solid ${BORDER}`, ...cardPad }}>
+    <div className="min-w-0 min-h-[4.75rem] rounded-xl flex flex-col justify-between" style={{ background: CARD, border: `1px solid ${BORDER}`, ...kpiPad }}>
       <p className="text-[11px] font-bold uppercase tracking-[0.08em] leading-4" style={{ color: MUTED }}>
         {label}
       </p>
@@ -683,7 +684,7 @@ export default function PlayerHealth() {
       breadcrumbs={[{ label: "Today's desk", href: "/" }, { label: "Injuries", href: "/injuries" }, { label: "Player health" }]}
       maxWidth="full"
     >
-      <div className="flex flex-col gap-4 min-w-0 overflow-x-hidden" data-testid="player-health-page">
+      <div className="flex flex-col gap-3 min-w-0 overflow-x-hidden" data-testid="player-health-page">
         {data?.warnings?.length ? (
           <p
             className="text-sm rounded-xl"
