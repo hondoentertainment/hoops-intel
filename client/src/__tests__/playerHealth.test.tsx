@@ -8,6 +8,12 @@ import PlayerHealth from "../pages/PlayerHealth";
 import { nbaTodayYyyymmdd, shiftYyyymmdd, type PlayerHealthPayload, type PlayerHealthPlayer } from "../lib/playerHealth";
 import { resetPlayerHealthCache } from "../lib/usePlayerHealth";
 
+// The generated Game Center catalog changes daily. Keep the page's link cases deterministic.
+vi.mock("../lib/gameCenter", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../lib/gameCenter")>()),
+  getGameCenterById: (id: string) => id === "WAS-BRK-20261220" ? { gameId: id } : null,
+}));
+
 function player(partial: Partial<PlayerHealthPlayer> & Pick<PlayerHealthPlayer, "id" | "name" | "teamAbbr" | "status">): PlayerHealthPlayer {
   return {
     slug: partial.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),

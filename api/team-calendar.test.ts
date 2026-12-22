@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   buildLeagueCalendarIcs,
   buildTeamCalendarIcs,
@@ -11,6 +11,16 @@ import {
 import { resetSeasonScheduleProxy } from "./_lib/seasonScheduleProxy.js";
 import { resetTeamResultsProxy } from "./_lib/teamResultsProxy.js";
 import { espnScheduleTargets } from "../client/src/lib/seasonSchedule.js";
+
+// The calendar fixtures cover published and unpublished games. Keep the desk
+// on the same dates as the fixtures when the daily edition rolls forward.
+vi.mock("../client/src/lib/gameCenter.js", async (importOriginal) => {
+  const published = new Set(["PHX-MIN-20261221", "SAC-MIA-20261220", "OKC-ATL-20261220"]);
+  return {
+    ...(await importOriginal<typeof import("../client/src/lib/gameCenter.js")>()),
+    getGameCenterById: (id: string) => published.has(id) ? { gameId: id } : null,
+  };
+});
 
 function unfold(ics: string): string {
   return ics.replace(/\r\n[ \t]/g, "");
