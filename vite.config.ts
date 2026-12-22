@@ -1,4 +1,9 @@
 import { mkdtempSync, existsSync, readFileSync } from "node:fs";
+import {
+  applyCompareShareHtml,
+  compareSharePath,
+  hasCompareShareQuery,
+} from "./client/src/lib/compareShareHtml";
 import { tmpdir } from "node:os";
 import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
@@ -40,6 +45,25 @@ function previewLikeVercel() {
       next();
       return;
     }
+    const archiveDate = /^\/archive\/(\d{4}-\d{2}-\d{2})$/.exec(pathname);
+    if (archiveDate) {
+      res.statusCode = 308;
+      res.setHeader("location", `/edition/${archiveDate[1]}`);
+      res.end();
+      return;
+    }
+    try {
+      const vercel = JSON.parse(readFileSync(path.resolve(__dirname, "vercel.json"), "utf8"));
+      const redirect = (vercel.redirects || []).find((rule) => rule.source === pathname && rule.permanent);
+      if (redirect?.destination) {
+        res.statusCode = 301;
+        res.setHeader("location", redirect.destination);
+        res.end();
+        return;
+      }
+    } catch {
+      // Preview still serves prerendered files if vercel.json cannot be read.
+    }
     if (pathname !== "/" && !pathname.includes(".")) {
       const rel = pathname.replace(/^\/+/, "");
       const index = path.resolve(distRoot, rel, "index.html");
@@ -74,7 +98,19 @@ function previewLikeVercel() {
 const DESK_APIS = {
   "/api/standings": { entry: "api/_lib/standingsProxy.ts", exportName: "handleStandingsRequest" },
   "/api/player-season": { entry: "api/_lib/playerSeasonProxy.ts", exportName: "handlePlayerSeasonRequest" },
+  "/api/player-form": { entry: "api/_lib/playerFormProxy.ts", exportName: "handlePlayerFormRequest" },
   "/api/season-schedule": { entry: "api/_lib/seasonScheduleProxy.ts", exportName: "handleSeasonScheduleRequest" },
+  "/api/team-results": { entry: "api/_lib/teamResultsProxy.ts", exportName: "handleTeamResultsRequest" },
+  "/api/power-rankings": { entry: "api/_lib/powerRankingsProxy.ts", exportName: "handlePowerRankingsRequest" },
+  "/api/award-races": { entry: "api/_lib/awardRacesProxy.ts", exportName: "handleAwardRacesRequest" },
+  "/api/leaders": { entry: "api/_lib/leadersProxy.ts", exportName: "handleLeadersRequest" },
+  "/api/player-health": { entry: "api/_lib/playerHealthProxy.ts", exportName: "handlePlayerHealthRequest" },
+  "/api/og": { entry: "api/og.ts", exportName: "default" },
+  "/api/team-feed": { entry: "api/_lib/teamFeed.ts", exportName: "handleTeamFeedRequest" },
+  "/api/team-calendar": { entry: "api/_lib/teamCalendar.ts", exportName: "handleTeamCalendarRequest" },
+  "/api/team-intel": { entry: "api/team-intel.ts", exportName: "handleTeamIntelRequest" },
+  "/api/player-intel": { entry: "api/player-intel.ts", exportName: "default" },
+  "/api/rest-context": { entry: "api/_lib/restContextProxy.ts", exportName: "handleRestContextRequest" },
 };
 
 const deskHandlerPromises = new Map();
@@ -102,17 +138,33 @@ function loadDeskHandler(pathname) {
   return pending;
 }
 
+function teamFeedPath(pathname: string): string | null {
+  const match = /^\/team\/([^/]+)\/feed\.xml$/i.exec(pathname);
+  return match ? `/api/team-feed?team=${encodeURIComponent(match[1] ?? "")}` : null;
+}
+
+function teamCalendarPath(pathname: string): string | null {
+  if (pathname === "/schedule.ics") return "/api/team-calendar";
+  const match = /^\/team\/([^/]+)\/schedule\.ics$/i.exec(pathname);
+  return match ? `/api/team-calendar?team=${encodeURIComponent(match[1] ?? "")}` : null;
+}
+
 function deskDevApi() {
   return async (req, res, next) => {
     const raw = req.url || "";
     const pathOnly = raw.split("?")[0];
-    if (req.method !== "GET" || !DESK_APIS[pathOnly]) {
+    const feed = teamFeedPath(pathOnly);
+    const calendar = teamCalendarPath(pathOnly);
+    const rewritten = feed ?? calendar;
+    const apiPath = rewritten ? rewritten.split("?")[0] : pathOnly;
+    const apiUrl = rewritten ?? raw;
+    if ((req.method !== "GET" && req.method !== "HEAD") || !DESK_APIS[apiPath]) {
       next();
       return;
     }
     try {
-      const handle = await loadDeskHandler(pathOnly);
-      const response = await handle(new Request(`http://127.0.0.1${raw}`));
+      const handle = await loadDeskHandler(apiPath);
+      const response = await handle(new Request(`http://127.0.0.1${apiUrl}`));
       res.statusCode = response.status;
       response.headers.forEach((value, key) => {
         res.setHeader(key, value);
@@ -121,6 +173,27 @@ function deskDevApi() {
     } catch (err) {
       next(err);
     }
+  };
+}
+
+function compareShareHtml() {
+  const distRoot = path.resolve(__dirname, "dist");
+  return (req: { url?: string }, res: { statusCode: number; setHeader: (k: string, v: string) => void; end: (body: string) => void }, next: () => void) => {
+    const raw = req.url || "/";
+    const pathname = (raw.split("?")[0] || "/").replace(/\/+$/, "") || "/";
+    const search = raw.includes("?") ? `?${raw.split("?").slice(1).join("?")}` : "";
+    const route = compareSharePath(pathname);
+    if (!route || !hasCompareShareQuery(search)) {
+      next();
+      return;
+    }
+    const prerendered = path.resolve(distRoot, route.replace(/^\//, ""), "index.html");
+    const file = existsSync(prerendered) ? prerendered : path.resolve(__dirname, "client/index.html");
+    const html = applyCompareShareHtml(readFileSync(file, "utf8"), route, search);
+    res.statusCode = 200;
+    res.setHeader("content-type", "text/html; charset=utf-8");
+    res.setHeader("cache-control", "no-cache");
+    res.end(html);
   };
 }
 
@@ -133,10 +206,12 @@ export default defineConfig({
       name: "rss-alias",
       configureServer(server) {
         server.middlewares.use(rewriteRssPath());
+        server.middlewares.use(compareShareHtml());
         server.middlewares.use(deskDevApi());
       },
       configurePreviewServer(server) {
         server.middlewares.use(rewriteRssPath());
+        server.middlewares.use(compareShareHtml());
         server.middlewares.use(previewLikeVercel());
         server.middlewares.use(deskDevApi());
       },

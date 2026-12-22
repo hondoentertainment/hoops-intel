@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import MobileScores from "../components/mobile/MobileScores";
 import MobileHomeDesk from "../components/mobile/MobileHomeDesk";
 import { narrative } from "../lib/pulseData";
+import { frameHomepageHeadline } from "../lib/editorialCopy";
 
 vi.mock("../lib/pulseData", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../lib/pulseData")>();
@@ -40,6 +41,7 @@ describe("mobile scores", () => {
     renderScores();
     expect(screen.getByRole("heading", { name: "Scores" })).toBeInTheDocument();
     expect(screen.getByText(/Source: ESPN/)).toBeInTheDocument();
+    expect(screen.getByTestId("mobile-tonight-slate")).toBeInTheDocument();
     expect(screen.getAllByText("FINAL")).toHaveLength(1);
     expect(screen.getByText("DAL")).toBeInTheDocument();
     expect(screen.getByText("PHX")).toBeInTheDocument();
@@ -60,13 +62,17 @@ describe("mobile scores", () => {
 });
 
 describe("mobile home", () => {
-  it("leads with the edition headline and a scoreboard", () => {
+  it("leads with the edition headline, then last night and tonight", () => {
     render(<MobileHomeDesk onSetMyPulse={() => undefined} showMyPulse={false} />);
-    expect(screen.getByRole("heading", { level: 1, name: narrative.headline })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "All scores" })).toHaveAttribute("href", "/tonight");
-    expect(screen.getByRole("tab", { name: /Last night/ })).toHaveAttribute("aria-selected", "true");
-    fireEvent.click(screen.getByRole("tab", { name: /Tonight/ }));
-    expect(screen.getByRole("tab", { name: /Tonight/ })).toHaveAttribute("aria-selected", "true");
+    const heading = screen.getByRole("heading", { level: 1, name: frameHomepageHeadline(narrative.headline) });
+    const lastNight = screen.getByRole("heading", { name: /Last night/ });
+    const tonight = screen.getByRole("heading", { name: /Tonight · \d+/ });
+    expect(heading.compareDocumentPosition(lastNight) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(lastNight.compareDocumentPosition(tonight) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByRole("link", { name: "All scores →" })).toHaveAttribute("href", "/scores");
     expect(screen.getByRole("link", { name: "Read the brief" })).toHaveAttribute("href", "#mobile-edition");
+    expect(screen.queryByRole("tab", { name: /Last night/ })).not.toBeInTheDocument();
+    expect(screen.queryByText("Last night in 90 seconds")).not.toBeInTheDocument();
+    expect(screen.queryByText("Coming soon")).not.toBeInTheDocument();
   });
 });

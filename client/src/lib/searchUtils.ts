@@ -9,17 +9,32 @@ import {
 } from "./pulseData.js";
 import { archiveEditions } from "./archiveData.js";
 import { makeGameId } from "./gameCenter.js";
-import { canonicalizePlayerName, canonicalizeTeamCode, playerSlug, slugifyName, teamName } from "./identity.js";
+import { canonicalizePlayerName, canonicalizeTeamCode, playerSlug, slugifyName, TEAM_NAMES, teamName } from "./identity.js";
 import { playoffSeries } from "./playoffData.js";
 import { getPlayerRosterStatus } from "./playerRosterStatus.js";
 import { playerQueryScore } from "./playerQueryRank.js";
+import { espnCurrentTeam } from "./espnRoster.js";
+import { archiveEditionIso, editionPermalinkPath, isEditionDate } from "./editionPermalinks.js";
+import {
+  listActiveSearchPlayers,
+  listSearchTeams,
+  pageShortcutScore,
+  SEARCH_PAGE_SHORTCUTS,
+  teamQueryScore,
+  teamResultLink,
+} from "./siteSearchCatalog.js";
 
 export interface SearchResult {
-  type: "player" | "team" | "game" | "story" | "injury";
+  type: "player" | "team" | "game" | "story" | "injury" | "page";
   title: string;
   subtitle: string;
   link?: string;
   date?: string;
+}
+
+function archiveEditionLink(edition: { id: string; date?: string; displayDate?: string }): string | undefined {
+  const iso = archiveEditionIso(edition) ?? (isEditionDate(edition.id) ? edition.id : null);
+  return iso ? editionPermalinkPath(iso) : undefined;
 }
 
 export function globalSearch(query: string, limit = 20): SearchResult[] {
@@ -66,6 +81,24 @@ export function globalSearch(query: string, limit = 20): SearchResult[] {
     });
   }
 
+  const seenPlayers = new Set(playerHits.map((hit) => playerSlug(hit.title)));
+  for (const player of listActiveSearchPlayers()) {
+    if (seenPlayers.has(player.slug) || pulseNames.has(canonicalizePlayerName(player.name))) continue;
+    const score = playerQueryScore(
+      { name: player.name, teams: player.team ? [player.team] : [], label: "Active roster" },
+      q,
+    );
+    if (score < 400) continue;
+    seenPlayers.add(player.slug);
+    playerHits.push({
+      score,
+      type: "player",
+      title: player.name,
+      subtitle: player.team ? `${player.team} · Active roster` : "Active roster",
+      link: `/player/${player.slug}`,
+    });
+  }
+
   playerHits.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));
   for (const hit of playerHits.slice(0, 6)) {
     results.push({
@@ -74,6 +107,32 @@ export function globalSearch(query: string, limit = 20): SearchResult[] {
       subtitle: hit.subtitle,
       link: hit.link,
       date: hit.date,
+    });
+  }
+
+  const teamHits = listSearchTeams()
+    .map((team) => ({ team, score: teamQueryScore(team, query) }))
+    .filter((row) => row.score >= 760)
+    .sort((a, b) => b.score - a.score || a.team.fullName.localeCompare(b.team.fullName));
+  for (const { team } of teamHits) {
+    results.push({
+      type: "team",
+      title: team.fullName,
+      subtitle: `${team.abbr} · Team desk`,
+      link: teamResultLink(team.abbr),
+    });
+  }
+
+  const pageHits = SEARCH_PAGE_SHORTCUTS
+    .map((page) => ({ page, score: pageShortcutScore(page, query) }))
+    .filter((row) => row.score >= 760)
+    .sort((a, b) => b.score - a.score || a.page.title.localeCompare(b.page.title));
+  for (const { page } of pageHits) {
+    results.push({
+      type: "page",
+      title: page.title,
+      subtitle: page.subtitle,
+      link: page.href,
     });
   }
 
@@ -144,6 +203,7 @@ export function globalSearch(query: string, limit = 20): SearchResult[] {
       type: "story",
       title: narrative.headline,
       subtitle: pulseEdition.edition,
+      link: "/",
       date: pulseEdition.date,
     });
   }
@@ -151,6 +211,10 @@ export function globalSearch(query: string, limit = 20): SearchResult[] {
   // Search archive
   for (const ed of archiveEditions) {
     const haystack = [
+      ed.id,
+      ed.date,
+      ed.displayDate,
+      ed.edition,
       ed.headline,
       ed.subheadline,
       ed.topStory,
@@ -163,23 +227,38 @@ export function globalSearch(query: string, limit = 20): SearchResult[] {
       .join(" ")
       .toLowerCase();
     if (haystack.includes(q)) {
+      const displayDate = ed.displayDate || ed.date;
+      const gamesCount = ed.gamesCount ?? (ed as { gamesPlayed?: number }).gamesPlayed;
       results.push({
         type: "story",
-        title: ed.headline || "Archive story",
-        subtitle: `${ed.displayDate} · ${ed.gamesCount} games`,
-        date: ed.displayDate,
+        title: ed.headline || ed.subheadline || ed.edition || "Archive story",
+        subtitle: gamesCount != null ? `${displayDate} · ${gamesCount} games` : String(displayDate || "Archive edition"),
+        link: archiveEditionLink(ed),
+        date: displayDate,
       });
     }
   }
 
-  // Deduplicate by title
+  const rank = (result: SearchResult): number => {
+    if (result.type === "page") return 0;
+    if (result.type === "team") return 1;
+    if (result.type === "player") return 2;
+    if (result.type === "game") return 3;
+    if (result.type === "injury") return 4;
+    return 5;
+  };
+
+  // Deduplicate by title, then keep desk shortcuts and teams ahead of archive noise.
   const seen = new Set<string>();
-  return results.filter((r) => {
-    const key = r.title + r.type;
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  }).slice(0, limit);
+  return results
+    .filter((r) => {
+      const key = r.link ? `${r.type}:${r.link}:${r.title}` : `${r.type}:${r.title}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .sort((a, b) => rank(a) - rank(b))
+    .slice(0, limit);
 }
 
 export function slugify(name: string): string {
@@ -189,7 +268,10 @@ export function slugify(name: string): string {
 // Collect all unique players and teams from archive + current edition.
 // Key by slug so "Porziņģis" and "Porzingis" are one profile. Two rows with
 // the same slug collide as React keys and a filtered list keeps a stale card.
+let allPlayersCache: { name: string; teams: string[]; mentions: number }[] | null = null;
+
 export function getAllPlayers(): { name: string; teams: string[]; mentions: number }[] {
+  if (allPlayersCache) return allPlayersCache;
   const playerMap = new Map<string, { name: string; teams: Set<string>; mentions: number }>();
 
   const addPlayer = (name: string, team?: string) => {
@@ -224,13 +306,22 @@ export function getAllPlayers(): { name: string; teams: string[]; mentions: numb
     }
   }
 
-  return Array.from(playerMap.values())
-    .map((data) => ({
-      name: data.name,
-      teams: Array.from(data.teams),
-      mentions: data.mentions,
-    }))
+  allPlayersCache = Array.from(playerMap.values())
+    .map((data) => {
+      const teams = Array.from(data.teams);
+      const roster = getPlayerRosterStatus(data.name, { mentions: data.mentions });
+      const espnTeam = roster.status === "prospect" || roster.status === "retired" || roster.status === "historical"
+        ? ""
+        : espnCurrentTeam(data.name);
+      if (espnTeam && !teams.includes(espnTeam)) teams.push(espnTeam);
+      return {
+        name: data.name,
+        teams,
+        mentions: data.mentions,
+      };
+    })
     .sort((a, b) => b.mentions - a.mentions);
+  return allPlayersCache;
 }
 
 function hasCombiningMarks(value: string): boolean {
@@ -240,13 +331,16 @@ function hasCombiningMarks(value: string): boolean {
 
 export function getAllTeams(): { abbr: string; fullName: string; mentions: number }[] {
   const teamMap = new Map<string, { fullName: string; mentions: number }>();
+  for (const abbr of Object.keys(TEAM_NAMES)) {
+    teamMap.set(abbr, { fullName: teamName(abbr), mentions: 0 });
+  }
 
   for (const ed of archiveEditions) {
     const teams = ed.teams || [];
     for (let i = 0; i < teams.length; i += 2) {
       const abbr = canonicalizeTeamCode(teams[i]);
-      if (abbr && abbr.length === 3) {
-        const entry = teamMap.get(abbr) || { fullName: teamName(abbr), mentions: 0 };
+      if (abbr && abbr.length === 3 && teamMap.has(abbr)) {
+        const entry = teamMap.get(abbr)!;
         entry.mentions++;
         teamMap.set(abbr, entry);
       }
@@ -255,7 +349,7 @@ export function getAllTeams(): { abbr: string; fullName: string; mentions: numbe
 
   return Array.from(teamMap.entries())
     .map(([abbr, data]) => ({ abbr, fullName: data.fullName, mentions: data.mentions }))
-    .sort((a, b) => b.mentions - a.mentions);
+    .sort((a, b) => b.mentions - a.mentions || a.abbr.localeCompare(b.abbr));
 }
 
 export { canonicalizePlayerName, canonicalizeTeamCode, playerSlug, slugifyName };

@@ -29,10 +29,10 @@ export default function TickerWidget({ theme = "dark", size = "medium" }: Ticker
   const isDark = theme === "dark";
   const cfg = sizeConfig[size];
 
-  const bg = isDark ? "#111111" : "#FFFFFF";
-  const border = isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)";
-  const accent = "var(--hi-accent)";
-  const textSecondary = isDark ? "rgba(255,255,255,0.4)" : "rgba(0,0,0,0.4)";
+  const bg = isDark ? "#14120B" : "#F6F4EF";
+  const border = "#827C70";
+  const accent = "#C8102E";
+  const textSecondary = isDark ? "#C8C2B4" : "#686359";
 
   // Filter to scores and alerts for the ticker
   const items = tickerItems.filter((t) => t.type === "score" || t.type === "alert");

@@ -16,8 +16,11 @@ import {
 } from "./lib/public-routes.mjs";
 import { pacificIsoDate } from "./lib/daily-dates.mjs";
 import { describePulseSlate } from "./lib/edition-date-alignment.mjs";
-import { isThinPlayerShellName } from "./lib/thin-player-shells.mjs";
+import { isPulseOnlyThinShell, isThinPlayerShellName } from "./lib/thin-player-shells.mjs";
+import { playerHasEspnProfileData, playerHasSubstantiveIndexData } from "./lib/player-substantive.mjs";
 import { writePulseEditionMeta } from "./pulse-edition-meta-plugin.mjs";
+import { collectRssEditions } from "./generate-rss.mjs";
+import { buildNewsSitemapXml, recentNewsEditions } from "./lib/edition-permalinks.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -126,17 +129,24 @@ export function substantivePulseNames(pulseIndexSource) {
 }
 
 /**
- * Mirror `profileSeoIndexable`: retired archive stays, thin name-drops do not.
- * `substantive` means a rich Pulse card (keyStats + note + indexScore).
- * A bare `player:` string is not enough for thin shells — that mismatch put
- * /player/kawhi-leonard in the sitemap while the validator rejected it.
+ * Sitemap player pages need a substantive Pulse card or real ESPN roster
+ * data (active team + athlete id). Retired archive shells such as
+ * /player/chris-paul and Pulse-only name-drops such as Kawhi Leonard stay
+ * out until that card exists. Ja Morant and Jamal Murray may also qualify
+ * with ESPN roster data.
  */
 export function isSitemapIndexablePlayer(name, context, lists) {
   const canonical = canonicalPlayerName(name);
   if (lists.nonPlayers.has(canonical) || lists.historical.has(canonical)) return false;
-  if (isThinPlayerShellName(canonical) && !context.substantive) return false;
-  if (lists.retired.has(canonical)) return (context.mentions ?? 0) > 0;
-  return Boolean(context.substantive || context.inPulse);
+  if (lists.retired?.has(canonical) && !context.substantive) return false;
+  if (lists.prospects?.has(canonical) && !context.substantive) return false;
+  if (isPulseOnlyThinShell(canonical) && !context.substantive) return false;
+  if (isThinPlayerShellName(canonical) && !context.substantive && !playerHasEspnProfileData(canonical)) {
+    return false;
+  }
+  if (context.substantive) return true;
+  if (context.espnProfile) return true;
+  return playerHasSubstantiveIndexData(canonical, { substantive: Boolean(context.substantive) });
 }
 
 const ALLOWED_CHANGEFREQ = new Set([
@@ -501,8 +511,11 @@ export function playerSitemapMeta({ inPulse, onInjuryWire } = {}) {
 export const STATIC_ROUTE_SOURCES = {
   "/tools": ["client/src/lib/siteNav.ts"],
   "/injuries": ["client/src/lib/pulseData.ts"],
+  "/player-health": ["client/src/pages/PlayerHealth.tsx", "api/player-health.ts"],
   "/standings": ["client/src/pages/Standings.tsx", "client/src/lib/standings.ts"],
   "/tonight": ["client/src/lib/pulseData.ts", "client/src/pages/Tonight.tsx"],
+  "/scores": ["client/src/lib/pulseData.ts", "client/src/pages/Tonight.tsx"],
+  "/pulse": ["client/src/lib/pulseData.ts", "client/src/pages/PulseHistory.tsx"],
   "/players": ["client/src/lib/playerRosterStatus.ts", "client/src/lib/pulseData.ts"],
   "/pick-em": ["client/src/lib/playoffData.ts", "client/src/pages/PickEm.tsx"],
   "/trade-value": ["client/src/lib/tradeValueData.ts"],
@@ -552,6 +565,10 @@ export function lastmodForLoc(loc, ctx) {
   if (loc === "/" || loc === "/archive" || loc === "/pulse-history") {
     return maxIso(ctx.editionIso, loc === "/archive" ? ctx.latestArchiveIso : null) ?? ctx.buildDay;
   }
+  if (loc.startsWith("/edition/")) {
+    const iso = loc.slice("/edition/".length);
+    return /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso : ctx.buildDay;
+  }
   if (loc.startsWith("/playoffs/series/")) {
     return maxIso(ctx.playoffContentIso, ctx.editionIso) ?? ctx.buildDay;
   }
@@ -577,8 +594,14 @@ export function lastmodForLoc(loc, ctx) {
   }
   const deskTied = new Set([
     "/injuries",
+    "/player-health",
     "/standings",
+    "/power-rankings",
+    "/awards",
     "/tonight",
+    "/scores",
+    "/pulse",
+    "/league-leaders",
     "/playoffs",
     "/watch-guide",
     "/trivia",
@@ -720,6 +743,23 @@ export function generate({ write = true, pulseSource = null, playoffSource = nul
   for (const m of pulseFile.matchAll(/\bplayer:\s*"([^"]+)"/g)) {
     bumpMention(m[1]);
   }
+  for (const m of pulseFile.matchAll(/topPerformer:\s*"([^"]+)"/g)) {
+    bumpMention(m[1]);
+  }
+  if (tradeValueFile) {
+    for (const m of tradeValueFile.matchAll(/\bplayer:\s*"([^"]+)"/g)) {
+      bumpMention(m[1]);
+    }
+  }
+  for (const m of lineupFile.matchAll(/players:\s*\[([^\]]+)\]/g)) {
+    m[1].match(/"([^"]+)"/g)?.forEach((p) => bumpMention(p.replace(/"/g, "")));
+  }
+  const clutchFile = existsSync(join(ROOT, "client/src/lib/clutchData.ts"))
+    ? readFileSync(join(ROOT, "client/src/lib/clutchData.ts"), "utf8")
+    : "";
+  for (const m of clutchFile.matchAll(/\bplayer:\s*"([^"]+)"/g)) {
+    bumpMention(m[1]);
+  }
   const pulseIndexPlayers = new Set();
   const pulseIndexBlock = pulseFile.match(/export const pulseIndex\s*=\s*\[([\s\S]*?)\]/);
   const substantivePlayers = substantivePulseNames(pulseIndexBlock ? pulseIndexBlock[1] : "");
@@ -774,6 +814,14 @@ export function generate({ write = true, pulseSource = null, playoffSource = nul
       urls.push({ loc: `/game/${game}`, ...SITEMAP_GAME_META });
     }
   }
+  const editionRows = collectRssEditions(archiveFile, pulseFile);
+  for (const edition of editionRows) {
+    urls.push({
+      loc: `/edition/${edition.date}`,
+      priority: edition.date === editionIso ? "0.9" : "0.7",
+      changefreq: edition.date === editionIso ? "daily" : "weekly",
+    });
+  }
 
   const seenLocs = new Set();
   urls = urls.filter((u) => {
@@ -811,6 +859,8 @@ export function generate({ write = true, pulseSource = null, playoffSource = nul
   if (write) {
     if (!pulseSource) writePulseEditionMeta(ROOT);
     writeFileSync(join(ROOT, "public", "sitemap.xml"), xml, "utf8");
+    const newsXml = buildNewsSitemapXml(recentNewsEditions(editionRows, { newestDate: editionIso }));
+    writeFileSync(join(ROOT, "public", "news-sitemap.xml"), newsXml, "utf8");
     const distinctLastmods = new Set(written.map((u) => u.lastmod).filter(Boolean));
     console.log(`✓ Sitemap written with ${written.length} URLs (${distinctLastmods.size} distinct lastmod dates)`);
   }

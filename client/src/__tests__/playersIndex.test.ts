@@ -9,6 +9,7 @@ import { profileSeoIndexable } from "../lib/playerRosterStatus";
 describe("playersIndex", () => {
   it("lists Pulse players first and keeps emerging archive names searchable", () => {
     const rows = listBrowsePlayers();
+    expect(listBrowsePlayers()).toBe(rows);
     expect(rows.length).toBeGreaterThan(20);
     const leader = pulseIndex[0];
     expect(rows[0]?.name).toBe(leader?.player);
@@ -77,7 +78,7 @@ describe("playersIndex", () => {
         expect(pulseIndex.some((card) => card.player === row.name && card.rank === row.pulseRank)).toBe(true);
       }
     }
-    expect(profileSeoIndexable("Dylan Harper", { mentions: 4 })).toBe(false);
+    expect(profileSeoIndexable("Dylan Harper", { mentions: 4 })).toBe(true);
     expect(profileSeoIndexable("VJ Edgecombe", { mentions: 4 })).toBe(false);
     expect(profileSeoIndexable("Dylan Harper", { mentions: 1, substantive: true })).toBe(true);
 

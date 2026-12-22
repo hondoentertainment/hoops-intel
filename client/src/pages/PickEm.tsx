@@ -34,6 +34,7 @@ import { SAMPLE_LOCKS } from "../lib/enhancedDesk";
 import { hasLocalAuthToken } from "../lib/guestAuth";
 import MobilePickEm from "../components/mobile/MobilePickEm";
 import AuthModal from "../components/AuthModal";
+import PrivateLeagueDesk from "../components/PrivateLeagueDesk";
 
 // ═══════════════════════════════════════════════════════════
 // TYPES
@@ -509,10 +510,12 @@ function ClosedBoardPickEm({
   pickStats,
   signedIn,
   onSignIn,
+  editionDate,
 }: {
   pickStats: PickWinLoss;
   signedIn: boolean;
   onSignIn: () => void;
+  editionDate: string;
 }) {
   const record =
     pickStats.wins + pickStats.losses > 0 ? `${pickStats.wins}–${pickStats.losses}` : "0–0";
@@ -590,6 +593,7 @@ function ClosedBoardPickEm({
           <HowItWorksSection />
         </div>
         </div>
+        <PrivateLeagueDesk record={pickStats} asOf={editionDate} />
     </EditorialShell>
   );
 }
@@ -635,7 +639,12 @@ export default function PickEmPage() {
   if (boardClosed) {
     return (
       <>
-        <ClosedBoardPickEm pickStats={pickStats} signedIn={signedIn} onSignIn={() => setShowAuth(true)} />
+        <ClosedBoardPickEm
+          pickStats={pickStats}
+          signedIn={signedIn}
+          onSignIn={() => setShowAuth(true)}
+          editionDate={editionDate}
+        />
         {authModal}
       </>
     );
@@ -788,6 +797,7 @@ export default function PickEmPage() {
         {/* How It Works */}
         <HowItWorksSection />
         </div>
+        <PrivateLeagueDesk record={pickStats} asOf={editionDate} />
         {authModal}
     </ToolPageLayout>
   );

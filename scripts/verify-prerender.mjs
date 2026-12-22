@@ -7,7 +7,9 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pulseCardThinShellLocs } from "./validate-generated-structure.mjs";
+import { substantivePulseNames } from "./generate-sitemap.mjs";
 import { THIN_PLAYER_SHELLS } from "./lib/thin-player-shells.mjs";
+import { extractLiveEdition } from "./generate-rss.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -109,6 +111,15 @@ const playersPage = pages.find((row) => row.route === "/players");
 if (!playersPage) fail("/players was not prerendered");
 else if (!playersPage.html.includes("A.J. Green") || !playersPage.html.includes(">Active<")) {
   fail("/players must prerender the Active directory tab");
+} else if (!playersPage.html.includes("https://hoopsintel.net/api/og?type=players")) {
+  fail("/players must prerender the dynamic players OG card");
+} else if (playersPage.html.includes("loading live availability")) {
+  fail("/players prerender still says loading live availability");
+} else if (
+  !/\d+ healthy · \d+ listed/.test(playersPage.html) &&
+  !playersPage.html.includes("live availability unavailable")
+) {
+  fail("/players prerender must include a live availability summary or a clean fallback");
 }
 if (pages.some((row) => row.route.startsWith("/players/"))) {
   fail("directory rows must not be separate prerender paths");
@@ -119,8 +130,56 @@ const sitemapPlayerUrls = sitemap.match(/<loc>https:\/\/hoopsintel\.net\/player\
 if (sitemapPlayerUrls.length > 400) {
   fail(`sitemap lists ${sitemapPlayerUrls.length} player URLs; directory rows stay off it`);
 }
+for (const tag of sitemapPlayerUrls) {
+  const loc = tag.replace(/<\/?loc>/g, "").replace("https://hoopsintel.net", "");
+  if (!pages.some((entry) => entry.route === loc)) fail(`${loc} is on the sitemap but was not prerendered`);
+}
 const pulseFile = readFileSync(join(ROOT, "client/src/lib/pulseData.ts"), "utf8");
 const liftedThin = new Set(pulseCardThinShellLocs(pulseFile));
+const starSlugs = ["luka-doncic", "anthony-edwards", "anthony-davis", "bam-adebayo", "amen-thompson"];
+for (const slug of starSlugs) {
+  const page = pages.find((entry) => entry.route === `/player/${slug}`);
+  if (!page) {
+    fail(`/player/${slug} was not prerendered`);
+    continue;
+  }
+  if (page.canonical !== `https://hoopsintel.net/player/${slug}`) {
+    fail(`/player/${slug} canonical is ${page.canonical}`);
+  }
+  if (/noindex/i.test(page.robots)) fail(`/player/${slug} must be indexable`);
+  if (!page.html.includes('"@type":"Person"') && !page.html.includes('"@type": "Person"')) {
+    fail(`/player/${slug} missing Person JSON-LD`);
+  }
+  if (!sitemap.includes(`https://hoopsintel.net/player/${slug}</loc>`)) {
+    fail(`/player/${slug} missing from sitemap`);
+  }
+}
+
+const pulseOnlyNames = {
+  "chris-paul": "Chris Paul",
+  "kawhi-leonard": "Kawhi Leonard",
+  "vj-edgecombe": "VJ Edgecombe",
+};
+const substantivePulse = substantivePulseNames(
+  pulseFile.match(/export const pulseIndex\s*=\s*\[([\s\S]*?)\]/)?.[1] ?? "",
+);
+for (const slug of ["chris-paul", "kawhi-leonard", "vj-edgecombe"]) {
+  const page = pages.find((entry) => entry.route === `/player/${slug}`);
+  if (!page) {
+    fail(`/player/${slug} was not prerendered`);
+    continue;
+  }
+  const lifted = substantivePulse.has(pulseOnlyNames[slug]);
+  const onSitemap = sitemap.includes(`https://hoopsintel.net/player/${slug}</loc>`);
+  if (lifted) {
+    if (/noindex/i.test(page.robots)) fail(`/player/${slug} has a Pulse card and must be indexable`);
+    if (!onSitemap) fail(`/player/${slug} has a Pulse card and must be on the sitemap`);
+  } else {
+    if (!/noindex/i.test(page.robots)) fail(`/player/${slug} must stay noindex`);
+    if (onSitemap) fail(`/player/${slug} is on the sitemap`);
+  }
+}
+
 for (const row of THIN_PLAYER_SHELLS) {
   const page = pages.find((entry) => entry.route === row.loc);
   if (!page) {
@@ -160,13 +219,72 @@ try {
   const nopeBody = await nope.text();
   if (nope.status !== 404) fail(`/nope returned ${nope.status}, expected 404`);
   if (!/not found/i.test(nopeBody)) fail("/nope body is not the desk 404");
+  const unknownTeam = await fetch(`http://127.0.0.1:${port}/team/xyz`);
+  const unknownTeamBody = await unknownTeam.text();
+  if (unknownTeam.status !== 404) fail(`/team/xyz returned ${unknownTeam.status}, expected 404`);
+  if (!/not found/i.test(unknownTeamBody)) fail("/team/xyz body is not the desk 404");
+  const wolves = await fetch(`http://127.0.0.1:${port}/team/min`);
+  const wolvesHtml = await wolves.text();
+  if (wolves.status !== 200) fail(`/team/min returned ${wolves.status}`);
+  if (!wolvesHtml.includes('data-hi-team-rss="1"')) fail("/team/min prerender is missing the team RSS ownership marker");
+  if (!wolvesHtml.includes("https://hoopsintel.net/team/min/feed.xml")) fail("/team/min prerender is missing the team RSS alternate");
+  if (wolvesHtml.includes("Checking standings and the remaining slate.")) {
+    fail("/team/min prerender still says Checking standings and the remaining slate.");
+  }
+  if (wolvesHtml.includes("Checking the ESPN schedule for the season arc.")) {
+    fail("/team/min prerender still says Checking the ESPN schedule for the season arc.");
+  }
   const standings = await fetch(`http://127.0.0.1:${port}/standings`);
   const standingsHtml = await standings.text();
   if (standings.status !== 200) fail(`/standings returned ${standings.status}`);
   if (!standingsHtml.includes("NBA Standings | Hoops Intel")) fail("/standings title was not prerendered");
+  if (standingsHtml.includes("Loading the league table from ESPN.")) {
+    fail("/standings prerender still says Loading the league table from ESPN.");
+  }
+  const standingsHasTeamLinks = /href="\/team\/[a-z]{2,3}"/i.test(standingsHtml);
+  const standingsFallback = standingsHtml.includes("Live standings are unavailable");
+  if (!standingsHasTeamLinks && !standingsFallback) {
+    fail("/standings prerender must include team links or a clean unavailable fallback");
+  }
   const home = await fetch(`http://127.0.0.1:${port}/`);
   const homeHtml = await home.text();
   if (homeHtml.includes("<title>NBA Standings | Hoops Intel</title>")) fail("home reused the standings title");
+  const published = homeHtml.match(/"datePublished":"([^"]+)"/)?.[1] || homeHtml.match(/"datePublished": "([^"]+)"/)?.[1];
+  if (!published || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(published)) {
+    fail(`homepage NewsArticle datePublished is not ISO 8601 (${published ?? "missing"})`);
+  }
+  const live = extractLiveEdition(readFileSync(join(ROOT, "client/src/lib/pulseData.ts"), "utf8"));
+  const editionPath = `/edition/${live?.date ?? ""}`;
+  const edition = await fetch(`http://127.0.0.1:${port}${editionPath}`);
+  const editionHtml = await edition.text();
+  if (edition.status !== 200) fail(`${editionPath} returned ${edition.status}`);
+  if (!editionHtml.includes('data-prerendered="1"')) fail(`${editionPath} was not prerendered`);
+  if (!editionHtml.includes(`https://hoopsintel.net${editionPath}`)) fail(`${editionPath} missing self canonical`);
+  const editionOg = `https://hoopsintel.net/api/og?type=edition&amp;date=${live?.date ?? ""}`;
+  const editionOgRaw = `https://hoopsintel.net/api/og?type=edition&date=${live?.date ?? ""}`;
+  if (!editionHtml.includes(editionOg) && !editionHtml.includes(editionOgRaw)) {
+    fail(`${editionPath} missing date-specific og:image`);
+  }
+  if (!editionHtml.includes('property="og:image:type" content="image/png"') && !editionHtml.includes("property=\"og:image:type\" content=\"image/png\"")) {
+    fail(`${editionPath} missing og:image:type image/png`);
+  }
+  if (!editionHtml.includes('content="1200"') || !editionHtml.includes('content="630"')) {
+    fail(`${editionPath} missing og:image dimensions`);
+  }
+  if (!editionHtml.includes('"@type":"NewsArticle"') && !editionHtml.includes('"@type": "NewsArticle"')) {
+    fail(`${editionPath} missing NewsArticle JSON-LD`);
+  }
+  const editionDate = editionHtml.match(/"datePublished":"([^"]+)"/)?.[1] || editionHtml.match(/"datePublished": "([^"]+)"/)?.[1];
+  if (!editionDate || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(editionDate)) {
+    fail(`${editionPath} datePublished is not ISO 8601 (${editionDate ?? "missing"})`);
+  }
+  for (const path of ["/power-rankings", "/awards", "/league-leaders"]) {
+    const page = pages.find((row) => row.route === path);
+    if (!page) fail(`${path} was not prerendered`);
+    else if (!page.html.includes('"@type":"ItemList"') && !page.html.includes('"@type": "ItemList"')) {
+      fail(`${path} missing ItemList JSON-LD`);
+    }
+  }
 } finally {
   await new Promise((resolveClose) => server.close(resolveClose));
 }

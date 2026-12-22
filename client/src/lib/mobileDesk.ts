@@ -504,7 +504,7 @@ export function phoneRecord(row: Pick<PhoneStandingSlice, "wins" | "losses">): s
   return `${row.wins}-${row.losses}`;
 }
 
-/** Home/road splits are not on the edition table. A blank cell stays a dash. */
+/** A blank Home/Away cell stays a dash. Live ESPN standings fill these when the table is in. */
 export function phoneSplitOrDash(value?: string): string {
   const clean = (value ?? "").trim();
   return clean || "—";
@@ -641,7 +641,7 @@ export function phoneArchiveItems(
       id: edition.id,
       when: archiveWhen(edition.displayDate ?? "", edition.id),
       title: edition.headline!.replace(/\s+/g, " ").trim(),
-      href: "/archive",
+      href: /^\d{4}-\d{2}-\d{2}$/.test(edition.id) ? `/edition/${edition.id}` : "/archive",
     }));
   return typeof limit === "number" ? items.slice(0, limit) : items;
 }

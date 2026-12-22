@@ -1,37 +1,35 @@
 import { useEffect, useState } from "react";
-import { useParams } from "wouter";
+import { useLocation, useParams } from "wouter";
 import {
   seriesForTeam, playoffSeriesOpponent, playoffSeriesForMatchup } from "../lib/playoffData";
 import { nextPendingGame } from "../lib/playoffAnalytics";
-import { getTeamColor } from "../lib/teamColors";
-import TeamLogo from "../components/TeamLogo";
 import { slugify } from "../lib/searchUtils";
 import { useMetaTags } from "../lib/useMetaTags";
-import { TEAM_NAMES, canonicalizeTeamCode } from "../lib/identity";
-import { EmptyState, EnhancedButton } from "../components/enhanced/EnhancedUi";
+import { TEAM_NAMES, canonicalTeamPath, resolveTeamAbbr } from "../lib/identity";
 import ToolPageLayout from "../components/ToolPageLayout";
+import NotFound from "./NotFound";
+import { HubTabs, TeamHubBoard, TeamHubHeader } from "../components/TeamHubBoard";
+import { useTeamHubFeeds } from "../lib/useTeamHubFeeds";
+import { useStandings } from "../lib/useStandings";
+import { formatRestOutlook } from "../lib/teamSchedule";
+import { teamShare } from "../lib/shareKit";
 import ErrorBlock from "../components/ErrorBlock";
 import { TeamPageSkeleton } from "../components/PageSkeletons";
 import { getTeamIntelByAbbr, type TeamIntelResponse } from "../lib/teamIntel";
+import { playerHealthInjuryFeedIncomplete, resolveTeamInjuries } from "../lib/playerAvailability";
+import { usePlayerHealth } from "../lib/usePlayerHealth";
 import { isoToDisplayDate, lastUpdatedStamp } from "../lib/dataTrust";
 import { makeGameId } from "../lib/gameCenter";
 import { eastStandings, pulseEdition, westStandings } from "../lib/pulseData";
 import MobileTeam from "../components/mobile/MobileTeam";
-import type { PhoneStandingSlice } from "../lib/mobileDesk";
-
-function editionStanding(row: (typeof eastStandings)[number]): PhoneStandingSlice {
-  return {
-    team: row.team,
-    conf: row.conf === "east" ? "east" : "west",
-    rank: row.rank,
-    wins: row.wins,
-    losses: row.losses,
-    pct: row.pct,
-    gb: row.gb,
-    streak: row.streak,
-    last10: row.last10,
-  };
-}
+import { TeamDeskView, useTeamDesk } from "../components/TeamDeskPanel";
+import type { EditionRecord } from "../lib/teamDesk";
+import {
+  conferenceSlices,
+  phoneSliceFromEdition,
+  phoneSliceFromHubRecord,
+  resolveTeamHubRecord,
+} from "../lib/teamRecords";
 
 function gameCenterPath(game: { gameId?: string; awayTeam: string; homeTeam: string }) {
   const id = game.gameId?.trim() || makeGameId(game.awayTeam, game.homeTeam, pulseEdition.date);
@@ -40,12 +38,25 @@ function gameCenterPath(game: { gameId?: string; awayTeam: string; homeTeam: str
 
 export default function Team() {
   const params = useParams<{ abbr: string }>();
-  const abbr = canonicalizeTeamCode(params.abbr || "");
-  const fullName = TEAM_NAMES[abbr];
+  const [, setLocation] = useLocation();
+  const rawSlug = params.abbr || "";
+  const abbr = resolveTeamAbbr(rawSlug) ?? "";
+  const canonicalPath = canonicalTeamPath(rawSlug);
+  const fullName = abbr ? TEAM_NAMES[abbr] : undefined;
+  const hub = useTeamHubFeeds(fullName ? abbr : "");
+  const liveStandings = useStandings();
+
+  useEffect(() => {
+    if (!canonicalPath) return;
+    const current = `/team/${rawSlug}`;
+    if (current !== canonicalPath) setLocation(canonicalPath);
+  }, [canonicalPath, rawSlug, setLocation]);
   const localIntel = abbr ? getTeamIntelByAbbr(abbr) : null;
   const [fetchedIntel, setFetchedIntel] = useState<{ abbr: string; data: TeamIntelResponse } | null>(null);
   const teamIntel = fetchedIntel?.abbr === abbr ? fetchedIntel.data : localIntel;
   const [intelUnavailable, setIntelUnavailable] = useState(false);
+  const health = usePlayerHealth();
+  const [hubTab, setHubTab] = useState<"overview" | "schedule" | "editions">("overview");
 
   useEffect(() => {
     if (!abbr || !fullName) return;
@@ -76,9 +87,11 @@ export default function Team() {
       ? `${fullName} scores, injuries, playoff context, Pulse Index players, and archive storylines on Hoops Intel.`
       : "This team profile is not available on Hoops Intel.",
     ogImage: fullName ? `https://hoopsintel.net/api/og?type=team&team=${abbr}` : undefined,
-    ogUrl: `https://hoopsintel.net/team/${abbr.toLowerCase()}`,
-    canonicalUrl: `https://hoopsintel.net/team/${abbr.toLowerCase()}`,
+    ogUrl: fullName ? `https://hoopsintel.net/team/${abbr.toLowerCase()}` : "https://hoopsintel.net/team",
+    canonicalUrl: fullName ? `https://hoopsintel.net/team/${abbr.toLowerCase()}` : "https://hoopsintel.net/team",
     noindex: !fullName,
+    rssUrl: fullName ? `https://hoopsintel.net/team/${abbr.toLowerCase()}/feed.xml` : undefined,
+    rssTitle: fullName ? `${fullName} on Hoops Intel` : undefined,
     jsonLd: fullName
       ? {
           "@context": "https://schema.org",
@@ -90,23 +103,55 @@ export default function Team() {
       : undefined,
   });
 
+  const updatedDisplay = isoToDisplayDate(teamIntel?.updatedAt);
+  const hubRecord = abbr
+    ? resolveTeamHubRecord({
+        team: abbr,
+        liveBoard: liveStandings.data,
+        edition: teamIntel?.standing ?? null,
+        editionDate: updatedDisplay,
+      })
+    : null;
+  const edition: EditionRecord | null = hubRecord
+    ? {
+        wins: hubRecord.wins,
+        losses: hubRecord.losses,
+        rank: hubRecord.seed,
+        conf: hubRecord.conf,
+        streak: hubRecord.streak,
+        last10: hubRecord.last10,
+        source: hubRecord.source,
+      }
+    : null;
+  const resolvedInjuries = resolveTeamInjuries({
+    team: abbr,
+    morning: teamIntel?.injuries ?? [],
+    live: health.data,
+    liveLoading: health.loading,
+    liveFailed: Boolean(health.error),
+  });
+  const desk = useTeamDesk({
+    abbr: fullName ? abbr : "",
+    name: fullName ?? "",
+    edition,
+    injuries: resolvedInjuries.rows.map((row) => ({
+      player: row.player,
+      status: row.status,
+      injury: row.injury,
+    })),
+    injurySource: resolvedInjuries.source,
+  });
+
   if (!fullName) {
+    return <NotFound />;
+  }
+
+  if (canonicalPath && `/team/${rawSlug}` !== canonicalPath) {
     return (
-      <ToolPageLayout
-        subtitle="TEAMS"
-        showRelated={false}
-        breadcrumbs={[{ label: "Today's desk", href: "/" }, { label: "Standings", href: "/standings" }, { label: "Not found" }]}
-      >
-        <EmptyState
-          kicker="Team"
-          title="Team not found"
-          body="That abbreviation is not on the Hoops Intel desk."
-          pill="BACK TO DESK"
-          pillTone="accent"
-        />
-        <div className="flex justify-center">
-          <EnhancedButton href="/">Today's desk</EnhancedButton>
-        </div>
+      <ToolPageLayout subtitle="TEAMS" showRelated={false} showBreadcrumbs={false}>
+        <p className="text-sm" style={{ color: "var(--hi-muted,#686359)" }}>
+          Redirecting to {fullName}.
+        </p>
       </ToolPageLayout>
     );
   }
@@ -119,12 +164,24 @@ export default function Team() {
     );
   }
 
-  const teamColor = getTeamColor(abbr);
-  const updatedDisplay = isoToDisplayDate(teamIntel.updatedAt);
-  const standing = teamIntel.standing;
+  const standing = hubRecord;
+  const conference = standing?.conf ?? (teamIntel.standing?.conf === "east" ? "east" : "west");
+  const sharePayload = teamShare({
+    abbr,
+    name: fullName,
+    record: standing ? standing.record : undefined,
+    seed: standing ? `${standing.conf === "east" ? "East" : "West"} #${standing.seed}` : undefined,
+    recent: hub.recent,
+    upcoming: hub.upcoming.map((game) => ({
+      date: game.date,
+      opponent: game.opponent,
+      home: game.home,
+      restLabel: formatRestOutlook(game.restDays),
+    })),
+  });
   const teamGames = teamIntel.recentGames;
   const teamPreviews = teamIntel.previews;
-  const teamInjuries = teamIntel.injuries;
+  const teamInjuries = resolvedInjuries.rows;
   const teamPlayers = teamIntel.pulsePlayers;
   const teamEditions = teamIntel.editions;
   const playoffRow = seriesForTeam(abbr);
@@ -145,15 +202,22 @@ export default function Team() {
           <MobileTeam
             abbr={abbr}
             fullName={fullName}
-            standing={standing ? editionStanding(standing) : null}
-            conference={(standing?.conf === "east" ? eastStandings : westStandings).map(editionStanding)}
+            standing={standing ? phoneSliceFromHubRecord(standing) : teamIntel.standing ? phoneSliceFromEdition(teamIntel.standing) : null}
+            conference={conferenceSlices(
+              liveStandings.data,
+              conference,
+              conference === "east" ? eastStandings : westStandings,
+            )}
             recentGames={teamGames}
             previews={teamPreviews}
             editions={teamEditions}
             injuries={teamInjuries}
+            injurySourceLabel={resolvedInjuries.sourceLabel}
+            injuryHealthHref={resolvedInjuries.healthHref}
             pulsePlayers={teamPlayers}
             unavailable={intelUnavailable}
             updatedLabel={updatedDisplay ? `Last updated: ${updatedDisplay}` : ""}
+            recordSourceLabel={standing?.sourceLabel ?? ""}
             playoff={
               playoffRow
                 ? {
@@ -169,6 +233,12 @@ export default function Team() {
                   }
                 : null
             }
+            desk={<TeamDeskView model={desk} testId="team-desk-take-phone" />}
+            upcoming={hub.upcoming}
+            recent={hub.recent}
+            scheduleStatus={hub.scheduleStatus}
+            resultsStatus={hub.resultsStatus}
+            sharePayload={sharePayload}
           />
         </div>
         <div className="hi-wide-only">
@@ -181,55 +251,87 @@ export default function Team() {
             />
           </div>
         )}
-        {/* Team Header */}
-        <div
-          className="enhanced-card p-6 mb-6"
-          style={{ borderLeft: `4px solid ${teamColor}` }}
-        >
-          <div className="flex items-start justify-between flex-wrap gap-4">
-            <div className="flex items-center gap-4">
-              <TeamLogo team={abbr} size={64} />
-              <div>
-                <p className="enhanced-kicker mb-1">Team profile</p>
-                <h1 className="editorial-heading text-[var(--hi-text,#0a0a0a)] text-3xl mb-1 max-md:text-[1.5rem]">{fullName}</h1>
-                <div className="text-sm" style={{ color: "var(--hi-muted,#5c5c58)" }}>
-                  {standing?.conf === "east" ? "Eastern" : "Western"} Conference
-                </div>
-                {updatedDisplay ? (
-                  <p
-                    className="text-xs mt-1"
-                    data-testid="team-last-updated"
-                    style={{ color: "var(--hi-text-secondary,#5c5c58)" }}
-                  >
-                    {lastUpdatedStamp(updatedDisplay)}
-                  </p>
-                ) : null}
-              </div>
-            </div>
-            {standing && (
-              <div className="text-right">
-                <div className="mono-data text-3xl font-bold text-white">
-                  {standing.wins}-{standing.losses}
-                </div>
-                <div className="section-label">
-                  {standing.conf === "east" ? "EAST" : "WEST"} #{standing.rank}
-                </div>
-                <div className="flex items-center gap-2 justify-end mt-1">
-                  <span
-                    className="mono-data text-xs"
-                    style={{
-                      color: standing.streak.startsWith("W") ? "#10B981" : "#F43F5E",
-                    }}
-                  >
-                    {standing.streak}
-                  </span>
-                  <span className="mono-data text-xs" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
-                    L10: {standing.last10}
-                  </span>
-                </div>
-              </div>
-            )}
+        <div className="mb-6" data-testid="team-last-updated">
+          <TeamHubHeader
+            abbr={abbr}
+            fullName={fullName}
+            conferenceLabel={`${conference === "east" ? "Eastern" : "Western"} Conference`}
+            placeLabel={standing ? `${standing.seed}${standing.seed === 1 ? "st" : standing.seed === 2 ? "nd" : standing.seed === 3 ? "rd" : "th"}` : undefined}
+            updatedLabel={updatedDisplay ? lastUpdatedStamp(updatedDisplay) : undefined}
+            sourceLabel={standing?.sourceLabel}
+            record={standing?.record}
+            streak={standing?.streak}
+            last10={standing?.last10}
+            home={standing?.homeRecord}
+            away={standing?.awayRecord}
+            gb={standing?.gb}
+            sharePayload={sharePayload}
+            upcoming={hub.upcoming}
+            scheduleStatus={hub.scheduleStatus}
+            onFullSchedule={() => setHubTab("schedule")}
+          />
+        </div>
+
+        <div className="mb-6">
+          <HubTabs
+            label="Team sections"
+            value={hubTab}
+            onChange={(id) => setHubTab(id as "overview" | "schedule" | "editions")}
+            tabs={[
+              { id: "overview", label: "Overview" },
+              { id: "schedule", label: "Schedule" },
+              { id: "editions", label: `Editions · ${teamEditions.length}` },
+            ]}
+          />
+        </div>
+
+        {hubTab === "schedule" ? (
+          <div className="mb-6">
+            <TeamHubBoard
+              abbr={abbr}
+              upcoming={hub.upcoming}
+              recent={hub.recent}
+              scheduleStatus={hub.scheduleStatus}
+              resultsStatus={hub.resultsStatus}
+              record={
+                standing
+                  ? {
+                      record: standing.record,
+                      streak: standing.streak,
+                      last10: standing.last10,
+                      homeRecord: standing.homeRecord,
+                      awayRecord: standing.awayRecord,
+                    }
+                  : null
+              }
+              sourceLabel={standing?.sourceLabel ?? ""}
+            />
           </div>
+        ) : null}
+
+        {hubTab === "editions" ? (
+          <div className="mb-6">
+            <div className="section-label mb-3">
+              ARCHIVE ({teamEditions.length} edition{teamEditions.length !== 1 ? "s" : ""})
+            </div>
+            <div className="space-y-3">
+              {teamEditions.map((ed: { id: string; displayDate?: string; headline?: string; subheadline?: string }) => (
+                <div key={ed.id} className="enhanced-card p-4">
+                  <div className="section-label mb-1">{ed.displayDate}</div>
+                  <h3 className="text-sm font-semibold text-white mb-1">{ed.headline}</h3>
+                  <p className="text-xs" style={{ color: "var(--hi-muted,#5c5c58)" }}>
+                    {ed.subheadline}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : null}
+
+        {hubTab === "overview" ? (
+        <>
+        <div className="mb-6">
+          <TeamDeskView model={desk} testId="team-desk-take-wide" />
         </div>
 
         {playoffRow && (
@@ -361,28 +463,6 @@ export default function Team() {
               </div>
             )}
 
-            {/* Edition History */}
-            <div>
-              <div className="section-label mb-3">
-                ARCHIVE ({teamEditions.length} edition{teamEditions.length !== 1 ? "s" : ""})
-              </div>
-              <div className="space-y-3">
-                {teamEditions.slice(0, 10).map((ed: any) => (
-                  <div key={ed.id} className="enhanced-card p-4">
-                    <div className="section-label mb-1">{ed.displayDate}</div>
-                    <h3 className="text-sm font-semibold text-white mb-1">{ed.headline}</h3>
-                    <p className="text-xs" style={{ color: "var(--hi-muted,#5c5c58)" }}>
-                      {ed.subheadline}
-                    </p>
-                  </div>
-                ))}
-                {teamEditions.length > 10 && (
-                  <p className="text-xs text-center" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
-                    + {teamEditions.length - 10} more editions
-                  </p>
-                )}
-              </div>
-            </div>
           </div>
 
           {/* Sidebar */}
@@ -416,15 +496,28 @@ export default function Team() {
             )}
 
             {/* Injuries */}
-            {teamInjuries.length > 0 && (
-              <div className="enhanced-card p-4">
-                <div className="flex items-center justify-between gap-3 mb-3">
-                  <div className="section-label">INJURY REPORT</div>
-                  <a href="/injuries" className="hi-arrow-link text-xs min-h-11 inline-flex items-center">Full wire</a>
-                </div>
+            <div className="enhanced-card p-4" data-testid="team-injury-report">
+              <div className="flex items-center justify-between gap-3 mb-3">
+                <div className="section-label">INJURY REPORT</div>
+                <a href={resolvedInjuries.healthHref} className="hi-arrow-link text-xs min-h-11 inline-flex items-center">
+                  Player health
+                </a>
+              </div>
+              <p className="text-xs mb-3" style={{ color: "var(--hi-muted,#686359)" }}>
+                {resolvedInjuries.sourceLabel}
+                {health.loading && !health.data ? " · checking live ESPN availability" : ""}
+                {playerHealthInjuryFeedIncomplete(health.data) ? " · Injury feed unavailable" : ""}
+              </p>
+              {teamInjuries.length === 0 ? (
+                <p className="text-sm" style={{ color: "var(--hi-muted,#686359)" }}>
+                  {resolvedInjuries.source === "live"
+                    ? `Live ESPN availability does not list anyone for the ${fullName}.`
+                    : `Today's injury wire does not list anyone for the ${fullName}.`}
+                </p>
+              ) : (
                 <div className="space-y-3">
-                  {teamInjuries.map((inj: any, i: number) => (
-                    <div key={i}>
+                  {teamInjuries.map((inj) => (
+                    <div key={`${inj.player}-${inj.status}`}>
                       <div className="flex items-center gap-2 mb-1">
                         <a
                           href={`/player/${slugify(inj.player)}`}
@@ -436,10 +529,10 @@ export default function Team() {
                           className="text-xs font-bold px-1.5 py-0.5 rounded uppercase"
                           style={{
                             background:
-                              inj.status === "out"
-                                ? "rgba(244,63,94,0.1)"
-                                : "rgba(245,158,11,0.1)",
-                            color: inj.status === "out" ? "#F43F5E" : "#F59E0B",
+                              inj.status.toLowerCase() === "out"
+                                ? "rgba(200,16,46,0.1)"
+                                : "rgba(138,90,0,0.1)",
+                            color: inj.status.toLowerCase() === "out" ? "#C8102E" : "#7C2D12",
                           }}
                         >
                           {inj.status}
@@ -448,11 +541,25 @@ export default function Team() {
                       <div className="text-xs" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
                         {inj.injury}
                       </div>
+                      {inj.note && inj.note !== inj.injury ? (
+                        <div className="text-xs mt-1" style={{ color: "var(--hi-muted,#686359)" }}>
+                          {inj.note}
+                        </div>
+                      ) : null}
+                      {inj.returnDate ? (
+                        <div className="text-xs mt-1" style={{ color: "var(--hi-muted,#686359)" }}>
+                          Expected return {inj.returnDate}
+                        </div>
+                      ) : inj.timeline ? (
+                        <div className="text-xs mt-1" style={{ color: "var(--hi-muted,#686359)" }}>
+                          {inj.timeline}
+                        </div>
+                      ) : null}
                     </div>
                   ))}
                 </div>
-              </div>
-            )}
+              )}
+            </div>
 
             {/* Standing Details */}
             {standing && (
@@ -467,12 +574,12 @@ export default function Team() {
                   </div>
                   <div className="flex justify-between">
                     <span style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>Seed</span>
-                    <span className="text-white font-semibold">#{standing.rank}</span>
+                    <span className="text-white font-semibold">#{standing.seed}</span>
                   </div>
                   <div className="flex justify-between">
                     <span style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>Record</span>
                     <span className="text-white font-semibold">
-                      {standing.wins}-{standing.losses} ({standing.pct})
+                      {standing.record} ({standing.winPct})
                     </span>
                   </div>
                   <div className="flex justify-between">
@@ -494,31 +601,46 @@ export default function Team() {
                     <span className="text-white font-semibold">{standing.last10}</span>
                   </div>
                   <div className="flex justify-between">
+                    <span style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>Home</span>
+                    <span className="text-white font-semibold">{standing.homeRecord}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>Away</span>
+                    <span className="text-white font-semibold">{standing.awayRecord}</span>
+                  </div>
+                  <div className="flex justify-between">
                     <span style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>Playoff Status</span>
                     <span
                       className="font-semibold"
                       style={{
                         color:
-                          standing.rank <= 6
+                          standing.seed <= 6
                             ? "#10B981"
-                            : standing.rank <= 10
+                            : standing.seed <= 10
                               ? "#F59E0B"
                               : "#F43F5E",
                       }}
                     >
-                      {standing.rank <= 6
+                      {standing.seed <= 6
                         ? "Playoff Seed"
-                        : standing.rank <= 10
+                        : standing.seed <= 10
                           ? "Play-In"
                           : "Out"}
                     </span>
                   </div>
+                  {standing.sourceLabel ? (
+                    <p className="text-xs pt-1" style={{ color: "var(--hi-muted,#686359)" }}>
+                      {standing.sourceLabel}
+                    </p>
+                  ) : null}
                   <a href="/standings" className="hi-arrow-link text-xs min-h-11 inline-flex items-center">Full standings</a>
                 </div>
               </div>
             )}
           </div>
         </div>
+        </>
+        ) : null}
         </div>
     </ToolPageLayout>
   );

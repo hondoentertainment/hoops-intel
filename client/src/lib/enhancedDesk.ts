@@ -3,6 +3,7 @@ import { injuryChipTone, injuryStatusKey, injuryStatusLabel } from "./injuryTone
 import { gamePreviews, injuryUpdates, narrative, pulseEdition, pulseIndex, tickerItems, westStandings } from "./pulseData";
 import { contextualAskChips } from "./askShortcuts";
 import { activeEditionContext, editionContextDeskLabel, liveWireMonthGateClosed, type EditionContext } from "./deskMode";
+import { straightUpSide } from "./deskRecordBadge";
 import { canonicalizeTeamCode, isCanonicalTeamCode } from "./identity";
 import { editionPublishLabel } from "./pacificTime";
 
@@ -312,6 +313,7 @@ export type TonightSlatePreview = {
   homeTeam?: string;
   time?: string;
   tv?: string;
+  prediction?: string;
   featured?: boolean;
 };
 
@@ -323,6 +325,7 @@ export type TonightGameLink = {
   time: string;
   tv: string;
   featured: boolean;
+  picked: string | null;
 };
 
 /** Calendar stamp from an edition display date or ISO day. Empty when it does not parse. */
@@ -373,6 +376,7 @@ export function tonightGameLinks(
       time: String(preview.time ?? "").trim(),
       tv: String(preview.tv ?? "").trim(),
       featured: Boolean(preview.featured),
+      picked: straightUpSide(preview.prediction, away, home),
     });
   }
   return links;

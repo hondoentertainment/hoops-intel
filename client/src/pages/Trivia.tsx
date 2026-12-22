@@ -1,97 +1,55 @@
-// Trivia Page — Hoops IQ Daily Trivia
-// Streak tracking via localStorage key "hoops-iq-streak"
-
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import ToolPageLayout from "../components/ToolPageLayout";
+import { syncEngagementBadges } from "../lib/badgeChecks";
 import { triviaQuestion } from "../lib/pulseData";
+import {
+  applyTriviaAnswer,
+  formatTriviaDate,
+  loadTriviaResult,
+  loadTriviaStreak,
+  repairTriviaHistory,
+  saveTriviaResult,
+  saveTriviaStreak,
+  triviaAccuracy,
+  triviaShareText,
+  triviaWeek,
+  type TriviaStreak,
+  type TriviaWeekState,
+} from "../lib/triviaStreak";
 
-// ═══════════════════════════════════════════════════════════
-// TYPES
-// ═══════════════════════════════════════════════════════════
-
-interface StreakData {
-  lastDate: string;
-  streak: number;
-  totalCorrect: number;
-  totalAnswered: number;
-}
-
-interface DayResult {
-  date: string;
-  selectedIndex: number;
-  correct: boolean;
-}
-
-// ═══════════════════════════════════════════════════════════
-// HELPERS
-// ═══════════════════════════════════════════════════════════
-
-const STREAK_KEY = "hoops-iq-streak";
-const RESULT_KEY = "hoops-iq-result";
 const OPTION_LABELS = ["A", "B", "C", "D"];
+const ink = "var(--hi-text,#14120B)";
+const muted = "var(--hi-muted,#686359)";
+const border = "var(--hi-control-border,#827C70)";
+const display = "var(--hi-font-display)";
+const brand = "var(--hi-brand,#C8102E)";
+const focusRing =
+  "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--hi-focus,#1D4E89)]";
 
-function loadStreak(): StreakData {
-  try {
-    const raw = localStorage.getItem(STREAK_KEY);
-    if (raw) return JSON.parse(raw) as StreakData;
-  } catch {
-    // ignore
-  }
-  return { lastDate: "", streak: 0, totalCorrect: 0, totalAnswered: 0 };
+function weekMark(state: TriviaWeekState): { short: string; label: string } {
+  if (state === "correct") return { short: "Hit", label: "Correct" };
+  if (state === "wrong") return { short: "Miss", label: "Wrong" };
+  if (state === "open") return { short: "Open", label: "Not answered" };
+  return { short: "—", label: "No answer stored" };
 }
-
-function saveStreak(data: StreakData) {
-  try {
-    localStorage.setItem(STREAK_KEY, JSON.stringify(data));
-  } catch {
-    // ignore
-  }
-}
-
-function loadTodayResult(): DayResult | null {
-  try {
-    const raw = localStorage.getItem(RESULT_KEY);
-    if (raw) {
-      const r = JSON.parse(raw) as DayResult;
-      if (r.date === triviaQuestion.id) return r;
-    }
-  } catch {
-    // ignore
-  }
-  return null;
-}
-
-function saveTodayResult(result: DayResult) {
-  try {
-    localStorage.setItem(RESULT_KEY, JSON.stringify(result));
-  } catch {
-    // ignore
-  }
-}
-
-function formatDateLabel(dateStr: string): string {
-  // dateStr is "YYYY-MM-DD"
-  const [year, month, day] = dateStr.split("-").map(Number);
-  const d = new Date(year, month - 1, day);
-  return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-}
-
-// ═══════════════════════════════════════════════════════════
-// MAIN COMPONENT
-// ═══════════════════════════════════════════════════════════
 
 export default function Trivia() {
   const [selected, setSelected] = useState<number | null>(null);
   const [revealed, setRevealed] = useState(false);
-  const [streak, setStreak] = useState<StreakData>({ lastDate: "", streak: 0, totalCorrect: 0, totalAnswered: 0 });
+  const [streak, setStreak] = useState<TriviaStreak>({
+    lastDate: "",
+    streak: 0,
+    longest: 0,
+    totalCorrect: 0,
+    totalAnswered: 0,
+    history: [],
+  });
   const [copied, setCopied] = useState(false);
 
-  // Load persisted state on mount
   useEffect(() => {
-    const savedStreak = loadStreak();
-    setStreak(savedStreak);
-
-    const savedResult = loadTodayResult();
+    const saved = repairTriviaHistory(loadTriviaStreak(), loadTriviaResult(triviaQuestion.id));
+    setStreak(saved);
+    const savedResult = loadTriviaResult(triviaQuestion.id);
     if (savedResult) {
       setSelected(savedResult.selectedIndex);
       setRevealed(true);
@@ -99,66 +57,31 @@ export default function Trivia() {
   }, []);
 
   const isCorrect = selected !== null && selected === triviaQuestion.correctIndex;
-  const accuracy =
-    streak.totalAnswered > 0
-      ? Math.round((streak.totalCorrect / streak.totalAnswered) * 100)
-      : 0;
+  const accuracy = triviaAccuracy(streak.totalCorrect, streak.totalAnswered);
+  const week = triviaWeek(triviaQuestion.id, streak.history);
+  const difficulty = triviaQuestion.difficulty.charAt(0).toUpperCase() + triviaQuestion.difficulty.slice(1);
 
   function handleSelect(idx: number) {
     if (revealed) return;
+    const correct = idx === triviaQuestion.correctIndex;
+    const updated = applyTriviaAnswer(loadTriviaStreak(), triviaQuestion.id, correct);
+    saveTriviaStreak(updated);
+    saveTriviaResult({ date: triviaQuestion.id, selectedIndex: idx, correct });
+    syncEngagementBadges();
+    setStreak(updated);
     setSelected(idx);
     setRevealed(true);
-
-    const correct = idx === triviaQuestion.correctIndex;
-
-    // Update streak
-    const prev = loadStreak();
-    const today = triviaQuestion.id;
-    let newStreak = prev.streak;
-
-    if (prev.lastDate) {
-      const [y, m, d] = prev.lastDate.split("-").map(Number);
-      const lastMs = new Date(y, m - 1, d).getTime();
-      const [ty, tm, td] = today.split("-").map(Number);
-      const todayMs = new Date(ty, tm - 1, td).getTime();
-      const diffDays = (todayMs - lastMs) / (1000 * 60 * 60 * 24);
-      if (correct) {
-        if (diffDays === 1) {
-          newStreak = prev.streak + 1;
-        } else if (diffDays > 1) {
-          newStreak = 1;
-        }
-      } else {
-        newStreak = 0;
-      }
-    } else {
-      newStreak = correct ? 1 : 0;
-    }
-
-    const updated: StreakData = {
-      lastDate: today,
-      streak: newStreak,
-      totalCorrect: prev.totalCorrect + (correct ? 1 : 0),
-      totalAnswered: prev.totalAnswered + 1,
-    };
-
-    saveStreak(updated);
-    saveTodayResult({ date: today, selectedIndex: idx, correct });
-    setStreak(updated);
   }
 
   function handleShare() {
-    const dateLabel = formatDateLabel(triviaQuestion.id);
-    const resultEmoji = isCorrect ? "✅ Correct!" : "❌ Wrong";
-    const streakPart = streak.streak > 0 ? ` Streak: ${streak.streak} 🔥` : "";
-    const text = `Hoops IQ 📅 ${dateLabel} | ${resultEmoji}${streakPart} | hoopsintel.net/trivia`;
-
-    navigator.clipboard.writeText(text).then(() => {
+    const text = triviaShareText(formatTriviaDate(triviaQuestion.id), isCorrect, streak.streak);
+    const done = () => {
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }).catch(() => {
-      // fallback: do nothing
-    });
+      window.setTimeout(() => setCopied(false), 2000);
+    };
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => undefined);
+    }
   }
 
   return (
@@ -166,189 +89,179 @@ export default function Trivia() {
       subtitle="HOOPS IQ"
       sectionLabel="Hoops IQ"
       title="Daily Trivia"
-      description={`${formatDateLabel(triviaQuestion.id)} · ${triviaQuestion.difficulty.charAt(0).toUpperCase() + triviaQuestion.difficulty.slice(1)} difficulty`}
+      description={`${formatTriviaDate(triviaQuestion.id)} · ${difficulty} difficulty`}
       maxWidth="lg"
     >
-      <div>
-
-        {/* Streak Banner */}
-        {streak.totalAnswered > 0 && (
-          <div
-            className="flex items-center justify-between rounded-xl px-5 py-3 mb-6"
-            style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)" }}
-          >
-            <div className="flex items-center gap-4">
-              <div className="text-center">
-                <div className="text-xl font-black text-white">{streak.streak > 0 ? `${streak.streak} 🔥` : "0"}</div>
-                <div className="text-[10px] uppercase tracking-wider" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>Streak</div>
-              </div>
-              <div className="w-px h-8" style={{ background: "rgba(255,255,255,0.08)" }} />
-              <div className="text-center">
-                <div className="text-xl font-black" style={{ color: "#10B981" }}>{accuracy}%</div>
-                <div className="text-[10px] uppercase tracking-wider" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>Accuracy</div>
-              </div>
-              <div className="w-px h-8" style={{ background: "rgba(255,255,255,0.08)" }} />
-              <div className="text-center">
-                <div className="text-xl font-black text-white">{streak.totalAnswered}</div>
-                <div className="text-[10px] uppercase tracking-wider" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>Answered</div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Question Card */}
-        <div
-          className="rounded-2xl p-6 mb-5"
-          style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)" }}
+      <section data-testid="trivia-streak" aria-labelledby="trivia-streak-title" style={{ marginBottom: 20 }}>
+        <p style={{ margin: 0, fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: brand }}>
+          Daily habit
+        </p>
+        <h2
+          id="trivia-streak-title"
+          style={{ margin: "6px 0 0", fontFamily: display, fontSize: 28, lineHeight: "32px", fontWeight: 650, color: ink }}
         >
-          <p className="text-lg font-semibold text-white leading-snug mb-6">
-            {triviaQuestion.question}
-          </p>
-
-          {/* Options */}
-          <div className="flex flex-col gap-3">
-            {triviaQuestion.options.map((option, idx) => {
-              const isSelected = selected === idx;
-              const isCorrectOption = idx === triviaQuestion.correctIndex;
-
-              let borderColor = "rgba(255,255,255,0.1)";
-              let bgColor = "rgba(255,255,255,0.03)";
-              let textColor = "rgba(255,255,255,0.7)";
-              let labelBg = "rgba(255,255,255,0.08)";
-              let labelColor = "rgba(255,255,255,0.5)";
-
-              if (revealed) {
-                if (isCorrectOption) {
-                  borderColor = "#10B981";
-                  bgColor = "rgba(16,185,129,0.1)";
-                  textColor = "#10B981";
-                  labelBg = "rgba(16,185,129,0.2)";
-                  labelColor = "#10B981";
-                } else if (isSelected && !isCorrectOption) {
-                  borderColor = "#EF4444";
-                  bgColor = "rgba(239,68,68,0.1)";
-                  textColor = "#EF4444";
-                  labelBg = "rgba(239,68,68,0.2)";
-                  labelColor = "#EF4444";
-                }
-              }
-
-              return (
-                <button
-                  key={idx}
-                  onClick={() => handleSelect(idx)}
-                  disabled={revealed}
-                  className="flex items-center gap-3 w-full rounded-xl px-4 py-3 text-left transition-all"
-                  style={{
-                    background: bgColor,
-                    border: `1px solid ${borderColor}`,
-                    cursor: revealed ? "default" : "pointer",
-                    opacity: revealed && !isCorrectOption && !isSelected ? 0.45 : 1,
-                  }}
-                  onMouseEnter={(e) => {
-                    if (!revealed) {
-                      e.currentTarget.style.borderColor = "var(--hi-accent)";
-                      e.currentTarget.style.background = "rgba(142,200,240,0.08)";
-                    }
-                  }}
-                  onMouseLeave={(e) => {
-                    if (!revealed) {
-                      e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)";
-                      e.currentTarget.style.background = "rgba(255,255,255,0.03)";
-                    }
-                  }}
-                >
-                  <span
-                    className="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0"
-                    style={{ background: labelBg, color: labelColor }}
-                  >
-                    {OPTION_LABELS[idx]}
-                  </span>
-                  <span className="text-sm font-medium" style={{ color: textColor }}>
-                    {option}
-                  </span>
-                  {revealed && isCorrectOption && (
-                    <span className="ml-auto text-base">✓</span>
-                  )}
-                  {revealed && isSelected && !isCorrectOption && (
-                    <span className="ml-auto text-base">✗</span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Result + Explanation */}
-        {revealed && (
-          <div
-            className="rounded-2xl p-5 mb-5"
-            style={{
-              background: isCorrect ? "rgba(16,185,129,0.08)" : "rgba(239,68,68,0.08)",
-              border: `1px solid ${isCorrect ? "rgba(16,185,129,0.25)" : "rgba(239,68,68,0.25)"}`,
-            }}
-          >
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-lg">{isCorrect ? "✅" : "❌"}</span>
-              <span
-                className="font-bold text-sm"
-                style={{ color: isCorrect ? "#10B981" : "#EF4444" }}
-              >
-                {isCorrect ? "Correct!" : "Not quite."}
-              </span>
-              {streak.streak > 1 && isCorrect && (
-                <span
-                  className="ml-2 px-2 py-0.5 rounded-full text-xs font-bold"
-                  style={{ background: "rgba(251,191,36,0.15)", color: "#FBBF24" }}
-                >
-                  🔥 {streak.streak}-day streak!
-                </span>
-              )}
-            </div>
-            <p className="text-sm leading-relaxed" style={{ color: "var(--hi-muted,#5c5c58)" }}>
-              {triviaQuestion.explanation}
-            </p>
-          </div>
-        )}
-
-        {/* Share Button */}
-        {revealed && (
-          <div className="flex justify-center">
-            <button
-              onClick={handleShare}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all"
+          {streak.streak > 0 ? `${streak.streak}-day streak` : "Start today’s streak"}
+        </h2>
+        <p style={{ margin: "8px 0 0", maxWidth: 640, fontSize: 15, lineHeight: "22px", color: muted }}>
+          A correct answer on the next calendar day extends the streak. A wrong answer or a skipped day resets it.
+          This streak stays in this browser. Hoops Intel accounts exist, but there is no trivia table, so signing in does not move it.
+        </p>
+        <dl
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+            gap: 8,
+            margin: "16px 0 0",
+          }}
+        >
+          <Stat label="Streak" value={String(streak.streak)} />
+          <Stat label="Longest" value={String(streak.longest)} />
+          <Stat label="Accuracy" value={accuracy === null ? "—" : `${accuracy}%`} />
+        </dl>
+        <ol
+          aria-label="Last seven days"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(7, minmax(0, 1fr))",
+            gap: 6,
+            margin: "12px 0 0",
+            padding: 0,
+            listStyle: "none",
+          }}
+        >
+          {week.map((cell) => {
+            const mark = weekMark(cell.state);
+            return (
+            <li
+              key={cell.date}
+              aria-label={`${cell.weekday} ${mark.label}`}
               style={{
-                background: copied ? "rgba(16,185,129,0.15)" : "rgba(142,200,240,0.15)",
-                border: `1px solid ${copied ? "rgba(16,185,129,0.35)" : "rgba(142,200,240,0.35)"}`,
-                color: copied ? "#10B981" : "var(--hi-accent-text,#146a8c)",
+                minWidth: 0,
+                minHeight: 44,
+                padding: "6px 2px",
+                borderRadius: 12,
+                border: `1px solid ${border}`,
+                background: cell.state === "correct" ? "var(--hi-brand-soft,#F8E6E8)" : "var(--hi-surface,#fff)",
+                textAlign: "center",
+                overflow: "hidden",
               }}
             >
-              {copied ? (
-                <>
-                  <span>✓</span>
-                  <span>Copied to clipboard!</span>
-                </>
-              ) : (
-                <>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
-                    <polyline points="16 6 12 2 8 6" />
-                    <line x1="12" y1="2" x2="12" y2="15" />
-                  </svg>
-                  <span>Share Result</span>
-                </>
-              )}
-            </button>
-          </div>
-        )}
-
-        {/* CTA if not yet answered */}
-        {!revealed && (
-          <p className="text-center text-xs mt-4" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
-            Select an answer above — no take-backs!
+              <span style={{ display: "block", fontSize: 11, color: muted }}>{cell.weekday}</span>
+              <span style={{ display: "block", fontSize: 12, fontWeight: 700, color: ink }}>{mark.short}</span>
+            </li>
+            );
+          })}
+        </ol>
+        {streak.totalAnswered === 0 ? (
+          <p style={{ margin: "12px 0 0", fontSize: 14, lineHeight: "20px", color: ink }}>
+            No answers on this device yet. Today’s question is {formatTriviaDate(triviaQuestion.id)}.
+          </p>
+        ) : (
+          <p style={{ margin: "12px 0 0", fontSize: 14, color: muted }}>
+            {streak.totalCorrect} correct out of {streak.totalAnswered} on this device.
           </p>
         )}
-      </div>
+      </section>
+
+      <section
+        style={{
+          padding: 16,
+          borderRadius: 16,
+          border: `1px solid ${border}`,
+          background: "var(--hi-surface,#fff)",
+        }}
+      >
+        <p style={{ margin: 0, fontFamily: display, fontSize: 22, lineHeight: "28px", fontWeight: 650, color: ink }}>
+          {triviaQuestion.question}
+        </p>
+        <div style={{ display: "grid", gap: 8, marginTop: 16 }}>
+          {triviaQuestion.options.map((option, idx) => {
+            const isSelected = selected === idx;
+            const isCorrectOption = idx === triviaQuestion.correctIndex;
+            let buttonBorder = border;
+            let background = "var(--hi-surface,#fff)";
+            if (revealed && isCorrectOption) {
+              buttonBorder = "var(--hi-success,#1B7A45)";
+              background = "#E5F4EC";
+            } else if (revealed && isSelected) {
+              buttonBorder = brand;
+              background = "var(--hi-brand-soft,#F8E6E8)";
+            }
+            return (
+              <button
+                key={option}
+                type="button"
+                className={focusRing}
+                onClick={() => handleSelect(idx)}
+                disabled={revealed}
+                aria-pressed={isSelected}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 12,
+                  width: "100%",
+                  minHeight: 44,
+                  padding: "10px 14px",
+                  textAlign: "left",
+                  borderRadius: 12,
+                  border: `1px solid ${buttonBorder}`,
+                  background,
+                  color: ink,
+                  fontSize: 16,
+                  cursor: revealed ? "default" : "pointer",
+                }}
+              >
+                <span style={{ fontWeight: 700, color: brand }}>{OPTION_LABELS[idx]}</span>
+                <span style={{ flex: 1 }}>{option}</span>
+                {revealed && isCorrectOption ? <span>Correct</span> : null}
+                {revealed && isSelected && !isCorrectOption ? <span>Your pick</span> : null}
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {revealed ? (
+        <div role="status" style={{ marginTop: 16 }}>
+          <p style={{ margin: 0, fontFamily: display, fontSize: 22, color: ink }}>
+            {isCorrect ? "Correct." : "Not quite."}
+            {streak.streak > 1 && isCorrect ? ` ${streak.streak}-day streak.` : ""}
+          </p>
+          <p style={{ margin: "8px 0 0", fontSize: 15, lineHeight: "22px", color: ink }}>{triviaQuestion.explanation}</p>
+          <button type="button" className={focusRing} onClick={handleShare} style={{
+            marginTop: 12,
+            minHeight: 44,
+            padding: "0 16px",
+            borderRadius: 999,
+            border: `1px solid ${brand}`,
+            background: copied ? "var(--hi-surface,#fff)" : brand,
+            color: copied ? brand : "#fff",
+            fontSize: 15,
+            fontWeight: 700,
+          }}>
+            {copied ? "Copied" : "Share result"}
+          </button>
+        </div>
+      ) : (
+        <p style={{ margin: "12px 0 0", fontSize: 14, color: muted }}>One answer. It locks for this question.</p>
+      )}
     </ToolPageLayout>
+  );
+}
+
+function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    <div
+      style={{
+        minHeight: 44,
+        padding: "8px 10px",
+        borderRadius: 12,
+        border: `1px solid ${border}`,
+        background: "var(--hi-canvas-card,#fff)",
+      }}
+    >
+      <dt style={{ fontSize: 12, color: muted }}>{label}</dt>
+      <dd style={{ margin: 0, fontFamily: display, fontSize: 22, lineHeight: "26px", color: ink }}>{value}</dd>
+    </div>
   );
 }

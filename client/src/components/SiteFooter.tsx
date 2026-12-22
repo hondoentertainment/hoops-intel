@@ -9,7 +9,11 @@ import { useToast } from "../contexts/ToastContext";
 
 const FOOTER_GROUPS: { title: string; hrefs: string[] }[] = [
   { title: "Daily", hrefs: ["/", "/tonight", "/archive", "/ask", "/feed.xml"] },
-  { title: "Data", hrefs: ["/pulse", "/standings", "/players", "/injuries", "/my-pulse", "/pulse-methodology"] },
+  { title: "Data", hrefs: ["/pulse", "/standings", "/players", "/injuries", "/player-health", "/my-pulse", "/pulse-methodology"] },
+  {
+    title: "Season",
+    hrefs: ["/power-rankings", "/awards", "/league-leaders", "/tools/playoff-picture", "/tools/compare", "/playoffs"],
+  },
   { title: "Play", hrefs: ["/pick-em", "/badges", "/82-0", "/trade-simulator", "/clutch"] },
   { title: "About", hrefs: ["/tools", "/watch-guide", "/pro"] },
 ];
@@ -70,7 +74,7 @@ export default function SiteFooter() {
   return (
     <footer className="py-10 mt-8 border-t" style={{ borderColor: "var(--hi-hairline, #E4E0D6)", background: "var(--hi-canvas-soft, #FBF9F4)" }}>
       <div className="container">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-8 mb-8">
           <div className="min-w-0 col-span-2 md:col-span-1">
             <a href="/" className="hi-masthead-word text-2xl">Hoops Intel</a>
             <p className="text-sm mt-2 mb-3" style={{ color: "var(--hi-muted,#686359)" }}>

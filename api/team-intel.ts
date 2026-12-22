@@ -11,7 +11,7 @@ function json(body: unknown, init: ResponseInit = {}) {
   });
 }
 
-export default async function handler(req: Request): Promise<Response> {
+export async function handleTeamIntelRequest(req: Request): Promise<Response> {
   if (req.method !== "GET") {
     return json({ error: "Method not allowed" }, { status: 405 });
   }
@@ -37,3 +37,5 @@ export default async function handler(req: Request): Promise<Response> {
     return json({ error: "team_intel_unavailable", unavailable: true }, { status: 503 });
   }
 }
+
+export default handleTeamIntelRequest;

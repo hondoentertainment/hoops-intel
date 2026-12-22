@@ -16,6 +16,7 @@
     <meta property="og:image:alt" content="Hoops Intel daily NBA desk" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@hoopsintel" />
     <meta name="twitter:title" content="Hoops Intel — Daily NBA Scores & Analysis" />
@@ -42,6 +43,65 @@
           var robots = document.querySelector('meta[name="robots"]');
           if (robots) robots.setAttribute("content", "noindex, nofollow");
         }
+        function setMeta(property, content) {
+          var el = document.querySelector('meta[property="' + property + '"]') || document.querySelector('meta[name="' + property + '"]');
+          if (el) el.setAttribute("content", content);
+        }
+        function titleCaseSlug(slug) {
+          return String(slug || "").split("-").filter(Boolean).map(function (part) {
+            return part.charAt(0).toUpperCase() + part.slice(1);
+          }).join(" ");
+        }
+        function applyCompareHead(route, a, b, title) {
+          var image = origin + "/api/og?type=compare&a=" + encodeURIComponent(a) + "&b=" + encodeURIComponent(b);
+          var url = origin + route;
+          document.title = title;
+          setMeta("og:title", title);
+          setMeta("twitter:title", title);
+          setMeta("og:image", image);
+          setMeta("og:image:type", "image/png");
+          setMeta("twitter:image", image);
+          setCanonical(url);
+        }
+        if (path === "/tools/compare") {
+          var compareParams = new URLSearchParams(location.search);
+          var compareA = String(compareParams.get("a") || "").trim().toLowerCase();
+          var compareB = String(compareParams.get("b") || "").trim().toLowerCase();
+          if (compareA && compareB && compareA !== compareB) {
+            applyCompareHead(
+              "/tools/compare?a=" + encodeURIComponent(compareA) + "&b=" + encodeURIComponent(compareB),
+              compareA,
+              compareB,
+              titleCaseSlug(compareA) + " vs " + titleCaseSlug(compareB) + " Season Stats | Hoops Intel"
+            );
+          } else {
+            setMeta("og:image", origin + "/api/og?type=compare");
+            setMeta("og:image:type", "image/png");
+            setMeta("twitter:image", origin + "/api/og?type=compare");
+            setCanonical(origin + "/tools/compare");
+          }
+          return;
+        }
+        if (path === "/compare-players") {
+          var pulseParams = new URLSearchParams(location.search);
+          var pulseA = String(pulseParams.get("a") || pulseParams.get("player") || "").trim();
+          var pulseB = String(pulseParams.get("b") || "").trim();
+          if (pulseA && pulseB) {
+            var slugA = pulseA.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+            var slugB = pulseB.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+            if (slugA && slugB && slugA !== slugB) {
+              applyCompareHead(
+                "/compare-players?a=" + encodeURIComponent(pulseA) + "&b=" + encodeURIComponent(pulseB),
+                slugA,
+                slugB,
+                pulseA + " vs " + pulseB + " Pulse Compare | Hoops Intel"
+              );
+            }
+          } else {
+            setCanonical(origin + "/compare-players");
+          }
+          return;
+        }
         var privateExact = {
           "/account": 1,
           "/creator-queue": 1,
@@ -61,7 +121,7 @@
         slug = String(slug || "").toLowerCase();
         var url = origin + "/player/" + encodeURIComponent(slug);
         setCanonical(url);
-        var thinShellNoindex = { "kawhi-leonard": 1, "vj-edgecombe": 1, "ja-morant": 1 };
+        var thinShellNoindex = { "chris-paul": 1, "kawhi-leonard": 1, "vj-edgecombe": 1, "ja-morant": 1 };
         if (thinShellNoindex[slug]) noindex();
       })();
     </script>
@@ -90,6 +150,7 @@
       }
     </script>
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <link rel="sitemap" type="application/xml" title="Google News sitemap" href="/news-sitemap.xml" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#F6F4EF" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -104,7 +165,18 @@
     <link rel="dns-prefetch" href="https://a.espncdn.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+    <style>
+      /* Metric-matched local face so the serif swap does not move the lede. */
+      @font-face {
+        font-family: "Source Serif 4 Fallback";
+        src: local("Palatino Linotype"), local("Palatino"), local("Times New Roman");
+        size-adjust: 104%;
+        ascent-override: 93%;
+        descent-override: 22%;
+        line-gap-override: 0%;
+      }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>

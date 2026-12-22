@@ -1,4 +1,6 @@
 import "@testing-library/jest-dom/vitest";
+import { resetPlayerHealthCache } from "../lib/usePlayerHealth";
+import { resetSsrLiveSnapshot } from "../lib/ssrLiveData";
 
 // Mock localStorage
 const localStorageMock = (() => {
@@ -25,6 +27,8 @@ if (typeof window !== "undefined") {
   Object.defineProperty(window, "localStorage", { value: localStorageMock });
   beforeEach(() => {
     localStorageMock.clear();
+    resetPlayerHealthCache();
+    resetSsrLiveSnapshot();
   });
 }
 

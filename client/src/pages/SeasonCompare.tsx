@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "wouter";
+import ShareKit from "../components/ShareKit";
 import ToolPageLayout from "../components/ToolPageLayout";
 import TeamLogo from "../components/TeamLogo";
 import { DeskFilterChip, EmptyState } from "../components/enhanced/EnhancedUi";
 import { compareCandidateBySlug, searchCompareCandidates, type CompareCandidate } from "../lib/compareCatalog";
+import { seasonCompareSeoFromSlugs } from "../lib/compareSeo";
 import {
   SEASON_STAT_FIELDS,
   compareBarWidths,
@@ -13,6 +15,9 @@ import {
   writeCompareSearch,
   type SeasonStatPayload,
 } from "../lib/playerSeasonStats";
+import { toMetaTags } from "../lib/seoConfig";
+import { seasonCompareShare } from "../lib/shareKit";
+import { useMetaTags } from "../lib/useMetaTags";
 
 const PRESETS = [
   { label: "Wemby vs Jokic", a: "victor-wembanyama", b: "nikola-jokic" },
@@ -260,6 +265,28 @@ export default function SeasonCompare() {
 
   const bothReady = leftLine.status === "ready" && rightLine.status === "ready" && left && right;
   const bothLines = bothReady && leftLine.payload.stats && rightLine.payload.stats;
+  const seo = seasonCompareSeoFromSlugs(left?.slug ?? "", right?.slug ?? "");
+  const meta = toMetaTags(seo);
+  useMetaTags({
+    title: meta.title,
+    description: meta.description,
+    ogImage: meta.ogImage,
+    ogUrl: meta.ogUrl,
+    canonicalUrl: meta.canonicalUrl,
+    ogType: meta.ogType,
+  });
+  const sharePayload =
+    left && right && left.slug !== right.slug
+      ? seasonCompareShare({
+          aName: left.name,
+          bName: right.name,
+          aSlug: left.slug,
+          bSlug: right.slug,
+          aStats: leftLine.status === "ready" ? leftLine.payload.stats : null,
+          bStats: rightLine.status === "ready" ? rightLine.payload.stats : null,
+          seasonLabel: seasonNote,
+        })
+      : null;
 
   return (
     <ToolPageLayout
@@ -361,6 +388,7 @@ export default function SeasonCompare() {
             <LineStatus name={left.name} state={leftLine} />
             <LineStatus name={right.name} state={rightLine} />
             {bothLines ? <StatBars a={leftLine.payload} b={rightLine.payload} left={left} right={right} /> : null}
+            {sharePayload ? <ShareKit payload={sharePayload} heading="Share this matchup" /> : null}
           </div>
         )}
       </div>

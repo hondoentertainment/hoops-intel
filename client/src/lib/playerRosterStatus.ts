@@ -1,4 +1,5 @@
 import { canonicalizePlayerName, playerSlug } from "./identity";
+import { isPulseOnlyPlayer, playerHasEspnProfileData } from "./espnRoster";
 
 export type RosterStatus = "active" | "inactive" | "retired" | "historical" | "prospect";
 
@@ -197,12 +198,12 @@ export function playerCoverageEmptyState(
   return {
     kicker: "Archive only",
     title: `No current NBA stats for ${name}`,
-    body: "This page is built from archive mentions only. Hoops Intel is not publishing a current roster card, Pulse line, or live counting stats here.",
+    body: "This page has no Pulse card and no roster line from the desk. Hoops Intel is not inventing either. An ESPN season line, when the feed has one, is labeled in the desk take.",
     pill: "ARCHIVE ONLY",
   };
 }
 
-/** Live desk card (injury wire / edition) that still has no Pulse counting line. */
+/** Live desk card (injury wire / edition) that still has no Pulse card. */
 export function playerLiveEmptyState(
   name: string,
   injury?: { status: string; injury: string } | null,
@@ -210,16 +211,16 @@ export function playerLiveEmptyState(
   if (injury) {
     return {
       kicker: "Availability",
-      title: `${name} is ${injury.status} — no Pulse counting line today`,
-      body: `${injury.injury}. This profile stays on the desk for availability, not an empty stat shell — Hoops Intel is not inventing counting stats while there is no Pulse Index card.`,
+      title: `${name} is ${injury.status}`,
+      body: `${injury.injury}. The desk is tracking availability here. There is no Pulse card for this name.`,
       pill: injury.status.toUpperCase(),
     };
   }
   return {
     kicker: "Desk coverage",
-    title: `No Pulse counting line for ${name}`,
-    body: "This player is on today's desk but does not have a Pulse Index card. Archive mentions and injury notes (if any) are the coverage — not a blank stat panel.",
-    pill: "NO PULSE LINE",
+    title: `${name} is on today's desk`,
+    body: "There is no Pulse card for this name. Archive mentions and injury notes, when the desk has them, are the coverage.",
+    pill: "DESK ONLY",
   };
 }
 
@@ -255,8 +256,9 @@ export function playerHasSubstantiveDeskCard(
 }
 
 /**
- * Crawl gate. Retired archive cards stay indexable. Everyone else needs a
- * substantive Pulse card — a team tag or mention count is not enough.
+ * Crawl gate. Historical names stay out. Pulse-only shells (Chris Paul,
+ * Kawhi Leonard, VJ Edgecombe) need a substantive Pulse card. Everyone
+ * else may also qualify with an ESPN roster team and athlete id.
  */
 export function profileSeoIndexable(
   name: string,
@@ -264,8 +266,11 @@ export function profileSeoIndexable(
 ): boolean {
   const roster = getPlayerRosterStatus(name, context);
   if (roster.status === "historical") return false;
-  if (roster.status === "retired") return roster.indexable;
-  return Boolean(context.substantive);
+  if (isPulseOnlyPlayer(name) || roster.status === "retired" || roster.status === "prospect") {
+    return Boolean(context.substantive);
+  }
+  if (context.substantive) return true;
+  return playerHasEspnProfileData(name);
 }
 
 /** Sitemap-quality gate: populated current-era pages, plus retired players with real archive. */

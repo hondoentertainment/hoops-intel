@@ -19,7 +19,7 @@ html {
   --hi-tabbar-height: 4rem;
   --hi-tabbar-clearance: calc(var(--hi-tabbar-height) + 1.5rem + env(safe-area-inset-bottom, 0px));
   --hi-header-offset: calc(3.5rem + env(safe-area-inset-top, 0px));
-  --hi-font-display: "Source Serif 4", "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+  --hi-font-display: "Source Serif 4", "Source Serif 4 Fallback", "Iowan Old Style", Palatino, "Palatino Linotype", serif;
   --hi-font-body: "Inter", "Geist", system-ui, sans-serif;
   --hi-font-mono: "Geist Mono", ui-monospace, monospace;
   --hi-space-1: 4px;
@@ -194,6 +194,14 @@ body {
   max-width: 100%;
 }
 
+main,
+.hi-desk-pad-x,
+.desk-page-main,
+#tonights-games,
+[data-testid="morning-desk"] {
+  min-width: 0;
+}
+
 body {
   font-family: var(--hi-font-body);
   background: var(--hi-bg-page, #f7f7f5);
@@ -327,7 +335,9 @@ body {
 }
 
 /* The unlayered * reset beats Tailwind's layered margin and padding utilities.
-   These phone desks opt back in, scoped so the rest of the desk is untouched. */
+   Pill, field, chip, and callout primitives restore inset below. These phone
+   desks also opt a few layout utilities back in, scoped so the rest of the
+   desk keeps the reset. */
 [data-testid="mobile-pulse"] .p-\[18px\],
 [data-testid="mobile-game"] .p-\[18px\] { padding: 18px; }
 [data-testid="mobile-pulse"] .p-3,
@@ -341,7 +351,15 @@ body {
 [data-testid="mobile-pulse"] .px-2,
 [data-testid="mobile-game"] .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
 [data-testid="mobile-pulse"] .px-4,
-[data-testid="mobile-game"] .px-4 { padding-left: 1rem; padding-right: 1rem; }
+[data-testid="mobile-game"] .px-4,
+[data-testid="mobile-scores"] .px-4 { padding-left: 1rem; padding-right: 1rem; }
+[data-testid="mobile-scores"] .mx-4 { margin-left: 1rem; margin-right: 1rem; }
+[data-testid="mobile-scores"] .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+[data-testid="mobile-scores"] .pt-4 { padding-top: 1rem; }
+[data-testid="mobile-scores"] .pt-5 { padding-top: 1.25rem; }
+[data-testid="mobile-scores"] .pb-2 { padding-bottom: 0.5rem; }
+[data-testid="mobile-scores"] .pb-4 { padding-bottom: 1rem; }
+[data-testid="mobile-scores"] .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
 [data-testid="mobile-pulse"] .px-5,
 [data-testid="mobile-game"] .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
 [data-testid="mobile-pulse"] .pl-1\.5,
@@ -455,6 +473,7 @@ body {
   line-height: 1.2;
   letter-spacing: -0.01em;
   text-decoration: none;
+  box-sizing: border-box;
 }
 
 /* Don't override Tailwind `hidden` — desktop Pro/Sign In pills use `hidden md:flex`. */
@@ -679,6 +698,101 @@ h1.display-heading {
   color: var(--hi-muted, #5c5c58);
 }
 
+.hi-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  min-width: 0;
+  padding: 2.5rem 1.25rem;
+  box-sizing: border-box;
+}
+
+.hi-empty-state--compact {
+  padding: 1rem 1.25rem 0.75rem;
+  gap: 0.75rem;
+}
+
+@media (max-width: 767px) {
+  .hi-empty-state--compact {
+    padding: 0.5rem 1.25rem;
+    gap: 0.625rem;
+  }
+}
+
+.hi-empty-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 36rem;
+  padding: 1rem 1.25rem;
+  box-sizing: border-box;
+}
+
+.hi-hub-next {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  min-width: 0;
+}
+
+.hi-hub-more {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+}
+
+.hi-hub-more-menu {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  top: auto;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 220px;
+  max-width: min(280px, calc(100vw - 32px));
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--hi-control-border, #827C70);
+  background: var(--hi-surface, #FFFFFF);
+  box-shadow: 0 8px 24px rgba(20, 18, 11, 0.12);
+  box-sizing: border-box;
+}
+
+.hi-hub-more-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--hi-control-border, #827C70);
+  background: var(--hi-surface, #FFFFFF);
+  color: var(--hi-text, #14120B);
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.hi-hub-action-compact {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 10px;
+  min-width: 0;
+}
+
 .pulse-score {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -729,6 +843,74 @@ h1.display-heading {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
+}
+
+/*
+  Rounded pills and chips that still declare Tailwind px/py. Those utilities
+  lose to the unlayered * reset, so the inset is restored here.
+*/
+.rounded-full.px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+.rounded-full.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.rounded-full.px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+.rounded-full.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.rounded-full.px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+.rounded-full.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.rounded-full.px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+.rounded-full.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.rounded-full.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.rounded-full.py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+.rounded-full.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+
+.hi-search-trigger {
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem 0.5rem 1rem;
+  border-radius: var(--hi-pill-radius, 9999px);
+  box-sizing: border-box;
+}
+
+.hi-search-trigger > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hi-search-kbd {
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 22px;
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.rest-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--hi-pill-radius, 9999px);
+  border: 1px solid var(--hi-hairline, #E2DDD1);
+  font-family: var(--hi-font-body);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.rest-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
 }
 
 /* Homepage desk rhythm — ToolPageLayout / EditorialShell consume these. */
@@ -790,10 +972,20 @@ main:not(.desk-page-main) > .desk-page-ask {
   background: var(--hi-surface, #ffffff);
   color: var(--hi-text, #14120B);
   border: 1px solid var(--hi-control-border, #827C70);
+  box-sizing: border-box;
 }
 
 .desk-field.pl-10 {
   padding-left: 2.75rem;
+}
+
+.desk-field.pr-4,
+.desk-field.pr-10 {
+  padding-right: 1.25rem;
+}
+
+.desk-field.pr-10 {
+  padding-right: 2.75rem;
 }
 
 .desk-field:focus-visible {
@@ -1313,11 +1505,31 @@ html.light [class*="text-sky-"] {
   border-bottom-color: var(--hi-brand, #C8102E);
 }
 
+.hi-h-scroll {
+  display: flex;
+  gap: 12px;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+
+.hi-h-scroll > * {
+  scroll-snap-align: start;
+}
+
 .hi-score-rail {
   display: flex;
   gap: 12px;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
   -webkit-overflow-scrolling: touch;
   padding-bottom: 4px;
 }
@@ -1339,6 +1551,94 @@ html.light [class*="text-sky-"] {
 
 .hi-score-cue {
   display: none;
+}
+
+@media (max-width: 767px) {
+  .hi-score-cue {
+    display: block;
+    margin: 8px 0 0;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--hi-muted, #686359);
+  }
+}
+
+.hi-tonight-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (min-width: 640px) {
+  .hi-tonight-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .hi-tonight-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.standings-race-table .standings-race-col {
+  display: none;
+}
+
+.standings-race-inline {
+  display: block;
+}
+
+@media (max-width: 1279px) {
+  .standings-race-table col:nth-child(1) { width: 8%; }
+  .standings-race-table col:nth-child(2) { width: 30%; }
+  .standings-race-table col:nth-child(3) { width: 14%; }
+  .standings-race-table col:nth-child(4) { width: 12%; }
+  .standings-race-table col:nth-child(5) { width: 10%; }
+  .standings-race-table col:nth-child(6) { width: 13%; }
+  .standings-race-table col:nth-child(7) { width: 13%; }
+}
+
+@media (min-width: 1280px) {
+  .standings-race-table .standings-race-col {
+    display: table-cell;
+  }
+
+  .standings-race-table col.standings-race-col {
+    display: table-column;
+  }
+
+  .standings-race-inline {
+    display: none;
+  }
+}
+
+.players-directory-table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+@media (max-width: 639px) {
+  .players-directory-table {
+    table-layout: auto;
+  }
+}
+
+.players-directory-table th,
+.players-directory-table td {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.players-directory-table thead th {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 .hi-pro-card {
@@ -1368,12 +1668,43 @@ html.light [class*="text-sky-"] {
 }
 
 .hi-masthead-word {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
   font-family: var(--hi-font-display);
   font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--hi-text, #14120B);
   text-decoration: none;
   line-height: 1;
+}
+
+.hi-team-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-weight: 650;
+  line-height: 1;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  box-sizing: border-box;
+}
+
+.hi-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 6px;
+  border-radius: 8px;
+  box-sizing: border-box;
 }
 
 @media (max-width: 767px) {
@@ -1417,10 +1748,58 @@ html.light [class*="placeholder-white"]::placeholder {
 
 .hi-notice,
 .hi-notice-warn,
-.hi-notice-info {
+.hi-notice-info,
+.hi-callout {
   border-radius: var(--hi-inset-radius, 16px);
   padding: 1rem 1.25rem;
   color: var(--hi-text, #0a0a0a);
+  box-sizing: border-box;
+}
+
+.hi-callout-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 48rem;
+  min-width: 0;
+  margin-bottom: 2.5rem;
+}
+
+.hi-callout ul {
+  padding-left: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.hi-callout-stack > .hi-callout,
+.hi-callout-stack > .hi-notice,
+.hi-callout-stack > .hi-notice-warn,
+.hi-callout-stack > .hi-notice-info {
+  margin: 0;
+  max-width: none;
+}
+
+.hi-callout-danger {
+  background: rgba(255, 228, 230, 0.7);
+  border: 1px solid rgba(190, 18, 60, 0.28);
+  color: #9f1239;
+}
+
+.hi-callout-warn {
+  background: #fff4e5;
+  border: 1px solid rgba(124, 45, 18, 0.28);
+  color: #7c2d12;
+}
+
+.hi-callout-success {
+  background: rgba(209, 250, 229, 0.55);
+  border: 1px solid rgba(4, 120, 87, 0.25);
+  color: #065f46;
+}
+
+.hi-callout-neutral {
+  background: #F6F4EF;
+  border: 1px solid #827C70;
+  color: #14120B;
 }
 
 .hi-notice-warn {
@@ -1442,6 +1821,96 @@ html.light [class*="placeholder-white"]::placeholder {
   color: inherit;
 }
 
+.hi-status-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 48rem;
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--hi-inset-radius, 12px);
+  border: 1px solid var(--hi-control-border, #827C70);
+  background: var(--hi-canvas-soft, #FBF9F4);
+  color: var(--hi-text, #14120B);
+  box-sizing: border-box;
+}
+
+.hi-disclosure {
+  margin: 0 0 1.25rem;
+  max-width: 48rem;
+  min-width: 0;
+}
+
+.hi-disclosure > summary {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 0;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--hi-accent-text, #1D4E89);
+  list-style: none;
+}
+
+.hi-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.hi-disclosure-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0 0 0.5rem;
+}
+
+.hi-last-night-rail {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hi-last-night-list {
+  position: relative;
+  overflow: hidden;
+  max-height: calc(6 * 6.5rem + 0.5rem);
+}
+
+.hi-last-night-list[data-clipped="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.25rem;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--hi-surface, #fff));
+}
+
+.hi-last-night-row {
+  height: 6.5rem;
+  padding: 0.75rem 1.25rem;
+  box-sizing: border-box;
+}
+
+.hi-last-night-footer {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border-top: 1px solid var(--hi-hairline, #E4E0D6);
+}
+
+.hi-standings-note {
+  margin: 0 0 0.75rem;
+  max-width: 48rem;
+}
+
+main.hi-standings-fold > .mb-8 {
+  margin-bottom: 1rem;
+}
+
 .hi-th {
   color: var(--hi-text, #0a0a0a);
   font-weight: 600;
@@ -1453,6 +1922,11 @@ html.light [class*="placeholder-white"]::placeholder {
 .hi-chip,
 .hi-chip-orange,
 .hi-chip-ask {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--hi-pill-radius, 9999px);
   color: var(--hi-text, #0a0a0a);
 }
 

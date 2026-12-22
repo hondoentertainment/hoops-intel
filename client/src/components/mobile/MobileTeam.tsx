@@ -1,14 +1,17 @@
-import { useState, type CSSProperties } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import ErrorBlock from "../ErrorBlock";
+import { HubTabs, TeamHubBoard, TeamHubHeader } from "../TeamHubBoard";
+import type { TeamRecentResult, TeamUpcomingGame } from "../../lib/teamSchedule";
+import type { FeedStatus } from "../../lib/useTeamHubFeeds";
 import { slugify } from "../../lib/searchUtils";
-import { addFavoriteTeam, getPreferences, removeFavoriteTeam } from "../../lib/userPreferences";
+import type { ShareKitPayload } from "../../lib/shareKit";
+import { phoneSplitOrDash } from "../../lib/mobileDesk";
 import {
   phoneArchiveItems,
   phoneConferencePlace,
   phoneConferenceRace,
   phoneGameHref,
   phoneRecord,
-  phoneSplitOrDash,
   phoneTeamResult,
   type PhoneStandingSlice,
   type PhoneTeamGameInput,
@@ -40,6 +43,9 @@ export interface MobileTeamInjury {
   player: string;
   status: string;
   injury: string;
+  note?: string;
+  timeline?: string;
+  returnDate?: string;
 }
 
 export interface MobileTeamPulsePlayer {
@@ -85,10 +91,19 @@ export default function MobileTeam({
   previews,
   editions,
   injuries,
+  injurySourceLabel,
+  injuryHealthHref,
   pulsePlayers,
   playoff,
   unavailable,
   updatedLabel,
+  recordSourceLabel = "",
+  desk,
+  upcoming = [],
+  recent = [],
+  scheduleStatus = "loading",
+  resultsStatus = "loading",
+  sharePayload,
 }: {
   abbr: string;
   fullName: string;
@@ -98,16 +113,21 @@ export default function MobileTeam({
   previews: readonly PhoneTeamGameInput[];
   editions: readonly { id: string; displayDate?: string; headline?: string }[];
   injuries: readonly MobileTeamInjury[];
+  injurySourceLabel?: string;
+  injuryHealthHref?: string;
   pulsePlayers: readonly MobileTeamPulsePlayer[];
   playoff: MobileTeamPlayoff | null;
   unavailable: boolean;
   updatedLabel: string;
+  recordSourceLabel?: string;
+  desk?: ReactNode;
+  upcoming?: readonly TeamUpcomingGame[];
+  recent?: readonly TeamRecentResult[];
+  scheduleStatus?: FeedStatus;
+  resultsStatus?: FeedStatus;
+  sharePayload: ShareKitPayload;
 }) {
   const [tab, setTab] = useState<TabId>("overview");
-  const [following, setFollowing] = useState(() =>
-    getPreferences().favoriteTeams.some((team) => team.toUpperCase() === abbr.toUpperCase()),
-  );
-  const [followNote, setFollowNote] = useState("");
   const [shareNote, setShareNote] = useState("");
   const results = recentGames
     .map((game) => phoneTeamResult(abbr, game))
@@ -135,25 +155,6 @@ export default function MobileTeam({
     } catch {
       setShareNote(shareUrl);
     }
-  }
-
-  function onFollow() {
-    const code = abbr.toUpperCase();
-    const prefs = getPreferences();
-    const stored = prefs.favoriteTeams.find((team) => team.toUpperCase() === code);
-    if (stored) {
-      removeFavoriteTeam(stored);
-      setFollowing(false);
-      setFollowNote("");
-      return;
-    }
-    if (prefs.favoriteTeams.length >= 5) {
-      setFollowNote("You already follow five teams.");
-      return;
-    }
-    addFavoriteTeam(code);
-    setFollowing(true);
-    setFollowNote("");
   }
 
   const tabs: { id: TabId; label: string }[] = [
@@ -219,7 +220,7 @@ export default function MobileTeam({
         </button>
       </div>
 
-      <header style={{ padding: "20px 16px 0" }}>
+      <header style={{ padding: "8px 16px 0" }}>
         {unavailable ? (
           <div style={{ marginBottom: 12 }}>
             <ErrorBlock
@@ -229,163 +230,24 @@ export default function MobileTeam({
             />
           </div>
         ) : null}
-        <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
-          <div
-            aria-hidden
-            style={{
-              width: 64,
-              height: 64,
-              flex: "0 0 64px",
-              borderRadius: 14,
-              background: ink,
-              color: "#fff",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontFamily: display,
-              fontWeight: 700,
-              fontSize: 18,
-              letterSpacing: "0.04em",
-            }}
-          >
-            {abbr}
-          </div>
-          <div style={{ minWidth: 0 }}>
-            <p
-              style={{
-                margin: 0,
-                fontSize: 12,
-                lineHeight: "16px",
-                fontWeight: 700,
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: muted,
-              }}
-            >
-              Team profile
-            </p>
-            <h1
-              style={{
-                margin: "2px 0 0",
-                fontFamily: display,
-                fontSize: 30,
-                lineHeight: "34px",
-                fontWeight: 650,
-                letterSpacing: "-0.4px",
-                color: ink,
-              }}
-            >
-              {fullName}
-            </h1>
-            {standing ? (
-              <p style={{ margin: "2px 0 0", fontSize: 15, lineHeight: "20px", color: muted }}>
-                {phoneConferencePlace(standing)}
-              </p>
-            ) : (
-              <p style={{ margin: "2px 0 0", fontSize: 15, lineHeight: "20px", color: muted }}>
-                Conference place is not on this edition.
-              </p>
-            )}
-            {updatedLabel ? (
-              <p style={{ margin: "2px 0 0", fontSize: 13, lineHeight: "18px", color: muted }}>{updatedLabel}</p>
-            ) : null}
-          </div>
-        </div>
-
-        {standing ? (
-          <dl
-            data-testid="mobile-team-splits"
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(5, minmax(0, 1fr))",
-              margin: "16px 0 0",
-              borderTop: `1px solid ${hairline}`,
-              borderBottom: `1px solid ${hairline}`,
-            }}
-          >
-            {(
-              [
-                ["Record", phoneRecord(standing)],
-                ["Streak", standing.streak || "—"],
-                ["Last 10", standing.last10 || "—"],
-                ["Home", phoneSplitOrDash(standing.home)],
-                ["Away", phoneSplitOrDash(standing.away)],
-              ] as const
-            ).map(([label, value]) => (
-              <div key={label} style={{ padding: "10px 2px", textAlign: "center", minWidth: 0 }}>
-                <dd
-                  style={{
-                    margin: 0,
-                    fontFamily: display,
-                    fontSize: 20,
-                    lineHeight: "24px",
-                    fontWeight: 700,
-                    color: label === "Streak" ? streakColor(value) : ink,
-                  }}
-                >
-                  {value}
-                </dd>
-                <dt
-                  style={{
-                    margin: "2px 0 0",
-                    fontSize: 11,
-                    lineHeight: "14px",
-                    fontWeight: 700,
-                    letterSpacing: "0.04em",
-                    textTransform: "uppercase",
-                    color: muted,
-                  }}
-                >
-                  {label}
-                </dt>
-              </div>
-            ))}
-          </dl>
-        ) : null}
-
-        <div style={{ display: "flex", gap: 8, marginTop: 14 }}>
-          <button
-            type="button"
-            onClick={onFollow}
-            className={focusRing}
-            aria-pressed={following}
-            style={{
-              flex: 1,
-              minHeight: 44,
-              border: 0,
-              borderRadius: 999,
-              background: following ? surface : ink,
-              color: following ? ink : "#fff",
-              boxShadow: following ? `inset 0 0 0 1.5px ${ink}` : undefined,
-              fontSize: 15,
-              fontWeight: 650,
-            }}
-          >
-            {following ? "Following" : "Follow team"}
-          </button>
-          <button
-            type="button"
-            onClick={() => void onShare()}
-            className={focusRing}
-            style={{
-              flex: 1,
-              minHeight: 44,
-              borderRadius: 999,
-              border: `1.5px solid ${line}`,
-              background: surface,
-              color: ink,
-              fontSize: 15,
-              fontWeight: 650,
-            }}
-          >
-            Share
-          </button>
-        </div>
-        {followNote ? (
-          <p role="status" style={{ margin: "8px 0 0", fontSize: 13, color: muted }}>
-            {followNote}
-          </p>
-        ) : null}
+        <TeamHubHeader
+          abbr={abbr}
+          fullName={fullName}
+          conferenceLabel={standing ? phoneConferencePlace(standing) : "Conference place is not on this edition."}
+          updatedLabel={updatedLabel}
+          sourceLabel={recordSourceLabel}
+          record={standing ? phoneRecord(standing) : undefined}
+          streak={standing?.streak}
+          last10={standing?.last10}
+          home={standing ? phoneSplitOrDash(standing.home) : undefined}
+          away={standing ? phoneSplitOrDash(standing.away) : undefined}
+          gb={standing?.gb}
+          sharePayload={sharePayload}
+          upcoming={upcoming}
+          scheduleStatus={scheduleStatus}
+          compact
+          onFullSchedule={() => setTab("schedule")}
+        />
         {shareNote ? (
           <p role="status" style={{ margin: "8px 0 0", fontSize: 13, color: muted, overflowWrap: "anywhere" }}>
             {shareNote}
@@ -393,50 +255,18 @@ export default function MobileTeam({
         ) : null}
       </header>
 
-      <div
-        role="tablist"
-        aria-label="Team sections"
-        style={{
-          display: "flex",
-          gap: 4,
-          margin: "16px 16px 0",
-          padding: 3,
-          borderRadius: 12,
-          background: "var(--hi-surface-2,#EFEBE2)",
-        }}
-      >
-        {tabs.map((item) => {
-          const selected = tab === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={selected}
-              className={focusRing}
-              style={{
-                flex: 1,
-                minHeight: 44,
-                minWidth: 0,
-                border: 0,
-                borderRadius: 9,
-                padding: "0 6px",
-                background: selected ? surface : "transparent",
-                color: selected ? ink : "var(--hi-ink-secondary,#4A4740)",
-                fontSize: 13,
-                fontWeight: 650,
-                boxShadow: selected ? "0 1px 1px rgba(20,20,20,0.12)" : undefined,
-              }}
-              onClick={() => setTab(item.id)}
-            >
-              {item.label}
-            </button>
-          );
-        })}
+      <div style={{ margin: "8px 16px 0" }}>
+        <HubTabs
+          label="Team sections"
+          value={tab}
+          onChange={(id) => setTab(id as TabId)}
+          tabs={tabs}
+        />
       </div>
 
       {tab === "overview" ? (
-        <div style={{ display: "flex", flexDirection: "column", gap: 22, padding: "22px 16px 0" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 22, padding: "8px 16px 0" }}>
+          {desk}
           {playoff ? (
             <section>
               <SectionHead title="Playoffs" />
@@ -563,6 +393,26 @@ export default function MobileTeam({
 
       {tab === "schedule" ? (
         <div style={{ display: "flex", flexDirection: "column", gap: 22, padding: "22px 16px 0" }}>
+          <TeamHubBoard
+            abbr={abbr}
+            upcoming={upcoming}
+            recent={recent}
+            scheduleStatus={scheduleStatus}
+            resultsStatus={resultsStatus}
+            compact
+            record={
+              standing
+                ? {
+                    record: phoneRecord(standing),
+                    streak: standing.streak,
+                    last10: standing.last10,
+                    homeRecord: phoneSplitOrDash(standing.home),
+                    awayRecord: phoneSplitOrDash(standing.away),
+                  }
+                : null
+            }
+            sourceLabel={recordSourceLabel}
+          />
           <section>
             <SectionHead title="Tonight" />
             {tonight.length === 0 ? (
@@ -573,21 +423,12 @@ export default function MobileTeam({
               tonight.map((game) => <PreviewCard key={phoneGameHref(game)} game={game} />)
             )}
           </section>
-          <section>
-            <SectionHead title="Latest final" />
-            {results.length === 0 ? (
-              <p style={{ margin: "12px 0 0", fontSize: 15, lineHeight: "22px", color: muted }}>
-                No final for {abbr} on this edition.
-              </p>
-            ) : (
-              results.map((game) => (
-                <ResultCard key={game.href} result={game.result} scoreLine={game.scoreLine} leader={game.leader} recap={game.recap} href={game.href} />
-              ))
-            )}
-          </section>
-          {injuries.length > 0 ? (
-            <section>
-              <SectionHead title="Injury report" />
+          <section data-testid="mobile-team-injuries">
+            <SectionHead title="Injury report" />
+            {injurySourceLabel ? (
+              <p style={{ margin: "8px 0 0", fontSize: 13, lineHeight: "18px", color: muted }}>{injurySourceLabel}</p>
+            ) : null}
+            {injuries.length > 0 ? (
               <ul style={{ listStyle: "none", margin: "8px 0 0", padding: 0 }}>
                 {injuries.map((injury) => (
                   <li key={`${injury.player}-${injury.injury}`} style={{ borderBottom: `1px solid ${hairline}` }}>
@@ -597,15 +438,31 @@ export default function MobileTeam({
                         {injury.status}
                       </span>
                       <span style={{ display: "block", marginTop: 4, fontSize: 14, lineHeight: "20px", color: muted }}>{injury.injury}</span>
+                      {injury.note && injury.note !== injury.injury ? (
+                        <span style={{ display: "block", marginTop: 4, fontSize: 13, lineHeight: "18px", color: muted }}>{injury.note}</span>
+                      ) : null}
+                      {injury.returnDate ? (
+                        <span style={{ display: "block", marginTop: 4, fontSize: 13, lineHeight: "18px", color: muted }}>
+                          Expected return {injury.returnDate}
+                        </span>
+                      ) : injury.timeline ? (
+                        <span style={{ display: "block", marginTop: 4, fontSize: 13, lineHeight: "18px", color: muted }}>{injury.timeline}</span>
+                      ) : null}
                     </a>
                   </li>
                 ))}
               </ul>
-              <a href="/injuries" className={focusRing} style={{ ...textLink, marginTop: 8 }}>
-                Full wire
-              </a>
-            </section>
-          ) : null}
+            ) : (
+              <p style={{ margin: "8px 0 0", fontSize: 15, lineHeight: "22px", color: muted }}>
+                {injurySourceLabel === "Live ESPN"
+                  ? `Live ESPN availability does not list anyone for the ${fullName}.`
+                  : `Today's injury wire does not list anyone for the ${fullName}.`}
+              </p>
+            )}
+            <a href={injuryHealthHref || "/player-health"} className={focusRing} style={{ ...textLink, marginTop: 8 }}>
+              Player health
+            </a>
+          </section>
           {pulsePlayers.length > 0 ? (
             <section>
               <SectionHead title="Pulse Index" />

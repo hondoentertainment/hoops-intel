@@ -1,32 +1,35 @@
 import { useEffect, useState } from "react";
 import { useParams } from "wouter";
-import { slugify, getAllPlayers } from "../lib/searchUtils";
 import { archiveEditions } from "../lib/archiveData";
 import { pulseIndex, gameResults, pulseEdition } from "../lib/pulseData";
-import { getTeamColor } from "../lib/teamColors";
-import PlayerAvatar from "../components/PlayerAvatar";
 import TeamLogo from "../components/TeamLogo";
 import { useMetaTags } from "../lib/useMetaTags";
 import { playerPageMeta, playerProfileCanonicalUrl } from "../lib/seoConfig";
-import { playerAvailability } from "../lib/playerAvailability";
+import { espnCurrentTeam, espnRosterProfile } from "../lib/espnRoster";
+import { latestPlayerStatLine } from "../lib/playerStatLine";
+import { TEAM_NAMES, canonicalizeTeamCode } from "../lib/identity";
+import { resolvePlayerAvailability } from "../lib/playerAvailability";
+import { usePlayerHealth } from "../lib/usePlayerHealth";
 import {
+  findPlayerBySlug,
   findPlayerInjury,
   getPlayerIntelBySlug,
   type PlayerIntelResponse,
 } from "../lib/playerIntel";
-import { getPlayerRosterStatus, playerCoverageEmptyState, playerHasSubstantiveDeskCard, playerLiveEmptyState, playerProfileFrame, profileSeoIndexable } from "../lib/playerRosterStatus";
+import { getPlayerRosterStatus, isProspectPlayerName, isRetiredPlayerName, playerCoverageEmptyState, playerHasSubstantiveDeskCard, playerLiveEmptyState, playerProfileFrame, profileSeoIndexable } from "../lib/playerRosterStatus";
 import { lastUpdatedStamp } from "../lib/dataTrust";
 import { EmptyState, EnhancedButton, InjuryChip, StatusPill } from "../components/enhanced/EnhancedUi";
 import { PlayerToolLinks } from "../components/PlayerToolLinks";
 import ToolPageLayout from "../components/ToolPageLayout";
 import ErrorBlock from "../components/ErrorBlock";
 import { PlayerPageSkeleton } from "../components/PageSkeletons";
-import ShareButton from "../components/ShareButton";
+import { PlayerHubHeader } from "../components/TeamHubBoard";
 import MobilePlayer from "../components/mobile/MobilePlayer";
+import { PlayerDeskView, usePlayerDesk } from "../components/PlayerDeskPanel";
+import { playerShare } from "../lib/shareKit";
 
 function findPlayer(slug: string) {
-  const all = getAllPlayers();
-  return all.find((p) => slugify(p.name) === slug);
+  return findPlayerBySlug(slug);
 }
 
 function getPlayerEditions(playerName: string) {
@@ -45,6 +48,7 @@ export default function Player() {
   const [fetchedIntel, setFetchedIntel] = useState<{ slug: string; data: PlayerIntelResponse } | null>(null);
   const intel = fetchedIntel?.slug === requestedSlug ? fetchedIntel.data : localIntel;
   const [intelUnavailable, setIntelUnavailable] = useState(false);
+  const health = usePlayerHealth();
 
   useEffect(() => {
     if (!requestedSlug) return;
@@ -73,18 +77,28 @@ export default function Player() {
   const profileCanonical = slug ? playerProfileCanonicalUrl(slug) : undefined;
   const currentPulse = player ? pulseIndex.find((p: any) => p.player === player.name) : undefined;
   const currentInjuryPreview = player ? findPlayerInjury(player.name) : null;
+  const espnTeam =
+    player && !isProspectPlayerName(player.name) && !isRetiredPlayerName(player.name)
+      ? espnCurrentTeam(player.name)
+      : "";
+  const profileTeams = player
+    ? [...player.teams, ...(espnTeam && !player.teams.includes(espnTeam) ? [espnTeam] : [])]
+    : [];
   const rosterContext = {
     inPulse: Boolean(currentPulse),
-    hasCurrentTeam: Boolean(currentPulse || currentInjuryPreview),
+    hasCurrentTeam: Boolean(currentPulse || currentInjuryPreview || espnTeam),
     mentions: player?.mentions,
   };
   const substantive = playerHasSubstantiveDeskCard(currentPulse);
   const roster = player ? getPlayerRosterStatus(player.name, rosterContext) : null;
-  const frame = roster ? playerProfileFrame(roster, player?.teams ?? []) : null;
+  const frame = roster ? playerProfileFrame(roster, profileTeams) : null;
   const seoIndexable = player
     ? profileSeoIndexable(player.name, { ...rosterContext, substantive })
     : false;
   const thinShell = Boolean(player) && !substantive && roster?.status !== "retired";
+  const recentLine = player ? latestPlayerStatLine(player.name) : null;
+  const teamCode = espnTeam || profileTeams[profileTeams.length - 1] || currentPulse?.team || "";
+  const teamName = teamCode ? TEAM_NAMES[canonicalizeTeamCode(teamCode)] || teamCode : "";
 
   const pageMeta = playerPageMeta({
     name: player?.name,
@@ -96,13 +110,17 @@ export default function Player() {
     rosterLabel: roster?.label,
     rosterDetail: roster?.detail,
     rosterActive: roster ? roster.status === "active" : undefined,
+    team: teamCode,
+    teamName,
+    statLine: recentLine?.line,
+    statDate: recentLine?.date,
   });
 
   useMetaTags({
     enabled: Boolean(slug),
     title: pageMeta.title,
     description: pageMeta.description,
-    ogImage: player ? `https://hoopsintel.net/api/og?player=${slug}` : "https://hoopsintel.net/og/desk.png",
+    ogImage: pageMeta.ogImage ?? (player ? `https://hoopsintel.net/api/og?player=${slug}` : "https://hoopsintel.net/og/desk.png"),
     ogUrl: profileCanonical,
     canonicalUrl: profileCanonical,
     noindex: !seoIndexable,
@@ -113,17 +131,65 @@ export default function Player() {
           name: player.name,
           description:
             currentPulse?.note ||
-            (roster && roster.status !== "active"
-              ? `${player.name} — ${roster.label}. ${roster.detail}`
-              : `Hoops Intel desk coverage for ${player.name}.`),
+            (recentLine?.line && teamName
+              ? `${player.name} of the ${teamName}: ${recentLine.line}`
+              : roster && roster.status !== "active"
+                ? `${player.name} — ${roster.label}. ${roster.detail}`
+                : teamName
+                  ? `${player.name} of the ${teamName}.`
+                  : `Hoops Intel desk coverage for ${player.name}.`),
           url: profileCanonical,
           ...(frame?.jsonLdAffiliation
-            ? { affiliation: player.teams.map((team) => ({ "@type": "SportsTeam", name: team })) }
+            ? {
+                affiliation: profileTeams.map((team) => ({
+                  "@type": "SportsTeam",
+                  name: TEAM_NAMES[canonicalizeTeamCode(team)] || team,
+                })),
+              }
             : {}),
           dateModified: pulseEdition.date,
         }
       : undefined,
   });
+
+  const availability = player
+    ? resolvePlayerAvailability({
+        name: player.name,
+        slug,
+        espnId: espnRosterProfile(player.name)?.espnId,
+        team: teamCode,
+        onLiveDesk: Boolean(frame?.live),
+        live: health.data,
+        liveLoading: health.loading,
+        liveFailed: Boolean(health.error),
+      })
+    : null;
+  const deskInjury =
+    availability?.kind === "listed"
+      ? {
+          status: availability.label,
+          injury: availability.injury || availability.note || availability.label,
+          source: availability.source,
+        }
+      : availability?.source === "live"
+        ? null
+        : currentInjuryPreview
+          ? { status: currentInjuryPreview.status, injury: currentInjuryPreview.injury }
+          : null;
+  const deskFeed = usePlayerDesk({
+    slug,
+    name: player?.name ?? "",
+    pulse: currentPulse
+      ? {
+          rank: currentPulse.rank,
+          trend: currentPulse.trend,
+          keyStats: currentPulse.keyStats,
+          note: currentPulse.note,
+        }
+      : null,
+    injury: deskInjury,
+  });
+  const desk = deskFeed;
 
   if (!player) {
     return (
@@ -158,8 +224,12 @@ export default function Player() {
     );
   }
 
-  const currentInjury = currentInjuryPreview;
-  const availability = playerAvailability(player.name, Boolean(frame?.live));
+  const currentInjury =
+    availability?.kind === "listed"
+      ? { status: availability.label, injury: availability.injury || availability.note || availability.label, timeline: availability.timeline }
+      : availability?.source === "live"
+        ? null
+        : currentInjuryPreview;
   const coverageEmpty = playerCoverageEmptyState(player.name, roster ?? {
     status: "inactive",
     label: "Limited coverage",
@@ -170,12 +240,31 @@ export default function Player() {
     frame?.live && !currentPulse ? playerLiveEmptyState(player.name, currentInjury) : null;
   const currentGame = gameResults.find((g: any) => g.topPerformer === player.name);
   const editions = getPlayerEditions(player.name);
-  const teamColor = player.teams[0] ? getTeamColor(player.teams[0]) : "var(--hi-accent,#8ec8f0)";
 
   const shareUrl = profileCanonical ?? `https://hoopsintel.net/player/${slug}`;
   const shareTweet = currentPulse
     ? `${currentPulse.player} — Pulse Rank #${currentPulse.rank} | ${currentPulse.keyStats} hoopsintel.net/player/${slug}`
     : `${player.name} on Hoops Intel hoopsintel.net/player/${slug}`;
+  const sharePayload = playerShare({
+    name: player.name,
+    slug,
+    team: teamCode,
+    availability: availability ? `${availability.label}${availability.injury ? ` · ${availability.injury}` : ""}` : null,
+    pulseRank: currentPulse?.rank ?? null,
+    pulseStats: currentPulse?.keyStats ?? null,
+    season: deskFeed.seasonPayload?.stats ?? null,
+    seasonLabel: deskFeed.seasonPayload?.seasonLabel ?? deskFeed.formPayload?.seasonLabel ?? null,
+    games: deskFeed.formPayload?.games ?? [],
+  });
+  const showCompare = Boolean(frame?.live || substantive || roster?.status === "retired");
+  const teamLine = [
+    teamName || frame?.teamValue,
+    teamCode || null,
+    availability?.kind === "listed" ? availability.injury || availability.label : availability?.label,
+    availability?.timeline,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <ToolPageLayout
@@ -209,7 +298,9 @@ export default function Player() {
               : null
           }
           thinShell={thinShell}
-          showCompare={Boolean(substantive || roster?.status === "retired")}
+          showCompare={showCompare}
+          season={deskFeed.seasonPayload?.stats ?? null}
+          sharePayload={sharePayload}
           lastGame={
             frame?.live && currentGame
               ? {
@@ -257,6 +348,7 @@ export default function Player() {
           updatedLabel={pulseEdition.date}
           intelUnavailable={intelUnavailable}
           topAwards={editions.filter((ed: { topPlayer?: string }) => ed.topPlayer === player.name).length}
+          desk={<PlayerDeskView model={desk} testId="player-desk-take-phone" />}
         />
       </div>
       <div className="hi-wide-only">
@@ -285,162 +377,68 @@ export default function Player() {
             />
           </div>
         )}
-        {/* Player Header */}
-        <div
-          className="enhanced-card p-6 mb-6 relative"
-          style={{ borderLeft: `4px solid ${teamColor}` }}
-        >
-          <div className="flex items-start justify-between flex-wrap gap-4">
-            <div className="flex items-center gap-4">
-              <PlayerAvatar name={player.name} team={player.teams[0]} size={72} />
-              <div>
-              <p className="enhanced-kicker mb-1">
-                {roster && roster.status !== "active" ? roster.label : "Player profile"}
-              </p>
-              <h1 className="editorial-heading text-[var(--hi-text,#0a0a0a)] text-3xl mb-2 max-md:text-[1.5rem]">{player.name}</h1>
-              <div className="flex items-center gap-2 flex-wrap">
-                {frame?.showTeamLinks
-                  ? player.teams.map((t) => (
-                      <a
-                        key={t}
-                        href={`/team/${t.toLowerCase()}`}
-                        className="inline-flex items-center gap-1.5 text-xs px-2 min-h-11 rounded font-semibold underline underline-offset-2"
-                        style={{ background: "var(--hi-surface-2,#EFECE4)", color: "var(--hi-text,#14120B)" }}
-                      >
-                        <TeamLogo team={t} size={16} />
-                        {t}
-                      </a>
-                    ))
-                  : (
-                      <span
-                        data-testid="player-team-honesty"
-                        className="text-xs px-2 py-1 rounded font-semibold"
-                        style={{ background: "var(--hi-surface-2,#f3f3f0)", color: "var(--hi-muted,#5c5c58)" }}
-                      >
-                        {frame?.teamValue ?? "Not on a current NBA roster"}
-                      </span>
-                    )}
-                {availability?.kind === "listed" && (
-                  <span data-testid="player-injury-badge">
-                    <InjuryChip status={availability.label} />
-                  </span>
-                )}
-                {availability?.kind === "clear" && (
-                  <span data-testid="player-availability-clear">
-                    <StatusPill tone="success">{availability.label}</StatusPill>
-                  </span>
-                )}
-                {availability && (
-                  <span
-                    className="text-xs"
-                    data-testid="player-availability-as-of"
-                    style={{ color: "var(--hi-text-secondary,#5c5c58)" }}
+        <div className="mb-6">
+          <PlayerHubHeader
+            name={player.name}
+            slug={slug}
+            kicker={roster && roster.status !== "active" ? roster.label : "Player profile"}
+            teamLine={teamLine || (frame?.teamValue ?? "Not on a current NBA roster")}
+            teamCode={frame?.showTeamLinks ? teamCode : undefined}
+            availability={availability}
+            season={deskFeed.seasonPayload?.stats ?? null}
+            showCompare={showCompare}
+            showTeamHub={Boolean(frame?.showTeamLinks && teamCode)}
+            healthHref={availability?.healthHref ?? "/player-health"}
+            sharePayload={sharePayload}
+          />
+          <div className="flex items-center gap-2 flex-wrap mt-3">
+            {frame?.showTeamLinks
+              ? player.teams.map((t) => (
+                  <a
+                    key={t}
+                    href={`/team/${t.toLowerCase()}`}
+                    className="inline-flex items-center gap-1.5 text-xs px-2 min-h-11 rounded font-semibold underline underline-offset-2"
+                    style={{ background: "var(--hi-surface-2,#EFECE4)", color: "var(--hi-text,#14120B)" }}
                   >
-                    Availability as of {availability.asOf}
-                  </span>
-                )}
-                {roster && roster.status !== "active" && (
+                    <TeamLogo team={t} size={16} />
+                    {t}
+                  </a>
+                ))
+              : (
                   <span
-                    data-testid="player-roster-badge"
-                    className="text-xs px-2 py-1 rounded font-semibold uppercase tracking-wide"
-                    style={{
-                      background: roster.status === "retired" ? "rgba(245,158,11,0.12)" : "rgba(255,255,255,0.06)",
-                      color: roster.status === "retired" ? "#F59E0B" : "var(--hi-muted,#5c5c58)",
-                    }}
+                    data-testid="player-team-honesty"
+                    className="text-xs px-2 py-1 rounded font-semibold"
+                    style={{ background: "var(--hi-surface-2,#f3f3f0)", color: "var(--hi-muted,#5c5c58)" }}
                   >
-                    {roster.label}
+                    {frame?.teamValue ?? "Not on a current NBA roster"}
                   </span>
                 )}
-                <span className="text-xs" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
-                  {player.mentions} mention{player.mentions !== 1 ? "s" : ""} in archive
-                </span>
-                <span
-                  className="text-xs"
-                  data-testid="player-last-updated"
-                  style={{ color: "var(--hi-text-secondary,#5c5c58)" }}
-                >
-                  {lastUpdatedStamp()}
-                </span>
-              </div>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              {frame?.live && currentPulse && (
-                <div className="text-right">
-                  <div className="mono-data text-3xl font-bold" style={{ color: "var(--hi-accent-text,#146a8c)" }}>
-                    {currentPulse.indexScore}
-                  </div>
-                  <div className="section-label">PULSE INDEX</div>
-                  <div className="text-xs" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
-                    Rank #{currentPulse.rank}
-                  </div>
-                </div>
-              )}
-              {frame?.shareAsLiveCard && (
-              <a
-                href={`/card/${slug}`}
-                className="flex items-center gap-1.5 px-3 py-2 rounded text-xs font-semibold transition-colors"
+            {roster && roster.status !== "active" && (
+              <span
+                data-testid="player-roster-badge"
+                className="text-xs px-2 py-1 rounded font-semibold uppercase tracking-wide"
                 style={{
-                  background: "rgba(255,255,255,0.06)",
-                  color: "var(--hi-muted,#5c5c58)",
-                  border: "1px solid rgba(255,255,255,0.1)",
-                  textDecoration: "none",
+                  background: roster.status === "retired" ? "rgba(245,158,11,0.12)" : "rgba(255,255,255,0.06)",
+                  color: roster.status === "retired" ? "#F59E0B" : "var(--hi-muted,#5c5c58)",
                 }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.background = "rgba(142,200,240,0.12)";
-                  (e.currentTarget as HTMLAnchorElement).style.color = "var(--hi-accent,#8ec8f0)";
-                  (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(142,200,240,0.3)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.background = "rgba(255,255,255,0.06)";
-                  (e.currentTarget as HTMLAnchorElement).style.color = "rgba(255,255,255,0.65)";
-                  (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(255,255,255,0.1)";
-                }}
-                aria-label="View shareable card"
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-                  <line x1="8" y1="21" x2="16" y2="21"/>
-                  <line x1="12" y1="17" x2="12" y2="21"/>
-                </svg>
-                Share Card
-              </a>
-              )}
-              {/* Share button */}
-              <ShareButton
-                url={shareUrl}
-                tweetText={shareTweet}
-                size="md"
-              />
-            </div>
+                {roster.label}
+              </span>
+            )}
+            <span
+              className="text-xs"
+              data-testid="player-last-updated"
+              style={{ color: "var(--hi-text-secondary,#5c5c58)" }}
+            >
+              {lastUpdatedStamp()}
+            </span>
           </div>
         </div>
-
-        {(substantive || roster?.status === "retired") && (
-        <div
-          className="enhanced-card p-4 mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
-          data-testid="player-compare-cta"
-        >
-          <div className="min-w-0">
-            <p className="enhanced-kicker mb-1">Compare</p>
-            <p className="text-sm" style={{ color: "var(--hi-muted,#5c5c58)" }}>
-              {currentPulse
-                ? `${player.name} is on today's Pulse Index. Open a side-by-side with another card.`
-                : `Open the Pulse compare lab. ${player.name} is selected when they are on today's index.`}
-            </p>
-          </div>
-          <EnhancedButton
-            href={`/compare-players?a=${encodeURIComponent(player.name)}`}
-            className="shrink-0"
-          >
-            Compare {player.name}
-          </EnhancedButton>
-        </div>
-        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Main Column */}
           <div className="lg:col-span-2 space-y-4">
+            <PlayerDeskView model={desk} testId="player-desk-take-wide" />
             {!frame?.live && (
               <div data-testid={thinShell ? "player-thin-state" : undefined}>
                 <EmptyState
@@ -454,7 +452,7 @@ export default function Player() {
                       : `${player.mentions} archive mention${player.mentions !== 1 ? "s" : ""}`
                   }
                 />
-                <div className="flex flex-wrap gap-2 justify-center" data-testid="player-thin-next">
+                <div className="hi-hub-next" data-testid="player-thin-next">
                   <EnhancedButton href="/players">Player index</EnhancedButton>
                   <EnhancedButton href="/pulse-methodology" variant="ghost">How Pulse cards qualify</EnhancedButton>
                 </div>
@@ -464,7 +462,7 @@ export default function Player() {
               <div data-testid="player-thin-state">
                 <EmptyState
                   kicker={liveEmpty?.kicker ?? "Desk coverage"}
-                  title={liveEmpty?.title ?? `No Pulse counting line for ${player.name}`}
+                  title={liveEmpty?.title ?? `${player.name} is on today's desk`}
                   body={
                     liveEmpty?.body ??
                     "This name is on the desk without a Pulse card. Hoops Intel is not inventing counting stats or a context blurb."
@@ -473,7 +471,7 @@ export default function Player() {
                   footnote={currentInjury?.timeline ?? "No Pulse score, counting stats, or context blurb on this page."}
                   compact
                 />
-                <div className="flex flex-wrap gap-2 justify-center" data-testid="player-thin-next">
+                <div className="hi-hub-next" data-testid="player-thin-next">
                   <EnhancedButton href="/players">Player index</EnhancedButton>
                   <EnhancedButton href="/pulse-methodology" variant="ghost">How Pulse cards qualify</EnhancedButton>
                 </div>
@@ -600,21 +598,34 @@ export default function Player() {
                 </div>
                 {availability.kind === "listed" ? (
                   <>
-                    <div className="text-sm text-white mb-1">{availability.injury}</div>
+                    {availability.injury ? <div className="text-sm text-white mb-1">{availability.injury}</div> : null}
+                    {availability.note ? (
+                      <p className="text-xs leading-5" style={{ color: "var(--hi-muted,#5c5c58)" }}>
+                        {availability.note}
+                      </p>
+                    ) : null}
                     {availability.timeline ? (
-                      <p className="text-xs" style={{ color: "var(--hi-muted,#5c5c58)" }}>
+                      <p className="text-xs mt-1" style={{ color: "var(--hi-muted,#5c5c58)" }}>
                         {availability.timeline}
                       </p>
                     ) : null}
                   </>
                 ) : (
                   <p className="text-xs" style={{ color: "var(--hi-muted,#5c5c58)" }}>
-                    Not on today’s injury wire. Hoops Intel is not assigning a status beyond that.
+                    {availability.source === "live"
+                      ? "ESPN lists this player as healthy."
+                      : "Not on today’s injury wire. Hoops Intel is not assigning a status beyond that."}
                   </p>
                 )}
                 <p className="text-xs mt-2" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
-                  As of {availability.asOf}
+                  {availability.sourceLabel} · as of {availability.asOf}
                 </p>
+                <a
+                  href={availability.healthHref}
+                  className="hi-arrow-link text-xs min-h-11 inline-flex items-center mt-1"
+                >
+                  Player health
+                </a>
               </div>
             )}
 

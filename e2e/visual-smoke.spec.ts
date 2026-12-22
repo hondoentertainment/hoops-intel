@@ -23,6 +23,19 @@ test("home page renders the desk without uncaught errors", async ({ page }) => {
   expect(errors, `uncaught page errors:\n${errors.join("\n")}`).toHaveLength(0);
 });
 
+test("desktop More dropdown stays inside a short viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.locator("nav[aria-label='Primary'] summary").click();
+  const menu = page.locator("nav[aria-label='Primary'] details > div");
+  await expect(menu).toBeVisible();
+  const box = await menu.boundingBox();
+  expect((box?.y ?? 0) + (box?.height ?? 0), "More dropdown extends below the viewport").toBeLessThanOrEqual(720);
+  const last = menu.getByRole("link", { name: "My Pulse" });
+  await last.scrollIntoViewIfNeeded();
+  await expect(last).toBeVisible();
+});
+
 test("team marks resolve as a real logo or a crest — never a broken image", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
 

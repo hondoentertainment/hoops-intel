@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import PickEm from "../components/PickEm";
 import MobilePro from "../components/mobile/MobilePro";
 import MobileTeam from "../components/mobile/MobileTeam";
+import { teamShare } from "../lib/shareKit";
 import {
   phoneArchiveItems,
   phoneConferenceRace,
@@ -48,10 +49,66 @@ describe("phone team helpers", () => {
     expect(phoneSplitOrDash("6-0")).toBe("6-0");
   });
 
+  it("fills mobile Home and Away from live standings splits", () => {
+    render(
+      <MobileTeam
+        abbr="OKC"
+        fullName="Oklahoma City Thunder"
+        standing={slice({
+          team: "OKC",
+          rank: 9,
+          wins: 15,
+          losses: 13,
+          pct: ".536",
+          gb: "8",
+          streak: "W1",
+          last10: "5-5",
+          home: "8-4",
+          away: "7-9",
+        })}
+        conference={[]}
+        recentGames={[]}
+        previews={[]}
+        editions={[]}
+        injuries={[]}
+        pulsePlayers={[]}
+        playoff={null}
+        unavailable={false}
+        updatedLabel=""
+        recordSourceLabel="Live ESPN · updated Dec 21, 12:13 PM PST"
+        sharePayload={teamShare({ abbr: "OKC", name: "Oklahoma City Thunder", record: "15-13" })}
+      />,
+    );
+    expect(screen.getByTestId("mobile-team-home")).toHaveTextContent("8-4");
+    expect(screen.getByTestId("mobile-team-away")).toHaveTextContent("7-9");
+    expect(screen.getByTestId("mobile-team-record-source")).toHaveTextContent("Live ESPN · updated");
+    expect(screen.getByTestId("mobile-team-splits")).not.toHaveTextContent("Home—");
+  });
+
   it("does not invent a final for a team that is not in the game", () => {
     expect(
       phoneTeamResult("SAS", { awayTeam: "BOS", homeTeam: "LAL", awayScore: 100, homeScore: 90, gameId: "BOS-LAL-20261214" }),
     ).toBeNull();
+    const fixture = {
+      gameId: "GSW-MEM-20261214",
+      awayTeam: "GSW",
+      homeTeam: "MEM",
+      awayScore: 129,
+      homeScore: 135,
+      topPerformer: "Cedric Coward",
+      topLine: "44 PTS · 6 REB",
+      recap: "Cedric Coward erupted for 44. Memphis held on.",
+    };
+    expect(phoneTeamResult("MEM", fixture)).toMatchObject({
+      result: "W",
+      scoreLine: "MEM 135, GSW 129",
+      href: "/game/GSW-MEM-20261214",
+      leader: "Cedric Coward · 44 PTS · 6 REB",
+    });
+    expect(phoneTeamResult("SAS", fixture)).toBeNull();
+  });
+
+  it("puts the away team first on its own phone card and links the recap", () => {
     const memFinal = {
       awayTeam: "MEM",
       homeTeam: "LAL",
@@ -62,10 +119,17 @@ describe("phone team helpers", () => {
       topLine: "28 PTS · 8 AST",
       recap: "Morant led Memphis past Los Angeles.",
     };
-    const card = phoneTeamResult("MEM", memFinal);
-    expect(card?.scoreLine.startsWith("MEM ")).toBe(true);
-    expect(card?.scoreLine).toContain("LAL");
-    expect(card?.href).toBe(`/game/${memFinal.gameId}`);
+    expect(phoneTeamResult("MEM", memFinal)).toMatchObject({
+      result: "W",
+      scoreLine: "MEM 112, LAL 108",
+      href: "/game/MEM-LAL-20261214",
+      leader: "Ja Morant · 28 PTS · 8 AST",
+    });
+    expect(phoneTeamResult("LAL", memFinal)).toMatchObject({
+      result: "L",
+      scoreLine: "LAL 108, MEM 112",
+      href: "/game/MEM-LAL-20261214",
+    });
   });
 
   it("lists archive headlines that were passed in", () => {
@@ -77,7 +141,7 @@ describe("phone team helpers", () => {
       2,
     );
     expect(items).toEqual([
-      { id: "2026-12-01", when: "DEC 1, 2026", title: "A real headline", href: "/archive" },
+      { id: "2026-12-01", when: "DEC 1, 2026", title: "A real headline", href: "/edition/2026-12-01" },
     ]);
   });
 });
@@ -156,6 +220,7 @@ describe("mobile team screen", () => {
         playoff={null}
         unavailable={false}
         updatedLabel=""
+        sharePayload={teamShare({ abbr: "SAS", name: "San Antonio Spurs", record: "21-5" })}
       />,
     );
     expect(screen.getByRole("heading", { level: 1, name: "San Antonio Spurs" })).toBeInTheDocument();
@@ -168,19 +233,19 @@ describe("mobile team screen", () => {
     expect(screen.getByRole("tab", { name: "Overview" })).toHaveAttribute("aria-selected", "true");
     fireEvent.click(screen.getByRole("tab", { name: /Editions/ }));
     expect(screen.getByRole("tab", { name: /Editions/ })).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByRole("link", { name: /Spurs rout the Warriors/ })).toHaveAttribute("href", "/archive");
-    fireEvent.click(screen.getByRole("button", { name: "Follow team" }));
-    expect(screen.getByRole("button", { name: "Following" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("link", { name: /Spurs rout the Warriors/ })).toHaveAttribute("href", "/edition/2026-11-14");
+    fireEvent.click(screen.getByRole("button", { name: "Follow SAS" }));
+    expect(screen.getByRole("button", { name: "Unfollow SAS" })).toHaveAttribute("aria-pressed", "true");
   });
 
   it("shows tonight when the edition has a preview and no final", () => {
     const preview = {
+      gameId: "SAS-TOR-20261216",
       awayTeam: "SAS",
       homeTeam: "TOR",
       time: "7:30 PM ET",
       tv: "DAZN SAS",
-      gameId: "SAS-TOR-20261216",
-      storyline: "Fixture preview that is not a final.",
+      storyline: "Fixture preview. Not a final.",
     };
     render(
       <MobileTeam
@@ -196,10 +261,13 @@ describe("mobile team screen", () => {
         playoff={null}
         unavailable={false}
         updatedLabel=""
+        sharePayload={teamShare({ abbr: "SAS", name: "San Antonio Spurs" })}
       />,
     );
     expect(screen.getByRole("heading", { name: "Tonight" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /SAS @ TOR/ })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Last night" })).toBeNull();
+    expect(screen.getByRole("link", { name: /SAS @ TOR/ })).toHaveAttribute("href", "/game/SAS-TOR-20261216");
+    expect(screen.getByText("Fixture preview. Not a final.")).toBeInTheDocument();
     expect(screen.queryByText(/SAS 123/)).toBeNull();
   });
 });

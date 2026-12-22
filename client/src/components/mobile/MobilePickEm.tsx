@@ -1,6 +1,8 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { DeskRecordBadge } from "../DeskRecordBadge";
 import PickEmWidget, { type GamePreview } from "../PickEm";
 import { fetchPickLeaderboard, truncateLeaderboardUserId, type PickLeaderboardRow } from "../../lib/pickLeaderboard";
+import { straightUpSide } from "../../lib/deskRecordBadge";
 import { phoneDeskPickLine, phoneSlateCount } from "../../lib/mobileDesk";
 import type { PickWinLoss } from "../../lib/pickEmEngagement";
 
@@ -129,6 +131,9 @@ export default function MobilePickEm({
   bracket?: ReactNode;
 }) {
   const deskLine = phoneDeskPickLine(games.map((game) => game.prediction));
+  const deskCalled = games.some(
+    (game) => Boolean(straightUpSide(game.prediction, game.homeTeam, game.awayTeam)) || Boolean(game.featured),
+  );
   const record = pickStats.wins + pickStats.losses > 0 ? `${pickStats.wins}–${pickStats.losses}` : "";
 
   return (
@@ -232,6 +237,7 @@ export default function MobilePickEm({
             <section>
               <SectionHead title="You vs. the desk" aside="Settles after games" />
               <p style={{ margin: "12px 0 0", fontSize: 15, lineHeight: "22px", color: ink }}>{deskLine}</p>
+              {deskCalled ? <DeskRecordBadge /> : null}
             </section>
             <SeasonLeaders />
           </PickEmWidget>

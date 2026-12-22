@@ -21,6 +21,7 @@ import {
   About,
   Account,
   Archive,
+  ArchiveDateRedirect,
   AskAI,
   Badges,
   BettingIntel,
@@ -31,6 +32,7 @@ import {
   CreatorQueue,
   DraftTracker,
   EightyTwoZero,
+  Edition,
   Embed,
   EmbedPublisherStats,
   GameCenter,
@@ -38,6 +40,8 @@ import {
   HistoryEngine,
   Home,
   InjuryReport,
+  PlayerHealth,
+  LeagueLeaders,
   LineupIntel,
   Methodology,
   Momentum,
@@ -63,6 +67,8 @@ import {
   SeasonPerformance,
   SentimentPulse,
   Standings,
+  PowerRankings,
+  AwardRaces,
   Team,
   Terms,
   Tonight,
@@ -104,10 +110,15 @@ function pageLoaderLabel(path: string): string {
   if (path.startsWith("/playoffs")) return "Loading playoffs";
   if (path.startsWith("/ask")) return "Loading Ask Hoops Intel";
   if (path.startsWith("/injuries")) return "Loading injury report";
+  if (path.startsWith("/player-health")) return "Loading player health";
   if (path.startsWith("/standings")) return "Loading standings";
+  if (path.startsWith("/power-rankings")) return "Loading power rankings";
+  if (path.startsWith("/awards")) return "Loading award races";
+  if (path.startsWith("/playoff-picture") || path.startsWith("/tools/playoff-picture")) return "Loading playoff picture";
+  if (path.startsWith("/league-leaders")) return "Loading league leaders";
   if (path.startsWith("/tonight")) return "Loading tonight's slate";
   if (path.startsWith("/players") || path.startsWith("/player/")) return "Loading players";
-  if (path.startsWith("/archive")) return "Loading archive";
+  if (path.startsWith("/edition/") || path.startsWith("/archive")) return "Loading edition";
   if (path.startsWith("/my-pulse")) return "Loading My Pulse";
   if (path.startsWith("/pro")) return "Loading Pro";
   if (path.startsWith("/about")) return "Loading about";
@@ -186,6 +197,8 @@ export default function App() {
             <Route path="/scores" component={Tonight} />
             <Route path="/pulse" component={PulseHistory} />
             <Route path="/archive" component={Archive} />
+            <Route path="/archive/:date" component={ArchiveDateRedirect} />
+            <Route path="/edition/:date" component={Edition} />
             <Route path="/game/:gameId" component={GameCenter} />
             <Route path="/player/:slug" component={Player} />
             <Route path="/team/:abbr" component={Team} />
@@ -198,7 +211,14 @@ export default function App() {
             <Route path="/pick-em" component={PickEm} />
             <Route path="/trade-value" component={TradeValue} />
             <Route path="/injuries" component={InjuryReport} />
+            <Route path="/player-health" component={PlayerHealth} />
             <Route path="/standings" component={Standings} />
+            <Route path="/power-rankings" component={PowerRankings} />
+            <Route path="/awards" component={AwardRaces} />
+            <Route path="/league-leaders" component={LeagueLeaders} />
+            <Route path="/leaders">
+              <RedirectTo href="/league-leaders" />
+            </Route>
             <Route path="/tonight" component={Tonight} />
             <Route path="/players" component={Players} />
             <Route path="/card/:player" component={PlayerCard} />

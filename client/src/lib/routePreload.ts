@@ -15,6 +15,10 @@ const STATIC_IMPORTERS: Record<string, Importer> = {
   "/trade-value": () => import("../pages/TradeValue"),
   "/injuries": () => import("../pages/InjuryReport"),
   "/standings": () => import("../pages/Standings"),
+  "/power-rankings": () => import("../pages/PowerRankings"),
+  "/awards": () => import("../pages/AwardRaces"),
+  "/tools/playoff-picture": () => import("../pages/PlayoffPicture"),
+  "/league-leaders": () => import("../pages/LeagueLeaders"),
   "/tonight": () => import("../pages/Tonight"),
   "/players": () => import("../pages/Players"),
   "/trivia": () => import("../pages/Trivia"),
@@ -59,6 +63,8 @@ const PREFIX_IMPORTERS: [string, Importer][] = [
   ["/game/", () => import("../pages/GameCenter")],
   ["/card/", () => import("../pages/PlayerCard")],
   ["/playoffs/series/", () => import("../pages/PlayoffSeriesRedirect")],
+  ["/edition/", () => import("../pages/Edition")],
+  ["/archive/", () => import("../pages/ArchiveDateRedirect")],
 ];
 
 /** Most-travelled destinations, warmed during idle time after first paint. */

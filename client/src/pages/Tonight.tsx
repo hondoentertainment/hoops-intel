@@ -1,3 +1,4 @@
+import { DeskCallRecord } from "../components/DeskRecordBadge";
 import EditorialShell from "../components/EditorialShell";
 import SiteFooter from "../components/SiteFooter";
 import { AskInFlowCta } from "../components/AskHoopsIntel";
@@ -13,6 +14,9 @@ import { deskStaleNote, lastUpdatedStamp } from "../lib/dataTrust";
 import { gamePreviews, pulseEdition } from "../lib/pulseData";
 import { makeGameId } from "../lib/gameCenter";
 import { tonightPlayerLinks, type TonightSlateGame } from "../lib/tonightPlayerLinks";
+import RestContextBadges from "../components/RestContextBadges";
+import { usePlayerHealth } from "../lib/usePlayerHealth";
+import { useRestContext } from "../lib/useRestContext";
 
 function TonightPlayerLinks({ game }: { game: TonightSlateGame }) {
   const links = tonightPlayerLinks(game);
@@ -38,6 +42,10 @@ function TonightPlayerLinks({ game }: { game: TonightSlateGame }) {
   );
 }
 
+function previewGameId(preview: { gameId?: string; awayTeam: string; homeTeam: string }): string {
+  return preview.gameId || makeGameId(preview.awayTeam, preview.homeTeam, pulseEdition.date);
+}
+
 export default function Tonight() {
   const standings = useStandings();
   const campDays = daysUntilIso(CAMP_OPEN_ISO);
@@ -48,6 +56,9 @@ export default function Tonight() {
   const openDate = campOpenDisplay();
   const freshness = lastUpdatedStamp();
   const stale = deskStaleNote();
+  const previewIds = gamePreviews.map((preview) => previewGameId(preview));
+  const rest = useRestContext(previewIds);
+  const health = usePlayerHealth();
 
   return (
     <EditorialShell header={{ subtitle: "TONIGHT" }} padded={false} footer={false} askInFlow={false}>
@@ -87,13 +98,16 @@ export default function Tonight() {
                 featured?: boolean;
                 storyline?: string;
                 keyMatchup?: string;
-              }>).map((preview) => (
+                prediction?: string;
+              }>).map((preview) => {
+                const gameId = previewGameId(preview);
+                return (
                 <div
                   key={preview.gameId || `${preview.awayTeam}-${preview.homeTeam}`}
                   className="flex flex-col gap-2 min-w-0"
                   data-testid="tonight-game-card"
                 >
-                  <a href={`/game/${preview.gameId || makeGameId(preview.awayTeam, preview.homeTeam, pulseEdition.date)}`}>
+                  <a href={`/game/${gameId}`}>
                     <GamePreviewCard
                       status={preview.featured ? "FEATURED" : "TONIGHT"}
                       when={`${preview.time ?? ""}${preview.tv ? ` · ${preview.tv}` : ""}`}
@@ -103,6 +117,18 @@ export default function Tonight() {
                       note={preview.storyline || preview.keyMatchup || ""}
                     />
                   </a>
+                  <RestContextBadges
+                    context={rest.byGameId.get(gameId) ?? null}
+                    health={health.data}
+                    away={preview.awayTeam}
+                    home={preview.homeTeam}
+                  />
+                  <DeskCallRecord
+                    prediction={preview.prediction}
+                    homeTeam={preview.homeTeam}
+                    awayTeam={preview.awayTeam}
+                    featured={Boolean(preview.featured)}
+                  />
                   <TonightPlayerLinks game={preview} />
                   <div className="flex flex-wrap items-center gap-1.5 px-1" data-testid="tonight-team-links">
                     <span className="enhanced-kicker">Teams</span>
@@ -122,12 +148,14 @@ export default function Tonight() {
                     ))}
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
             <div className="flex flex-wrap gap-2" data-testid="tonight-desk-links">
               <EnhancedButton href="/lineups" variant="ghost">Lineups</EnhancedButton>
               <EnhancedButton href="/watch-guide" variant="ghost">Watch guide</EnhancedButton>
               <EnhancedButton href="/injuries" variant="ghost">Injury wire</EnhancedButton>
+              <EnhancedButton href="/player-health" variant="ghost">View full Player Health Dashboard by game →</EnhancedButton>
             </div>
           </>
         ) : (
@@ -171,6 +199,11 @@ export default function Tonight() {
                 </p>
               </DeskPanel>
             ) : null}
+            <div className="flex flex-wrap gap-2" data-testid="tonight-health-link">
+              <EnhancedButton href="/player-health" variant="ghost">
+                View full Player Health Dashboard by game →
+              </EnhancedButton>
+            </div>
             {wireHeld ? (
               <div className="flex flex-wrap gap-2">
                 <EnhancedButton href="/lineups" variant="ghost">

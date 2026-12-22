@@ -8,6 +8,8 @@ const inflight = new Map<string, Promise<PageModule>>();
 const LOADERS: Record<string, () => Promise<PageModule>> = {
   home: () => import("./pages/Home"),
   archive: () => import("./pages/Archive"),
+  edition: () => import("./pages/Edition"),
+  archiveDate: () => import("./pages/ArchiveDateRedirect"),
   player: () => import("./pages/Player"),
   team: () => import("./pages/Team"),
   game: () => import("./pages/GameCenter"),
@@ -17,7 +19,11 @@ const LOADERS: Record<string, () => Promise<PageModule>> = {
   pickEm: () => import("./pages/PickEm"),
   tradeValue: () => import("./pages/TradeValue"),
   injuries: () => import("./pages/InjuryReport"),
+  playerHealth: () => import("./pages/PlayerHealth"),
   standings: () => import("./pages/Standings"),
+  powerRankings: () => import("./pages/PowerRankings"),
+  awards: () => import("./pages/AwardRaces"),
+  leagueLeaders: () => import("./pages/LeagueLeaders"),
   tonight: () => import("./pages/Tonight"),
   scores: () => import("./pages/Tonight"),
   players: () => import("./pages/Players"),
@@ -76,7 +82,11 @@ const EXACT: Record<string, string> = {
   "/pick-em": "pickEm",
   "/trade-value": "tradeValue",
   "/injuries": "injuries",
+  "/player-health": "playerHealth",
   "/standings": "standings",
+  "/power-rankings": "powerRankings",
+  "/awards": "awards",
+  "/league-leaders": "leagueLeaders",
   "/tonight": "tonight",
   "/scores": "scores",
   "/players": "players",
@@ -134,6 +144,8 @@ export function routeKey(pathname: string): string | null {
   if (normalized.startsWith("/team/")) return "team";
   if (normalized.startsWith("/card/")) return "card";
   if (normalized.startsWith("/embed/")) return "embed";
+  if (normalized.startsWith("/edition/")) return "edition";
+  if (normalized.startsWith("/archive/")) return "archiveDate";
   return EXACT[normalized] ?? "notFound";
 }
 
@@ -169,6 +181,8 @@ export async function preloadPath(pathname: string): Promise<void> {
 
 export const Home = page("home");
 export const Archive = page("archive");
+export const Edition = page("edition");
+export const ArchiveDateRedirect = page("archiveDate");
 export const Player = page("player");
 export const Team = page("team");
 export const GameCenter = page("game");
@@ -178,7 +192,11 @@ export const PlayoffSeriesRedirect = page("playoffSeries");
 export const PickEm = page("pickEm");
 export const TradeValue = page("tradeValue");
 export const InjuryReport = page("injuries");
+export const PlayerHealth = page("playerHealth");
 export const Standings = page("standings");
+export const PowerRankings = page("powerRankings");
+export const AwardRaces = page("awards");
+export const LeagueLeaders = page("leagueLeaders");
 export const Tonight = page("tonight");
 export const Scores = page("scores");
 export const Players = page("players");

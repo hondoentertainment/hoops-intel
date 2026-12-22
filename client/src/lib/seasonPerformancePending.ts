@@ -653,5 +653,32 @@ export const seasonPerformancePending: OpenDeskReads = [
     "read": "BOS wins — the Celtics' home court and Tatum's current form make this an expected outcome against a Wizards team that has struggled against top-three Eastern opponents all season.",
     "spread": "BOS -10.5",
     "featured": false
+  },
+  {
+    "gameId": "DAL-GSW-20261222",
+    "date": "2026-12-22",
+    "homeTeam": "GSW",
+    "awayTeam": "DAL",
+    "read": "DAL wins 115-110 — Dallas's superior offensive firepower and Golden State's inconsistent home defense give the Mavericks the edge in a closely contested Chase Center game.",
+    "spread": "DAL -1.0",
+    "featured": false
+  },
+  {
+    "gameId": "DET-OKC-20261222",
+    "date": "2026-12-22",
+    "homeTeam": "OKC",
+    "awayTeam": "DET",
+    "read": "DET wins 112-108 — Detroit's depth advantage and OKC's interior vulnerability without Holmgren give the Pistons the edge in a close road game.",
+    "spread": "DET -1.5",
+    "featured": true
+  },
+  {
+    "gameId": "TOR-WAS-20261222",
+    "date": "2026-12-22",
+    "homeTeam": "WAS",
+    "awayTeam": "TOR",
+    "read": "TOR wins 108-103 — Toronto's slightly superior roster depth and Washington's inconsistent home offense give the Raptors the edge in a tight Capital One Arena game.",
+    "spread": "TOR -1.5",
+    "featured": false
   }
 ];

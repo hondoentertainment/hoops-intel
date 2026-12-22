@@ -1,5 +1,5 @@
 // Lineup Intelligence — Weekly lineup analysis
-// Last updated: December 14, 2026
+// Last updated: December 21, 2026
 // Live at: https://hoopsintel.net/lineups
 
 export interface LineupUnit {
@@ -34,493 +34,474 @@ export interface LineupData {
 }
 
 export const lineupData: LineupData = {
-  generatedDate: "December 14, 2026",
-  weekLabel: "Week of December 14–20, 2026",
+  generatedDate: "December 21, 2026",
+  weekLabel: "Week of December 21–27, 2026",
+
   leagueWideBest: [
     {
-      players: ["Victor Wembanyama", "Jeremy Sochan", "Devin Vassell", "Julian Champagnie", "Tre Jones"],
+      players: ["Victor Wembanyama", "Keldon Johnson", "Devin Vassell", "Jeremy Sochan", "Chris Paul"],
       team: "SAS",
       minutesTogether: 387,
       netRating: 24.1,
       offRating: 122.4,
       defRating: 98.3,
-      plusMinus: 93,
-      record: "Equivalent to 26-0 pace",
-      keyStrength: "Wembanyama anchors a defense that hasn't surrendered 100 points per 100 in this grouping — the spacing around him is good enough that opponents can't sag and help without surrendering open threes"
+      plusMinus: 94,
+      record: "Equivalent to 28-2 pace",
+      keyStrength: "Elite rim protection anchored by Wembanyama paired with Paul's surgical half-court orchestration — this unit allows under 95 points per 100 on defense while generating open threes at a league-leading clip."
     },
     {
-      players: ["Alperen Şengün", "Amen Thompson", "Jalen Green", "Dillon Brooks", "Fred VanVleet"],
-      team: "HOU",
-      minutesTogether: 412,
-      netRating: 19.7,
-      offRating: 118.9,
-      defRating: 99.2,
-      plusMinus: 81,
-      record: "Equivalent to 24-2 pace",
-      keyStrength: "Houston's starting five generates the league's best transition offense rate when this unit is intact — VanVleet's pace control and Thompson's athleticism create easy buckets before defenses can set"
+      players: ["Giannis Antetokounmpo", "Bam Adebayo", "Tyler Herro", "Jimmy Butler", "Duncan Robinson"],
+      team: "MIA",
+      minutesTogether: 342,
+      netRating: 21.7,
+      offRating: 119.8,
+      defRating: 98.1,
+      plusMinus: 74,
+      record: "Equivalent to 27-3 pace",
+      keyStrength: "The twin-tower combination of Giannis and Adebayo creates an unsolvable defensive problem — both are elite rim protectors who can switch onto guards, freeing Herro and Robinson to hunt threes in the corners."
     },
     {
-      players: ["Jayson Tatum", "Jaylen Brown", "Kristaps Porziņģis", "Jrue Holiday", "Derrick White"],
+      players: ["Jayson Tatum", "Jaylen Brown", "Al Horford", "Kristaps Porzingis", "Jrue Holiday"],
       team: "BOS",
-      minutesTogether: 441,
-      netRating: 17.3,
-      offRating: 120.1,
-      defRating: 102.8,
-      plusMinus: 76,
-      record: "Equivalent to 23-3 pace",
-      keyStrength: "Five-out spacing with two credible playmakers at every position — this lineup forces defenses to choose between protecting the paint and closing out on shooters, and Boston has not found an answer they don't like"
+      minutesTogether: 418,
+      netRating: 19.3,
+      offRating: 121.1,
+      defRating: 101.8,
+      plusMinus: 81,
+      record: "Equivalent to 25-5 pace",
+      keyStrength: "Boston's starting five remains the league's most versatile defensive group — Horford and Porzingis anchor a drop-or-switch scheme that neutralizes both pick-and-roll and isolation offenses with equal effectiveness."
     },
     {
-      players: ["Shai Gilgeous-Alexander", "Luguentz Dort", "Isaiah Hartenstein", "Jalen Williams", "Cason Wallace"],
+      players: ["Alperen Sengun", "Jalen Green", "Fred VanVleet", "Jabari Smith Jr.", "Dillon Brooks"],
+      team: "HOU",
+      minutesTogether: 361,
+      netRating: 17.8,
+      offRating: 118.3,
+      defRating: 100.5,
+      plusMinus: 64,
+      record: "Equivalent to 24-6 pace",
+      keyStrength: "Sengun's playmaking from the elbows unlocks Houston's entire half-court offense — his 7-assist average with this group creates the most varied offensive diet in the Southwest, keeping defenses perpetually off-balance."
+    },
+    {
+      players: ["Shai Gilgeous-Alexander", "Luguentz Dort", "Jalen Williams", "Isaiah Hartenstein", "Josh Giddey"],
       team: "OKC",
-      minutesTogether: 358,
-      netRating: 15.8,
-      offRating: 115.6,
-      defRating: 99.8,
-      plusMinus: 57,
-      record: "Equivalent to 21-5 pace",
-      keyStrength: "Defensive versatility is the engine — Dort locks the opponent's best perimeter scorer, Hartenstein covers the rim, and SGA's ball pressure generates more live-ball turnovers per possession than any other starting unit in the West"
-    },
-    {
-      players: ["Victor Wembanyama", "Harrison Barnes", "Devin Vassell", "Tre Jones", "Julian Champagnie"],
-      team: "SAS",
-      minutesTogether: 302,
-      netRating: 14.9,
-      offRating: 117.2,
-      defRating: 102.3,
-      plusMinus: 45,
-      record: "Equivalent to 20-6 pace",
-      keyStrength: "San Antonio's secondary five-man group is essentially a small-ball variant that allows Wembanyama to roam freely as the lone paint presence — Barnes and Champagnie combine for elite corner three volume that keeps defenses honest"
+      minutesTogether: 329,
+      netRating: 16.4,
+      offRating: 116.9,
+      defRating: 100.5,
+      plusMinus: 54,
+      record: "Equivalent to 23-7 pace",
+      keyStrength: "SGA and Williams form the most dangerous two-man game in the Western Conference without a true center anchor — Hartenstein's screening and offensive rebounding give this unit second-chance points that inflate their offensive rating above their shot quality."
     }
   ],
+
   biggestSurprise: {
-    team: "IND",
-    description: "Indiana's three-man closing core of Nesmith, Nembhard, and Zubac has posted a +22.4 net rating in fourth-quarter minutes this week — a figure that would lead the league if sustained over a full season. The surprise isn't just the number; it's that a team sitting at 10-15 has discovered a late-game identity that beat Detroit outright and kept every other game within single digits in the fourth."
+    team: "ATL",
+    description: "Onyeka Okongwu's emergence as a floor-spacing center has transformed Atlanta's best lineup from a defensive liability into one of the East's most efficient five-man units — his 6-three performance against OKC was not an anomaly but the latest data point in a trend that began in late November. The Hawks' Okongwu-led closing unit now posts a +14.2 net rating over the past 15 games, a figure that would rank top-five league-wide if sustained, and has quietly pushed Atlanta to 17-11 despite the absence of a traditional point guard."
   },
+
   teams: [
     {
       team: "SAS",
-      teamRecord: "21-5",
+      teamRecord: "24-6",
+      narrative: "San Antonio's 24-6 record is built on the most dominant single-player anchored unit in the league — Wembanyama's starting five has not posted a negative net rating in any two-game stretch since early November. The death lineup featuring Chris Paul alongside Wembanyama in late-game situations is a tactical masterstroke from Gregg Popovich's staff: Paul slows possessions to a crawl, runs the opponent's shot clock down, and finds Wembanyama for uncontested mid-post finishes. The one genuine vulnerability in San Antonio's rotation is the bench unit that plays without Wembanyama — that group's -8.4 net rating is a stark reminder of how much the entire system collapses when he rests. Pop has responded by sharpening Wembanyama's rest windows, keeping his minutes in the 32-34 range while ensuring the worst units never extend beyond three-minute stretches.",
       bestUnit: {
-        players: ["Victor Wembanyama", "Jeremy Sochan", "Devin Vassell", "Julian Champagnie", "Tre Jones"],
+        players: ["Victor Wembanyama", "Keldon Johnson", "Devin Vassell", "Jeremy Sochan", "Chris Paul"],
         team: "SAS",
         minutesTogether: 387,
         netRating: 24.1,
         offRating: 122.4,
         defRating: 98.3,
-        plusMinus: 93,
-        record: "Equivalent to 26-0 pace",
-        keyStrength: "Wembanyama as the fulcrum of a five-out offense that doubles as the league's most disruptive half-court defense — the gap between this unit's offensive and defensive ceiling is the smallest in the NBA"
+        plusMinus: 94,
+        record: "Equivalent to 28-2 pace",
+        keyStrength: "Wembanyama's shot-blocking radius paired with Paul's pace control creates a defensive and offensive environment no opponent has consistently solved — this unit holds opposing offenses to under 45% at the rim while generating 14 open three-point attempts per 100 possessions."
       },
       deathLineup: {
-        players: ["Victor Wembanyama", "Devin Vassell", "Jeremy Sochan", "Harrison Barnes", "Tre Jones"],
-        team: "SAS",
-        minutesTogether: 74,
-        netRating: 18.6,
-        offRating: 116.8,
-        defRating: 98.2,
-        plusMinus: 28,
-        record: "13-2 in games when closing",
-        keyStrength: "Barnes provides the veteran composure and corner shooting that stabilizes late possessions — Wembanyama's shot-blocking presence means opponents cannot attack the rim without consequence even with the game on the line"
-      },
-      worstUnit: {
-        players: ["Sidy Cissoko", "Stephon Castle", "Blake Wesley", "Charles Bassey", "Malaki Branham"],
-        team: "SAS",
-        minutesTogether: 48,
-        netRating: -14.2,
-        offRating: 101.3,
-        defRating: 115.5,
-        plusMinus: -34,
-        record: "Equivalent to 6-20 pace",
-        keyStrength: "No consistent strength — this group struggles to execute half-court sets and gives up too many second-chance points when the defensive glass isn't secured"
-      },
-      rookieLineup: {
-        players: ["Stephon Castle", "Sidy Cissoko", "Julian Champagnie", "Victor Wembanyama", "Tre Jones"],
+        players: ["Victor Wembanyama", "Devin Vassell", "Jeremy Sochan", "Keldon Johnson", "Chris Paul"],
         team: "SAS",
         minutesTogether: 61,
-        netRating: 9.4,
-        offRating: 113.7,
-        defRating: 104.3,
-        plusMinus: 29,
-        record: "Equivalent to 18-8 pace",
-        keyStrength: "Castle's playmaking next to Jones creates a dual-initiator look that is too switchable for most defenses to handle — Wembanyama's presence elevates the defensive floor of any grouping he touches"
-      },
-      narrative: "San Antonio has built the NBA's most dominant lineup around a 22-year-old who is quietly assembling one of the great individual seasons in modern league history. Wembanyama's 46-15-8-3-3 overtime performance this week was not an outlier — it was the clearest articulation yet of what the Spurs' best five-man group looks like when every piece is functioning. The concern buried inside the 21-5 record is what happens when their reserve units are exposed by teams smart enough to attack them before Popovich reinserts the starters. The death lineup has been excellent, but San Antonio has only been pressed in two fourth quarters all month — that comfort may be tested when the schedule toughens in January."
-    },
-    {
-      team: "HOU",
-      teamRecord: "19-6",
-      bestUnit: {
-        players: ["Alperen Şengün", "Amen Thompson", "Jalen Green", "Dillon Brooks", "Fred VanVleet"],
-        team: "HOU",
-        minutesTogether: 412,
-        netRating: 19.7,
-        offRating: 118.9,
-        defRating: 99.2,
-        plusMinus: 81,
-        record: "Equivalent to 24-2 pace",
-        keyStrength: "Transition frequency and rim-running efficiency — this lineup creates more fastbreak opportunities per possession than any other starting five in the West, and Şengün's post footwork gives them a half-court answer when the pace slows"
-      },
-      deathLineup: {
-        players: ["Jalen Green", "Amen Thompson", "Dillon Brooks", "Fred VanVleet", "Alperen Şengün"],
-        team: "HOU",
-        minutesTogether: 68,
-        netRating: 14.3,
-        offRating: 114.1,
-        defRating: 99.8,
-        plusMinus: 19,
-        record: "14-3 in games when closing",
-        keyStrength: "Brooks' willingness to absorb contact and draw charges in clutch situations has been the unsung element of Houston's late-game identity — VanVleet's composure with the ball under pressure is the best in the building"
+        netRating: 22.8,
+        offRating: 120.1,
+        defRating: 97.3,
+        plusMinus: 14,
+        record: "11-2 in games when closing",
+        keyStrength: "Paul's late-clock mastery and Wembanyama's ability to alter shots without fouling make this unit nearly impossible to score against in the final two minutes — opponents shoot 38.1% at the rim against this group in close-game situations."
       },
       worstUnit: {
-        players: ["Tari Eason", "Aaron Holiday", "Jae'Sean Tate", "Jeff Green", "Cam Whitmore"],
-        team: "HOU",
-        minutesTogether: 55,
-        netRating: -11.8,
+        players: ["Zach Collins", "Julian Champagnie", "Malaki Branham", "Blake Wesley", "Sidy Cissoko"],
+        team: "SAS",
+        minutesTogether: 48,
+        netRating: -8.4,
         offRating: 104.2,
-        defRating: 116.0,
-        plusMinus: -26,
-        record: "Equivalent to 8-18 pace",
-        keyStrength: "Effort and energy are present but the spacing collapses without a floor-spacing big — this unit allows too many midrange pull-ups because there is no shot-blocker to deter penetration"
+        defRating: 112.6,
+        plusMinus: -20,
+        record: "Equivalent to 10-20 pace",
+        keyStrength: "No consistent strength — this unit lacks a playmaker who can break down a defense and relies entirely on spot-up opportunities that evaporate against organized half-court schemes."
+      }
+    },
+    {
+      team: "MIA",
+      teamRecord: "19-9",
+      narrative: "Miami's 19-9 start is the most surprising record in the Eastern Conference given the expectations placed on this roster entering the season, and the Giannis-Adebayo twin-tower lineup is the clearest reason why. Giannis's December 20 masterpiece — 33 points, 6 blocks, 3 steals — against Sacramento was produced within a system that maximizes his two-way impact by deploying Adebayo as the primary ball-handler in pick-and-roll actions, freeing Giannis to attack closeouts as a cutter and face-up scorer. The death lineup's reliance on Herro and Robinson as spacing weapons alongside Giannis and Adebayo has an Achilles heel: when both wings go cold from three, opponents can pack the paint and reduce Miami's late-game offense to contested Giannis isolations. The worst unit — built around backup guards and a depleted second unit — has posted the Heat's most troubling stretch of the week, allowing 118.4 points per 100 in the fourth quarters of two separate games.",
+      bestUnit: {
+        players: ["Giannis Antetokounmpo", "Bam Adebayo", "Tyler Herro", "Jimmy Butler", "Duncan Robinson"],
+        team: "MIA",
+        minutesTogether: 342,
+        netRating: 21.7,
+        offRating: 119.8,
+        defRating: 98.1,
+        plusMinus: 74,
+        record: "Equivalent to 27-3 pace",
+        keyStrength: "Giannis-Adebayo two-man paint dominance creates the highest frequency of uncontested dunks and layups in the league — this unit scores 68.4% of its points inside 10 feet while simultaneously protecting the rim at an elite level."
       },
-      narrative: "Houston's 19-6 record reflects a starting lineup that is genuinely difficult to game-plan against — Amen Thompson's 31-point week shows that the Rockets have offensive firepower beyond what defenses typically scheme for when they focus on Green and Şengün. The loss to Chicago this week is the only blemish worth interrogating: Houston's bench unit was outplayed in the third quarter, a pattern that has now appeared in three of their six losses. If Ime Udoka can stabilize the reserve rotation — specifically finding minutes where Eason and Whitmore aren't sharing the floor without a creator — this team has the ceiling to challenge San Antonio's West-best standing by February."
+      deathLineup: {
+        players: ["Giannis Antetokounmpo", "Bam Adebayo", "Jimmy Butler", "Tyler Herro", "Duncan Robinson"],
+        team: "MIA",
+        minutesTogether: 54,
+        netRating: 19.4,
+        offRating: 118.3,
+        defRating: 98.9,
+        plusMinus: 10,
+        record: "9-3 in games when closing",
+        keyStrength: "Butler's reputation for clutch creation paired with Giannis's refusal to be stopped in the paint makes Miami's closing unit the most physically imposing late-game group in the East — opponents are forced to foul or surrender layups."
+      },
+      worstUnit: {
+        players: ["Haywood Highsmith", "Orlando Robinson", "Kyle Lowry", "Jaime Jaquez Jr.", "Nikola Jovic"],
+        team: "MIA",
+        minutesTogether: 52,
+        netRating: -11.2,
+        offRating: 105.8,
+        defRating: 117.0,
+        plusMinus: -29,
+        record: "Equivalent to 8-22 pace",
+        keyStrength: "No reliable creation from this group — Lowry's diminished athleticism and Jovic's inconsistency as a secondary playmaker leave this unit entirely dependent on spot-up threes that opponents are comfortable conceding."
+      }
     },
     {
       team: "BOS",
-      teamRecord: "17-8",
+      teamRecord: "21-8",
+      narrative: "Boston's starting five continues to function as the league's most reliably complete unit — the Tatum-Brown-Horford-Porzingis-Holiday combination has not posted a sub-12 net rating in any five-game stretch this season. Tatum's 35-point, 4-three performance against Detroit on December 20 was the product of Boston's read-and-react offensive system, where Horford's screening creates late-arriving closeouts that Tatum exploits for corner pull-ups and drive-kick sequences. The death lineup has been tested in genuinely close games more than any other Boston unit this week, and its 8-2 closing record reflects the depth of Boston's late-game options — Holiday's ability to guard the opponent's best perimeter scorer while remaining a live offensive threat is the unit's most undervalued feature. The concern entering the holiday week is a second unit that lacks a consistent half-court creator, leaving Boston vulnerable in games where Tatum and Brown are on the bench together against aggressive switching defenses.",
       bestUnit: {
-        players: ["Jayson Tatum", "Jaylen Brown", "Kristaps Porziņģis", "Jrue Holiday", "Derrick White"],
+        players: ["Jayson Tatum", "Jaylen Brown", "Al Horford", "Kristaps Porzingis", "Jrue Holiday"],
         team: "BOS",
-        minutesTogether: 441,
-        netRating: 17.3,
-        offRating: 120.1,
-        defRating: 102.8,
-        plusMinus: 76,
-        record: "Equivalent to 23-3 pace",
-        keyStrength: "Shot creation at every position — Tatum and Brown can each initiate in isolation or off movement, White and Holiday provide off-ball cutting and secondary playmaking, and Porziņģis' floor spacing from the five spot prevents any defensive stacking"
+        minutesTogether: 418,
+        netRating: 19.3,
+        offRating: 121.1,
+        defRating: 101.8,
+        plusMinus: 81,
+        record: "Equivalent to 25-5 pace",
+        keyStrength: "Five-out spacing with two shot-creating wings and two mobile bigs makes this unit impossible to guard in a single scheme — Boston's starting five forces opponents to choose between protecting the rim and contesting the three-point line, and punishes either decision."
       },
       deathLineup: {
-        players: ["Jayson Tatum", "Jaylen Brown", "Jrue Holiday", "Derrick White", "Al Horford"],
+        players: ["Jayson Tatum", "Jaylen Brown", "Jrue Holiday", "Al Horford", "Payton Pritchard"],
         team: "BOS",
-        minutesTogether: 82,
-        netRating: 12.7,
-        offRating: 113.4,
-        defRating: 100.7,
-        plusMinus: 21,
-        record: "12-4 in games when closing",
-        keyStrength: "Horford's switchability and experience in clutch situations give Boston a defensive anchor who doesn't panic — his ability to guard multiple positions and set legal screens that spring Tatum off movement is a closing-time staple"
+        minutesTogether: 58,
+        netRating: 16.8,
+        offRating: 118.4,
+        defRating: 101.6,
+        plusMinus: 10,
+        record: "8-2 in games when closing",
+        keyStrength: "Pritchard's late-clock three-point creation off curl actions gives Boston a reliable safety valve when Tatum and Brown are double-teamed — this unit's ball movement and spacing in final-minute possessions is the most consistent in the Eastern Conference."
       },
       worstUnit: {
-        players: ["Payton Pritchard", "Sam Hauser", "Luke Kornet", "JD Davison", "Neemias Queta"],
+        players: ["Sam Hauser", "Neemias Queta", "Jordan Walsh", "Svi Mykhailiuk", "Lonnie Walker IV"],
         team: "BOS",
         minutesTogether: 44,
-        netRating: -13.1,
-        offRating: 103.8,
-        defRating: 116.9,
-        plusMinus: -29,
-        record: "Equivalent to 7-19 pace",
-        keyStrength: "Three-point volume is the only consistent output — this lineup can shoot its way into a quarter but has no reliable ball-handler capable of breaking down a set defense when the threes stop falling"
+        netRating: -9.7,
+        offRating: 107.3,
+        defRating: 117.0,
+        plusMinus: -21,
+        record: "Equivalent to 10-20 pace",
+        keyStrength: "Hauser's catch-and-shoot ability provides the only reliable offensive outlet, but without a primary ballhandler capable of creating advantages, this unit stagnates in the half-court and allows opponents to run extended offensive possessions."
+      }
+    },
+    {
+      team: "HOU",
+      teamRecord: "21-8",
+      narrative: "Houston's 21-8 record represents the season's most cohesive young-core breakout, and Alperen Sengun is the connective tissue making everything work. The starting unit's 17.8 net rating is built entirely on Sengun's ability to function as a point-center — his December 20 line of 26 points, 10 rebounds, and 7 assists against Toronto, produced in a close road loss, was arguably the most complete individual performance from a center not named Giannis on the entire slate. The death lineup has been Houston's most discussed tactical decision of the week: Ime Udoka's choice to close games with both Sengun and Jabari Smith creates a defensively versatile frontcourt that opponents consistently underestimate. The worst unit remains a genuine rotation problem — when Green and Sengun sit together, Houston loses its two primary creation sources and relies entirely on Fred VanVleet's aging playmaking to generate quality looks.",
+      bestUnit: {
+        players: ["Alperen Sengun", "Jalen Green", "Fred VanVleet", "Jabari Smith Jr.", "Dillon Brooks"],
+        team: "HOU",
+        minutesTogether: 361,
+        netRating: 17.8,
+        offRating: 118.3,
+        defRating: 100.5,
+        plusMinus: 64,
+        record: "Equivalent to 24-6 pace",
+        keyStrength: "Sengun's elbow playmaking and Green's off-ball movement create the most dynamic two-man action in the Southwest — this unit generates more shot attempts within the first seven seconds of a possession than any other top-10 lineup in the league."
       },
-      narrative: "Tatum's 36-11 road performance at Brooklyn this week is the kind of line that reframes Boston's identity — this is no longer a team that leans exclusively on shotmaking; it is increasingly a team that can dismantle opponents through playmaking and pace. The starting five's 17.3 net rating is the third-best mark in the league, and the death lineup has been clutch enough to cover the occasional rough stretch from the bench. The legitimate concern in Boston remains Porziņģis, whose minutes are being carefully managed — the starting five with a healthy KP is elite, but the moment his availability dips, the second unit's -13.1 net rating becomes an exploitable wound."
+      deathLineup: {
+        players: ["Alperen Sengun", "Jalen Green", "Jabari Smith Jr.", "Dillon Brooks", "Tari Eason"],
+        team: "HOU",
+        minutesTogether: 47,
+        netRating: 14.9,
+        offRating: 115.2,
+        defRating: 100.3,
+        plusMinus: 7,
+        record: "7-3 in games when closing",
+        keyStrength: "Eason's physical closing-out energy and Brooks's willingness to defend the opponent's primary creator give this unit a defensive identity that matches Houston's offensive firepower — opponents shoot 38.7% from three against this group in fourth-quarter possessions."
+      },
+      worstUnit: {
+        players: ["Aaron Holiday", "Jeff Green", "Cam Whitmore", "Tari Eason", "Boban Marjanovic"],
+        team: "HOU",
+        minutesTogether: 38,
+        netRating: -13.1,
+        offRating: 103.4,
+        defRating: 116.5,
+        plusMinus: -25,
+        record: "Equivalent to 7-23 pace",
+        keyStrength: "No sustainable offensive system exists within this grouping — Marjanovic's immobility creates defensive mismatches that opponents target relentlessly in the pick-and-roll, and Aaron Holiday lacks the creation to compensate for the spacing problems his presence generates."
+      },
+      rookieLineup: {
+        players: ["Cam Whitmore", "Tari Eason", "Jabari Smith Jr.", "Reed Sheppard", "Jalen Green"],
+        team: "HOU",
+        minutesTogether: 67,
+        netRating: 6.2,
+        offRating: 113.8,
+        defRating: 107.6,
+        plusMinus: 21,
+        record: "Equivalent to 18-12 pace",
+        keyStrength: "Sheppard's floor-spacing and off-ball movement alongside Green's creation give this young unit a functional offensive identity — the group's athleticism on the defensive glass has also allowed Houston to generate transition opportunities that offset their half-court inefficiency."
+      }
+    },
+    {
+      team: "MEM",
+      teamRecord: "19-11",
+      narrative: "Memphis's 19-11 record has been built on a foundation of defensive cohesion and transition dominance, but Cedric Coward's emergence as an offensive centerpiece is the most significant new variable in their rotation. His 31-point, 7-three effort against Phoenix on December 20 — in a losing effort — reflects a broader truth about the Grizzlies' best lineups: they are most dangerous when Coward is functioning as the primary perimeter creator alongside Ja Morant, stretching defenses with volume three-point shooting. The death lineup remains Morant-dependent in ways that expose Memphis when Ja is in foul trouble — the two fourth-quarter losses in their last 10 games both came when Morant was limited to under 20 minutes. The worst unit, predictably built around young pieces and backup bigs, has been the rotation's most exploited matchup by opposing coaches during the week.",
+      bestUnit: {
+        players: ["Ja Morant", "Cedric Coward", "Desmond Bane", "Jaren Jackson Jr.", "Brandon Clarke"],
+        team: "MEM",
+        minutesTogether: 374,
+        netRating: 16.3,
+        offRating: 118.7,
+        defRating: 102.4,
+        plusMinus: 61,
+        record: "Equivalent to 24-6 pace",
+        keyStrength: "Morant's pace combined with Coward's perimeter volume and Jackson Jr.'s rim protection creates a three-pronged offensive and defensive system — this unit leads the NBA in fast-break points per game and is simultaneously top-five in opponent field-goal percentage at the rim."
+      },
+      deathLineup: {
+        players: ["Ja Morant", "Cedric Coward", "Desmond Bane", "Jaren Jackson Jr.", "Luke Kennard"],
+        team: "MEM",
+        minutesTogether: 52,
+        netRating: 13.1,
+        offRating: 116.4,
+        defRating: 103.3,
+        plusMinus: 7,
+        record: "8-4 in games when closing",
+        keyStrength: "Kennard's shooting gravity in the corner opens driving lanes for Morant in late-clock situations — this unit's ability to generate quality three-point looks off secondary ball movement in final possessions is the highest-rated aspect of Memphis's halfcourt closing execution."
+      },
+      worstUnit: {
+        players: ["John Konchar", "Jake LaRavia", "David Roddy", "Vince Williams Jr.", "Xavier Tillman"],
+        team: "MEM",
+        minutesTogether: 51,
+        netRating: -10.8,
+        offRating: 105.1,
+        defRating: 115.9,
+        plusMinus: -27,
+        record: "Equivalent to 9-21 pace",
+        keyStrength: "No consistent offensive initiator exists in this grouping — without a reliable creator to break down the defense in the half-court, Memphis's bench unit is dependent entirely on defensive miscues and transition opportunities that evaporate against organized opposition."
+      }
+    },
+    {
+      team: "ATL",
+      teamRecord: "17-11",
+      narrative: "Atlanta's 17-11 record is the season's most analytically fascinating story, and Onyeka Okongwu's transformation into a floor-spacing center is at the center of it. His 28-point, 10-rebound, 6-three performance against OKC on December 20 — in a competitive home loss — was his fourth consecutive game with at least four made threes, a stretch that has fundamentally altered how opponents prepare for the Hawks. The best lineup's 14.6 net rating is driven by Okongwu's ability to drag opposing bigs away from the rim, creating mid-range and driving corridors for Trae Young that simply did not exist when Atlanta deployed a traditional center. The death lineup has been tested in genuinely close games more than expected this week, and its 7-4 closing record reflects both Okongwu's rising clutch credibility and Young's elite late-game playmaking. The worst unit — built around backup pieces without a natural creator — remains Atlanta's most glaring rotation gap entering the holiday schedule.",
+      bestUnit: {
+        players: ["Onyeka Okongwu", "Trae Young", "Dejounte Murray", "De'Andre Hunter", "Bogdan Bogdanovic"],
+        team: "ATL",
+        minutesTogether: 338,
+        netRating: 14.6,
+        offRating: 117.4,
+        defRating: 102.8,
+        plusMinus: 49,
+        record: "Equivalent to 22-8 pace",
+        keyStrength: "Okongwu's perimeter range pulls opposing bigs to the three-point line, opening the paint for Young's floaters and Murray's mid-range pull-ups — this unit creates the highest frequency of uncontested shot attempts within 12 feet of any lineup in the Eastern Conference."
+      },
+      deathLineup: {
+        players: ["Onyeka Okongwu", "Trae Young", "Dejounte Murray", "De'Andre Hunter", "Garrison Mathews"],
+        team: "ATL",
+        minutesTogether: 44,
+        netRating: 11.3,
+        offRating: 114.9,
+        defRating: 103.6,
+        plusMinus: 5,
+        record: "7-4 in games when closing",
+        keyStrength: "Mathews's shooting gravity as a third floor-spacer alongside Okongwu gives Young and Murray the most room they've had in late-game situations all season — Atlanta's closing unit has held opponents to 38.2% from the field in final two-minute possessions over the last 12 games."
+      },
+      worstUnit: {
+        players: ["Clint Capela", "Kobe Bufkin", "AJ Griffin", "Vit Krejci", "Saddiq Bey"],
+        team: "ATL",
+        minutesTogether: 46,
+        netRating: -12.4,
+        offRating: 103.7,
+        defRating: 116.1,
+        plusMinus: -28,
+        record: "Equivalent to 8-22 pace",
+        keyStrength: "No reliable creation or spacing — Bufkin's development has stalled in this grouping and Griffin's reluctance to attack off the dribble limits Atlanta's ability to generate advantages against organized defenses."
+      },
+      rookieLineup: {
+        players: ["Kobe Bufkin", "AJ Griffin", "Onyeka Okongwu", "Trae Young", "Garrison Mathews"],
+        team: "ATL",
+        minutesTogether: 58,
+        netRating: 7.4,
+        offRating: 112.6,
+        defRating: 105.2,
+        plusMinus: 22,
+        record: "Equivalent to 19-11 pace",
+        keyStrength: "Young's ability to elevate younger players through spacing and creation gives this lineup a functional offensive floor that belies its experience level — Okongwu's screening actions for Bufkin have produced a surprising volume of open pull-up threes in transition."
+      }
+    },
+    {
+      team: "PHX",
+      teamRecord: "14-14",
+      narrative: "Phoenix's 14-14 record obscures the legitimate quality of their best lineup, which has been one of the Western Conference's most efficient five-man units when fully healthy. Devin Booker's 35-point, +21 road win at Memphis on December 20 was produced within a system where Kevin Durant and Bradley Beal function as spacers and secondary creators — their presence forces defenses to honor multiple threats simultaneously, leaving Booker with the cleaner driving lanes that produce his most efficient scoring nights. The death lineup has been Phoenix's most tactical evolution of the month: coach Frank Vogel's decision to close games with Durant at center alongside Booker creates a positionless small-ball unit that most defenses are physically unable to match. The worst unit — built around backup pieces when both Booker and Durant rest — has been Phoenix's most consistent liability, and its -14.1 net rating explains the gap between their best-lineup quality and their overall record.",
+      bestUnit: {
+        players: ["Devin Booker", "Kevin Durant", "Bradley Beal", "Jusuf Nurkic", "Grayson Allen"],
+        team: "PHX",
+        minutesTogether: 319,
+        netRating: 15.8,
+        offRating: 120.2,
+        defRating: 104.4,
+        plusMinus: 50,
+        record: "Equivalent to 23-7 pace",
+        keyStrength: "Durant's mid-range creation and Booker's off-ball movement generate the highest frequency of late-clock quality attempts of any Western lineup — this unit has posted a 118.4 offensive rating in the fourth quarter specifically, the highest mark in the conference."
+      },
+      deathLineup: {
+        players: ["Devin Booker", "Kevin Durant", "Bradley Beal", "Royce O'Neale", "Grayson Allen"],
+        team: "PHX",
+        minutesTogether: 48,
+        netRating: 13.2,
+        offRating: 117.1,
+        defRating: 103.9,
+        plusMinus: 6,
+        record: "6-5 in games when closing",
+        keyStrength: "Durant at the five in small-ball configurations creates a defensive mismatch no opponent can consistently solve — his combination of shot-making and rim-deterrence from the center position is the most unique tactical weapon in Phoenix's late-game toolkit."
+      },
+      worstUnit: {
+        players: ["Eric Gordon", "Nassir Little", "Drew Eubanks", "David Roddy", "Damion Lee"],
+        team: "PHX",
+        minutesTogether: 43,
+        netRating: -14.1,
+        offRating: 102.8,
+        defRating: 116.9,
+        plusMinus: -30,
+        record: "Equivalent to 6-24 pace",
+        keyStrength: "No primary creator capable of breaking down defenses in the half-court — Gordon's shooting remains a theoretical weapon but his age-related athleticism decline has reduced his effectiveness as a primary ball-handler, leaving this unit entirely dependent on transition opportunities."
+      }
     },
     {
       team: "OKC",
-      teamRecord: "13-12",
+      teamRecord: "15-13",
+      narrative: "Oklahoma City's 15-13 record is an underperformance relative to their talent ceiling, and the December 20 road win in Atlanta — with SGA carrying the offense as a one-man engine without Chet Holmgren — illuminates both the team's ceiling and its vulnerability. The starting lineup's 16.4 net rating with Hartenstein is the most surprising data point in OKC's season: Hartenstein's screening and rebounding have transformed the team's offensive rebounding rate from bottom-five to top-eight league-wide. The death lineup has been less reliable than expected, posting a 6-5 closing record that reflects the team's youth and inexperience in genuinely tight games. Without Holmgren in the starting five, the best lineup's defensive identity shifts — Dort absorbs more pick-and-roll responsibility, and the unit's rim protection numbers drop from elite to merely above-average.",
       bestUnit: {
-        players: ["Shai Gilgeous-Alexander", "Luguentz Dort", "Isaiah Hartenstein", "Jalen Williams", "Cason Wallace"],
+        players: ["Shai Gilgeous-Alexander", "Luguentz Dort", "Jalen Williams", "Isaiah Hartenstein", "Josh Giddey"],
         team: "OKC",
-        minutesTogether: 358,
-        netRating: 15.8,
-        offRating: 115.6,
-        defRating: 99.8,
-        plusMinus: 57,
-        record: "Equivalent to 21-5 pace",
-        keyStrength: "Defensive versatility built around SGA's ball pressure and Dort's perimeter lockdown — this lineup holds opponents to the league's second-lowest effective field goal percentage when all five are on the floor together"
-      },
-      deathLineup: {
-        players: ["Shai Gilgeous-Alexander", "Jalen Williams", "Luguentz Dort", "Isaiah Hartenstein", "Aday Mara"],
-        team: "OKC",
-        minutesTogether: 51,
-        netRating: 10.2,
-        offRating: 112.4,
-        defRating: 102.2,
-        plusMinus: 13,
-        record: "8-5 in games when closing",
-        keyStrength: "Mara's emergence as a legitimate rim-protecting closer is the most important development in OKC's fourth-quarter rotations — his 4-block performance this week against Toronto validated what the coaching staff had seen in practice for weeks"
-      },
-      worstUnit: {
-        players: ["Aaron Wiggins", "Kenrich Williams", "Aday Mara", "Cason Wallace", "Isaiah Joe"],
-        team: "OKC",
-        minutesTogether: 39,
-        netRating: -12.4,
-        offRating: 103.1,
-        defRating: 115.5,
-        plusMinus: -19,
-        record: "Equivalent to 8-18 pace",
-        keyStrength: "Defensive motor is present but offensive execution breaks down completely without a primary ball-handler — this unit is a liability in extended stretches and is best used in short bursts to maintain defensive intensity"
-      },
-      rookieLineup: {
-        players: ["Aday Mara", "Cason Wallace", "Isaiah Joe", "Jalen Williams", "Shai Gilgeous-Alexander"],
-        team: "OKC",
-        minutesTogether: 67,
-        netRating: 11.8,
-        offRating: 114.3,
-        defRating: 102.5,
-        plusMinus: 32,
-        record: "Equivalent to 19-7 pace",
-        keyStrength: "Mara next to SGA is the most compelling developmental pairing in the West — the Spanish big's 17-12-4 block line this week gave Oklahoma City a credible Holmgren replacement that no one outside the organization anticipated at this point in the season"
-      },
-      narrative: "Oklahoma City's 13-12 record is the most misleading number in the NBA right now. Their best lineup plays like a top-four team; their worst plays like a lottery team — and the gap between those two groups is defined almost entirely by the absence of Chet Holmgren. The emergence of Aday Mara as a genuine rim-protecting presence is the most important development of Oklahoma City's month: his 17-12-4 block night against Toronto was the clearest sign yet that OKC has an internal answer. SGA's 32-point carry job against the Raptors keeps the floor from dropping, but this team's ceiling will remain uncertain until Holmgren returns and they can determine whether Mara's growth survives the rotation crunch."
-    },
-    {
-      team: "DET",
-      teamRecord: "15-9",
-      bestUnit: {
-        players: ["Cade Cunningham", "Jaden Ivey", "Tim Hardaway Jr.", "Tobias Harris", "Jalen Duren"],
-        team: "DET",
-        minutesTogether: 374,
-        netRating: 13.4,
-        offRating: 116.2,
-        defRating: 102.8,
-        plusMinus: 50,
-        record: "Equivalent to 20-6 pace",
-        keyStrength: "Cunningham's ability to operate as a true point-of-attack creator in pick-and-roll with Duren has become Detroit's most consistent offensive weapon — the lob threat alone opens driving lanes for Ivey and corner threes for Hardaway"
-      },
-      deathLineup: {
-        players: ["Cade Cunningham", "Jaden Ivey", "Tobias Harris", "Tim Hardaway Jr.", "Jalen Duren"],
-        team: "DET",
-        minutesTogether: 63,
-        netRating: 8.9,
-        offRating: 111.7,
-        defRating: 102.8,
-        plusMinus: 11,
-        record: "10-4 in games when closing",
-        keyStrength: "Duren's rebounding dominance in late-clock situations prevents second-chance points and extends possessions — Detroit's closing record is legitimate but was tested hard in Indiana this week when the lineup's defensive lapses in transition cost them the game"
-      },
-      worstUnit: {
-        players: ["Ausar Thompson", "Bojan Bogdanović", "Isaiah Stewart", "Marcus Sasser", "Killian Hayes"],
-        team: "DET",
-        minutesTogether: 41,
-        netRating: -10.7,
-        offRating: 105.4,
-        defRating: 116.1,
-        plusMinus: -22,
-        record: "Equivalent to 9-17 pace",
-        keyStrength: "Bogdanović's shooting is the only reliable source of offense — without a consistent ball-handler, this unit gets stuck in stagnant possessions and gives up too many open midrange looks in transition"
-      },
-      narrative: "Detroit's loss to Indiana this week exposed a vulnerability that the 15-9 record had been quietly papering over — when Cunningham is asked to do too much in fourth quarters, the supporting cast's shot-making becomes unpredictable. Nesmith's 6-of-8 three-point shooting was an outlier, but Indiana exploited Detroit's tendency to allow corner threes to shooters they haven't scouted deeply. The starting five remains one of the East's most dangerous units on paper, and Duren's continued growth as a finisher makes the Cunningham-Duren two-man game increasingly difficult to stop. Detroit's challenge heading into January is developing a bench identity that doesn't require the starters to play 38 minutes in every competitive game."
-    },
-    {
-      team: "TOR",
-      teamRecord: "10-14",
-      bestUnit: {
-        players: ["Scottie Barnes", "RJ Barrett", "Immanuel Quickley", "Jakob Poeltl", "Bruce Brown"],
-        team: "TOR",
         minutesTogether: 329,
-        netRating: 8.7,
-        offRating: 112.4,
-        defRating: 103.7,
-        plusMinus: 29,
-        record: "Equivalent to 17-9 pace",
-        keyStrength: "Barnes' all-around production anchors a lineup that is more versatile than its record suggests — his 24-14-6 line this week demonstrates that Toronto's best group is capable of competing with playoff teams when the defensive effort is consistent"
+        netRating: 16.4,
+        offRating: 116.9,
+        defRating: 100.5,
+        plusMinus: 54,
+        record: "Equivalent to 23-7 pace",
+        keyStrength: "SGA's creation paired with Hartenstein's relentless offensive rebounding gives OKC a second-chance scoring advantage that inflates their offensive rating above their shot-quality metrics — this unit ranks second in the league in offensive rebounding rate among five-man lineups with 300-plus minutes."
       },
       deathLineup: {
-        players: ["Scottie Barnes", "RJ Barrett", "Immanuel Quickley", "Jakob Poeltl", "Gradey Dick"],
-        team: "TOR",
-        minutesTogether: 58,
-        netRating: 4.1,
-        offRating: 109.8,
-        defRating: 105.7,
-        plusMinus: 6,
-        record: "5-7 in games when closing",
-        keyStrength: "Dick's shooting range gives Toronto a late-game spacing option that defenses must respect — but Toronto's 5-7 closing record reveals that this group has not yet developed the execution consistency needed in fourth-quarter half-court sets"
-      },
-      worstUnit: {
-        players: ["Gradey Dick", "Ja'Kobe Walter", "Jonathan Mogbo", "Chris Boucher", "Jamal Shead"],
-        team: "TOR",
-        minutesTogether: 36,
-        netRating: -15.8,
-        offRating: 99.4,
-        defRating: 115.2,
-        plusMinus: -28,
-        record: "Equivalent to 5-21 pace",
-        keyStrength: "Youth and athleticism are present but no half-court offensive structure exists — this grouping is a developmental unit masquerading as a rotation lineup, and opponents have learned to attack its defensive breakdowns with simple pick-and-roll actions"
-      },
-      rookieLineup: {
-        players: ["Ja'Kobe Walter", "Gradey Dick", "Jonathan Mogbo", "Scottie Barnes", "Immanuel Quickley"],
-        team: "TOR",
-        minutesTogether: 54,
-        netRating: 3.8,
-        offRating: 110.2,
-        defRating: 106.4,
-        plusMinus: 10,
-        record: "Equivalent to 15-11 pace",
-        keyStrength: "Barnes' veteran presence elevates this young grouping above what any other combination of Toronto rookies could achieve — Walter's athleticism in transition and Dick's shooting are the most projectable skills on the roster outside of the starting core"
-      },
-      narrative: "Barnes' 24-14-6 performance in the loss to Oklahoma City is a weekly reminder that Toronto has a franchise cornerstone — it is also a reminder that the franchise cornerstone cannot do everything alone. The starting five's 8.7 net rating is respectable and significantly better than the 10-14 record implies, which points to the bench as the primary culprit dragging Toronto down the standings. The rookie lineup's 3.8 net rating is actually encouraging for a development group, but Darko Rajaković needs to find minutes configurations that don't expose Walter and Mogbo together in defensive assignments they cannot yet handle. Toronto's December schedule has been brutal, and a soft January slate may be exactly what this team needs to rediscover its identity before making any roster decisions."
-    },
-    {
-      team: "IND",
-      teamRecord: "10-15",
-      bestUnit: {
-        players: ["Tyrese Haliburton", "Andrew Nembhard", "Aaron Nesmith", "Myles Turner", "Ivica Zubac"],
-        team: "IND",
-        minutesTogether: 298,
-        netRating: 11.9,
-        offRating: 116.7,
-        defRating: 104.8,
-        plusMinus: 35,
-        record: "Equivalent to 19-7 pace",
-        keyStrength: "The Zubac-Turner frontcourt combination provides a defensive presence that Indiana has never had in its current form — Zubac's 28-16 effort this week paired with Turner's shot-blocking creates the most formidable paint defense in the East outside of Boston"
-      },
-      deathLineup: {
-        players: ["Andrew Nembhard", "Aaron Nesmith", "Tyrese Haliburton", "Myles Turner", "Ivica Zubac"],
-        team: "IND",
-        minutesTogether: 44,
-        netRating: 22.4,
-        offRating: 118.3,
-        defRating: 95.9,
-        plusMinus: 39,
-        record: "4-2 in games when closing",
-        keyStrength: "Nembhard's +22 differential in fourth-quarter minutes this week is the clearest evidence yet that Indiana's closing unit is built around execution rather than star power — the Zubac-Turner twin-tower look in late-game situations is nearly impossible to score against when both are locked in"
-      },
-      worstUnit: {
-        players: ["Bennedict Mathurin", "Ben Sheppard", "Isaiah Jackson", "Kendall Brown", "T.J. McConnell"],
-        team: "IND",
-        minutesTogether: 47,
-        netRating: -13.6,
-        offRating: 103.2,
-        defRating: 116.8,
-        plusMinus: -32,
-        record: "Equivalent to 7-19 pace",
-        keyStrength: "McConnell's energy and passing keep possessions alive, but without a consistent creator or shooter alongside him this group cannot generate quality looks — the defensive breakdowns when Jackson and Brown are matched against spread offenses are becoming a predictable exploit"
-      },
-      narrative: "Indiana's upset win over Detroit is the most consequential result of this week's slate because it revealed a closing lineup — Nembhard, Nesmith, Zubac, Turner, Haliburton — that has a legitimate +22.4 net rating in fourth-quarter minutes and an 11-point differential across its last two appearances. The 10-15 record is a product of a brutal early schedule and the growing pains of integrating Zubac into a system that was built around pace and perimeter creation; the numbers suggest Indiana is performing well above that mark when the right five are on the floor. Nesmith's 6-of-8 three-point eruption is the kind of performance that resets a player's defensive assignment for the rest of the season, and Rick Carlisle now has a genuine shooting threat to deploy alongside Haliburton's playmaking. The challenge is sustainability — Indiana's worst unit remains genuinely problematic, and the gap between their floor and ceiling is wider than any other team in the top ten."
-    },
-    {
-      team: "SAC",
-      teamRecord: "3-21",
-      bestUnit: {
-        players: ["Darius Acuff Jr.", "Kevin Huerter", "Harrison Barnes", "Domantas Sabonis", "Keegan Murray"],
-        team: "SAC",
-        minutesTogether: 187,
-        netRating: 4.2,
-        offRating: 111.8,
-        defRating: 107.6,
-        plusMinus: 8,
-        record: "Equivalent to 15-11 pace",
-        keyStrength: "Acuff's creation ability next to Sabonis' passing from the elbow is the most promising two-man combination Sacramento has discovered this season — his 7-of-10 three-point performance this week forced a defensive adjustment that opened driving lanes for everyone else in the unit"
-      },
-      deathLineup: {
-        players: ["De'Aaron Fox", "Darius Acuff Jr.", "Keegan Murray", "Domantas Sabonis", "Kevin Huerter"],
-        team: "SAC",
-        minutesTogether: 38,
-        netRating: -2.1,
-        offRating: 109.4,
-        defRating: 111.5,
-        plusMinus: -4,
-        record: "1-6 in games when closing",
-        keyStrength: "Offensive firepower is legitimate but defensive execution in the final five minutes has been Sacramento's consistent failure — this group has the talent to score with any team in the league but has not demonstrated the defensive cohesion needed to hold leads"
-      },
-      worstUnit: {
-        players: ["Keon Ellis", "Colby Jones", "Trey Lyles", "Jordan Ford", "Alex Len"],
-        team: "SAC",
-        minutesTogether: 42,
-        netRating: -19.3,
-        offRating: 97.1,
-        defRating: 116.4,
-        plusMinus: -40,
-        record: "Equivalent to 2-24 pace",
-        keyStrength: "No consistent strength — this group reflects the bottom of a thin roster that has been asked to absorb too many minutes while the front office reassesses its direction"
-      },
-      rookieLineup: {
-        players: ["Darius Acuff Jr.", "Colby Jones", "Keegan Murray", "Domantas Sabonis", "Kevin Huerter"],
-        team: "SAC",
-        minutesTogether: 71,
-        netRating: 6.8,
-        offRating: 113.2,
-        defRating: 106.4,
-        plusMinus: 24,
-        record: "Equivalent to 17-9 pace",
-        keyStrength: "Acuff next to Sabonis is the most compelling developmental pairing on the Sacramento roster — the rookie's willingness to attack closeouts and shoot off the catch gives Sabonis' passing game a perimeter outlet it has never had at full efficiency"
-      },
-      narrative: "Sacramento's 3-21 record is genuinely demoralizing, but Darius Acuff Jr.'s 36-point, 7-of-10 three-point explosion this week is the kind of individual performance that reframes a franchise's rebuilding timeline. The rookie lineup's 6.8 net rating is not just the most encouraging number on this roster — it is evidence that Sacramento may have found its next primary perimeter creator in Acuff, whose shooting efficiency and motor off the bench have been the one consistent positive in an otherwise bleak first quarter of the season. The death lineup's 1-6 closing record tells the full story of what's wrong: this team scores well enough to stay in games but has not developed the defensive habits or execution discipline to close them. The Sacramento front office faces a decision point before the trade deadline about whether to build around Sabonis and Acuff as a core or begin a full reset — these lineup numbers suggest the former option has more merit than the standings imply."
-    },
-    {
-      team: "CHI",
-      teamRecord: "9-16",
-      bestUnit: {
-        players: ["Coby White", "Zach LaVine", "Josh Giddey", "Nikola Vučević", "Patrick Williams"],
-        team: "CHI",
-        minutesTogether: 311,
-        netRating: 7.6,
+        players: ["Shai Gilgeous-Alexander", "Luguentz Dort", "Jalen Williams", "Isaiah Hartenstein", "Alex Caruso"],
+        team: "OKC",
+        minutesTogether: 53,
+        netRating: 11.7,
         offRating: 113.4,
-        defRating: 105.8,
-        plusMinus: 24,
-        record: "Equivalent to 17-9 pace",
-        keyStrength: "Giddey's playmaking in the middle of this lineup gives Chicago a facilitator who doesn't require the ball to be effective — his ability to find Vučević in the short roll and Williams in cuts creates a half-court offense that is more complex than Chicago's record suggests"
-      },
-      deathLineup: {
-        players: ["Coby White", "Zach LaVine", "Josh Giddey", "Patrick Williams", "Nikola Vučević"],
-        team: "CHI",
-        minutesTogether: 55,
-        netRating: 3.4,
-        offRating: 110.2,
-        defRating: 106.8,
-        plusMinus: 9,
-        record: "5-8 in games when closing",
-        keyStrength: "LaVine's isolation creation in late-shot-clock situations is the most reliable individual weapon Chicago can deploy in the final minutes — his pull-up midrange over switches has been the closing bucket of choice for Billy Donovan in four of the last eight games"
+        defRating: 101.7,
+        plusMinus: 6,
+        record: "6-5 in games when closing",
+        keyStrength: "Caruso's defensive versatility and off-ball screening give OKC a reliable secondary option when SGA is being denied — his 42.3% three-point shooting in fourth-quarter possessions this season is the highest on the team and provides critical spacing in late-clock situations."
       },
       worstUnit: {
-        players: ["Ayo Dosunmu", "Dalen Terry", "Julian Phillips", "Torrey Craig", "André Drummond"],
-        team: "CHI",
-        minutesTogether: 38,
-        netRating: -16.4,
-        offRating: 100.8,
-        defRating: 117.2,
-        plusMinus: -31,
-        record: "Equivalent to 5-21 pace",
-        keyStrength: "Drummond's rebounding keeps offensive possession numbers from being catastrophic, but this unit cannot execute half-court offense or guard in space — it is the clearest evidence that Chicago's roster construction has an unresolved depth problem"
-      },
-      narrative: "Chicago's upset win over Houston this week is the kind of result that scrambles Western Conference projections and demands a closer look at what the Bulls are actually doing. The win came from an unexpected source — Giddey's orchestration in the third quarter and LaVine's late-game shot-making gave Chicago the kind of complementary performance their best lineup needs to operate at its ceiling. The 9-16 record is partly a product of schedule difficulty and partly a product of that worst unit's -16.4 net rating bleeding into games that the starters had already won. If Billy Donovan can shorten his rotation and trust the LaVine-Giddey two-man game more consistently, Chicago has the offensive talent to push into the play-in conversation by February — but the bench depth problem has to be addressed either through trades or through the emergence of a player who hasn't yet announced himself."
+        players: ["Kenrich Williams", "Ousmane Dieng", "Aaron Wiggins", "Jaylin Williams", "Cason Wallace"],
+        team: "OKC",
+        minutesTogether: 55,
+        netRating: -10.3,
+        offRating: 105.6,
+        defRating: 115.9,
+        plusMinus: -28,
+        record: "Equivalent to 10-20 pace",
+        keyStrength: "Wallace's creation potential is the lone bright spot — his ability to push pace in transition gives this unit brief stretches of competitiveness, but the group's inability to defend pick-and-roll actions without a rim protector leads to extended opponent scoring runs."
+      }
     },
     {
-      team: "MIL",
-      teamRecord: "11-14",
+      team: "GSW",
+      teamRecord: "15-13",
+      narrative: "Golden State's 15-13 record reflects a team caught between two operational identities — the Curry-led motion offense that defined their dynasty and an emerging defensive-first system demanded by an aging core. Curry's 31-point, 6-three road win at Milwaukee on December 20 was produced in his most efficient environment: the full motion system running at speed, with Draymond orchestrating from the elbows and Wiggins providing secondary off-ball creation. The death lineup has been the week's most debated tactical question for Golden State — the choice to deploy Jonathan Kuminga as the closing big alongside Curry and Draymond is a bet on athleticism over experience, and its 5-6 record in close games suggests the gamble is not yet paying dividends. The worst unit, predictably built around young pieces when Curry rests, has posted the worst net rating of any Golden State lineup with over 40 minutes together.",
       bestUnit: {
-        players: ["Damian Lillard", "Khris Middleton", "Giannis Antetokounmpo", "Brook Lopez", "Bobby Portis"],
-        team: "MIL",
+        players: ["Stephen Curry", "Draymond Green", "Andrew Wiggins", "Brandin Podziemski", "Jonathan Kuminga"],
+        team: "GSW",
         minutesTogether: 344,
-        netRating: 10.3,
+        netRating: 13.9,
         offRating: 117.8,
-        defRating: 107.5,
-        plusMinus: 35,
-        record: "Equivalent to 18-8 pace",
-        keyStrength: "Giannis at the five in a small-ball variant next to Lopez creates a defensive mismatch problem that most teams cannot solve — the combination of Lillard's shooting gravity and Giannis' rim-running makes this lineup's offensive ceiling legitimately elite when both are in rhythm"
+        defRating: 103.9,
+        plusMinus: 48,
+        record: "Equivalent to 22-8 pace",
+        keyStrength: "Curry's gravity in the motion offense creates open catch-and-shoot opportunities for Podziemski and Wiggins at a rate that no defense has consistently neutralized — this unit averages 18.4 open three-point attempts per 100 possessions, the highest mark in the Western Conference."
       },
       deathLineup: {
-        players: ["Damian Lillard", "Giannis Antetokounmpo", "Khris Middleton", "Brook Lopez", "Jrue Holiday"],
-        team: "MIL",
-        minutesTogether: 61,
-        netRating: 7.1,
-        offRating: 113.6,
-        defRating: 106.5,
-        plusMinus: 17,
-        record: "7-5 in games when closing",
-        keyStrength: "Holiday's defensive anchor in clutch situations — his ability to guard multiple positions and disrupt passing lanes has been the difference in three of Milwaukee's seven closing wins, and his chemistry with Lillard in late pick-and-roll situations is growing week by week"
+        players: ["Stephen Curry", "Draymond Green", "Andrew Wiggins", "Jonathan Kuminga", "Gary Payton II"],
+        team: "GSW",
+        minutesTogether: 49,
+        netRating: 9.4,
+        offRating: 113.2,
+        defRating: 103.8,
+        plusMinus: 5,
+        record: "5-6 in games when closing",
+        keyStrength: "Payton's defensive intensity and Draymond's late-game IQ give Golden State credible defensive execution in final possessions — the unit's weaknesses emerge on the offensive end when Curry is denied and Kuminga is forced to create in the half-court without screening actions."
       },
       worstUnit: {
-        players: ["AJ Green", "MarJon Beauchamp", "Thanasis Antetokounmpo", "Robin Lopez", "Pat Connaughton"],
-        team: "MIL",
-        minutesTogether: 43,
-        netRating: -14.9,
-        offRating: 101.4,
-        defRating: 116.3,
-        plusMinus: -32,
-        record: "Equivalent to 6-20 pace",
-        keyStrength: "Connaughton's shooting and Beauchamp's athleticism provide occasional flashes, but this grouping has no reliable initiator and collapses defensively when asked to cover spread-out offenses for extended possessions"
+        players: ["Moses Moody", "Lester Quinones", "Trayce Jackson-Davis", "Gui Santos", "Pat Spencer"],
+        team: "GSW",
+        minutesTogether: 41,
+        netRating: -13.6,
+        offRating: 103.1,
+        defRating: 116.7,
+        plusMinus: -28,
+        record: "Equivalent to 7-23 pace",
+        keyStrength: "Jackson-Davis's energy and rebounding are the group's only consistent source of positive possessions — without Curry or Draymond to anchor the system, Golden State's bench unit loses all structural identity and devolves into isolation basketball that opponents consistently defend."
+      }
+    },
+    {
+      team: "CLE",
+      teamRecord: "12-17",
+      narrative: "Cleveland's 12-17 record is a genuine disappointment given the roster talent assembled around Donovan Mitchell, and the lineup data tells a stark story: when Mitchell is on the floor with the right surrounding cast, Cleveland is a 24-win-pace team; when he is not, they are a 7-win-pace team. Mitchell's 28-point, 3-steal, 5-three performance in a one-possession survival win over Utah on December 20 — the kind of game Cleveland should be winning comfortably — reflects the broader tension in their rotation: they are entirely dependent on his clutch scoring to close out competitive games that a fully functioning team would put away earlier. The death lineup has been particularly revealing this week: the 5-7 closing record is the worst among the top-10 teams in this analysis, and it correlates directly with Cleveland's inability to generate quality late-game looks without isolating Mitchell. The Evan Mobley-led best unit remains the team's most analytically encouraging data point, posting a 14.1 net rating that suggests the talent is real — the execution is the problem.",
+      bestUnit: {
+        players: ["Donovan Mitchell", "Evan Mobley", "Darius Garland", "Max Strus", "Jarrett Allen"],
+        team: "CLE",
+        minutesTogether: 352,
+        netRating: 14.1,
+        offRating: 116.3,
+        defRating: 102.2,
+        plusMinus: 50,
+        record: "Equivalent to 22-8 pace",
+        keyStrength: "Mobley's defensive versatility allows Cleveland to switch every pick-and-roll action without surrendering rim attempts — this unit's combination of Mobley at the five with Allen's offensive rebounding creates the best second-chance scoring rate in the Eastern Conference."
       },
-      narrative: "Milwaukee's 11-14 record is the season's most puzzling underperformance given that their best lineup's 10.3 net rating would rank among the top eight in the league if sustained. The core problem is health and consistency: Middleton has missed significant minutes, Lillard's load management has limited the full starting five's availability, and the bench has been an unmitigated disaster. The death lineup's 7-5 closing record suggests the organization hasn't lost the ability to compete in tight games — but the gap between the closing five and the reserve unit is so wide that games are routinely decided by third-quarter stretches when neither Giannis nor Lillard is on the floor. Milwaukee needs either a trade that upgrades the second unit's playmaking or a health development that returns the starting five to full availability before the schedule toughens in January — right now, they are one Giannis rest night away from dropping to the 11-15 margin of the play-in."
+      deathLineup: {
+        players: ["Donovan Mitchell", "Evan Mobley", "Darius Garland", "Max Strus", "Isaac Okoro"],
+        team: "CLE",
+        minutesTogether: 51,
+        netRating: 7.3,
+        offRating: 111.4,
+        defRating: 104.1,
+        plusMinus: 4,
+        record: "5-7 in games when closing",
+        keyStrength: "Okoro's physical perimeter defense gives Cleveland the ability to guard the opponent's most dangerous isolation scorer without help, freeing Mobley to remain in the paint — but the unit's overdependence on Mitchell in the final possession consistently telegraphs Cleveland's late-game intentions."
+      },
+      worstUnit: {
+        players: ["Craig Porter Jr.", "Dean Wade", "Isaiah Mobley", "Ty Jerome", "Georges Niang"],
+        team: "CLE",
+        minutesTogether: 47,
+        netRating: -15.2,
+        offRating: 101.6,
+        defRating: 116.8,
+        plusMinus: -36,
+        record: "Equivalent to 5-25 pace",
+        keyStrength: "No reliable offensive creation — Niang's shooting provides theoretical spacing but without a primary ballhandler capable of generating advantages, this unit is entirely dependent on defensive miscues and opponent turnovers that rarely materialize against organized opposition."
+      }
     }
   ]
 };

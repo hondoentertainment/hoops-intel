@@ -1,9 +1,13 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "wouter";
+import RestContextBadges from "../RestContextBadges";
 import { teamName } from "../../lib/identity";
 import { editionStandingLines, finalsPagerLabel, scoreLeaderLine, type StandingLine } from "../../lib/mobileDesk";
-import { gameResults } from "../../lib/pulseData";
+import { makeGameId } from "../../lib/gameCenter";
+import { gamePreviews, gameResults, pulseEdition } from "../../lib/pulseData";
 import type { NbaStandings } from "../../lib/standings";
+import { usePlayerHealth } from "../../lib/usePlayerHealth";
+import { useRestContext } from "../../lib/useRestContext";
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--hi-focus,#1D4E89)]";
@@ -48,6 +52,12 @@ export default function MobileScores({
   const rows = useMemo(() => (standings ? liveLines(standings) : editionStandingLines()), [standings]);
   const visible = conference === "league" ? rows : rows.filter((row) => row.conf === conference);
   const label = finalsPagerLabel();
+  const previewIds = gamePreviews.map(
+    (preview) => preview.gameId || makeGameId(preview.awayTeam, preview.homeTeam, pulseEdition.date),
+  );
+  const resultIds = gameResults.map((game) => game.gameId);
+  const rest = useRestContext([...previewIds, ...resultIds]);
+  const health = usePlayerHealth();
 
   return (
     <div data-testid="mobile-scores">
@@ -95,6 +105,13 @@ export default function MobileScores({
             );
           })}
         </div>
+        <a
+          href="/player-health"
+          className={`min-h-11 inline-flex items-center text-sm font-semibold underline ${focusRing}`}
+          style={{ color: "var(--hi-brand,#C8102E)" }}
+        >
+          View full Player Health Dashboard by game →
+        </a>
         {view === "games" ? (
           <div
             className="flex items-center h-11 rounded-xl border"
@@ -148,6 +165,46 @@ export default function MobileScores({
 
       {view === "games" ? (
         <div className="pt-4" data-testid="mobile-scores-games">
+          {gamePreviews.length > 0 ? (
+            <section className="pb-4" data-testid="mobile-tonight-slate">
+              <h2
+                className="px-4 pb-2 text-[18px] leading-6 font-semibold"
+                style={{ fontFamily: "var(--hi-font-display)", color: "var(--hi-text,#141414)" }}
+              >
+                Tonight
+              </h2>
+              <ul className="list-none m-0 p-0 border-t" style={{ borderColor: "var(--hi-hairline,#E2DDD1)" }}>
+                {gamePreviews.map((preview, index) => {
+                  const gameId = preview.gameId || makeGameId(preview.awayTeam, preview.homeTeam, pulseEdition.date);
+                  return (
+                    <li key={gameId} style={{ background: index % 2 === 1 ? "var(--hi-surface,#fff)" : "transparent" }}>
+                      <a
+                        href={`/game/${gameId}`}
+                        className={`flex items-center gap-3.5 px-4 py-3 min-h-[72px] ${focusRing}`}
+                      >
+                        <span className="flex-1 min-w-0">
+                          <span className="block text-[17px] font-bold" style={{ color: "var(--hi-text,#141414)" }}>
+                            {preview.awayTeam} @ {preview.homeTeam}
+                          </span>
+                          <span className="block pt-1 text-[13px] leading-[18px] font-medium" style={{ color: "var(--hi-ink-secondary,#4A4740)" }}>
+                            {[preview.time, preview.tv].filter(Boolean).join(" · ")}
+                          </span>
+                        </span>
+                        <Chevron dir="right" />
+                      </a>
+                      <RestContextBadges
+                        context={rest.byGameId.get(gameId) ?? null}
+                        health={health.data}
+                        away={preview.awayTeam}
+                        home={preview.homeTeam}
+                        compact
+                      />
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ) : null}
           {gameResults.length === 0 ? (
             <p className="mx-4 rounded-xl border border-dashed px-4 py-6 text-sm" style={{ borderColor: "var(--hi-control-border,#827C70)", color: "var(--hi-muted,#686359)" }}>
               No finals on this slate.
@@ -162,8 +219,7 @@ export default function MobileScores({
                   <li key={game.gameId} style={{ background: index % 2 === 1 ? "var(--hi-surface,#fff)" : "transparent" }}>
                     <a
                       href={`/game/${game.gameId}`}
-                      className={`flex items-center gap-3.5 px-4 py-3 min-h-[88px] border-b ${focusRing}`}
-                      style={{ borderColor: "var(--hi-hairline,#E2DDD1)" }}
+                      className={`flex items-center gap-3.5 px-4 py-3 min-h-[88px] ${focusRing}`}
                     >
                       <span className="flex-1 min-w-0">
                         <ScoreLine abbr={game.awayTeam} score={game.awayScore} won={awayWon} />
@@ -180,6 +236,15 @@ export default function MobileScores({
                         <Chevron dir="right" />
                       </span>
                     </a>
+                    <div className="border-b" style={{ borderColor: "var(--hi-hairline,#E2DDD1)" }}>
+                      <RestContextBadges
+                        context={rest.byGameId.get(game.gameId) ?? null}
+                        health={health.data}
+                        away={game.awayTeam}
+                        home={game.homeTeam}
+                        compact
+                      />
+                    </div>
                   </li>
                 );
               })}

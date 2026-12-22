@@ -12,9 +12,11 @@ import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 import { validateOutput } from "./lib/validate-output.mjs";
 import { GAME_ID_PATTERN, isEspnSyncedTeamAbbrev } from "./lib/content-quality-constants.mjs";
+import { collectCommittedEditionGameErrors } from "./lib/edition-results-integrity.mjs";
 import { collectCommittedEditionDateErrors } from "./lib/edition-date-alignment.mjs";
-import { substantivePulseNames } from "./generate-sitemap.mjs";
-import { THIN_PLAYER_SHELLS, thinShellViolation } from "./lib/thin-player-shells.mjs";
+import { slugify, substantivePulseNames } from "./generate-sitemap.mjs";
+import { THIN_PLAYER_SHELLS, isPulseOnlyThinShell, thinShellViolation } from "./lib/thin-player-shells.mjs";
+import { playerHasEspnProfileData, playerHasSubstantiveIndexData } from "./lib/player-substantive.mjs";
 
 export { THIN_PLAYER_SHELLS };
 
@@ -26,7 +28,11 @@ function ruleFailure(url, rule, fix) {
 export function pulseCardThinShellLocs(pulseFile) {
   const block = String(pulseFile).match(/export const pulseIndex\s*=\s*\[([\s\S]*?)\]/);
   const names = substantivePulseNames(block ? block[1] : "");
-  return THIN_PLAYER_SHELLS.filter((row) => names.has(row.name)).map((row) => row.loc);
+  return THIN_PLAYER_SHELLS.filter((row) => {
+    if (names.has(row.name)) return true;
+    if (isPulseOnlyThinShell(row.name)) return false;
+    return playerHasEspnProfileData(row.name);
+  }).map((row) => row.loc);
 }
 
 const __filename = fileURLToPath(import.meta.url);
@@ -145,6 +151,9 @@ export function validateWorldClassRoutes() {
   assertCond(app.includes('path="/game/:gameId"'), "App.tsx missing /game/:gameId route");
 
   const pulse = readFileSync(join(ROOT, "client/src/lib/pulseData.ts"), "utf8");
+  const archive = readFileSync(join(ROOT, "client/src/lib/archiveData.ts"), "utf8");
+  const gameErrors = collectCommittedEditionGameErrors({ pulseSource: pulse, archiveSource: archive });
+  assertCond(gameErrors.length === 0, gameErrors.join("; "));
   const gameIds = [...pulse.matchAll(/gameId:\s*"([^"]+)"/g)].map((m) => m[1]);
   for (const id of gameIds) {
     assertCond(GAME_ID_PATTERN.test(id), `invalid canonical gameId for Game Center: ${id}`);
@@ -241,10 +250,40 @@ export function validateWorldClassRoutes() {
       ruleFailure(account ?? "/account", "private-route", "remove the account hub from the sitemap"),
     );
     assertThinPlayerShells(locs, pulse);
-    assertCond(
-      locs.some((loc) => loc.includes("/player/chris-paul")),
-      "retired Chris Paul should stay in the sitemap with roster-status context",
-    );
+    const pulseIndexBlock = String(pulse).match(/export const pulseIndex\s*=\s*\[([\s\S]*?)\]/)?.[1] ?? "";
+    const substantive = substantivePulseNames(pulseIndexBlock);
+    const paulOnSitemap = locs.some((loc) => loc.includes("/player/chris-paul"));
+    if (substantive.has("Chris Paul")) {
+      assertCond(
+        paulOnSitemap,
+        "Chris Paul has a substantive Pulse card and should be indexed",
+      );
+    } else {
+      assertCond(
+        !paulOnSitemap,
+        ruleFailure(
+          "https://hoopsintel.net/player/chris-paul",
+          "thin-player-shell",
+          "remove this URL from the sitemap, or add a substantive Pulse card (keyStats, note, and indexScore) for Chris Paul before indexing",
+        ),
+      );
+    }
+    const substantiveSlugs = new Set([...substantive].map((name) => slugify(name)));
+    for (const loc of locs) {
+      if (!String(loc).includes("/player/")) continue;
+      const slug = String(loc).split("/player/")[1]?.replace(/\/$/, "");
+      if (!slug) continue;
+      const pulseOk = substantiveSlugs.has(slug);
+      const espnOk = playerHasSubstantiveIndexData(slug, { substantive: pulseOk });
+      assertCond(
+        pulseOk || espnOk,
+        ruleFailure(
+          String(loc).startsWith("http") ? String(loc) : `https://hoopsintel.net/player/${slug}`,
+          "thin-player-shell",
+          "keep only player pages with a substantive Pulse card or real ESPN roster data in the sitemap",
+        ),
+      );
+    }
     const urlOpens = (sitemap.match(/<url>/g) || []).length;
     const urlCloses = (sitemap.match(/<\/url>/g) || []).length;
     assertCond(urlOpens === urlCloses, `sitemap url tags truncated (${urlOpens} open / ${urlCloses} close)`);
@@ -262,7 +301,6 @@ export function validateWorldClassRoutes() {
         ruleFailure(loc, "sitemap-player-entry", "write a complete <url> block (loc, lastmod, changefreq, priority)"),
       );
     }
-    const archive = readFileSync(join(ROOT, "client/src/lib/archiveData.ts"), "utf8");
     const dateErrors = collectCommittedEditionDateErrors({
       pulseSource: pulse,
       archiveSource: archive,

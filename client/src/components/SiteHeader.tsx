@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { useTheme } from "../contexts/ThemeContext";
-import { headerNavLinks, mainNavLinks, navItemActive, PLAYOFFS_NAV_HREF, playoffsNavLabel } from "../lib/siteNav";
+import { headerMoreNavLinks, headerNavLinks, navItemActive, PLAYOFFS_NAV_HREF, playoffsNavLabel } from "../lib/siteNav";
 import type { SearchResult } from "../lib/searchUtils";
 import AuthModal from "./AuthModal";
 import { getUser, type User } from "../lib/supabaseClient";
@@ -17,7 +17,8 @@ import {
 import { SeasonChip } from "./enhanced/EnhancedUi";
 import { ENHANCED_ACCENT, headerDateLabel, mobileMastheadKicker, seasonChipLabel } from "../lib/editionChrome";
 import { pulseEdition } from "../lib/pulseEditionMeta";
-import { editionHourLabel } from "../lib/pacificTime";
+import { editionHourLabel, editionPublishLabel } from "../lib/pacificTime";
+import { editionContextDeskLabel } from "../lib/deskMode";
 
 export type SiteHeaderProps = {
   /** Secondary line under brand (e.g. ARCHIVE, DAILY INTELLIGENCE). */
@@ -306,6 +307,8 @@ function SearchDialog({
         return "Injury";
       case "story":
         return "Story";
+      case "page":
+        return "Page";
       default:
         return "Page";
     }
@@ -319,8 +322,8 @@ function SearchDialog({
   return (
     <div
       id="site-search-root"
-      className="fixed inset-0 z-[100] flex items-start justify-center pt-16 sm:pt-24 px-4"
-      style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(4px)" }}
+      className="fixed inset-0 z-[100] flex items-start justify-center"
+      style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(4px)", padding: "4rem 1rem 1rem" }}
       role="presentation"
       onClick={onClose}
     >
@@ -330,17 +333,17 @@ function SearchDialog({
         aria-modal="true"
         aria-labelledby="site-search-heading"
         className="w-full max-w-lg overflow-hidden"
-        style={{ background: "var(--hi-canvas-soft,#fafaf8)", border: "1px solid var(--hi-border,rgba(10,10,10,0.06))", borderRadius: "var(--hi-card-radius,20px)" }}
+        style={{ background: "var(--hi-bg-page,#F6F4EF)", border: "1px solid var(--hi-control-border,#827C70)", borderRadius: "var(--hi-card-radius,16px)" }}
         onClick={(e) => e.stopPropagation()}
       >
         <h2 id="site-search-heading" className="sr-only">
           Search Hoops Intel
         </h2>
         <div
-          className="flex flex-wrap items-center gap-3 px-4 py-3 border-b"
-          style={{ borderColor: "var(--hi-muted,#5c5c58)" }}
+          className="flex flex-wrap items-center gap-3 border-b"
+          style={{ borderColor: "var(--hi-hairline,#E4E0D6)", padding: "12px 16px" }}
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="2" aria-hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--hi-muted,#686359)" strokeWidth="2" aria-hidden>
             <circle cx="11" cy="11" r="8" />
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
@@ -353,32 +356,32 @@ function SearchDialog({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search players, teams, stories..."
+            placeholder="Search teams, players, editions"
             className="flex-1 min-w-[40%] min-h-[44px] bg-transparent text-[var(--hi-text,#0a0a0a)] text-base sm:text-sm outline-none sm:min-h-0"
             autoCapitalize="off"
             autoCorrect="off"
             spellCheck={false}
           />
           <span
-            className="text-xs px-1.5 py-1 rounded whitespace-nowrap"
-            style={{ background: "var(--hi-surface-2,#f3f3f0)", color: "var(--hi-text-secondary,#5c5c58)" }}
+            className="text-xs rounded whitespace-nowrap"
+            style={{ background: "var(--hi-surface-2,#EFECE4)", color: "var(--hi-muted,#686359)", padding: "4px 6px" }}
           >
             ↑↓ · Esc
           </span>
         </div>
         <div className="max-h-[min(20rem,50vh)] overflow-y-auto overscroll-contain">
           {results.length === 0 && query.length >= 2 && (
-            <div className="px-4 py-6 text-center">
-              <p className="text-sm mb-3" style={{ color: "var(--hi-muted,#5c5c58)" }}>
-                No results for “{query.trim()}”. Try a player, team, or one of these:
+            <div className="text-center" style={{ padding: "24px 16px" }}>
+              <p className="text-sm mb-3" style={{ color: "var(--hi-muted,#686359)" }}>
+                No results for “{query.trim()}”. Try a player, team, page, or one of these:
               </p>
               <div className="flex flex-wrap justify-center gap-2 mb-3">
                 {POPULAR_SEARCH_DESTINATIONS.map((d) => (
                   <a
                     key={d.href}
                     href={d.href}
-                    className="text-xs px-3 py-2 rounded-lg min-h-11 inline-flex items-center"
-                    style={{ background: "var(--hi-surface-2,#f3f3f0)", color: "var(--hi-muted,#5c5c58)" }}
+                    className="text-xs rounded-lg min-h-11 inline-flex items-center"
+                    style={{ background: "var(--hi-surface-2,#EFECE4)", color: "var(--hi-muted,#686359)", padding: "8px 12px" }}
                     onClick={onClose}
                   >
                     {d.label}
@@ -398,9 +401,9 @@ function SearchDialog({
             </div>
           )}
           {results.length === 0 && query.length < 2 && (
-            <div className="px-4 py-4 space-y-4">
+            <div className="space-y-4" style={{ padding: "16px" }}>
               <div>
-                <div className="text-[10px] uppercase tracking-wider mb-2" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
+                <div className="text-[10px] uppercase tracking-wider mb-2" style={{ color: "var(--hi-muted,#686359)" }}>
                   Popular
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -408,8 +411,8 @@ function SearchDialog({
                     <a
                       key={d.href}
                       href={d.href}
-                      className="text-xs px-3 py-2 rounded-lg min-h-11 inline-flex items-center"
-                      style={{ background: "var(--hi-surface-2,#f3f3f0)", color: "var(--hi-muted,#5c5c58)" }}
+                      className="text-xs rounded-lg min-h-11 inline-flex items-center"
+                      style={{ background: "var(--hi-surface-2,#EFECE4)", color: "var(--hi-muted,#686359)", padding: "8px 12px" }}
                       onClick={() => onClose()}
                     >
                       {d.label}
@@ -419,7 +422,7 @@ function SearchDialog({
               </div>
               {recentSearches.length > 0 && (
                 <div>
-                  <div className="text-[10px] uppercase tracking-wider mb-2" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
+                  <div className="text-[10px] uppercase tracking-wider mb-2" style={{ color: "var(--hi-muted,#686359)" }}>
                     Recent
                   </div>
                   <div className="space-y-1">
@@ -427,8 +430,8 @@ function SearchDialog({
                       <button
                         key={term}
                         type="button"
-                        className="block w-full text-left text-xs px-3 py-2 rounded-lg min-h-11 hover:bg-white/5"
-                        style={{ color: "var(--hi-muted,#5c5c58)" }}
+                        className="block w-full text-left text-xs rounded-lg min-h-11 hover:bg-[var(--hi-surface-2,#EFECE4)]"
+                        style={{ color: "var(--hi-muted,#686359)", padding: "8px 12px" }}
                         onClick={() => openRecent(term)}
                       >
                         {term}
@@ -437,7 +440,7 @@ function SearchDialog({
                   </div>
                 </div>
               )}
-              <p className="text-xs text-center pt-2" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
+              <p className="text-xs text-center pt-2" style={{ color: "var(--hi-muted,#686359)" }}>
                 Type at least two characters to search
               </p>
             </div>
@@ -445,9 +448,10 @@ function SearchDialog({
           {results.map((r, i) => (
             <a
               key={i}
-              href={r.link || "#"}
-              className="flex items-center gap-3 px-4 py-3 min-h-[48px] hover:bg-white/5 transition-colors cursor-pointer"
-              style={{ background: i === selectedIndex ? "rgba(142,200,240,0.12)" : undefined }}
+              href={r.link || "/"}
+              className="flex items-center gap-3 min-h-[48px] hover:bg-[var(--hi-surface-2,#EFECE4)] transition-colors cursor-pointer"
+              style={{ background: i === selectedIndex ? "var(--hi-brand-soft,#F8E6E8)" : undefined, padding: "12px 16px" }}
+              aria-current={i === selectedIndex ? "true" : undefined}
               onClick={() => {
                 if (r.link) {
                   pushRecentSearch(query);
@@ -456,19 +460,19 @@ function SearchDialog({
               }}
             >
               <span
-                className="text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded shrink-0"
-                style={{ background: "var(--hi-surface-2,#f3f3f0)", color: "var(--hi-muted,#5c5c58)" }}
+                className="text-[10px] uppercase tracking-wide rounded shrink-0"
+                style={{ background: "var(--hi-surface-2,#EFECE4)", color: "var(--hi-muted,#686359)", padding: "2px 6px" }}
               >
                 {labelForType(r.type)}
               </span>
               <div className="flex-1 min-w-0">
-                <div className="text-sm font-medium text-white truncate">{r.title}</div>
-                <div className="text-xs truncate" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
+                <div className="text-sm font-medium truncate" style={{ color: "var(--hi-text,#14120B)" }}>{r.title}</div>
+                <div className="text-xs truncate" style={{ color: "var(--hi-muted,#686359)" }}>
                   {r.subtitle}
                 </div>
               </div>
               {r.date && (
-                <span className="text-xs flex-shrink-0" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
+                <span className="text-xs flex-shrink-0" style={{ color: "var(--hi-muted,#686359)" }}>
                   {r.date}
                 </span>
               )}
@@ -511,6 +515,17 @@ export default function SiteHeader({
   }, [locationPath]);
 
   useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      document.querySelectorAll<HTMLDetailsElement>("header details[open]").forEach((d) => {
+        d.open = false;
+      });
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
       const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (e.target as HTMLElement)?.isContentEditable;
@@ -547,7 +562,12 @@ export default function SiteHeader({
       >
         <div className="container max-md:px-4">
           <div className="flex md:hidden items-center justify-between h-14 min-h-[56px] min-w-0">
-            <a href="/" className="min-w-0 min-h-11 flex flex-col justify-center">
+            <a
+              href="/"
+              data-testid="site-logo"
+              className="min-w-0 min-h-11 flex flex-col justify-center"
+              style={{ minHeight: 44, minWidth: 44 }}
+            >
               <span className="block text-[21px] leading-6 font-bold tracking-[-0.21px]" style={{ fontFamily: "var(--hi-font-display)", color: "var(--hi-text,#141414)" }}>
                 Hoops Intel
               </span>
@@ -598,21 +618,23 @@ export default function SiteHeader({
               )}
             </div>
           </div>
-          <div className="hidden md:flex items-center justify-between gap-3 h-14 min-h-[56px] min-w-0">
-            <div className="flex items-center gap-1 min-w-0 flex-1">
-              <div className="flex flex-col min-w-0">
-                <span className="enhanced-kicker">Daily NBA Intelligence</span>
-                <span className="text-xs truncate" style={{ color: "var(--hi-muted,#686359)" }}>
-                  {pulseEdition.edition} · {headerDateLabel(editionBadge ?? pulseEdition.date)}
-                </span>
-              </div>
+          <div className="hidden md:flex items-center justify-between gap-3 h-16 min-h-[64px] min-w-0">
+            <div className="flex items-baseline gap-3 min-w-0">
+              <a
+                href="/"
+                data-testid="site-logo-desktop"
+                className="hi-masthead-word shrink-0 text-[1.75rem] leading-none inline-flex items-center min-h-11 min-w-11"
+                style={{ minHeight: 44, minWidth: 44 }}
+              >
+                Hoops Intel
+              </a>
+              <span className="sr-only">Daily NBA Intelligence</span>
+              <span className="hidden lg:inline text-xs uppercase tracking-[0.06em] whitespace-nowrap" style={{ color: "var(--hi-muted,#686359)", fontFamily: "var(--hi-font-mono, ui-monospace)" }}>
+                {headerDateLabel(editionBadge ?? pulseEdition.date)} · {pulseEdition.edition.replace(/^Vol\.\s*\d+\s*·\s*/i, "")}
+              </span>
             </div>
 
-            <a href="/" className="hi-masthead-word shrink-0 text-center text-[1.75rem]">
-              Hoops Intel
-            </a>
-
-            <div className="flex items-center justify-end gap-1 min-w-0 flex-1">
+            <div className="flex items-center justify-end gap-2 min-w-0">
               {seasonChip ? (
                 <span className="hidden xl:inline-flex">
                   <SeasonChip>{seasonChip}</SeasonChip>
@@ -622,15 +644,23 @@ export default function SiteHeader({
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="hi-pill hidden md:flex items-center gap-2 min-h-11 px-3 text-xs whitespace-nowrap shrink-0"
+                className="hi-search-trigger hidden md:flex items-center justify-between gap-3 min-h-11 w-[min(100%,18.75rem)] min-w-0 max-w-[18.75rem] rounded-full text-sm whitespace-nowrap shrink"
+                style={{
+                  background: "var(--hi-surface,#fff)",
+                  border: "1px solid var(--hi-control-border,#827C70)",
+                  color: "var(--hi-muted,#686359)",
+                }}
                 aria-haspopup="dialog"
-                aria-label="Open search"
+                aria-label="Search teams, players, editions"
               >
-                <span>Search</span>
+                <span>Search teams, players, editions</span>
+                <kbd
+                  className="hi-search-kbd hidden lg:inline-flex items-center justify-center min-h-[22px] rounded text-[11px] font-semibold"
+                  style={{ background: "var(--hi-surface-2,#EFECE4)", color: "var(--hi-muted,#686359)" }}
+                >
+                  ⌘K
+                </kbd>
               </button>
-              <a href="/pro" className="hi-pill-primary hidden md:inline-flex items-center justify-center min-h-11 px-4 text-[13px] whitespace-nowrap shrink-0">
-                Explore Pro
-              </a>
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -673,36 +703,41 @@ export default function SiteHeader({
             </div>
           </div>
 
-          <nav className="hidden md:flex flex-wrap items-center justify-center gap-x-1 border-t" style={{ borderColor: "var(--hi-hairline,#E4E0D6)" }} aria-label="Primary">
-            {headerNavLinks().map(({ label, href }) => {
-              const navLabel = href === PLAYOFFS_NAV_HREF ? playoffsNavLabel() : label;
-              return (
-                <a key={label} href={href} className={navLinkClass} {...navAriaCurrent(href, locationPath)}>
-                  {navLabel}
-                </a>
-              );
-            })}
-            <details className="relative">
-              <summary className={`${navLinkClass} list-none cursor-pointer [&::-webkit-details-marker]:hidden`}>
-                More
-              </summary>
-              <div
-                className="absolute right-0 top-full mt-2 min-w-[12rem] rounded-xl py-2 z-[60]"
-                style={{ background: "var(--hi-surface,#ffffff)", border: "1px solid var(--hi-hairline,#E4E0D6)", boxShadow: "0 8px 24px rgba(20,18,11,0.08)" }}
-              >
-                {mainNavLinks().filter((l) => !headerNavLinks().some((h) => h.href === l.href)).map(({ label, href }) => (
-                  <a
-                    key={`more-${label}`}
-                    href={href}
-                    className="flex items-center min-h-11 px-4 text-sm font-medium hover:bg-black/5"
-                    style={{ color: navItemActive(href, locationPath) ? "var(--hi-brand,#C8102E)" : "var(--hi-text,#14120B)" }}
-                    {...navAriaCurrent(href, locationPath)}
-                  >
-                    {label}
+          <nav className="hidden md:flex flex-wrap items-center justify-between gap-x-3 border-t" style={{ borderColor: "var(--hi-hairline,#E4E0D6)" }} aria-label="Primary">
+            <div className="flex flex-wrap items-center gap-x-1">
+              {headerNavLinks().map(({ label, href }) => {
+                const navLabel = href === PLAYOFFS_NAV_HREF ? playoffsNavLabel() : label;
+                return (
+                  <a key={label} href={href} className={navLinkClass} {...navAriaCurrent(href, locationPath)}>
+                    {navLabel}
                   </a>
-                ))}
-              </div>
-            </details>
+                );
+              })}
+              <details className="relative">
+                <summary className={`${navLinkClass} list-none cursor-pointer [&::-webkit-details-marker]:hidden`}>
+                  More
+                </summary>
+                <div
+                  className="absolute left-0 top-full mt-2 min-w-[12rem] max-h-[calc(100dvh-7.5rem)] overflow-y-auto overscroll-contain rounded-xl py-2 z-[60]"
+                  style={{ background: "var(--hi-surface,#ffffff)", border: "1px solid var(--hi-hairline,#E4E0D6)", boxShadow: "0 8px 24px rgba(20,18,11,0.08)" }}
+                >
+                  {headerMoreNavLinks().map(({ label, href }) => (
+                    <a
+                      key={`more-${label}`}
+                      href={href}
+                      className="flex items-center min-h-11 px-4 text-sm font-medium hover:bg-black/5"
+                      style={{ color: navItemActive(href, locationPath) ? "var(--hi-brand,#C8102E)" : "var(--hi-text,#14120B)" }}
+                      {...navAriaCurrent(href, locationPath)}
+                    >
+                      {href === PLAYOFFS_NAV_HREF ? playoffsNavLabel() : label}
+                    </a>
+                  ))}
+                </div>
+              </details>
+            </div>
+            <p className="hidden lg:block text-xs pr-1" style={{ color: "var(--hi-muted,#686359)" }}>
+              {editionContextDeskLabel()} · Updated {editionPublishLabel()}
+            </p>
           </nav>
         </div>
       </header>

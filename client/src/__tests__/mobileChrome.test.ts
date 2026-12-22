@@ -19,6 +19,12 @@ describe("mobile chrome", () => {
     expect(header).not.toMatch(/h-14 min-h-\[56px\] overflow-hidden/);
   });
 
+  it("keeps the desktop More dropdown inside the viewport", () => {
+    const header = readFileSync(join(srcDir, "components/SiteHeader.tsx"), "utf8");
+    expect(header).toContain("max-h-[calc(100dvh-7.5rem)]");
+    expect(header).toContain("overflow-y-auto overscroll-contain");
+  });
+
   it("keeps a compact account control visible on the 390px header", () => {
     const header = readFileSync(join(srcDir, "components/SiteHeader.tsx"), "utf8");
     const css = readFileSync(join(srcDir, "styles/index.css"), "utf8");
@@ -28,8 +34,8 @@ describe("mobile chrome", () => {
     expect(gameCenter).toContain('href: "/scores"');
     expect(gameCenter).toContain('href="/tonight"');
     const home = readFileSync(join(srcDir, "components/mobile/MobileHomeDesk.tsx"), "utf8");
-    expect(home).toContain("var(--hi-cta,#14120B)");
-    expect(home).toContain("var(--hi-cta-ink,#ffffff)");
+    expect(home).toContain("hi-pill-primary");
+    expect(home).toContain("hi-pill");
     expect(home).not.toContain('background: "var(--hi-text,#141414)"');
     expect(header).toContain("mobileMastheadKicker");
     expect(header).toContain('data-testid="header-account-control"');

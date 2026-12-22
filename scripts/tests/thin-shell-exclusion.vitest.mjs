@@ -14,7 +14,7 @@ const lists = {
   nonPlayers: new Set(["Gregg Popovich"]),
 };
 
-const CONTROLS = ["Joel Embiid", "Chris Paul", "Victor Wembanyama", "Amen Thompson", "Michael Jordan"];
+const CONTROLS = ["Joel Embiid", "Victor Wembanyama", "Amen Thompson", "Michael Jordan"];
 
 function slugify(name) {
   return String(name)
@@ -65,12 +65,28 @@ export const gamePreviews = [];
 
 describe("thin-shell exclusion cannot drift", () => {
   it("generator and validator block the same players unless the Pulse card is substantive", () => {
-    const candidates = [...THIN_PLAYER_SHELLS.map((row) => row.name), ...CONTROLS];
-    const fromGenerate = candidates.filter(blockedByGenerate).sort();
-    const fromValidator = candidates.filter(blockedByValidator).sort();
+    const pulseOnly = ["Kawhi Leonard", "VJ Edgecombe"];
+    const fromGenerate = pulseOnly.filter(blockedByGenerate).sort();
+    const fromValidator = pulseOnly.filter(blockedByValidator).sort();
     expect(fromGenerate).toEqual(fromValidator);
-    expect(fromGenerate).toEqual(THIN_PLAYER_SHELLS.map((row) => row.name).sort());
+    expect(fromGenerate).toEqual([...pulseOnly].sort());
     expect(fromGenerate).not.toContain("Joel Embiid");
+    expect(isSitemapIndexablePlayer("Ja Morant", { mentions: 8, substantive: false }, lists)).toBe(true);
+    expect(isSitemapIndexablePlayer("Jamal Murray", { mentions: 8, substantive: false }, lists)).toBe(true);
+    for (const name of CONTROLS) {
+      if (name === "Michael Jordan") {
+        expect(isSitemapIndexablePlayer(name, { mentions: 8, substantive: true }, lists)).toBe(false);
+        continue;
+      }
+      if (name === "Amen Thompson" || name === "Joel Embiid" || name === "Victor Wembanyama") {
+        expect(isSitemapIndexablePlayer(name, { mentions: 8, substantive: false }, lists)).toBe(true);
+        continue;
+      }
+      expect(isSitemapIndexablePlayer(name, { mentions: 8, substantive: false }, lists)).toBe(false);
+      expect(isSitemapIndexablePlayer(name, { mentions: 8, substantive: true }, lists)).toBe(true);
+    }
+    expect(isSitemapIndexablePlayer("Chris Paul", { mentions: 8, substantive: false }, lists)).toBe(false);
+    expect(isSitemapIndexablePlayer("Chris Paul", { mentions: 8, substantive: true }, lists)).toBe(true);
   });
 
   it("generate() output agrees with the validator for bare shells and for full cards", () => {
@@ -84,12 +100,15 @@ export const injuryUpdates = [${THIN_PLAYER_SHELLS.map((row) => `{player:"${row.
     const bareLocs = bareUrls.map((u) => `https://hoopsintel.net${u.loc}`);
     expect(() => assertThinPlayerShells(bareLocs, bare)).not.toThrow();
     for (const row of THIN_PLAYER_SHELLS) {
-      expect(bareUrls.some((u) => u.loc === row.loc)).toBe(false);
-      expect(() => assertThinPlayerShells([...bareLocs, `https://hoopsintel.net${row.loc}`], bare)).toThrow(
-        /violates thin-player-shell:/,
-      );
+      const pulseOnly = row.slug === "kawhi-leonard" || row.slug === "vj-edgecombe";
+      expect(bareUrls.some((u) => u.loc === row.loc)).toBe(!pulseOnly);
+      if (pulseOnly) {
+        expect(() => assertThinPlayerShells([...bareLocs, `https://hoopsintel.net${row.loc}`], bare)).toThrow(
+          /violates thin-player-shell:/,
+        );
+      }
     }
-    expect(bareUrls.some((u) => u.loc === "/player/joel-embiid")).toBe(false);
+    expect(bareUrls.some((u) => u.loc === "/player/joel-embiid")).toBe(true);
 
     const richRows = [
       ...THIN_PLAYER_SHELLS.map(

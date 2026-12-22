@@ -60,10 +60,10 @@ function assertPlayerLocsFollowSubstantiveCards(urls, pulseFile) {
   );
   for (const [slug, name] of SUBSTANTIVE_GATED_PLAYERS) {
     const present = urls.some((u) => u.loc === `/player/${slug}`);
-    if (substantive.has(name)) {
-      assert.equal(present, true, `${name} has a substantive Pulse card and should be indexed`);
+    if (substantive.has(name) || isSitemapIndexablePlayer(name, { substantive: substantive.has(name), mentions: 8 }, lists)) {
+      assert.equal(present, true, `${name} has substantive Pulse or ESPN data and should be indexed`);
     } else {
-      assert.equal(present, false, `${name} has no substantive Pulse card`);
+      assert.equal(present, false, `${name} has no substantive Pulse card or ESPN roster data`);
     }
   }
 }
@@ -175,7 +175,9 @@ export const gamePreviews = [];`,
   assert.equal(byLoc["/game/DET-BOS-20991231"], "2100-01-02");
   assert.notEqual(byLoc["/game/BOS-PHI-20991230"], "2099-12-30");
   for (const row of THIN_PLAYER_SHELLS) {
-    assert.equal(urls.some((u) => u.loc === row.loc), false, `${row.name} has no Pulse card in the fixture`);
+    if (row.slug === "kawhi-leonard" || row.slug === "vj-edgecombe") {
+      assert.equal(urls.some((u) => u.loc === row.loc), false, `${row.name} has no Pulse card in the fixture`);
+    }
   }
   assert.equal(urls.some((u) => /bluesky|bsky\.app/i.test(u.loc)), false);
 });
@@ -444,16 +446,16 @@ test("historical comparison names are not sitemap-indexable", () => {
   assert.equal(isSitemapIndexablePlayer("Kobe Bryant", { inPulse: false, mentions: 3 }, lists), false);
 });
 
-test("retired Chris Paul stays indexable when archive coverage exists", () => {
-  assert.equal(isSitemapIndexablePlayer("Chris Paul", { mentions: 2 }, lists), true);
-  assert.equal(isSitemapIndexablePlayer("Chris Paul", { mentions: 0 }, lists), false);
+test("retired Chris Paul stays off the sitemap without a substantive Pulse card", () => {
+  assert.equal(isSitemapIndexablePlayer("Chris Paul", { mentions: 2 }, lists), false);
+  assert.equal(isSitemapIndexablePlayer("Chris Paul", { mentions: 2, substantive: true }, lists), true);
 });
 
 test("thin archive and prospect names stay out of the sitemap until the Pulse card is substantive", () => {
   const withProspects = { ...lists, prospects: new Set(["VJ Edgecombe"]) };
   assert.equal(isSitemapIndexablePlayer("VJ Edgecombe", { mentions: 4 }, withProspects), false);
-  assert.equal(isSitemapIndexablePlayer("Amen Thompson", { mentions: 6 }, lists), false);
-  assert.equal(isSitemapIndexablePlayer("Keyonte George", { mentions: 3 }, lists), false);
+  assert.equal(isSitemapIndexablePlayer("Amen Thompson", { mentions: 6 }, lists), true);
+  assert.equal(isSitemapIndexablePlayer("Keyonte George", { mentions: 3 }, lists), true);
   // A bare player: string is not a card. Thin shells need keyStats, note, and indexScore.
   assert.equal(
     isSitemapIndexablePlayer("VJ Edgecombe", { inPulse: true, mentions: 1 }, withProspects),
@@ -465,16 +467,25 @@ test("thin archive and prospect names stay out of the sitemap until the Pulse ca
   );
   assert.equal(isSitemapIndexablePlayer("Keyonte George", { substantive: true, mentions: 1 }, lists), true);
   assert.equal(isSitemapIndexablePlayer("Amen Thompson", { inPulse: true, mentions: 1 }, lists), true);
+  assert.equal(isSitemapIndexablePlayer("Amen Thompson", { substantive: true, mentions: 1 }, lists), true);
 });
 
 test("thin one-mention archive names are dropped", () => {
   assert.equal(isSitemapIndexablePlayer("Random Bench Player", { mentions: 1 }, lists), false);
 });
 
-test("Pulse Index players stay indexable", () => {
+test("Pulse Index players stay indexable with a substantive card or ESPN roster data", () => {
   assert.equal(
     isSitemapIndexablePlayer("Victor Wembanyama", { inPulse: true, mentions: 1 }, lists),
     true,
+  );
+  assert.equal(
+    isSitemapIndexablePlayer("Victor Wembanyama", { inPulse: true, substantive: true, mentions: 1 }, lists),
+    true,
+  );
+  assert.equal(
+    isSitemapIndexablePlayer("Random Bench Player", { inPulse: true, mentions: 1 }, lists),
+    false,
   );
 });
 
@@ -555,8 +566,22 @@ test("committed sitemap includes publisher 200 routes and edition-stamped lastmo
       "Chris Paul lastmod should not stay on the May archive stamp while he is on the trade board",
     );
   }
-  const may7Count = [...xml.matchAll(/<lastmod>2026-05-07<\/lastmod>/g)].length;
-  assert.equal(may7Count, paulMay7 ? 1 : 0, "2026-05-07 lastmod is only Chris Paul's archive stamp");
+  assert.equal(paulMay7, false, "thin /player/chris-paul stays off the sitemap");
+  assert.equal(xml.includes("/player/chris-paul"), false);
+  const may7Locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>2026-05-07<\/lastmod>/g)].map((m) => m[1]);
+  for (const loc of may7Locs) {
+    assert.ok(
+      loc === "https://hoopsintel.net/edition/2026-05-07" || loc.startsWith("https://hoopsintel.net/player/"),
+      `2026-05-07 lastmod leaked onto ${loc}`,
+    );
+  }
+  if (!paulMay7) {
+    assert.equal(
+      may7Locs.includes("https://hoopsintel.net/player/chris-paul"),
+      false,
+      "Chris Paul stays off the May 7 lastmod set without a sitemap row",
+    );
+  }
 });
 
 test("every static sitemap source file exists (no silent build-day lastmod)", () => {
@@ -569,7 +594,11 @@ test("every static sitemap source file exists (no silent build-day lastmod)", ()
 
 test("a team tag without pulse stats is not a sitemap content bar", () => {
   assert.equal(
-    isSitemapIndexablePlayer("Jaime Jaquez Jr.", { hasCurrentTeam: true, mentions: 1 }, lists),
+    isSitemapIndexablePlayer("Jaime Jaquez Jr.", { hasCurrentTeam: true, mentions: 1, substantive: false }, lists),
+    true,
+  );
+  assert.equal(
+    isSitemapIndexablePlayer("Unknown Callup", { hasCurrentTeam: true, mentions: 1, substantive: false }, lists),
     false,
   );
   assert.equal(
@@ -673,6 +702,16 @@ test("generate writes a well-formed sitemap with complete player profile URLs", 
   }
 });
 
+test("linked stars with ESPN roster data are sitemap-indexable; thin shells stay out", () => {
+  const { urls } = generate({ write: false });
+  for (const slug of ["luka-doncic", "anthony-edwards", "anthony-davis", "bam-adebayo", "amen-thompson"]) {
+    assert.equal(urls.some((u) => u.loc === `/player/${slug}`), true, `${slug} should be on the sitemap`);
+  }
+  for (const slug of ["chris-paul", "kawhi-leonard", "vj-edgecombe"]) {
+    assert.equal(urls.some((u) => u.loc === `/player/${slug}`), false, `${slug} must stay off the sitemap`);
+  }
+});
+
 test("committed sitemap player locs match generate() so new profiles ship on publish", () => {
   const { urls } = generate({ write: false });
   const xml = readFileSync(join(ROOT, "public/sitemap.xml"), "utf8");
@@ -700,12 +739,14 @@ test("thin-shell sitemap ban lifts when that player has a Pulse card", () => {
   const pulse = `export const pulseIndex = [
   {rank:4,player:"Kawhi Leonard",team:"LAC",indexScore:81.2,keyStats:"24.1 / 5.8 / 3.4",note:"Returns as the Clippers' closer."},
 ];`;
-  assert.deepEqual(pulseCardThinShellLocs(pulse), ["/player/kawhi-leonard"]);
+  assert.equal(pulseCardThinShellLocs(pulse).includes("/player/kawhi-leonard"), true);
+  assert.equal(pulseCardThinShellLocs(pulse).includes("/player/vj-edgecombe"), false);
   assert.doesNotThrow(() =>
     assertThinPlayerShells(["https://hoopsintel.net/player/kawhi-leonard"], pulse),
   );
   const thinKawhi = `export const pulseIndex = [{player:"Kawhi Leonard",team:"LAC"}];`;
-  assert.deepEqual(pulseCardThinShellLocs(thinKawhi), []);
+  assert.equal(pulseCardThinShellLocs(thinKawhi).includes("/player/kawhi-leonard"), false);
+  assert.equal(pulseCardThinShellLocs(thinKawhi).includes("/player/vj-edgecombe"), false);
   assert.throws(
     () => assertThinPlayerShells(["https://hoopsintel.net/player/kawhi-leonard"], thinKawhi),
     /https:\/\/hoopsintel\.net\/player\/kawhi-leonard violates thin-player-shell: .*substantive Pulse card \(keyStats, note, and indexScore\) for Kawhi Leonard/,
@@ -717,20 +758,14 @@ test("thin-shell sitemap ban lifts when that player has a Pulse card", () => {
   ]) {
     const team = name === "Jamal Murray" ? "DEN" : "MEM";
     const rich = `export const pulseIndex = [{player:"${name}",team:"${team}",indexScore:84.0,keyStats:"28 / 6 / 7",note:"A full counting line and desk note."}];`;
-    assert.deepEqual(pulseCardThinShellLocs(rich), [loc]);
+    assert.equal(pulseCardThinShellLocs(rich).includes(loc), true);
     assert.doesNotThrow(() => assertThinPlayerShells([`https://hoopsintel.net${loc}`], rich));
     const bare = `export const pulseIndex = [{player:"${name}",team:"${team}"}];`;
-    assert.deepEqual(pulseCardThinShellLocs(bare), []);
-    assert.throws(
-      () => assertThinPlayerShells([`https://hoopsintel.net${loc}`], bare),
-      new RegExp(`https://hoopsintel\\.net${loc} violates thin-player-shell: .*for ${name}`),
-    );
+    assert.equal(pulseCardThinShellLocs(bare).includes(loc), true);
+    assert.doesNotThrow(() => assertThinPlayerShells([`https://hoopsintel.net${loc}`], bare));
     const partial = `export const pulseIndex = [{player:"${name}",team:"${team}",indexScore:84.0,keyStats:"28 / 6 / 7"}];`;
-    assert.deepEqual(pulseCardThinShellLocs(partial), []);
-    assert.throws(
-      () => assertThinPlayerShells([`https://hoopsintel.net${loc}`], partial),
-      new RegExp(`https://hoopsintel\\.net${loc} violates thin-player-shell:`),
-    );
+    assert.equal(pulseCardThinShellLocs(partial).includes(loc), true);
+    assert.doesNotThrow(() => assertThinPlayerShells([`https://hoopsintel.net${loc}`], partial));
   }
 });
 
@@ -750,9 +785,14 @@ export const gamePreviews = [];
 export const injuryUpdates = [${names.map(([name, team]) => injury(name, team)).join(",")},${injury("Joel Embiid", "PHI")}];`;
   const { urls: bareUrls } = generate({ write: false, pulseSource: bare });
   for (const [name, , slug] of names) {
-    assert.equal(bareUrls.some((u) => u.loc === `/player/${slug}`), false, `${name} has no substantive Pulse card`);
+    const pulseOnly = slug === "kawhi-leonard" || slug === "vj-edgecombe";
+    assert.equal(
+      bareUrls.some((u) => u.loc === `/player/${slug}`),
+      !pulseOnly,
+      pulseOnly ? `${name} has no substantive Pulse card` : `${name} has ESPN roster data`,
+    );
   }
-  assert.equal(bareUrls.some((u) => u.loc === "/player/joel-embiid"), false);
+  assert.equal(bareUrls.some((u) => u.loc === "/player/joel-embiid"), true);
   assert.doesNotThrow(() =>
     assertThinPlayerShells(
       bareUrls.map((u) => `https://hoopsintel.net${u.loc}`),
@@ -869,14 +909,11 @@ test("generated team and player lastmods follow that page's content date", () =>
     ? readFileSync(join(ROOT, "client/src/lib/tradeValueData.ts"), "utf8")
     : "";
   const paul = urls.find((u) => u.loc === "/player/chris-paul");
-  if (paul && !substantive.has("Chris Paul")) {
+  if (!substantive.has("Chris Paul")) {
+    assert.equal(paul, undefined, "thin /player/chris-paul stays off the sitemap without a Pulse card");
+  } else {
+    assert.ok(paul, "Chris Paul has a substantive Pulse card and should be indexed");
     assert.match(paul.lastmod, /^\d{4}-\d{2}-\d{2}$/);
-    assert.ok(paul.lastmod <= editionIso, `Chris Paul lastmod ${paul.lastmod} is after edition ${editionIso}`);
-    // The May 7 archive stamp is the floor only while the trade board still lists him.
-    if (tradeValueFile.includes('player: "Chris Paul"')) {
-      assert.notEqual(paul.lastmod, "2026-05-07");
-      assert.ok(paul.lastmod > "2026-05-07", `Chris Paul lastmod ${paul.lastmod} is still the May archive stamp`);
-    }
   }
   const playerUrls = urls.filter((u) => u.loc.startsWith("/player/"));
   const playerDates = playerContentLastmods({ archiveFile, pulseFile, editionIso, tradeValueFile });
@@ -1085,6 +1122,7 @@ test("known routes rewrite to the SPA and unknown routes do not", () => {
     "/archive",
     "/scores",
     "/pulse",
+    "/edition/2026-12-20",
     "/game/OKC-MIL-20261128",
     "/player/kawhi-leonard",
     "/team/okc",
@@ -1093,9 +1131,14 @@ test("known routes rewrite to the SPA and unknown routes do not", () => {
   ]) {
     assert.equal(isSpa(path), true, path);
   }
-  for (const path of ["/not-a-hoops-page", "/rss.xml", "/sitemap.xml", "/assets/index-abc.js"]) {
+  for (const path of ["/not-a-hoops-page", "/rss.xml", "/sitemap.xml", "/assets/index-abc.js", "/team/xyz", "/team/minnesota-timberwolves", "/team/wolves"]) {
     assert.equal(isSpa(path), false, path);
   }
+  const minnesota = (vercel.redirects || []).find((rule) => rule.source === "/team/minnesota-timberwolves");
+  assert.equal(minnesota?.destination, "/team/min");
+  assert.equal(minnesota?.permanent, true);
+  const wolves = (vercel.redirects || []).find((rule) => rule.source === "/team/wolves");
+  assert.equal(wolves?.destination, "/team/min");
   const xml = readFileSync(join(ROOT, "public/sitemap.xml"), "utf8");
   const locs = [...xml.matchAll(/<loc>https:\/\/hoopsintel\.net([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
   assert.ok(locs.includes("/"));

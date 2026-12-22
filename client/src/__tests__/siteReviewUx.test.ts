@@ -38,10 +38,12 @@ describe("player availability", () => {
     )?.player;
     expect(clearName).toBeTruthy();
     const clear = playerAvailability(clearName!, true);
-    expect(clear).toEqual({
+    expect(clear).toMatchObject({
       kind: "clear",
       label: CLEAR_AVAILABILITY_LABEL,
       asOf: pulseEdition.date,
+      source: "morning-wire",
+      sourceLabel: "Morning wire",
     });
 
     expect(playerAvailability("Not On The Injury Wire", false)).toBeNull();
@@ -57,10 +59,12 @@ describe("player availability", () => {
 
   it("renders the badge, as-of stamp, and a self canonical on the profile", () => {
     const player = src("pages/Player.tsx");
-    expect(player).toContain("playerAvailability");
-    expect(player).toContain("player-injury-badge");
-    expect(player).toContain("player-availability-clear");
-    expect(player).toContain("player-availability-as-of");
+    const hub = src("components/TeamHubBoard.tsx");
+    expect(player).toContain("resolvePlayerAvailability");
+    expect(player).toContain("PlayerHubHeader");
+    expect(hub).toContain("player-injury-badge");
+    expect(hub).toContain("player-availability-clear");
+    expect(hub).toContain("player-availability-as-of");
     expect(player).toContain("playerProfileCanonicalUrl");
     expect(player).toContain("canonicalUrl: profileCanonical");
     expect(player).toContain("ogUrl: profileCanonical");
@@ -137,9 +141,12 @@ describe("tonight player links", () => {
 describe("site-review leftover discoverability", () => {
   it("deep-links a compare CTA from the player profile", () => {
     const player = src("pages/Player.tsx");
-    expect(player).toContain('data-testid="player-compare-cta"');
-    expect(player).toContain("/compare-players?a=");
-    expect(player).toContain("encodeURIComponent(player.name)");
+    expect(player).toContain("PlayerHubHeader");
+    expect(src("components/TeamHubBoard.tsx")).toContain("/tools/compare?a=");
+    expect(src("components/TeamHubBoard.tsx")).toContain("player-compare-cta");
+    expect(src("components/TeamHubBoard.tsx")).toContain("encodeURIComponent(slug)");
+    expect(src("components/TeamHubBoard.tsx")).toContain("Copy Reddit player card");
+    expect(player).not.toContain("Share Card");
   });
 
   it("surfaces Pick 'Em and Badges from My Pulse, the More menu, and the footer", () => {

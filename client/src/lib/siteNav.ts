@@ -19,16 +19,54 @@ export function headerNavLinks(_date = new Date()): MainNavLink[] {
   return [
     { label: "Today", href: "/" },
     { label: "Scores", href: "/scores" },
-    { label: "Pulse Index", href: "/pulse" },
-    { label: "Teams", href: "/standings" },
+    { label: "Standings", href: "/standings" },
     { label: "Players", href: "/players" },
-    { label: "Betting Intel", href: "/betting-intel" },
-    { label: "Pick 'Em", href: "/pick-em" },
-    { label: "Tools", href: "/tools" },
+    { label: "Injuries", href: "/injuries" },
     { label: "Archive", href: "/archive" },
-    { label: "Ask", href: "/ask" },
   ];
 }
+
+/** Overflow destinations behind the masthead More menu. */
+export function headerMoreNavLinks(_date = new Date()): MainNavLink[] {
+  return [
+    { label: "Pulse Index", href: "/pulse" },
+    { label: "Tools", href: "/tools" },
+    { label: "Compare", href: "/tools/compare" },
+    { label: "Power rankings", href: "/power-rankings" },
+    { label: "Awards", href: "/awards" },
+    { label: "League leaders", href: "/league-leaders" },
+    { label: "Pick 'Em", href: "/pick-em" },
+    { label: "Widgets", href: "/widgets" },
+    { label: "Ask", href: "/ask" },
+    { label: "Playoffs", href: PLAYOFFS_NAV_HREF },
+    { label: "Playoff picture", href: "/tools/playoff-picture" },
+    { label: "Player health", href: "/player-health" },
+    { label: "Betting intel", href: "/betting-intel" },
+    { label: "Tonight", href: "/tonight" },
+    { label: "My Pulse", href: "/my-pulse" },
+  ];
+}
+
+/** Flagship season pages — More dropdown, footer, /more, homepage desk strip. */
+export const SEASON_NAV_LINKS: MainNavLink[] = [
+  { label: "Power rankings", href: "/power-rankings" },
+  { label: "Award races", href: "/awards" },
+  { label: "League leaders", href: "/league-leaders" },
+  { label: "Playoff picture", href: "/tools/playoff-picture" },
+  { label: "Season compare", href: "/tools/compare" },
+  { label: "Playoffs", href: PLAYOFFS_NAV_HREF },
+];
+
+/** Compact homepage strip — Awards is the short label used on the desk. */
+export const SEASON_DESK_LINKS: MainNavLink[] = [
+  { label: "Power rankings", href: "/power-rankings" },
+  { label: "Awards", href: "/awards" },
+  { label: "League leaders", href: "/league-leaders" },
+  { label: "Playoff picture", href: "/tools/playoff-picture" },
+  { label: "Season compare", href: "/tools/compare" },
+];
+
+const SEASON_NAV_HREFS = new Set(SEASON_NAV_LINKS.map((link) => link.href));
 
 /** Active state shared by the masthead and the mobile tab bar. */
 export function navItemActive(href: string, pathname: string): boolean {
@@ -37,8 +75,12 @@ export function navItemActive(href: string, pathname: string): boolean {
   if (href === "/scores" || href === "/tonight") return path === "/scores" || path === "/tonight" || path.startsWith("/game/");
   if (href === "/players") return path === "/players" || path.startsWith("/player/");
   if (href === "/standings" || href === "/#standings") return path === "/standings" || path.startsWith("/team/");
+  if (href === "/injuries") return path === "/injuries" || path.startsWith("/injuries/");
   if (href === "/pulse" || href === "/pulse-history") {
     return path === "/pulse" || path === "/pulse-history" || path.startsWith("/pulse-");
+  }
+  if (SEASON_NAV_HREFS.has(href) || href === "/compare-players") {
+    return path === href || path.startsWith(`${href}/`);
   }
   const base = href.split("#")[0] || "/";
   if (!base || base === "/") return false;
@@ -51,11 +93,20 @@ export function mainNavLinks(date = new Date()): MainNavLink[] {
   const extra = [
     { label: "Pulse", href: "/pulse" },
     { label: playoffsNavLabel(), href: PLAYOFFS_NAV_HREF },
+    { label: "Power rankings", href: "/power-rankings" },
+    { label: "Award races", href: "/awards" },
+    { label: "League leaders", href: "/league-leaders" },
+    { label: "Playoff picture", href: "/tools/playoff-picture" },
+    { label: "Season compare", href: "/tools/compare" },
     { label: "Watch guide", href: "/watch-guide" },
+    { label: "Player health", href: "/player-health" },
     { label: "Players", href: "/players" },
     { label: "Tools", href: "/tools" },
+    { label: "Pick 'Em", href: "/pick-em" },
+    { label: "Widgets", href: "/widgets" },
+    { label: "Ask", href: "/ask" },
     { label: "Projections", href: offseasonPrimaryHref(date) },
-    { label: "Compare", href: "/compare-players" },
+    { label: "Pulse compare", href: "/compare-players" },
     { label: "Performance", href: "/performance" },
     { label: "Hoops IQ", href: "/trivia" },
     { label: "Badges", href: "/badges" },
@@ -83,7 +134,14 @@ export const FOOTER_QUICK_LINKS: MainNavLink[] = [
   { label: "Desk", href: "/" },
   { label: "Pulse", href: "/pulse" },
   { label: "Injuries", href: "/injuries" },
+  { label: "Player health", href: "/player-health" },
   { label: "Standings", href: "/standings" },
+  { label: "Power rankings", href: "/power-rankings" },
+  { label: "Award races", href: "/awards" },
+  { label: "League leaders", href: "/league-leaders" },
+  { label: "Playoff picture", href: "/tools/playoff-picture" },
+  { label: "Season compare", href: "/tools/compare" },
+  { label: "Playoffs", href: "/playoffs" },
   { label: "Tonight", href: "/tonight" },
   { label: "Pick 'Em", href: "/pick-em" },
   { label: "Badges", href: "/badges" },
@@ -192,6 +250,8 @@ export const TOOLS_DIRECTORY: ToolLink[] = [
   { label: "Desk", href: "/", description: "Daily briefing and Pulse Index. During July–September camp, an empty slate points at camp intel.", category: "desk" },
   { label: "Tonight", href: "/tonight", description: "Tonight's ESPN slate — empty when the league is dark, with a pointer to the desk", category: "desk" },
   { label: "Standings", href: "/standings", description: "Full NBA standings for all 30 teams, both conferences, from ESPN", category: "desk" },
+  { label: "Power rankings", href: "/power-rankings", description: "All 30 teams, ranked from ESPN record, point differential, and last 10", category: "desk" },
+  { label: "Award races", href: "/awards", description: "MVP and Rookie of the Year boards from ESPN season stats and roster experience", category: "desk" },
   { label: "Betting intel", href: "/betting-intel", description: "Line movement and market context for tonight's slate", category: "desk" },
   { label: "Players", href: "/players", description: "Active ESPN rosters and the all-time NBA directory back to 1946", category: "desk" },
   { label: "Archive", href: "/archive", description: "Past morning editions", category: "desk" },
@@ -201,6 +261,7 @@ export const TOOLS_DIRECTORY: ToolLink[] = [
   { label: "Playoffs", href: "/playoffs", description: "Bracket and series board", category: "postseason" },
   { label: "Picks", href: "/pick-em", description: "Regular-season Pick 'Em — straight-up winners when ESPN posts a slate", category: "play" },
   { label: "Injuries", href: "/injuries", description: "Last-known injury report", category: "postseason" },
+  { label: "Player health", href: "/player-health", description: "Live availability by game, team, and active roster", category: "postseason" },
   { label: "Rival alerts", href: "/rivals", description: "Headline banners for grudge games", category: "postseason" },
   { label: "Performance", href: "/performance", description: "Graded desk straight-up record", category: "analysis" },
   { label: "Momentum", href: "/momentum", description: "Game momentum swings", category: "analysis" },

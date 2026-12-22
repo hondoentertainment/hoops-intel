@@ -16,7 +16,6 @@ import { playoffTickerWireItems } from "../lib/playoffTickerDerived";
 import { getTeamColor } from "../lib/teamColors";
 import TeamLogo from "../components/TeamLogo";
 import PlayerAvatar from "../components/PlayerAvatar";
-import ScoreRail from "../components/ScoreRail";
 import { slugify } from "../lib/searchUtils";
 import { useBodyScrollLock } from "../hooks/useBodyScrollLock";
 import { useFocusTrap } from "../hooks/useFocusTrap";
@@ -58,12 +57,12 @@ import PickEmHomeBanner from "../components/PickEmHomeBanner";
 import { isOffseasonDesk, offseasonPrimaryCta, editionContextDeskLabel } from "../lib/deskMode";
 import StandingsBoard from "../components/StandingsBoard";
 import { useStandings } from "../lib/useStandings";
-import { isCampDesk } from "../lib/campDesk";
-import { hasTonightSlate } from "../lib/enhancedDesk";
 import { lineMovementForMatchup, spreadMoved } from "../lib/lineMovement";
 import { formatLineMovementBadge } from "../lib/spreadMovement";
-import EnhancedDesk, { EnhancedTicker } from "../components/enhanced/EnhancedDesk";
+import EnhancedDesk from "../components/enhanced/EnhancedDesk";
 import MobileHomeDesk from "../components/mobile/MobileHomeDesk";
+import { SEASON_DESK_LINKS } from "../lib/siteNav";
+import { frameHomepageDek, frameHomepageHeadline } from "../lib/editorialCopy";
 
 function shortenPulsePreview(text: string, max = 110) {
   const t = text.trim();
@@ -221,12 +220,12 @@ function HeroSection({ showMyPulse }: { showMyPulse: boolean }) {
             <DataTrustBadge variant="edition" />
           </div>
           <h1 className="display-heading text-white mb-4" style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)" }}>
-            {narrative.headline}
+            {frameHomepageHeadline(narrative.headline)}
           </h1>
           <p className="text-base mb-4 max-w-2xl leading-relaxed" style={{ color: "var(--hi-muted,#5c5c58)" }}>
             {finalsOn
-              ? `${narrative.subhead} Follow the championship series on the Finals desk — live scores, series intel, and Pulse scoped to the last two teams standing.`
-              : narrative.subhead}
+              ? `${frameHomepageDek(narrative.subhead)} Follow the championship series on the Finals desk — live scores, series intel, and Pulse scoped to the last two teams standing.`
+              : frameHomepageDek(narrative.subhead)}
           </p>
           <div className="flex items-center gap-2 mb-6">
             <span className="text-xs font-semibold tracking-wide" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>BY</span>
@@ -1441,6 +1440,38 @@ function RookieAndFantasySection() {
 // INTERACTIVE STANDINGS — Sortable with playoff line
 // ═══════════════════════════════════════════════════════════
 
+function SeasonDeskStrip() {
+  return (
+    <nav
+      aria-label="Season desk"
+      data-testid="season-desk"
+      className="py-6 border-t"
+      style={{ borderColor: "var(--hi-hairline, #E4E0D6)" }}
+    >
+      <div className="container">
+        <p
+          className="text-[12px] font-bold uppercase tracking-[0.08em] mb-2"
+          style={{ color: "var(--hi-muted,#686359)", fontFamily: "var(--hi-font-display)" }}
+        >
+          Season desk
+        </p>
+        <div className="flex flex-wrap gap-x-4">
+          {SEASON_DESK_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="min-h-11 inline-flex items-center text-sm font-semibold"
+              style={{ color: "var(--hi-text,#14120B)" }}
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </nav>
+  );
+}
+
 function StandingsSection() {
   const { data, loading, error, refresh } = useStandings();
   return (
@@ -1485,23 +1516,21 @@ export default function Home() {
       <SiteHeader editionBadge={pulseEdition.date} />
       <div className="hi-wide-only">
         <RivalTonightBanner />
-        {isCampDesk() && !hasTonightSlate() ? null : <EnhancedTicker />}
       </div>
       <main id="main-content" tabIndex={-1}>
         <div className="hi-narrow-only">
           <MobileHomeDesk onSetMyPulse={() => setShowPrefsSetup(true)} showMyPulse={showMyPulse} />
         </div>
         <div className="hi-wide-only">
-            <ScoreRail />
             <EnhancedDesk showMyPulse={showMyPulse} />
             {isPlayoffsActive() ? <PlayoffSection /> : null}
-            {!(isOffseasonDesk() && gameResults.length === 0) ? <ScoresSection favoriteTeams={favoriteTeams} /> : null}
             {!isOffseasonDesk() || gamePreviews.length > 0 ? <PickEmHomeBanner /> : null}
             <CollapsibleEditionExtras
               narrative={<NarrativeSection />}
               media={<MediaReactionsSection />}
               rookieFantasy={<RookieAndFantasySection />}
             />
+            <SeasonDeskStrip />
             <StandingsSection />
         </div>
       </main>

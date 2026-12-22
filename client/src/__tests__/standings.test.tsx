@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import StandingsBoard from "../components/StandingsBoard";
+import { computeStandingsRace, formatRaceGames, raceForTeam } from "../lib/standingsRace";
 import {
   cutoffAfter,
   parseEspnStandings,
@@ -12,6 +13,7 @@ import {
 } from "../lib/standings";
 import { TEAM_NAMES } from "../lib/identity";
 import { STANDINGS_SESSION_KEY, writeStoredStandings } from "../lib/standingsFeed";
+import { emptySsrLiveSnapshot, resetSsrLiveSnapshot, setSsrLiveSnapshot } from "../lib/ssrLiveData";
 import { useStandings } from "../lib/useStandings";
 
 const EAST = ["BOS", "PHI", "DET", "ATL", "MIA", "NY", "CLE", "TOR", "ORL", "IND", "CHA", "WSH", "BKN", "CHI", "MIL"];
@@ -140,12 +142,34 @@ describe("StandingsBoard", () => {
   it("renders every team, the cut lines, and team-page links", () => {
     render(<StandingsBoard data={board()} loading={false} error={null} onRetry={() => undefined} />);
     expect(screen.getAllByTestId("standings-row")).toHaveLength(30);
-    expect(screen.getAllByText("Play-in · seeds 7–10")).toHaveLength(2);
-    expect(screen.getAllByText("Out · seeds 11–15")).toHaveLength(2);
+    expect(screen.getAllByText("Playoff cut · seeds 7–10 play in")).toHaveLength(2);
+    expect(screen.getAllByText("Play-in cut · seeds 11–15 out")).toHaveLength(2);
+    expect(screen.getAllByRole("columnheader", { name: /W-L/ }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("button", { name: "GB" })[0]).toHaveClass("hi-sort-btn");
     expect(screen.getByRole("link", { name: /NYK/ })).toHaveAttribute("href", "/team/nyk");
     expect(screen.getByRole("link", { name: /BRK/ })).toHaveAttribute("href", "/team/brk");
     expect(screen.getByRole("link", { name: /UTA/ })).toHaveAttribute("href", "/team/uta");
-    expect(screen.getByText(/2026-27 records from ESPN/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Eastern Conference" })).toBeInTheDocument();
+  });
+
+  it("adds play-in cutlines, magic numbers, remaining games, and SOS when race data is present", () => {
+    const data = board();
+    const race = computeStandingsRace(data, [
+      { id: "NYK-BOS-20270101", date: "2027-01-01", away: "NYK", home: "BOS" },
+      { id: "SAS-LAL-20270101", date: "2027-01-01", away: "SAS", home: "LAL" },
+    ]);
+    render(<StandingsBoard data={data} loading={false} error={null} onRetry={() => undefined} race={race} />);
+    expect(screen.getAllByText("TOP 6").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("MAGIC NO.").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("LEFT").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("SOS").length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/pre-tiebreaker/i).length).toBeGreaterThan(0);
+    expect(document.querySelector(".min-w-\\[1180px\\]")).toBeNull();
+    for (const table of screen.getAllByTestId("standings-table")) {
+      expect(table.className).toContain("overflow-x-hidden");
+    }
+    const orlando = document.querySelector("[data-testid='standings-row'][data-team='ORL']");
+    expect(orlando?.textContent).toContain(`${formatRaceGames(raceForTeam(race, "ORL")!.gb6)} GB`);
   });
 
   it("leaves the table empty when the feed fails", () => {
@@ -163,7 +187,7 @@ describe("StandingsBoard", () => {
     render(<StandingsBoard data={board()} loading={false} error={null} onRetry={() => undefined} />);
     const east = document.getElementById("standings-east");
     expect(east?.querySelector("[data-testid='standings-row']")?.getAttribute("data-team")).toBe("BOS");
-    await user.click(screen.getAllByRole("button", { name: "W" })[0]);
+    await user.click(screen.getAllByRole("button", { name: "W-L" })[0]);
     expect(east?.querySelector("[data-testid='standings-row']")?.getAttribute("data-team")).toBe("MIL");
   });
 });
@@ -219,6 +243,7 @@ describe("fetchStandings", () => {
 describe("useStandings fallback", () => {
   beforeEach(() => {
     sessionStorage.removeItem(STANDINGS_SESSION_KEY);
+    resetSsrLiveSnapshot();
   });
 
   it("shows the table after a failed attempt recovers", async () => {
@@ -240,6 +265,33 @@ describe("useStandings fallback", () => {
       expect(calls).toBeGreaterThanOrEqual(2);
     } finally {
       vi.unstubAllGlobals();
+    }
+  });
+
+  it("keeps prerendered standings on first paint when the live refresh fails", async () => {
+    setSsrLiveSnapshot({
+      ...emptySsrLiveSnapshot(),
+      standings: board(),
+      standingsAttempted: true,
+      standingsFailed: false,
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        status: 503,
+        json: () => Promise.resolve({ error: "standings_unavailable" }),
+      })),
+    );
+    try {
+      render(<Harness />);
+      expect(screen.getAllByTestId("standings-row")).toHaveLength(30);
+      expect(screen.queryByText("Loading the league table from ESPN.")).toBeNull();
+      await waitFor(() => expect(screen.getByRole("alert")).toBeTruthy());
+      expect(screen.getAllByTestId("standings-row")).toHaveLength(30);
+    } finally {
+      vi.unstubAllGlobals();
+      resetSsrLiveSnapshot();
     }
   });
 

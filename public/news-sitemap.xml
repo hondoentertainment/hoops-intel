@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url>
+    <loc>https://hoopsintel.net/edition/2026-12-21</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Hoops Intel</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-21</news:publication_date>
+      <news:title>Giannis Posts 33-Point, 10-Rebound, 6-Block Masterpiece as Miami Cruises Past Sacramento, SGA Leads OKC Past Atlanta, and Wembanyama Dominates New Orleans</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://hoopsintel.net/edition/2026-12-20</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Hoops Intel</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20</news:publication_date>
+      <news:title>Cooper Flagg Erupts for 48 in Dallas Blowout · Ja Morant&apos;s 31 Leads Portland Past Charlotte in OT · Lakers Win at Denver Behind Reaves-Grimes Duo</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://hoopsintel.net/edition/2026-12-19</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Hoops Intel</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-19</news:publication_date>
+      <news:title>Suggs Erupts for Career-High 45 as Orlando Stuns Brooklyn, Luka-Reaves Combine for 77 to Blast Minnesota, Tatum&apos;s 35-11 Masterpiece Blows Out Utah</news:title>
+    </news:news>
+  </url>
+</urlset>

@@ -152,12 +152,12 @@ export interface GamePreview {
   time: string;        // "7:30 PM ET"
   tv: string;          // "NBA TV", "ESPN", "Peacock", "Local only"
   spread: string;      // "BOS -2.5" — the posted number, market context only
-  openingSpread?: string; // Morning opener, e.g. "BOS -2.0". Omit when the slate is empty.
+  openingSpread?: string; // Morning opener. Equal to spread unless the snapshot has a distinct opening line. Omit when the slate is empty.
   overUnder: string;   // "215.5"
   keyMatchup: string;  // "Giannis vs. Derrick White / Al Horford"
   storyline: string;   // 2–3 sentences of context
   prediction: string;  // Straight-up game read: "BOS wins 112-108 — one-sentence basketball reason". Not a spread, total, or wager.
-  marketThesis?: string; // 1–2 sentences: what the number moved or held, and the injury, rest, pace, or rotation fact it is responding to. Never a side, total, prop, "sharp money", "fade", "best bet", "lock", or "take the over".
+  marketThesis?: string; // 1–2 sentences: what the posted number reflects (injury, rest, pace, rotation). Claim an open-to-current tick only when a distinct opener is in the snapshot. Never a side, total, prop, "sharp money", "fade", "best bet", "lock", or "take the over".
   featured: boolean;   // true for exactly ONE game per night
   gameId: string;      // "AWAY-HOME-YYYYMMDD" using the publication date, e.g. "UTA-DEN-20261004"
 }

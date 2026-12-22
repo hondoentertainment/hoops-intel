@@ -1,6 +1,8 @@
-import { useState } from "react";
-import PlayerAvatar from "../PlayerAvatar";
+import { useState, type ReactNode } from "react";
+import { PlayerHubHeader } from "../TeamHubBoard";
 import { PlayerToolLinks } from "../PlayerToolLinks";
+import type { ShareKitPayload } from "../../lib/shareKit";
+import type { SeasonStatLine } from "../../lib/playerSeasonStats";
 import ErrorBlock from "../ErrorBlock";
 import { EmptyState, EnhancedButton } from "../enhanced/EnhancedUi";
 import { teamName } from "../../lib/identity";
@@ -72,6 +74,9 @@ export default function MobilePlayer({
   updatedLabel,
   intelUnavailable,
   topAwards,
+  desk,
+  season = null,
+  sharePayload,
 }: {
   name: string;
   slug: string;
@@ -95,6 +100,9 @@ export default function MobilePlayer({
   updatedLabel: string;
   intelUnavailable: boolean;
   topAwards: number;
+  desk?: ReactNode;
+  season?: SeasonStatLine | null;
+  sharePayload: ShareKitPayload;
 }) {
   const card = frame?.live ? phonePulseCard(pulse) : null;
   const relatedGames = recentGames.filter((game) => game.href && game.href !== lastGame?.href);
@@ -178,83 +186,46 @@ export default function MobilePlayer({
         </button>
       </div>
 
-      <header data-testid="mobile-player-header" style={{ display: "flex", flexDirection: "column", gap: 12, padding: "20px 16px 0" }}>
+      <header data-testid="mobile-player-header" style={{ display: "flex", flexDirection: "column", gap: 8, padding: "8px 16px 0" }}>
         {roster && roster.status !== "active" ? (
           <p role="status" style={{ margin: 0, fontSize: 13, lineHeight: "18px", color: muted }}>
             <span style={{ fontWeight: 700, color: ink }}>{roster.label}. </span>
             {roster.detail}
           </p>
         ) : null}
-        <div aria-hidden style={{ width: 64, height: 64 }}>
-          <PlayerAvatar name={name} team={teams[0]} size={64} />
-        </div>
-        <div style={{ minWidth: 0 }}>
-          <p
-            style={{
-              margin: 0,
-              fontSize: 12,
-              lineHeight: "16px",
-              fontWeight: 700,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              color: "var(--hi-brand,#C8102E)",
-            }}
-          >
-            {kicker}
+        <PlayerHubHeader
+          name={name}
+          slug={slug}
+          kicker={kicker}
+          teamLine={
+            frame?.showTeamLinks
+              ? `${teamName(teams[0] ?? "")}${teams[0] ? ` · ${teams[0]}` : ""}${availability?.kind === "listed" && availability.injury ? ` · ${availability.injury}` : ""}`
+              : (frame?.teamValue ?? "Not on a current NBA roster")
+          }
+          teamCode={frame?.showTeamLinks ? teams[0] : undefined}
+          availability={availability}
+          season={season}
+          showCompare={showCompare}
+          showTeamHub={Boolean(frame?.showTeamLinks && teams[0])}
+          healthHref={availability?.healthHref ?? "/player-health"}
+          sharePayload={sharePayload}
+          compact
+        />
+        {!frame?.showTeamLinks ? (
+          <span data-testid="mobile-player-team" style={{ fontSize: 15, lineHeight: "22px", color: muted }}>
+            {frame?.teamValue ?? "Not on a current NBA roster"}
+          </span>
+        ) : null}
+        {availability ? (
+          <p style={{ margin: 0, fontSize: 13, lineHeight: "18px", color: muted }}>
+            Availability as of {availability.asOf}
+            {availability.source === "morning-wire" ? " · Morning wire" : ""}
           </p>
-          <h1
-            style={{
-              margin: "4px 0 0",
-              fontFamily: "var(--hi-font-display)",
-              fontSize: 30,
-              lineHeight: "34px",
-              fontWeight: 700,
-              letterSpacing: "-0.4px",
-              color: ink,
-              overflowWrap: "break-word",
-            }}
-          >
-            {name}
-          </h1>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8 }}>
-            {frame?.showTeamLinks
-              ? teams.map((team) => (
-                  <a
-                    key={team}
-                    href={`/team/${team.toLowerCase()}`}
-                    className={focusRing}
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      minHeight: 44,
-                      padding: "0 2px",
-                      color: ink,
-                      fontSize: 15,
-                      fontWeight: 650,
-                      textDecoration: "underline",
-                      textUnderlineOffset: 3,
-                    }}
-                  >
-                    {teamName(team)} · {team}
-                  </a>
-                ))
-              : (
-                  <span data-testid="mobile-player-team" style={{ fontSize: 15, lineHeight: "22px", color: muted }}>
-                    {frame?.teamValue ?? "Not on a current NBA roster"}
-                  </span>
-                )}
-          </div>
-          {availability ? (
-            <p style={{ margin: "8px 0 0", fontSize: 14, lineHeight: "20px", color: ink }}>
-              <span style={{ fontWeight: 700 }}>{availability.label}</span>
-              <span style={{ color: muted }}>{` · as of ${availability.asOf}`}</span>
-            </p>
-          ) : null}
-        </div>
+        ) : null}
       </header>
 
       {intelUnavailable ? (
-        <div style={{ padding: "16px 16px 0" }}>
+        <div style={{ padding: "8px 16px 0" }}>
           <ErrorBlock
             message="Live player intelligence unavailable. Showing static generated fallback."
             fallbackHref={`/player/${slug}`}
@@ -333,7 +304,7 @@ export default function MobilePlayer({
       ) : null}
 
       {!frame?.live ? (
-        <div data-testid={thinShell ? "player-thin-state" : undefined} style={{ padding: "8px 8px 0" }}>
+        <div data-testid={thinShell ? "player-thin-state" : undefined} style={{ padding: "4px 16px 0" }}>
           <EmptyState
             kicker={coverageEmpty.kicker}
             title={coverageEmpty.title}
@@ -351,10 +322,10 @@ export default function MobilePlayer({
       ) : null}
 
       {thinShell && frame?.live ? (
-        <div data-testid="player-thin-state" style={{ padding: "8px 8px 0" }}>
+        <div data-testid="player-thin-state" style={{ padding: "4px 16px 0" }}>
           <EmptyState
             kicker={liveEmpty?.kicker ?? "Desk coverage"}
-            title={liveEmpty?.title ?? `No Pulse counting line for ${name}`}
+            title={liveEmpty?.title ?? `${name} is on today's desk`}
             body={
               liveEmpty?.body ??
               "This name is on the desk without a Pulse card. Hoops Intel is not inventing counting stats or a context blurb."
@@ -367,30 +338,10 @@ export default function MobilePlayer({
         </div>
       ) : null}
 
+      {desk ? <div data-testid="player-desk-take-phone-wrap" style={{ padding: "20px 16px 0" }}>{desk}</div> : null}
+
       <div data-testid="mobile-player-stats" style={{ display: "flex", flexDirection: "column", gap: 16, padding: "16px 16px 0" }}>
         {card && card.stats.length > 0 ? <StatGrid heading="Counting line" stats={card.stats} /> : null}
-
-        {showCompare ? (
-          <a
-            href={`/compare-players?a=${encodeURIComponent(name)}`}
-            className={focusRing}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              minHeight: 44,
-              borderRadius: 999,
-              background: "var(--hi-cta,#14120B)",
-              color: "var(--hi-cta-ink,#F6F4EF)",
-              fontSize: 15,
-              fontWeight: 650,
-              textDecoration: "underline",
-              textUnderlineOffset: 3,
-            }}
-          >
-            Compare {name}
-          </a>
-        ) : null}
 
         {lastGame ? (
           <section
@@ -450,15 +401,27 @@ export default function MobilePlayer({
               <p style={{ margin: "6px 0 0", fontSize: 15, lineHeight: "22px", color: ink }}>{availability.injury}</p>
             ) : (
               <p style={{ margin: "6px 0 0", fontSize: 14, lineHeight: "20px", color: muted }}>
-                Not on today’s injury wire. Hoops Intel is not assigning a status beyond that.
+                {availability.source === "live"
+                  ? "ESPN lists this player as healthy."
+                  : "Not on today’s injury wire. Hoops Intel is not assigning a status beyond that."}
               </p>
             )}
+            {availability.note ? (
+              <p style={{ margin: "6px 0 0", fontSize: 14, lineHeight: "20px", color: muted }}>{availability.note}</p>
+            ) : null}
             {availability.timeline ? (
               <p style={{ margin: "6px 0 0", fontSize: 14, lineHeight: "20px", color: muted }}>{availability.timeline}</p>
             ) : null}
             <p data-testid="mobile-player-updated" style={{ margin: "8px 0 0", fontSize: 13, color: muted }}>
-              As of {availability.asOf}
+              {availability.sourceLabel} · as of {availability.asOf}
             </p>
+            <a
+              href={availability.healthHref}
+              className={focusRing}
+              style={{ display: "inline-flex", alignItems: "center", minHeight: 44, marginTop: 4, color: ink, fontWeight: 650 }}
+            >
+              Player health
+            </a>
           </section>
         ) : null}
 
@@ -560,7 +523,7 @@ const sectionHeading = {
 
 function ThinNext() {
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "center" }} data-testid="player-thin-next">
+    <div className="hi-hub-next" data-testid="player-thin-next">
       <EnhancedButton href="/players">Player index</EnhancedButton>
       <EnhancedButton href="/pulse-methodology" variant="ghost">
         How Pulse cards qualify

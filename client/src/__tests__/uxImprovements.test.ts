@@ -31,8 +31,8 @@ describe("player tool cross-links", () => {
   it("prefills compare, trade value, projections, and injuries", () => {
     const links = buildPlayerToolLinks("Victor Wembanyama", "SAS");
     expect(links.map((l) => l.href)).toEqual([
-      "/compare-players?a=Victor%20Wembanyama",
       "/tools/compare?a=victor-wembanyama",
+      "/compare-players?a=Victor%20Wembanyama",
       "/trade-value?player=Victor%20Wembanyama",
       "/projections?team=SAS",
       "/injuries?player=Victor%20Wembanyama",
@@ -40,6 +40,9 @@ describe("player tool cross-links", () => {
     expect(matchesPlayerQuery("victor-wembanyama", "Victor Wembanyama")).toBe(true);
     expect(src("pages/Player.tsx")).toContain("PlayerToolLinks");
     expect(src("pages/PlayerCompare.tsx")).toContain("readQueryParam");
+    expect(src("pages/PlayerCompare.tsx")).toContain("defaultPulseCompareIndexes");
+    expect(src("pages/SeasonCompare.tsx")).toContain("ShareKit");
+    expect(src("pages/SeasonCompare.tsx")).toContain("seasonCompareShare");
     expect(src("pages/TradeValue.tsx")).toContain("tvi-");
     expect(src("pages/TradeValue.tsx")).toContain("PlayerNameLink");
     expect(src("pages/LineupIntel.tsx")).toContain("PlayerNameLink");

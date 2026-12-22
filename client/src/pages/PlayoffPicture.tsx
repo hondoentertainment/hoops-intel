@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useSearchParams } from "wouter";
 import ToolPageLayout from "../components/ToolPageLayout";
+import EmbedThisLink from "../components/EmbedThisLink";
 import TeamLogo from "../components/TeamLogo";
+import ShareKit from "../components/ShareKit";
 import { EmptyState } from "../components/enhanced/EnhancedUi";
+import { playoffPictureShare } from "../lib/shareKit";
 import { teamName } from "../lib/identity";
 import {
   PLAYOFF_PICTURE_METHOD,
@@ -206,6 +209,7 @@ export default function PlayoffPicture() {
       breadcrumbs={[{ label: "Today's desk", href: "/" }, { label: "Tools", href: "/tools" }, { label: "Playoff picture" }]}
     >
       <div data-testid="playoff-picture" className="flex flex-col gap-8">
+        <EmbedThisLink widget="playoff-picture" />
         <section className="enhanced-card p-4 sm:p-6" aria-labelledby="playoff-method">
           <h2 id="playoff-method" className="text-xl font-bold mb-3" style={{ fontFamily: "var(--hi-font-display)", color: "var(--hi-text,#14120B)" }}>
             How this picture is built
@@ -349,6 +353,17 @@ export default function PlayoffPicture() {
               <span className="inline-flex items-center gap-2"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "var(--hi-border-soft,#E4E0D6)", border: "1px solid var(--hi-control-border,#827C70)" }} aria-hidden />Out</span>
             </div>
 
+            <ShareKit
+              payload={playoffPictureShare({
+                east: picture.east,
+                west: picture.west,
+                seasonLabel: standings.data?.seasonLabel,
+                pins,
+                games,
+                team,
+              })}
+              heading="Share this picture"
+            />
             <ConferenceResults title="East seeding share" rows={picture.east} />
             <ConferenceResults title="West seeding share" rows={picture.west} />
           </section>
@@ -423,7 +438,7 @@ function PinButton({
     <button
       type="button"
       aria-pressed={active}
-      className={`min-h-11 px-4 rounded-full border text-sm font-semibold ${focusRing}`}
+      className={`hi-pill min-h-11 text-sm font-semibold ${focusRing}`}
       style={{
         borderColor: pinned || open ? "var(--hi-text,#14120B)" : "var(--hi-control-border,#827C70)",
         background: pinned ? "var(--hi-brand,#C8102E)" : "var(--hi-surface,#fff)",

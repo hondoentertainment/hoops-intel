@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { gamePageMeta, isPageLevelSeoRoute, NOINDEX_PATHS, playerPageMeta, playerProfileCanonicalUrl, resolveRouteSeo, toMetaTags } from "../lib/seoConfig";
+import { gamePageMeta, isPageLevelSeoRoute, NOINDEX_PATHS, playerHealthOgImage, playerPageMeta, playerProfileCanonicalUrl, resolveRouteSeo, STATIC_SITEMAP_PATHS, toMetaTags } from "../lib/seoConfig";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 
@@ -21,6 +21,8 @@ describe("publisher dashboard SEO", () => {
     const seo = resolveRouteSeo("/widgets");
     expect(seo?.noindex).toBeUndefined();
     expect(seo?.canonicalPath).toBe("/widgets");
+    expect(seo?.description).toMatch(/player health/i);
+    expect(seo?.description).not.toMatch(/Pulse, injury, and ticker widgets/);
   });
 
   it("does not treat account as a widgets canonical", () => {
@@ -57,6 +59,7 @@ describe("soft-launch and desk SEO", () => {
     const items = seo?.jsonLd?.itemListElement as { name?: string }[] | undefined;
     expect(items?.length).toBeGreaterThan(400);
     expect(seo?.jsonLd?.numberOfItems).toBe(items?.length);
+    expect(toMetaTags(seo!).ogImage).toBe("https://hoopsintel.net/api/og?type=players");
   });
 
   it("does not let compare or browse hubs own a player profile canonical", () => {
@@ -115,8 +118,14 @@ describe("soft-launch and desk SEO", () => {
     const home = resolveRouteSeo("/");
     const graph = (home?.jsonLd?.["@graph"] ?? []) as { "@type"?: string }[];
     expect(graph.map((node) => node["@type"])).toEqual(expect.arrayContaining(["Organization", "WebSite", "NewsArticle"]));
+    const article = graph.find((node) => node["@type"] === "NewsArticle") as
+      | { datePublished?: string; dateModified?: string }
+      | undefined;
+    expect(article?.datePublished).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
+    expect(article?.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
     const print = resolveRouteSeo("/print-edition");
     expect(print?.jsonLd?.["@type"]).toBe("NewsArticle");
+    expect(String(print?.jsonLd?.datePublished)).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
     expect(toMetaTags(home!).ogImage).toBe("https://hoopsintel.net/api/og?type=recap");
   });
 
@@ -140,12 +149,14 @@ describe("soft-launch and desk SEO", () => {
   it("points robots.txt at the sitemap", () => {
     const robots = readFileSync(join(repoRoot, "public/robots.txt"), "utf8");
     expect(robots).toMatch(/Sitemap:\s+https:\/\/hoopsintel\.net\/sitemap\.xml/);
+    expect(robots).toMatch(/Sitemap:\s+https:\/\/hoopsintel\.net\/news-sitemap\.xml/);
     expect(robots).toMatch(/Disallow:\s+\/account/);
   });
 
   it("noindexes thin shells and private routes in the static shell", () => {
     const html = readFileSync(join(repoRoot, "client/index.html"), "utf8");
     expect(html).toContain("thinShellNoindex");
+    expect(html).toContain('"chris-paul"');
     expect(html).toContain('"kawhi-leonard"');
     expect(html).toContain('"vj-edgecombe"');
     expect(html).toContain('"ja-morant"');
@@ -156,6 +167,40 @@ describe("soft-launch and desk SEO", () => {
     expect(html).toContain('rel="canonical"');
     expect(html).toContain('meta[property="og:url"]');
     expect(html).toContain("/player/");
+  });
+
+  it("indexes the playoff picture and league leaders, and keeps embed analytics noindex", () => {
+    for (const path of ["/tools/playoff-picture", "/league-leaders", "/power-rankings", "/awards"]) {
+      const seo = resolveRouteSeo(path);
+      expect(seo?.noindex).toBeUndefined();
+      expect(seo?.canonicalPath).toBe(path);
+      expect(seo?.title).toMatch(/Hoops Intel/);
+      expect(seo?.description.length).toBeGreaterThan(110);
+      expect(STATIC_SITEMAP_PATHS).toContain(path);
+      expect(toMetaTags(seo!).canonicalUrl).toBe(`https://hoopsintel.net${path}`);
+    }
+    expect(resolveRouteSeo("/league-leaders")?.jsonLd?.["@type"]).toBe("ItemList");
+    expect(resolveRouteSeo("/power-rankings")?.jsonLd?.["@type"]).toBe("ItemList");
+    expect(resolveRouteSeo("/awards")?.jsonLd?.["@type"]).toBe("ItemList");
+    expect(toMetaTags(resolveRouteSeo("/power-rankings")!).ogImage).toBe("https://hoopsintel.net/api/og?type=power-rankings");
+    expect(toMetaTags(resolveRouteSeo("/awards")!).ogImage).toBe("https://hoopsintel.net/api/og?type=awards");
+    expect(toMetaTags(resolveRouteSeo("/league-leaders")!).ogImage).toBe("https://hoopsintel.net/api/og?type=league-leaders");
+    expect(toMetaTags(resolveRouteSeo("/tools/playoff-picture")!).ogImage).toBe("https://hoopsintel.net/api/og?type=playoff-picture");
+    expect(toMetaTags(resolveRouteSeo("/standings")!).ogImage).toBe("https://hoopsintel.net/api/og?type=standings");
+    expect(toMetaTags(resolveRouteSeo("/playoffs")!).ogImage).toBe("https://hoopsintel.net/api/og?type=playoffs");
+    expect(toMetaTags(resolveRouteSeo("/injuries")!).ogImage).toBe("https://hoopsintel.net/api/og?type=injuries");
+    expect(toMetaTags(resolveRouteSeo("/player-health")!).ogImage).toBe("https://hoopsintel.net/api/og?type=player-health");
+    expect(playerHealthOgImage("2026-12-25")).toBe("https://hoopsintel.net/api/og?type=player-health&date=2026-12-25");
+    expect(playerHealthOgImage("20261225")).toBe("https://hoopsintel.net/api/og?type=player-health&date=2026-12-25");
+    expect(toMetaTags(resolveRouteSeo("/tonight")!).ogImage).toBe("https://hoopsintel.net/api/og?type=tonight");
+    expect(toMetaTags(resolveRouteSeo("/scores")!).ogImage).toBe("https://hoopsintel.net/api/og?type=scores");
+    expect(toMetaTags(resolveRouteSeo("/archive")!).ogImage).toBe("https://hoopsintel.net/api/og?type=archive");
+    expect(toMetaTags(resolveRouteSeo("/tools/compare")!).ogImage).toBe("https://hoopsintel.net/api/og?type=compare");
+    expect(toMetaTags(resolveRouteSeo("/compare-players")!).ogImage).toBe("https://hoopsintel.net/api/og?type=compare");
+    expect(NOINDEX_PATHS.has("/widgets/analytics")).toBe(true);
+    expect(NOINDEX_PATHS.has("/embed-stats")).toBe(true);
+    expect(STATIC_SITEMAP_PATHS).not.toContain("/widgets/analytics");
+    expect(STATIC_SITEMAP_PATHS).not.toContain("/embed-stats");
   });
 
   it("indexes the draft board (populated weekly, not a stub)", () => {

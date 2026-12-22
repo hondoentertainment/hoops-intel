@@ -23,6 +23,11 @@ function staticPaths() {
     }
   }
   for (const shell of THIN_PLAYER_SHELLS) paths.add(shell.loc);
+  paths.add("/player/chris-paul");
+  const sitemap = readFileSync(join(ROOT, "public/sitemap.xml"), "utf8");
+  for (const match of sitemap.matchAll(/<loc>https:\/\/hoopsintel\.net(\/player\/[^<]+)<\/loc>/g)) {
+    paths.add(match[1]);
+  }
   return [...paths];
 }
 
@@ -119,10 +124,17 @@ function applyHead(template, head) {
   html = setMeta(html, "property", "og:url", head.canonicalUrl);
   html = setMeta(html, "property", "og:type", head.ogType || "website");
   html = setMeta(html, "property", "og:image", head.ogImage);
+  html = setMeta(html, "property", "og:image:type", "image/png");
+  html = setMeta(html, "property", "og:image:width", "1200");
+  html = setMeta(html, "property", "og:image:height", "630");
   html = setMeta(html, "name", "twitter:title", head.title);
   html = setMeta(html, "name", "twitter:description", head.description);
   html = setMeta(html, "name", "twitter:image", head.ogImage);
   html = setCanonical(html, head.canonicalUrl);
+  if (head.rssUrl) {
+    const rss = `<link rel="alternate" type="application/rss+xml" title="${escapeAttr(head.rssTitle || "Hoops Intel")}" href="${escapeAttr(head.rssUrl)}" data-hi-team-rss="1" />`;
+    if (!html.includes(head.rssUrl)) html = html.replace("</head>", `${rss}\n</head>`);
+  }
   const robots = head.noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large";
   html = setMeta(html, "name", "robots", robots);
   if (head.jsonLd) {
@@ -181,15 +193,50 @@ async function main() {
   const serverEntry = join(DIST, "server", "entry-server.js");
   const mod = await import(serverEntry);
   const paths = [...new Set([...staticPaths(), ...mod.dynamicPrerenderPaths()])];
+  let liveCatalog = null;
+  try {
+    liveCatalog = await mod.prepareSsrLiveCatalog(paths);
+    console.log(
+      `[prerender] live ESPN catalog health=${liveCatalog.health ? "ok" : "fallback"} form=${liveCatalog.form.size} teams=${liveCatalog.teamResults.size} standings=${liveCatalog.standings ? "ok" : "fallback"} schedule=${liveCatalog.schedule ? "ok" : "fallback"}`,
+    );
+  } catch (err) {
+    console.warn(`[prerender] live ESPN catalog unavailable: ${err?.stack || err}`);
+    liveCatalog = {
+      health: null,
+      healthAttempted: true,
+      healthFailed: true,
+      form: new Map(),
+      season: new Map(),
+      teamResults: new Map(),
+      standings: null,
+      standingsAttempted: true,
+      standingsFailed: true,
+      schedule: null,
+      scheduleAttempted: true,
+      scheduleFailed: true,
+    };
+  }
   let failed = 0;
   for (const route of paths) {
     try {
-      const body = await mod.render(route);
+      const live =
+        liveCatalog &&
+        (route === "/players" ||
+          route === "/standings" ||
+          route.startsWith("/player/") ||
+          route.startsWith("/team/"))
+          ? mod.snapshotForRoute(route, liveCatalog)
+          : null;
+      const body = await mod.render(route, live);
       const head = mod.headForRoute(route);
-      const page = revealPrerender(applyHead(template, head).replace(
+      let page = revealPrerender(applyHead(template, head).replace(
         '<div id="root"></div>',
         `<div id="root" data-prerendered="1">${body}</div>`,
       ));
+      if (live) {
+        const tag = mod.ssrLiveScriptTag(live);
+        page = page.includes("</body>") ? page.replace("</body>", `${tag}\n</body>`) : `${page}${tag}`;
+      }
       const file = outputFile(route);
       mkdirSync(dirname(file), { recursive: true });
       writeFileSync(file, page);

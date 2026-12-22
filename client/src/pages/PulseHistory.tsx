@@ -1,5 +1,5 @@
 import { useEffect, useState, useMemo } from "react";
-import { getPlayerTrends, getBiggestMovers, moverDirection, type PlayerTrend } from "../lib/pulseHistory";
+import { getPlayerTrends, getBiggestMovers, moverDirection, formatMoverDelta, type PlayerTrend } from "../lib/pulseHistory";
 import { slugify } from "../lib/searchUtils";
 import ToolPageLayout from "../components/ToolPageLayout";
 import { DeskFilterChip } from "../components/enhanced/EnhancedUi";
@@ -93,7 +93,7 @@ function MoverCard({ trend }: { trend: PlayerTrend }) {
         <div className="flex items-center gap-2 mt-0.5">
           <span className="section-label text-xs">{trend.team}</span>
           <span className="mono-data text-xs" style={{ color: direction === "up" ? "#10B981" : "#EF4444" }}>
-            {direction === "up" ? "+" : ""}{Math.abs(trend.weeklyChange)} ranks
+            {formatMoverDelta(trend.weeklyChange)}
           </span>
         </div>
       </div>

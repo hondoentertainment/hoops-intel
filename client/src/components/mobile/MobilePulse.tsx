@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import type { PlayerTrend } from "../../lib/pulseHistory";
+import { formatMoverDelta, type PlayerTrend } from "../../lib/pulseHistory";
 import type { PulseBoardRow } from "../../lib/mobileDesk";
 import { playerSlug } from "../../lib/identity";
 
@@ -231,7 +231,7 @@ function MoverGroup({ title, tone, rows }: { title: string; tone: "up" | "down";
                     {trend.player}
                   </span>
                   <span className="block text-[13px] leading-[18px] font-medium" style={{ color: "var(--hi-ink-secondary,#4A4740)" }}>
-                    {trend.team} · {Math.abs(trend.weeklyChange)} {Math.abs(trend.weeklyChange) === 1 ? "rank" : "ranks"}
+                    {trend.team} · {formatMoverDelta(trend.weeklyChange)}
                   </span>
                 </span>
                 <span className="shrink-0 text-right">

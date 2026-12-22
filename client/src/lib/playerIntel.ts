@@ -5,6 +5,7 @@ import { sentimentData } from "./sentimentData.js";
 import { getAllPlayers } from "./searchUtils.js";
 import { getAllGameCenterGames, makeGameId } from "./gameCenter.js";
 import { canonicalizePlayerName, playerSlug } from "./identity.js";
+import { espnRosterProfile } from "./espnRoster.js";
 
 export interface PlayerIntelResponse {
   slug: string;
@@ -75,7 +76,11 @@ export interface PlayerIntelResponse {
 
 export function findPlayerBySlug(slug: string) {
   const canonical = decodeURIComponent(slug || "").toLowerCase();
-  return getAllPlayers().find((p) => playerSlug(p.name) === canonical) ?? null;
+  const found = getAllPlayers().find((p) => playerSlug(p.name) === canonical) ?? null;
+  if (found) return found;
+  const roster = espnRosterProfile(canonical);
+  if (!roster) return null;
+  return { name: roster.name, teams: roster.team ? [roster.team] : [], mentions: 0 };
 }
 
 /** Injury-wire row from today's edition only — never invents availability. */

@@ -17,6 +17,10 @@ import {
   type PulseBoardSource,
 } from "../../lib/mobileDesk";
 import { pulseEdition } from "../../lib/pulseData";
+import { GameNarrativeView, type NarrativeViewState } from "../GameNarrative";
+import RestContextBadges from "../RestContextBadges";
+import type { MatchupRestContext } from "../../lib/restContext";
+import type { PlayerHealthPayload } from "../../lib/playerHealth";
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--hi-focus,#1D4E89)]";
@@ -237,10 +241,16 @@ export default function MobileGame({
   game,
   leaders,
   notice,
+  narrative,
+  restContext,
+  health,
 }: {
   game: GameCenterResponse;
   leaders: MobileGameLeader[];
   notice?: string;
+  narrative?: NarrativeViewState | null;
+  restContext?: MatchupRestContext | null;
+  health?: PlayerHealthPayload | null;
 }) {
   const [tab, setTab] = useState<GameTab>("recap");
   const [recapOpen, setRecapOpen] = useState(false);
@@ -286,6 +296,12 @@ export default function MobileGame({
           <span className="shrink-0 text-[13px] font-bold" style={{ color: "var(--hi-muted,#686359)" }}>at</span>
           <SideScore abbr={game.home.abbr} record={game.home.record} score={game.home.score} won={homeWon} align="right" />
         </div>
+        <RestContextBadges
+          context={restContext ?? null}
+          health={health}
+          away={game.away.abbr}
+          home={game.home.abbr}
+        />
       </section>
 
       {notice ? (
@@ -330,6 +346,11 @@ export default function MobileGame({
                 {game.series.summary}
               </p>
             ) : null}
+            {narrative && narrative.phase !== "idle" ? (
+              <div className="pt-6">
+                <GameNarrativeView state={narrative} gameId={game.gameId} />
+              </div>
+            ) : null}
             <section className="pt-6">
               <SectionRule title="Leaders" aside={leaders.length > 0 ? "From the ESPN box" : undefined} />
               <LeaderList leaders={leaders.slice(0, 4)} />
@@ -342,9 +363,9 @@ export default function MobileGame({
           <div>
             <SectionRule title="Leaders" aside={leaders.length > 0 ? "From the ESPN box" : undefined} />
             <LeaderList leaders={leaders} />
-            {game.injuries.length > 0 ? (
-              <section className="pt-6">
-                <SectionRule title="Injury wire" />
+            <section className="pt-6" data-testid="mobile-game-injuries">
+              <SectionRule title="Injury report" aside={game.injurySourceLabel} />
+              {game.injuries.length > 0 ? (
                 <ul className="list-none m-0 p-0">
                   {game.injuries.map((injury) => (
                     <li key={`${injury.player}-${injury.team}`} className="border-t py-2.5" style={{ borderColor: "var(--hi-hairline,#E2DDD1)" }}>
@@ -355,12 +376,29 @@ export default function MobileGame({
                         <span className="block text-[13px] leading-[18px] font-medium" style={{ color: "var(--hi-ink-secondary,#4A4740)" }}>
                           {injury.status} · {injury.injury}
                         </span>
+                        {injury.note && injury.note !== injury.injury ? (
+                          <span className="block text-[13px] leading-[18px]" style={{ color: "var(--hi-muted,#686359)" }}>{injury.note}</span>
+                        ) : null}
+                        {injury.returnDate ? (
+                          <span className="block text-[13px] leading-[18px]" style={{ color: "var(--hi-muted,#686359)" }}>
+                            Expected return {injury.returnDate}
+                          </span>
+                        ) : null}
                       </a>
                     </li>
                   ))}
                 </ul>
-              </section>
-            ) : null}
+              ) : (
+                <p className="text-[14px] leading-5" style={{ color: "var(--hi-muted,#686359)" }}>
+                  {game.injurySourceLabel?.startsWith("Live ESPN")
+                    ? "Live ESPN availability does not list anyone for this matchup."
+                    : "Today's injury wire does not list anyone for this matchup."}
+                </p>
+              )}
+              <a href={game.injuryHealthHref || "/player-health"} className={`inline-flex items-center min-h-11 text-[14px] font-semibold ${focusRing}`} style={{ color: "#C8102E" }}>
+                Player health
+              </a>
+            </section>
             <KeepGoing game={game} topName={game.topPerformer || leaders[0]?.name} />
           </div>
         ) : null}

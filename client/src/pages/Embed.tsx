@@ -13,6 +13,13 @@ import { useRoute } from "wouter";
 import PulseWidget from "../components/widgets/PulseWidget";
 import TickerWidget from "../components/widgets/TickerWidget";
 import InjuryWidget from "../components/widgets/InjuryWidget";
+import PowerRankingsWidget from "../components/widgets/PowerRankingsWidget";
+import AwardsLadderWidget from "../components/widgets/AwardsLadderWidget";
+import LeagueLeadersWidget from "../components/widgets/LeagueLeadersWidget";
+import ConferenceStandingsWidget from "../components/widgets/ConferenceStandingsWidget";
+import PlayoffPictureWidget from "../components/widgets/PlayoffPictureWidget";
+import PlayerHealthWidget from "../components/widgets/PlayerHealthWidget";
+import { flagshipHref, hasDeskBacklink, isEmbedWidgetId, type EmbedWidgetId } from "../lib/embedSnippets";
 
 type WidgetSize = "small" | "medium" | "large";
 type WidgetTheme = "dark" | "light";
@@ -81,6 +88,18 @@ function renderWidget(widgetId: string | undefined, theme: WidgetTheme, size: Wi
       return <TickerWidget theme={theme} size={size} />;
     case "injury":
       return <InjuryWidget theme={theme} size={size} />;
+    case "power-rankings":
+      return <PowerRankingsWidget theme={theme} size={size} />;
+    case "awards-ladder":
+      return <AwardsLadderWidget theme={theme} size={size} />;
+    case "league-leaders":
+      return <LeagueLeadersWidget theme={theme} size={size} />;
+    case "conference-standings":
+      return <ConferenceStandingsWidget theme={theme} size={size} />;
+    case "playoff-picture":
+      return <PlayoffPictureWidget theme={theme} size={size} />;
+    case "player-health":
+      return <PlayerHealthWidget theme={theme} size={size} />;
     default:
       return (
         <div
@@ -95,7 +114,7 @@ function renderWidget(widgetId: string | undefined, theme: WidgetTheme, size: Wi
             Widget not available
           </div>
           <p className="text-xs leading-relaxed" style={{ color: theme === "dark" ? "rgba(248,250,252,0.58)" : "rgba(15,23,42,0.65)" }}>
-            Use <strong>pulse</strong>, <strong>ticker</strong>, or <strong>injury</strong> in this URL.&nbsp;
+            Use a listed widget id in this URL.&nbsp;
             Preview snippets at{" "}
             <a href="https://hoopsintel.net/widgets" style={{ color: "var(--hi-accent)" }}>
               /widgets
@@ -109,22 +128,43 @@ function renderWidget(widgetId: string | undefined, theme: WidgetTheme, size: Wi
 
 function EmbedChrome({
   theme,
+  widgetId,
   children,
 }: {
   theme: WidgetTheme;
+  widgetId?: string;
   children: ReactNode;
 }) {
-  const bg = theme === "dark" ? "#111111" : "#ffffff";
-  const foot = theme === "dark" ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.42)";
+  const light = theme === "light";
+  const bg = light ? "#F6F4EF" : "#14120B";
+  const ink = light ? "#686359" : "#F6F4EF";
+  const link = light ? "#C8102E" : "#F6F4EF";
+  const href = widgetId && isEmbedWidgetId(widgetId) ? flagshipHref(widgetId) : "https://hoopsintel.net";
+  const season = Boolean(widgetId && hasDeskBacklink(widgetId));
   return (
-    <div style={{ background: bg, minHeight: "100%", padding: 0, margin: 0 }}>
+    <div style={{ background: bg, minHeight: "100%", padding: season ? 8 : 0, margin: 0, boxSizing: "border-box" }}>
       {children}
-      <div className="text-[10px] py-1 px-2 text-right" style={{ color: foot }}>
-        Powered by{" "}
-        <a href="https://hoopsintel.net" target="_blank" rel="noopener noreferrer" style={{ color: "var(--hi-accent)", textDecoration: "none" }}>
+      {season ? null : (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "flex-end",
+            minHeight: 44,
+            padding: "0 12px",
+            color: link,
+            fontSize: 14,
+            fontFamily: '"Source Serif 4", Palatino, serif',
+            textDecoration: "underline",
+          }}
+        >
+          <span style={{ color: ink, textDecoration: "none", marginRight: 6 }}>Desk by</span>
           Hoops Intel
         </a>
-      </div>
+      )}
     </div>
   );
 }
@@ -155,8 +195,7 @@ export default function Embed() {
   }, [widgetId, mounted, theme, size]);
 
   useEffect(() => {
-    if (!mounted || !widgetId) return;
-    if (widgetId !== "pulse" && widgetId !== "ticker" && widgetId !== "injury") return;
+    if (!mounted || !widgetId || !isEmbedWidgetId(widgetId)) return;
     const payload = JSON.stringify({
       widgetId,
       referrer: typeof document !== "undefined" ? document.referrer ?? "" : "",
@@ -188,11 +227,11 @@ export default function Embed() {
     );
   }
 
-  const needsBoundary = widgetId === "pulse" || widgetId === "ticker" || widgetId === "injury";
+  const needsBoundary = Boolean(widgetId && isEmbedWidgetId(widgetId));
   const body = renderWidget(widgetId, theme, size);
 
   return (
-    <EmbedChrome theme={theme}>
+    <EmbedChrome theme={theme} widgetId={widgetId}>
       {needsBoundary ? (
         <EmbedErrorBoundary widgetId={widgetId} theme={theme}>
           {body}
@@ -203,3 +242,5 @@ export default function Embed() {
     </EmbedChrome>
   );
 }
+
+export type { EmbedWidgetId };
