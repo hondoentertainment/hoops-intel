@@ -64,6 +64,7 @@ import {
   PulseMethodology,
   RefReports,
   Rivals,
+  Scores,
   SeasonPerformance,
   SentimentPulse,
   Standings,
@@ -104,7 +105,7 @@ function ProductAnalytics() {
 }
 
 function pageLoaderLabel(path: string): string {
-  if (path === "/scores" || path.startsWith("/tonight")) return "Loading scores";
+  if (path === "/scores") return "Loading scores";
   if (path === "/pulse" || path.startsWith("/pulse-history")) return "Loading Pulse Index";
   if (path.startsWith("/pick-em") || path === "/picks") return "Loading picks";
   if (path.startsWith("/playoffs")) return "Loading playoffs";
@@ -194,7 +195,7 @@ export default function App() {
         <Suspense fallback={<PageLoader />}>
           <Switch>
             <Route path="/" component={Home} />
-            <Route path="/scores" component={Tonight} />
+            <Route path="/scores" component={Scores} />
             <Route path="/pulse" component={PulseHistory} />
             <Route path="/archive" component={Archive} />
             <Route path="/archive/:date" component={ArchiveDateRedirect} />
