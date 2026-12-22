@@ -655,93 +655,30 @@ export const seasonPerformancePending: OpenDeskReads = [
     "featured": false
   },
   {
-    "gameId": "CHI-MIA-20261221",
-    "date": "2026-12-21",
-    "homeTeam": "MIA",
-    "awayTeam": "CHI",
-    "read": "MIA wins 116-108 — Miami's home court advantage and frontcourt superiority are too much for a Chicago team that has struggled to defend elite interior combinations.",
-    "spread": "MIA -6.0",
+    "gameId": "DAL-GSW-20261222",
+    "date": "2026-12-22",
+    "homeTeam": "GSW",
+    "awayTeam": "DAL",
+    "read": "DAL wins 115-110 — Dallas's superior offensive firepower and Golden State's inconsistent home defense give the Mavericks the edge in a closely contested Chase Center game.",
+    "spread": "DAL -1.0",
     "featured": false
   },
   {
-    "gameId": "DEN-LAC-20261221",
-    "date": "2026-12-21",
-    "homeTeam": "LAC",
-    "awayTeam": "DEN",
-    "read": "DEN wins 116-109 — Denver's offensive depth and superior roster quality give the Nuggets a comfortable road win over a Clippers team on a back-to-back.",
-    "spread": "DEN -4.0",
-    "featured": false
-  },
-  {
-    "gameId": "IND-LAL-20261221",
-    "date": "2026-12-21",
-    "homeTeam": "LAL",
-    "awayTeam": "IND",
-    "read": "LAL wins 118-112 — Los Angeles's defensive depth and home court advantage contain Indiana's up-tempo system in the fourth quarter.",
-    "spread": "LAL -6.5",
+    "gameId": "DET-OKC-20261222",
+    "date": "2026-12-22",
+    "homeTeam": "OKC",
+    "awayTeam": "DET",
+    "read": "DET wins 112-108 — Detroit's depth advantage and OKC's interior vulnerability without Holmgren give the Pistons the edge in a close road game.",
+    "spread": "DET -1.5",
     "featured": true
   },
   {
-    "gameId": "MEM-NOP-20261221",
-    "date": "2026-12-21",
-    "homeTeam": "NOP",
-    "awayTeam": "MEM",
-    "read": "MEM wins 111-103 — Memphis's defensive identity and experience advantage over New Orleans's young core produce a comfortable road win.",
-    "spread": "MEM -3.5",
-    "featured": false
-  },
-  {
-    "gameId": "MIL-SAS-20261221",
-    "date": "2026-12-21",
-    "homeTeam": "SAS",
-    "awayTeam": "MIL",
-    "read": "SAS wins 125-104 — San Antonio's home advantage and Milwaukee's league-worst defense make this a comfortable Spurs outcome.",
-    "spread": "SAS -11.5",
-    "featured": false
-  },
-  {
-    "gameId": "NYK-CLE-20261221",
-    "date": "2026-12-21",
-    "homeTeam": "CLE",
-    "awayTeam": "NYK",
-    "read": "NYK wins 108-104 — New York's depth advantage and Cleveland's thin margin after last night's grinding win give the Knicks the edge in a close game.",
-    "spread": "NYK -1.5",
-    "featured": false
-  },
-  {
-    "gameId": "PHI-CHA-20261221",
-    "date": "2026-12-21",
-    "homeTeam": "CHA",
-    "awayTeam": "PHI",
-    "read": "PHI wins 115-108 — Philadelphia's superior roster depth and offensive sophistication are too much for a Charlotte team that has struggled to defend elite Eastern offenses.",
-    "spread": "PHI -5.5",
-    "featured": false
-  },
-  {
-    "gameId": "PHX-MIN-20261221",
-    "date": "2026-12-21",
-    "homeTeam": "MIN",
-    "awayTeam": "PHX",
-    "read": "MIN wins 112-107 — Minnesota's defensive infrastructure limits Phoenix's secondary scoring and contains Booker in the fourth quarter.",
-    "spread": "MIN -4.5",
-    "featured": false
-  },
-  {
-    "gameId": "POR-BRK-20261221",
-    "date": "2026-12-21",
-    "homeTeam": "BRK",
-    "awayTeam": "POR",
-    "read": "POR wins 112-107 — Portland's veteran experience and superior roster depth give the Blazers the edge in a close Brooklyn road game.",
-    "spread": "POR -2.0",
-    "featured": false
-  },
-  {
-    "gameId": "SAC-ORL-20261221",
-    "date": "2026-12-21",
-    "homeTeam": "ORL",
-    "awayTeam": "SAC",
-    "read": "ORL wins 109-96 — Orlando's defensive identity and home court advantage are too much for a Sacramento team that has struggled to generate consistent halfcourt offense against top-15 defenses.",
-    "spread": "ORL -6.5",
+    "gameId": "TOR-WAS-20261222",
+    "date": "2026-12-22",
+    "homeTeam": "WAS",
+    "awayTeam": "TOR",
+    "read": "TOR wins 108-103 — Toronto's slightly superior roster depth and Washington's inconsistent home offense give the Raptors the edge in a tight Capital One Arena game.",
+    "spread": "TOR -1.5",
     "featured": false
   }
 ];

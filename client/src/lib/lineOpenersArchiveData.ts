@@ -15,67 +15,25 @@ export interface LineOpenerArchiveEdition {
 /** Recent opener (and optional closer) snapshots for Betting Intel history. */
 export const lineOpenersArchive: LineOpenerArchiveEdition[] = [
   {
-    editionDate: "December 21, 2026",
+    editionDate: "December 22, 2026",
     games: [
       {
-        awayTeam: "IND",
-        homeTeam: "LAL",
-        openingSpread: "LAL -6.5",
-        closingSpread: "LAL -6.5",
+        awayTeam: "DET",
+        homeTeam: "OKC",
+        openingSpread: "DET -1.5",
+        closingSpread: "DET -1.5",
       },
       {
-        awayTeam: "MIL",
-        homeTeam: "SAS",
-        openingSpread: "SAS -11.5",
-        closingSpread: "SAS -11.5",
+        awayTeam: "DAL",
+        homeTeam: "GSW",
+        openingSpread: "DAL -1.0",
+        closingSpread: "DAL -1.0",
       },
       {
-        awayTeam: "PHX",
-        homeTeam: "MIN",
-        openingSpread: "MIN -4.5",
-        closingSpread: "MIN -4.5",
-      },
-      {
-        awayTeam: "CHI",
-        homeTeam: "MIA",
-        openingSpread: "MIA -6.0",
-        closingSpread: "MIA -6.0",
-      },
-      {
-        awayTeam: "MEM",
-        homeTeam: "NOP",
-        openingSpread: "MEM -3.5",
-        closingSpread: "MEM -3.5",
-      },
-      {
-        awayTeam: "NYK",
-        homeTeam: "CLE",
-        openingSpread: "NYK -1.5",
-        closingSpread: "NYK -1.5",
-      },
-      {
-        awayTeam: "POR",
-        homeTeam: "BRK",
-        openingSpread: "POR -2.0",
-        closingSpread: "POR -2.0",
-      },
-      {
-        awayTeam: "PHI",
-        homeTeam: "CHA",
-        openingSpread: "PHI -5.5",
-        closingSpread: "PHI -5.5",
-      },
-      {
-        awayTeam: "SAC",
-        homeTeam: "ORL",
-        openingSpread: "ORL -6.5",
-        closingSpread: "ORL -6.5",
-      },
-      {
-        awayTeam: "DEN",
-        homeTeam: "LAC",
-        openingSpread: "DEN -4.0",
-        closingSpread: "DEN -4.0",
+        awayTeam: "TOR",
+        homeTeam: "WAS",
+        openingSpread: "TOR -1.5",
+        closingSpread: "TOR -1.5",
       }
     ],
   }
