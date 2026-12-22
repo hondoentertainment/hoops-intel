@@ -40,4 +40,31 @@ describe("homepage copy budgets", () => {
     expect(framedList.endsWith("3 steals")).toBe(false);
     expect(framedList.endsWith("3 steals.")).toBe(false);
   });
+
+  it("keeps player initials and suffixes when the dek is already inside budget", () => {
+    expect(frameHomepageDek("P.J. Washington scored 30 points as Dallas beat Denver.")).toBe(
+      "P.J. Washington scored 30 points as Dallas beat Denver.",
+    );
+    expect(frameHomepageDek("Tim Hardaway Jr. scored 25 points as Denver beat Dallas.")).toBe(
+      "Tim Hardaway Jr. scored 25 points as Denver beat Dallas.",
+    );
+  });
+
+  it("does not treat initials or Jr. as the end of an overlong dek", () => {
+    const pj =
+      "P.J. Washington scored 30 points as Dallas beat Denver, while Nikola Jokic posted 28 points, 12 rebounds, and 9 assists in a road win at Minnesota that kept the Nuggets in the West race.";
+    const jr =
+      "Tim Hardaway Jr. scored 25 points as Denver beat Dallas, while Nikola Jokic posted 28 points, 12 rebounds, and 9 assists in a road win at Minnesota that kept the Nuggets in the West race.";
+    expect(pj.length).toBeGreaterThan(HOMEPAGE_DEK_MAX);
+    expect(jr.length).toBeGreaterThan(HOMEPAGE_DEK_MAX);
+
+    const framedPj = frameHomepageDek(pj);
+    const framedJr = frameHomepageDek(jr);
+    expect(framedPj.startsWith("P.J. Washington")).toBe(true);
+    expect(framedJr.startsWith("Tim Hardaway Jr.")).toBe(true);
+    expect(framedPj).not.toBe("P.J.");
+    expect(framedJr).not.toBe("Tim Hardaway Jr.");
+    expect(framedPj).toMatch(/[.!?]$/);
+    expect(framedJr).toMatch(/[.!?]$/);
+  });
 });

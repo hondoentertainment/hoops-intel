@@ -42,6 +42,20 @@ function punctuateClause(text: string): string {
   return /[.!?]$/.test(value) ? value : `${value}.`;
 }
 
+const SENTENCE_ABBREVIATION = /(?:^|[\s("'])(?:[A-Z]\.)+$|(?:^|[\s("'])(?:Jr|Sr|Mr|Mrs|Ms|Dr|St)\.$/i;
+
+function firstSentenceOf(text: string): string {
+  for (let i = 0; i < text.length; i += 1) {
+    const mark = text[i];
+    if (mark !== "." && mark !== "!" && mark !== "?") continue;
+    const next = text[i + 1];
+    if (next && !/\s/.test(next)) continue;
+    if (mark === "." && SENTENCE_ABBREVIATION.test(text.slice(0, i + 1))) continue;
+    return text.slice(0, i + 1).trim();
+  }
+  return text;
+}
+
 function lastClauseBreak(text: string, max: number, minPrefer: number): number {
   let best = -1;
   for (const sep of DEK_CLAUSE_BREAKS) {
@@ -61,7 +75,7 @@ export function frameHomepageDek(subhead: string): string {
   const trimmed = subhead.trim();
   if (trimmed.length <= HOMEPAGE_DEK_MAX) return trimmed;
 
-  const firstSentence = trimmed.split(/(?<=[.!?])\s+/)[0] ?? trimmed;
+  const firstSentence = firstSentenceOf(trimmed);
   if (firstSentence.length <= HOMEPAGE_DEK_MAX) return firstSentence;
 
   const clauseAt = lastClauseBreak(firstSentence, HOMEPAGE_DEK_MAX, 72);
