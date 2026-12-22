@@ -102,7 +102,7 @@ export default function MobileHomeDesk({
         >
           {frameHomepageHeadline(narrative.headline)}
         </h1>
-        <p className="hi-dek-clamp text-[16px] leading-6" style={{ fontFamily: "var(--hi-font-display)", color: "var(--hi-muted,#686359)" }}>
+        <p className="text-[16px] leading-6" style={{ fontFamily: "var(--hi-font-display)", color: "var(--hi-muted,#686359)" }}>
           {frameHomepageDek(narrative.subhead)}
         </p>
         <p className="text-[13px] leading-[18px] font-medium" style={{ color: "var(--hi-muted,#686359)" }}>

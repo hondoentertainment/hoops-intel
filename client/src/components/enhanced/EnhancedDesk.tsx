@@ -429,7 +429,7 @@ export default function EnhancedDesk({ showMyPulse }: { showMyPulse: boolean }) 
             <h1 className="editorial-heading hi-title text-[var(--hi-text,#14120B)] text-[1.75rem] leading-tight md:text-[2.75rem] md:leading-[1.12]">
               {frameHomepageHeadline(narrative.headline)}
             </h1>
-            <p className="hi-lede hi-dek-clamp">{frameHomepageDek(narrative.subhead)}</p>
+            <p className="hi-lede">{frameHomepageDek(narrative.subhead)}</p>
           </div>
           <DeskPanel id="camp-intel" kicker="Before the slate" hint="Camp intel · storylines before tip-offs return">
             <div className="hidden md:flex flex-col gap-3">
@@ -489,7 +489,7 @@ export default function EnhancedDesk({ showMyPulse }: { showMyPulse: boolean }) 
             <h1 className="editorial-heading hi-title text-[var(--hi-text,#14120B)] text-[2rem] leading-tight md:text-[2.75rem] md:leading-[1.12]">
               {frameHomepageHeadline(narrative.headline)}
             </h1>
-            <p className="hi-lede hi-dek-clamp text-[1.05rem] leading-7" style={{ color: "var(--hi-muted,#686359)" }}>
+            <p className="hi-lede text-[1.05rem] leading-7" style={{ color: "var(--hi-muted,#686359)" }}>
               {frameHomepageDek(narrative.subhead)}
             </p>
             <p className="text-sm" style={{ color: "var(--hi-muted,#686359)" }}>

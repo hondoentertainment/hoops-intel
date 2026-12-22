@@ -222,7 +222,7 @@ function HeroSection({ showMyPulse }: { showMyPulse: boolean }) {
           <h1 className="display-heading text-white mb-4" style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)" }}>
             {frameHomepageHeadline(narrative.headline)}
           </h1>
-          <p className="hi-dek-clamp text-base mb-4 max-w-2xl leading-relaxed" style={{ color: "var(--hi-muted,#5c5c58)" }}>
+          <p className="text-base mb-4 max-w-2xl leading-relaxed" style={{ color: "var(--hi-muted,#5c5c58)" }}>
             {finalsOn
               ? `${frameHomepageDek(narrative.subhead)} Follow the championship series on the Finals desk — live scores, series intel, and Pulse scoped to the last two teams standing.`
               : frameHomepageDek(narrative.subhead)}

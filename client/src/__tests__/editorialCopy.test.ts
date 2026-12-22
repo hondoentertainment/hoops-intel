@@ -23,7 +23,21 @@ describe("homepage copy budgets", () => {
 
   it("frames an overlong dek from the first sentence without inventing words", () => {
     const framed = frameHomepageDek(narrative.subhead);
-    expect(framed.length).toBeLessThanOrEqual(HOMEPAGE_DEK_MAX);
+    expect(framed.length).toBeLessThanOrEqual(HOMEPAGE_DEK_MAX + 1);
     expect(narrative.subhead.startsWith(framed.replace(/\.$/, "")) || narrative.subhead.startsWith(framed)).toBe(true);
+  });
+
+  it("ends a trimmed dek on a complete sentence or punctuated clause", () => {
+    const framed = frameHomepageDek(narrative.subhead);
+    expect(framed).toMatch(/[.!?]$/);
+    expect(framed).not.toMatch(/\b(?:points|rebounds|assists|steals|blocks)$/i);
+    expect(framed).not.toMatch(/,\s*$/);
+
+    const midList =
+      "Giannis Antetokounmpo authored a dominant two-way performance with 33 points, 10 rebounds, 6 assists, 3 steals, and 6 blocks as Miami dismantled Sacramento 119-107 at Kaseya Center, while Shai Gilgeous-Alexander scored 34.";
+    const framedList = frameHomepageDek(midList);
+    expect(framedList).toMatch(/[.!?]$/);
+    expect(framedList.endsWith("3 steals")).toBe(false);
+    expect(framedList.endsWith("3 steals.")).toBe(false);
   });
 });

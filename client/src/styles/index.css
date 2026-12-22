@@ -1739,13 +1739,6 @@ html.light [class*="placeholder-white"]::placeholder {
   padding: 0 0 0.5rem;
 }
 
-.hi-dek-clamp {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  overflow: hidden;
-}
-
 .hi-last-night-rail {
   display: flex;
   flex-direction: column;
