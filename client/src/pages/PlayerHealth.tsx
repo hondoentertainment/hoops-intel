@@ -42,6 +42,7 @@ const ACCENT = "#C8102E";
 const INK = "#14120B";
 const CARD = "#FFFFFF";
 const cardPad = { padding: "14px 16px" } as const;
+const kpiPad = { padding: "10px 14px" } as const;
 const controlPad = { padding: "0 14px" } as const;
 
 function readSearch(): URLSearchParams {
@@ -127,6 +128,19 @@ function PlayerLink({ player }: { player: PlayerHealthPlayer }) {
   );
 }
 
+function TeamChip({ abbr, color = INK }: { abbr: string; color?: string }) {
+  return (
+    <a
+      href={`/team/${abbr.toLowerCase()}`}
+      className={`hi-team-chip ${focusRing}`}
+      style={{ color }}
+      data-testid="player-health-team-chip"
+    >
+      {abbr}
+    </a>
+  );
+}
+
 function ListedPlayerRow({ player }: { player: PlayerHealthPlayer }) {
   return (
     <li className="flex flex-col gap-1 min-w-0" style={{ borderTop: "1px solid #E4E0D6", padding: "10px 0" }}>
@@ -165,9 +179,7 @@ function TeamHealthColumn({
       <div className="flex items-center gap-2 min-w-0">
         <TeamLogo team={side.abbr} size={28} />
         <div className="min-w-0">
-          <a href={`/team/${side.abbr.toLowerCase()}`} className={`font-semibold underline ${focusRing}`} style={{ color: INK }}>
-            {side.abbr}
-          </a>
+          <TeamChip abbr={side.abbr} />
           <p className="text-xs truncate" style={{ color: MUTED }}>
             {side.name}
           </p>
@@ -262,7 +274,7 @@ function GameCard({ game }: { game: PlayerHealthGame }) {
 
 function Kpi({ label, value }: { label: string; value: number | string }) {
   return (
-    <div className="min-w-0 min-h-[5.5rem] rounded-xl flex flex-col justify-between" style={{ background: CARD, border: `1px solid ${BORDER}`, ...cardPad }}>
+    <div className="min-w-0 min-h-[4.75rem] rounded-xl flex flex-col justify-between" style={{ background: CARD, border: `1px solid ${BORDER}`, ...kpiPad }}>
       <p className="text-[11px] font-bold uppercase tracking-[0.08em] leading-4" style={{ color: MUTED }}>
         {label}
       </p>
@@ -616,9 +628,7 @@ function PlayersView({
             <div className="flex flex-wrap items-center gap-2 min-w-0">
               <PlayerLink player={player} />
               <StatusBadge status={player.status} />
-              <a href={`/team/${player.teamAbbr.toLowerCase()}`} className={`text-sm underline ${focusRing}`} style={{ color: MUTED }}>
-                {player.teamAbbr}
-              </a>
+              <TeamChip abbr={player.teamAbbr} color={MUTED} />
             </div>
             {isListedStatus(player.status) ? (
               <p className="text-sm break-words" style={{ color: MUTED }}>
@@ -674,7 +684,7 @@ export default function PlayerHealth() {
       breadcrumbs={[{ label: "Today's desk", href: "/" }, { label: "Injuries", href: "/injuries" }, { label: "Player health" }]}
       maxWidth="full"
     >
-      <div className="flex flex-col gap-4 min-w-0 overflow-x-hidden" data-testid="player-health-page">
+      <div className="flex flex-col gap-3 min-w-0 overflow-x-hidden" data-testid="player-health-page">
         {data?.warnings?.length ? (
           <p
             className="text-sm rounded-xl"

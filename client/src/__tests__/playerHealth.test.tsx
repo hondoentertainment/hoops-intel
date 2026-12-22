@@ -160,6 +160,9 @@ describe("PlayerHealth page", () => {
     expect(screen.getByRole("tab", { name: "By Game" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByText("Active Players")).toBeInTheDocument();
     expect(screen.getByText("ATL @ BOS")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "ATL" })).toHaveAttribute("href", "/team/atl");
+    expect(screen.getByRole("link", { name: "ATL" })).toHaveClass("hi-team-chip");
+    expect(screen.getByRole("link", { name: "BOS" })).toHaveClass("hi-team-chip");
     expect(screen.getByRole("link", { name: "Trae Young" })).toHaveAttribute("href", "/player/trae-young");
     expect(screen.getByTestId("share-kit")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Copy Reddit table" })).toBeInTheDocument();
