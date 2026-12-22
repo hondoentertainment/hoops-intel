@@ -140,6 +140,198 @@ for (const vp of LAYOUT_VIEWPORTS) {
   });
 }
 
+const PLAYER_HEALTH_FIXTURE = {
+  updatedAt: "2026-12-20T18:00:00.000Z",
+  requestedDate: "20261220",
+  slateDate: "20261220",
+  slateNotice: null,
+  warnings: [],
+  summary: {
+    totalActive: 4,
+    healthy: 2,
+    listed: 2,
+    out: 1,
+    dayToDay: 1,
+    statusCounts: { Healthy: 2, Out: 1, "Day-to-Day": 1 },
+    injuryTypeCounts: { Knee: 1, Ankle: 1 },
+  },
+  teams: [
+    {
+      abbr: "ATL",
+      name: "Atlanta Hawks",
+      conference: "East",
+      availabilityPct: 50,
+      healthyCount: 1,
+      injuredCount: 1,
+      outCount: 1,
+      dtdCount: 0,
+      activeCount: 2,
+    },
+    {
+      abbr: "BOS",
+      name: "Boston Celtics",
+      conference: "East",
+      availabilityPct: 50,
+      healthyCount: 1,
+      injuredCount: 1,
+      outCount: 0,
+      dtdCount: 1,
+      activeCount: 2,
+    },
+  ],
+  players: [
+    {
+      id: "101",
+      name: "Trae Young",
+      slug: "trae-young",
+      teamAbbr: "ATL",
+      teamName: "Atlanta Hawks",
+      conference: "East",
+      position: "G",
+      status: "Out",
+      injuryType: "Knee",
+      shortComment: "Young is out.",
+      returnDate: "2026-12-28",
+    },
+    {
+      id: "102",
+      name: "Dyson Daniels",
+      slug: "dyson-daniels",
+      teamAbbr: "ATL",
+      teamName: "Atlanta Hawks",
+      conference: "East",
+      position: "G",
+      status: "Healthy",
+      injuryType: null,
+      shortComment: null,
+      returnDate: null,
+    },
+    {
+      id: "202",
+      name: "Jayson Tatum",
+      slug: "jayson-tatum",
+      teamAbbr: "BOS",
+      teamName: "Boston Celtics",
+      conference: "East",
+      position: "G",
+      status: "Day-to-Day",
+      injuryType: "Ankle",
+      shortComment: "Tatum is questionable.",
+      returnDate: "2026-12-21",
+    },
+    {
+      id: "203",
+      name: "Jaylen Brown",
+      slug: "jaylen-brown",
+      teamAbbr: "BOS",
+      teamName: "Boston Celtics",
+      conference: "East",
+      position: "G",
+      status: "Healthy",
+      injuryType: null,
+      shortComment: null,
+      returnDate: null,
+    },
+  ],
+  games: [
+    {
+      id: "ATL-BOS-20261220",
+      espnId: "401",
+      status: "7:00 PM ET",
+      tipoff: "2026-12-20T20:00:00.000Z",
+      broadcast: "ESPN",
+      away: {
+        abbr: "ATL",
+        name: "Atlanta Hawks",
+        conference: "East",
+        healthyCount: 1,
+        injuredCount: 1,
+        outCount: 1,
+        dtdCount: 0,
+        listedPlayers: [
+          {
+            id: "101",
+            name: "Trae Young",
+            slug: "trae-young",
+            teamAbbr: "ATL",
+            teamName: "Atlanta Hawks",
+            conference: "East",
+            position: "G",
+            status: "Out",
+            injuryType: "Knee",
+            shortComment: "Young is out.",
+            returnDate: "2026-12-28",
+          },
+        ],
+        healthyPlayers: [
+          {
+            id: "102",
+            name: "Dyson Daniels",
+            slug: "dyson-daniels",
+            teamAbbr: "ATL",
+            teamName: "Atlanta Hawks",
+            conference: "East",
+            position: "G",
+            status: "Healthy",
+            injuryType: null,
+            shortComment: null,
+            returnDate: null,
+          },
+        ],
+      },
+      home: {
+        abbr: "BOS",
+        name: "Boston Celtics",
+        conference: "East",
+        healthyCount: 1,
+        injuredCount: 1,
+        outCount: 0,
+        dtdCount: 1,
+        listedPlayers: [
+          {
+            id: "202",
+            name: "Jayson Tatum",
+            slug: "jayson-tatum",
+            teamAbbr: "BOS",
+            teamName: "Boston Celtics",
+            conference: "East",
+            position: "G",
+            status: "Day-to-Day",
+            injuryType: "Ankle",
+            shortComment: "Tatum is questionable.",
+            returnDate: "2026-12-21",
+          },
+        ],
+        healthyPlayers: [
+          {
+            id: "203",
+            name: "Jaylen Brown",
+            slug: "jaylen-brown",
+            teamAbbr: "BOS",
+            teamName: "Boston Celtics",
+            conference: "East",
+            position: "G",
+            status: "Healthy",
+            injuryType: null,
+            shortComment: null,
+            returnDate: null,
+          },
+        ],
+      },
+    },
+  ],
+};
+
+async function stubPlayerHealth(page: Page) {
+  await page.route("**/api/player-health**", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify(PLAYER_HEALTH_FIXTURE),
+    });
+  });
+}
+
 async function paddingBox(page: Page, locator: ReturnType<Page["locator"]>) {
   return locator.evaluate((node) => {
     const cs = getComputedStyle(node);
@@ -209,6 +401,7 @@ for (const vp of TOUCH_VIEWPORTS) {
         expect(eastBox.paddingRight).toBeGreaterThanOrEqual(12);
       }
 
+      await stubPlayerHealth(page);
       await page.goto("/player-health", { waitUntil: "domcontentloaded" });
       await settle(page);
       const healthSearch = page.getByPlaceholder("Search team or player");
@@ -229,6 +422,7 @@ for (const vp of TOUCH_VIEWPORTS) {
     });
 
     test("player-health team chips meet the 44px floor", async ({ page }) => {
+      await stubPlayerHealth(page);
       await page.goto("/player-health", { waitUntil: "domcontentloaded" });
       await settle(page);
       const chips = page.getByTestId("player-health-team-chip");
@@ -293,6 +487,7 @@ test.describe("mobile tab-bar overlap guard @ 375px", () => {
 
   for (const route of TABBAR_ROUTES) {
     test(`${route} keeps controls clear of the tab bar`, async ({ page }) => {
+      if (route === "/player-health") await stubPlayerHealth(page);
       await page.goto(route, { waitUntil: "domcontentloaded" });
       await settle(page);
       await page.waitForTimeout(400);
