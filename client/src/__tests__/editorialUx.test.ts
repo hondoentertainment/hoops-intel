@@ -42,6 +42,8 @@ describe("editorial UX primitives", () => {
     expect(css).toContain(".hi-empty-card");
     expect(css).toContain(".hi-hub-next");
     expect(css).toContain(".hi-hub-more-menu");
+    expect(css).toContain('.hi-hub-more-menu[data-placement="up"]');
+    expect(css).toMatch(/\.hi-hub-more-menu[\s\S]{0,280}overflow-y: auto/);
     expect(css).toMatch(/\.hi-empty-card[\s\S]{0,180}padding: 1rem 1\.25rem/);
     expect(css).toMatch(/\.hi-hub-next[\s\S]{0,120}margin-top: 0\.75rem/);
     expect(css).toContain(".rounded-full.px-4");
