@@ -108,6 +108,30 @@ describe("phone team helpers", () => {
     expect(phoneTeamResult("SAS", fixture)).toBeNull();
   });
 
+  it("puts the away team first on its own phone card and links the recap", () => {
+    const memFinal = {
+      awayTeam: "MEM",
+      homeTeam: "LAL",
+      awayScore: 112,
+      homeScore: 108,
+      gameId: "MEM-LAL-20261214",
+      topPerformer: "Ja Morant",
+      topLine: "28 PTS · 8 AST",
+      recap: "Morant led Memphis past Los Angeles.",
+    };
+    expect(phoneTeamResult("MEM", memFinal)).toMatchObject({
+      result: "W",
+      scoreLine: "MEM 112, LAL 108",
+      href: "/game/MEM-LAL-20261214",
+      leader: "Ja Morant · 28 PTS · 8 AST",
+    });
+    expect(phoneTeamResult("LAL", memFinal)).toMatchObject({
+      result: "L",
+      scoreLine: "LAL 108, MEM 112",
+      href: "/game/MEM-LAL-20261214",
+    });
+  });
+
   it("lists archive headlines that were passed in", () => {
     const items = phoneArchiveItems(
       [
