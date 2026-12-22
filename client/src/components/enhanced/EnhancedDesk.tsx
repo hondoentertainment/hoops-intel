@@ -254,7 +254,7 @@ export function TonightGamesEntry({ games }: { games: TonightGameLink[] }) {
             <li key={game.gameId} data-testid="tonight-game-link" className="min-w-0">
               <a
                 href={game.href}
-                className="flex flex-col gap-2 rounded-xl border px-4 py-3 min-h-[137px]"
+                className="hi-tonight-card flex flex-col gap-2 rounded-xl border min-h-[137px]"
                 style={{
                   background: "var(--hi-surface,#fff)",
                   borderColor: game.featured ? "var(--hi-brand,#C8102E)" : "var(--hi-control-border,#827C70)",
@@ -333,6 +333,37 @@ export function EnhancedTicker() {
   );
 }
 
+export function FinalScoreLink({ game }: { game: (typeof gameResults)[number] }) {
+  const awayWon = game.awayScore > game.homeScore;
+  const homeWon = game.homeScore > game.awayScore;
+  return (
+    <a href={`/game/${game.gameId}`} className="hi-last-night-row block">
+      <span className="flex items-center justify-between gap-3 min-h-[26px]">
+        <span className="flex items-center gap-2 min-w-0">
+          <TeamLogo team={game.awayTeam} size={26} />
+          <span className={`text-[15px] ${awayWon ? "font-bold" : "font-medium"}`}>{game.awayTeam}</span>
+        </span>
+        <span className={`hi-stat text-lg ${awayWon ? "font-bold" : ""}`}>{game.awayScore}</span>
+      </span>
+      <span className="flex items-center justify-between gap-3 min-h-[26px] mt-1">
+        <span className="flex items-center gap-2 min-w-0">
+          <TeamLogo team={game.homeTeam} size={26} />
+          <span className={`text-[15px] ${homeWon ? "font-bold" : "font-medium"}`}>{game.homeTeam}</span>
+        </span>
+        <span className={`hi-stat text-lg ${homeWon ? "font-bold" : ""}`}>{game.homeScore}</span>
+      </span>
+      <span className="mt-2 flex items-center justify-between gap-3">
+        <span className="text-xs" style={{ color: "var(--hi-muted,#686359)" }}>
+          {finalCaption(game)}
+        </span>
+        <span className="text-xs font-semibold" style={{ color: "var(--hi-brand,#C8102E)" }}>
+          Recap →
+        </span>
+      </span>
+    </a>
+  );
+}
+
 const LAST_NIGHT_RAIL_ROWS = 6;
 
 function LastNightRail() {
@@ -347,7 +378,7 @@ function LastNightRail() {
       className="hi-last-night-rail w-full lg:w-[400px] shrink-0 rounded-xl border overflow-hidden"
       style={{ background: "var(--hi-surface,#fff)", borderColor: "var(--hi-control-border,#827C70)" }}
     >
-      <div className="flex items-center justify-between gap-3 px-5 min-h-11 border-b" style={{ borderColor: "var(--hi-hairline,#E4E0D6)" }}>
+      <div className="hi-last-night-header flex items-center justify-between gap-3 min-h-11 border-b" style={{ borderColor: "var(--hi-hairline,#E4E0D6)" }}>
         <h2 id="last-night-rail-title" className="text-xs font-bold uppercase tracking-[0.1em]" style={{ color: "var(--hi-text,#14120B)" }}>
           Last night · {finals.length} {finals.length === 1 ? "final" : "finals"}
         </h2>
@@ -357,41 +388,14 @@ function LastNightRail() {
       </div>
       {finals.length > 0 ? (
         <ul className="hi-last-night-list m-0 p-0 list-none" data-clipped={clipped ? "true" : "false"}>
-          {visibleFinals.map((game) => {
-            const awayWon = game.awayScore > game.homeScore;
-            const homeWon = game.homeScore > game.awayScore;
-            return (
-              <li key={game.gameId} className="border-b last:border-b-0" style={{ borderColor: "var(--hi-hairline,#E4E0D6)" }}>
-                <a href={`/game/${game.gameId}`} className="hi-last-night-row block">
-                  <span className="flex items-center justify-between gap-3 min-h-[26px]">
-                    <span className="flex items-center gap-2 min-w-0">
-                      <TeamLogo team={game.awayTeam} size={26} />
-                      <span className={`text-[15px] ${awayWon ? "font-bold" : "font-medium"}`}>{game.awayTeam}</span>
-                    </span>
-                    <span className={`hi-stat text-lg ${awayWon ? "font-bold" : ""}`}>{game.awayScore}</span>
-                  </span>
-                  <span className="flex items-center justify-between gap-3 min-h-[26px] mt-1">
-                    <span className="flex items-center gap-2 min-w-0">
-                      <TeamLogo team={game.homeTeam} size={26} />
-                      <span className={`text-[15px] ${homeWon ? "font-bold" : "font-medium"}`}>{game.homeTeam}</span>
-                    </span>
-                    <span className={`hi-stat text-lg ${homeWon ? "font-bold" : ""}`}>{game.homeScore}</span>
-                  </span>
-                  <span className="mt-2 flex items-center justify-between gap-3">
-                    <span className="text-xs" style={{ color: "var(--hi-muted,#686359)" }}>
-                      {finalCaption(game)}
-                    </span>
-                    <span className="text-xs font-semibold" style={{ color: "var(--hi-brand,#C8102E)" }}>
-                      Recap →
-                    </span>
-                  </span>
-                </a>
-              </li>
-            );
-          })}
+          {visibleFinals.map((game) => (
+            <li key={game.gameId} className="border-b last:border-b-0" style={{ borderColor: "var(--hi-hairline,#E4E0D6)" }}>
+              <FinalScoreLink game={game} />
+            </li>
+          ))}
         </ul>
       ) : (
-        <p className="px-5 py-6 text-sm" style={{ color: "var(--hi-muted,#686359)" }}>
+        <p className="hi-last-night-empty text-sm" style={{ color: "var(--hi-muted,#686359)" }}>
           No finals in this edition.
         </p>
       )}
@@ -503,8 +507,8 @@ export default function EnhancedDesk({ showMyPulse }: { showMyPulse: boolean }) 
               </EnhancedButton>
             </div>
             {statLeaders.length > 0 ? (
-              <section aria-labelledby="quick-hits-title" className="mt-4 pt-4 border-t" style={{ borderColor: "var(--hi-hairline,#E4E0D6)" }}>
-                <h2 id="quick-hits-title" className="text-xs font-bold uppercase tracking-[0.1em] mb-3" style={{ color: "var(--hi-muted,#686359)" }}>
+              <section aria-labelledby="quick-hits-title" className="hi-quick-hits border-t" style={{ borderColor: "var(--hi-hairline,#E4E0D6)" }}>
+                <h2 id="quick-hits-title" className="text-xs font-bold uppercase tracking-[0.1em]" style={{ color: "var(--hi-muted,#686359)" }}>
                   Quick hits
                 </h2>
                 <ol className="m-0 p-0 list-none flex flex-col gap-2">

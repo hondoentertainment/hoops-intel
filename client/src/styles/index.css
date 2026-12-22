@@ -1563,6 +1563,42 @@ html.light [class*="text-sky-"] {
   }
 }
 
+/* Keep score and slate insets above the unlayered reset, without changing
+   the height budget of the six-row homepage rail. */
+.hi-last-night-header {
+  padding-inline: 1.25rem;
+}
+
+.hi-last-night-empty {
+  padding: 1.5rem 1.25rem;
+}
+
+.hi-quick-hits {
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+
+.hi-quick-hits > h2 {
+  margin-bottom: 0.75rem;
+}
+
+.hi-tonight-card {
+  padding: 0.75rem 1rem;
+}
+
+.hi-tonight-card .ml-auto {
+  margin-left: auto;
+}
+
+[data-testid="mobile-home"] > .px-4 {
+  padding-inline: 1rem;
+}
+
+[data-testid="mobile-last-night"] a,
+[data-testid="mobile-tonight-strip"] a {
+  padding-inline: 0.75rem;
+}
+
 .hi-tonight-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

@@ -25,7 +25,7 @@ const LOADERS: Record<string, () => Promise<PageModule>> = {
   awards: () => import("./pages/AwardRaces"),
   leagueLeaders: () => import("./pages/LeagueLeaders"),
   tonight: () => import("./pages/Tonight"),
-  scores: () => import("./pages/Tonight"),
+  scores: () => import("./pages/Scores"),
   players: () => import("./pages/Players"),
   trivia: () => import("./pages/Trivia"),
   eightyTwo: () => import("./pages/EightyTwoZero"),

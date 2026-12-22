@@ -6,7 +6,7 @@ type Importer = () => Promise<unknown>;
 
 const STATIC_IMPORTERS: Record<string, Importer> = {
   "/": () => import("../pages/Home"),
-  "/scores": () => import("../pages/Tonight"),
+  "/scores": () => import("../pages/Scores"),
   "/pulse": () => import("../pages/PulseHistory"),
   "/archive": () => import("../pages/Archive"),
   "/pulse-history": () => import("../pages/PulseHistory"),
