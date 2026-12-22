@@ -33,6 +33,11 @@ describe("editorial UX primitives", () => {
     expect(css).toContain(".ask-inflow-cta");
     expect(css).toContain(".hi-search-trigger");
     expect(css).toContain(".hi-callout-stack");
+    expect(css).toContain(".hi-team-chip");
+    expect(css).toContain(".hi-sort-btn");
+    expect(css).toMatch(/\.hi-team-chip[\s\S]{0,220}min-height: 44px/);
+    expect(css).toMatch(/\.hi-sort-btn[\s\S]{0,220}min-width: 44px/);
+    expect(css).toMatch(/\.hi-masthead-word[\s\S]{0,180}min-height: 44px/);
     expect(css).toContain(".hi-empty-state");
     expect(css).toContain(".hi-empty-card");
     expect(css).toContain(".hi-hub-next");

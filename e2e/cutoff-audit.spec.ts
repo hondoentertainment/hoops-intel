@@ -139,3 +139,216 @@ for (const vp of LAYOUT_VIEWPORTS) {
     }
   });
 }
+
+async function paddingBox(page: Page, locator: ReturnType<Page["locator"]>) {
+  return locator.evaluate((node) => {
+    const cs = getComputedStyle(node);
+    const rect = node.getBoundingClientRect();
+    return {
+      paddingLeft: parseFloat(cs.paddingLeft),
+      paddingRight: parseFloat(cs.paddingRight),
+      paddingTop: parseFloat(cs.paddingTop),
+      paddingBottom: parseFloat(cs.paddingBottom),
+      width: rect.width,
+      height: rect.height,
+    };
+  });
+}
+
+async function visibleBoxes(page: Page, selector: string) {
+  return page.locator(selector).evaluateAll((nodes) =>
+    nodes
+      .map((node) => {
+        const style = getComputedStyle(node);
+        const rect = node.getBoundingClientRect();
+        return {
+          text: (node.textContent || "").trim().slice(0, 32),
+          width: rect.width,
+          height: rect.height,
+          visible: style.display !== "none" && style.visibility !== "hidden" && rect.width > 0 && rect.height > 0,
+        };
+      })
+      .filter((box) => box.visible),
+  );
+}
+
+const TOUCH_VIEWPORTS = [
+  { name: "phone-375", width: 375, height: 812 },
+  { name: "tablet-768", width: 768, height: 1024 },
+  { name: "desktop-1440", width: 1440, height: 900 },
+] as const;
+
+for (const vp of TOUCH_VIEWPORTS) {
+  test.describe(`zero-cutoff guard @ ${vp.name}`, () => {
+    test.use({ viewport: { width: vp.width, height: vp.height } });
+
+    test("pills, search, and callouts keep inset padding", async ({ page }) => {
+      await page.goto("/", { waitUntil: "domcontentloaded" });
+      await settle(page);
+      const share = page.getByTestId("share-recap").filter({ visible: true }).first();
+      await expect(share).toBeVisible();
+      const shareBox = await paddingBox(page, share);
+      expect(shareBox.paddingLeft).toBeGreaterThanOrEqual(12);
+      expect(shareBox.paddingRight).toBeGreaterThanOrEqual(12);
+
+      if (vp.width >= 768) {
+        const search = page.getByRole("button", { name: "Search teams, players, editions" });
+        await expect(search).toBeVisible();
+        const searchBox = await paddingBox(page, search);
+        expect(searchBox.paddingLeft).toBeGreaterThanOrEqual(12);
+        expect(searchBox.paddingRight).toBeGreaterThanOrEqual(10);
+      }
+
+      await page.goto("/standings", { waitUntil: "domcontentloaded" });
+      await settle(page);
+      if (vp.width >= 768) {
+        const east = page.getByRole("link", { name: "East" });
+        await expect(east).toBeVisible({ timeout: 15_000 });
+        const eastBox = await paddingBox(page, east);
+        expect(eastBox.paddingLeft).toBeGreaterThanOrEqual(12);
+        expect(eastBox.paddingRight).toBeGreaterThanOrEqual(12);
+      }
+
+      await page.goto("/player-health", { waitUntil: "domcontentloaded" });
+      await settle(page);
+      const healthSearch = page.getByPlaceholder("Search team or player");
+      await expect(healthSearch).toBeVisible({ timeout: 15_000 });
+      const healthSearchBox = await paddingBox(page, healthSearch);
+      expect(healthSearchBox.paddingLeft).toBeGreaterThanOrEqual(12);
+      expect(healthSearchBox.paddingRight).toBeGreaterThanOrEqual(12);
+
+      await page.goto("/betting-intel", { waitUntil: "domcontentloaded" });
+      await settle(page);
+      const strip = page.getByTestId("betting-status-strip");
+      await expect(strip).toBeVisible();
+      const stripBox = await paddingBox(page, strip);
+      expect(stripBox.paddingLeft).toBeGreaterThanOrEqual(12);
+      expect(stripBox.paddingRight).toBeGreaterThanOrEqual(12);
+      expect(stripBox.paddingTop).toBeGreaterThanOrEqual(12);
+      expect(stripBox.paddingBottom).toBeGreaterThanOrEqual(12);
+    });
+
+    test("player-health team chips meet the 44px floor", async ({ page }) => {
+      await page.goto("/player-health", { waitUntil: "domcontentloaded" });
+      await settle(page);
+      const chips = page.getByTestId("player-health-team-chip");
+      await expect(chips.first()).toBeVisible({ timeout: 15_000 });
+      const boxes = await visibleBoxes(page, "[data-testid='player-health-team-chip']");
+      expect(boxes.length, "expected visible team chips on /player-health").toBeGreaterThan(0);
+      for (const box of boxes) {
+        expect(box.width, `${box.text} chip width`).toBeGreaterThanOrEqual(44);
+        expect(box.height, `${box.text} chip height`).toBeGreaterThanOrEqual(44);
+      }
+      const overflow = await overflowReport(page);
+      expect(overflow.docOverflow).toBe(false);
+      expect(overflow.pageOverflow).toBe(false);
+    });
+
+    test("standings sort headers meet the 44px floor", async ({ page }) => {
+      await page.goto("/standings", { waitUntil: "domcontentloaded" });
+      await settle(page);
+      if (vp.width < 768) {
+        await expect(page.getByTestId("mobile-standings")).toBeVisible({ timeout: 15_000 });
+        return;
+      }
+      await expect(page.getByTestId("standings-table").first()).toBeVisible({ timeout: 15_000 });
+      const headers = await visibleBoxes(page, "[data-testid='standings-table'] thead button");
+      expect(headers.length, "expected visible standings sort headers").toBeGreaterThan(0);
+      for (const box of headers) {
+        expect(box.width, `${box.text} sort header width`).toBeGreaterThanOrEqual(44);
+        expect(box.height, `${box.text} sort header height`).toBeGreaterThanOrEqual(44);
+      }
+      const gb = headers.filter((box) => box.text.startsWith("GB"));
+      expect(gb.length).toBeGreaterThan(0);
+      const overflow = await overflowReport(page);
+      expect(overflow.docOverflow).toBe(false);
+      expect(overflow.pageOverflow).toBe(false);
+    });
+
+    test("visible masthead wordmark keeps a 44px hit area", async ({ page }) => {
+      await page.goto("/standings", { waitUntil: "domcontentloaded" });
+      await settle(page);
+      const marks = await visibleBoxes(page, "a.hi-masthead-word, [data-testid='site-logo'], [data-testid='site-logo-desktop']");
+      expect(marks.length).toBeGreaterThan(0);
+      for (const box of marks) {
+        expect(box.height, `${box.text} masthead height`).toBeGreaterThanOrEqual(44);
+        expect(box.width, `${box.text} masthead width`).toBeGreaterThanOrEqual(44);
+      }
+    });
+  });
+}
+
+const TABBAR_ROUTES = [
+  "/",
+  "/standings",
+  "/players",
+  "/team/min",
+  "/player/anthony-edwards",
+  "/betting-intel",
+  "/player-health",
+] as const;
+
+test.describe("mobile tab-bar overlap guard @ 375px", () => {
+  test.use({ viewport: { width: 375, height: 812 } });
+
+  for (const route of TABBAR_ROUTES) {
+    test(`${route} keeps controls clear of the tab bar`, async ({ page }) => {
+      await page.goto(route, { waitUntil: "domcontentloaded" });
+      await settle(page);
+      await page.waitForTimeout(400);
+
+      const report = await page.evaluate(() => {
+        const nav = document.querySelector(".mobile-bottom-nav");
+        if (!(nav instanceof HTMLElement)) return { missingNav: true, sliced: [] as string[], overflow: false };
+        const navBox = nav.getBoundingClientRect();
+        const shown = (el: Element) => {
+          const style = getComputedStyle(el);
+          if (style.display === "none" || style.visibility === "hidden") return false;
+          const rect = el.getBoundingClientRect();
+          return rect.width >= 8 && rect.height >= 8;
+        };
+        const sliced = [...document.querySelectorAll("a, button")]
+          .filter((el) => shown(el) && !nav.contains(el) && !el.closest(".mobile-bottom-nav"))
+          .filter((el) => {
+            const rect = el.getBoundingClientRect();
+            const intersects = rect.top < navBox.bottom - 1 && rect.bottom > navBox.top + 1;
+            const fullyCovered = rect.top >= navBox.top - 1 && rect.bottom <= navBox.bottom + 1;
+            return intersects && !fullyCovered;
+          })
+          .map((el) => (el.textContent || el.getAttribute("aria-label") || el.tagName).trim().slice(0, 40));
+        return {
+          missingNav: false,
+          sliced,
+          overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+        };
+      });
+
+      expect(report.missingNav, `${route} missing mobile tab bar`).toBe(false);
+      expect(report.sliced, `${route} mid-control slice under tab bar: ${report.sliced.join(" | ")}`).toEqual([]);
+      expect(report.overflow, `${route} horizontal overflow`).toBe(false);
+
+      await page.evaluate(() => {
+        const scroller = document.querySelector(".hi-app-scroll");
+        if (scroller) scroller.scrollTop = scroller.scrollHeight;
+        else window.scrollTo(0, document.documentElement.scrollHeight);
+      });
+      await page.waitForTimeout(150);
+
+      const end = await page.evaluate(() => {
+        const nav = document.querySelector(".mobile-bottom-nav");
+        const navTop = nav?.getBoundingClientRect().top ?? window.innerHeight;
+        const last = [...document.querySelectorAll("footer, [data-ask-inflow-cta], [data-mobile-desk-end], main")]
+          .filter((el) => {
+            const rect = el.getBoundingClientRect();
+            return rect.width > 0 && rect.height > 0;
+          })
+          .at(-1);
+        return {
+          navTop,
+          lastBottom: last?.getBoundingClientRect().bottom ?? 0,
+        };
+      });
+      expect(end.lastBottom, `${route} last content under tab bar`).toBeLessThanOrEqual(end.navTop + 1);
+    });
+  }
+});

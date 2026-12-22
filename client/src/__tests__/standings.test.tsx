@@ -145,6 +145,7 @@ describe("StandingsBoard", () => {
     expect(screen.getAllByText("Playoff cut · seeds 7–10 play in")).toHaveLength(2);
     expect(screen.getAllByText("Play-in cut · seeds 11–15 out")).toHaveLength(2);
     expect(screen.getAllByRole("columnheader", { name: /W-L/ }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("button", { name: "GB" })[0]).toHaveClass("hi-sort-btn");
     expect(screen.getByRole("link", { name: /NYK/ })).toHaveAttribute("href", "/team/nyk");
     expect(screen.getByRole("link", { name: /BRK/ })).toHaveAttribute("href", "/team/brk");
     expect(screen.getByRole("link", { name: /UTA/ })).toHaveAttribute("href", "/team/uta");

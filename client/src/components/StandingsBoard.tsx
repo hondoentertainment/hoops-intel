@@ -99,7 +99,7 @@ function SortButton({
       type="button"
       title={title}
       onClick={onClick}
-      className="section-label min-h-11 px-0.5 inline-flex items-center justify-center rounded-lg focus-visible:outline focus-visible:ring-2"
+      className="hi-sort-btn section-label focus-visible:outline focus-visible:ring-2"
       style={{ outlineColor: "var(--hi-focus, #1D4E89)" }}
       aria-pressed={active}
     >
