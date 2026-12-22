@@ -290,7 +290,7 @@ export default function AwardRaces() {
 
       {!loading && (error || feedHold) && !ready ? (
         <EmptyState kicker="Held" title="The races are waiting on ESPN" body={feedHold || error || "Award races are unavailable."}>
-          <button type="button" onClick={() => void refresh()} className="inline-flex items-center min-h-11 px-4 rounded-full text-sm font-semibold" style={{ background: "var(--hi-cta, #14120B)", color: "var(--hi-cta-ink, #F6F4EF)" }}>
+          <button type="button" onClick={() => void refresh()} className="hi-pill-primary inline-flex items-center min-h-11 text-sm font-semibold">
             Retry
           </button>
         </EmptyState>
@@ -303,7 +303,7 @@ export default function AwardRaces() {
           body={ready.standingsReason ?? "ESPN standings did not include a win percentage, so the desk score is held."}
           footnote="The formula uses each team's win percentage. It is not replaced with a league-average guess."
         >
-          <button type="button" onClick={() => void refresh()} className="inline-flex items-center min-h-11 px-4 rounded-full text-sm font-semibold" style={{ background: "var(--hi-cta, #14120B)", color: "var(--hi-cta-ink, #F6F4EF)" }}>
+          <button type="button" onClick={() => void refresh()} className="hi-pill-primary inline-flex items-center min-h-11 text-sm font-semibold">
             Retry
           </button>
         </EmptyState>

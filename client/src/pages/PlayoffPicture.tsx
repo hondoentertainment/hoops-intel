@@ -438,7 +438,7 @@ function PinButton({
     <button
       type="button"
       aria-pressed={active}
-      className={`min-h-11 px-4 rounded-full border text-sm font-semibold ${focusRing}`}
+      className={`hi-pill min-h-11 text-sm font-semibold ${focusRing}`}
       style={{
         borderColor: pinned || open ? "var(--hi-text,#14120B)" : "var(--hi-control-border,#827C70)",
         background: pinned ? "var(--hi-brand,#C8102E)" : "var(--hi-surface,#fff)",

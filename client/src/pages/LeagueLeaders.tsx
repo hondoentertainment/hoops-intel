@@ -252,7 +252,7 @@ export default function LeagueLeaders() {
                     key={board.id}
                     href={`#${board.id}`}
                     aria-current={active ? "location" : undefined}
-                    className={`shrink-0 min-h-11 px-3 inline-flex items-center rounded-full text-sm font-semibold ${focusRing}`}
+                    className={`hi-pill shrink-0 min-h-11 inline-flex items-center text-sm font-semibold ${focusRing}`}
                     style={{
                       border: `1px solid ${active ? "#C8102E" : "#827C70"}`,
                       background: active ? "#C8102E" : "#FFFFFF",

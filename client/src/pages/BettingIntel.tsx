@@ -62,70 +62,60 @@ export default function BettingIntel() {
       description="Openers freeze at the morning edition; closers sync from the edition board; current lines refresh via The Odds API on midday and post-game runs. Cards below show opener → closer → current, and what those numbers are responding to."
     >
 
-      <p
-        className="text-xs mb-10 max-w-3xl rounded-lg px-4 py-3 leading-relaxed"
-        style={{ border: "1px solid rgba(190,18,60,0.28)", background: "rgba(255,228,230,0.7)", color: "#9f1239" }}
-      >
-        {bettingDisclaimer()}
-      </p>
-
-      {honesty ? (
-        <aside
-          role="status"
-          data-testid="betting-line-honesty-notice"
-          className="mb-8 max-w-3xl rounded-xl px-4 py-4"
-          style={{
-            background: "#F6F4EF",
-            border: "1px solid #827C70",
-            color: "#14120B",
-            fontFamily: 'var(--hi-font-display, "Source Serif 4", "Iowan Old Style", Palatino, serif)',
-          }}
-        >
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide" style={{ color: "#C8102E" }}>
-            {honesty.title}
-          </p>
-          <p className="text-sm leading-relaxed" style={{ color: "#686359" }}>
-            {honesty.body}
-          </p>
-        </aside>
-      ) : null}
-
-      {movement.comparable > 0 ? (
-        <div
-          className="text-sm mb-8 max-w-3xl rounded-lg px-4 py-3 leading-relaxed"
-          style={{ border: "1px solid rgba(124,45,18,0.28)", background: "#fff4e5", color: "#7c2d12" }}
-        >
-          <strong>Slate movement:</strong> {movement.moved}/{movement.comparable} matchups moved opener → current (
-          {movement.comparable ? Math.round((movement.moved / movement.comparable) * 100) : 0}%).
-          {movement.rows.filter((r) => r.moved).length > 0 ? (
-            <ul className="mt-2 space-y-1 text-xs mono-data list-disc ml-5">
-              {movement.rows
-                .filter((r) => r.moved)
-                .slice(0, 4)
-                .map((r) => (
-                  <li key={r.matchup}>
-                    {r.matchup}: {r.opener} → {r.current}
-                  </li>
-                ))}
-            </ul>
-          ) : (
-            <span className="block mt-1 text-xs">Board held steady overnight — injury or rest news is the main catalyst to watch.</span>
-          )}
-        </div>
-      ) : null}
-
-      {slate.comparable > 0 && slate.pct !== null ? (
-        <p
-          className="text-sm mb-8 max-w-3xl rounded-lg px-4 py-3 leading-relaxed mono-data"
-          style={{ border: "1px solid rgba(4,120,87,0.25)", background: "rgba(209,250,229,0.55)", color: "#065f46" }}
-        >
-          Slate vs editorial: the posted favorite matches the desk&apos;s straight-up game read on{" "}
-          <strong style={{ color: "#047857" }}>
-            {slate.aligned}/{slate.comparable}
-          </strong>{" "}
-          games (<strong>{slate.pct}%</strong>). Where they differ, the cards below spell out the injury, rest, and pace context.
+      <div className="hi-callout-stack">
+        <p className="hi-callout hi-callout-danger text-xs leading-relaxed">
+          {bettingDisclaimer()}
         </p>
-      ) : null}
+
+        {honesty ? (
+          <aside
+            role="status"
+            data-testid="betting-line-honesty-notice"
+            className="hi-callout hi-callout-neutral"
+            style={{
+              fontFamily: 'var(--hi-font-display, "Source Serif 4", "Iowan Old Style", Palatino, serif)',
+            }}
+          >
+            <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "#C8102E", marginBottom: "0.5rem" }}>
+              {honesty.title}
+            </p>
+            <p className="text-sm leading-relaxed" style={{ color: "#686359" }}>
+              {honesty.body}
+            </p>
+          </aside>
+        ) : null}
+
+        {movement.comparable > 0 ? (
+          <div className="hi-callout hi-callout-warn text-sm leading-relaxed">
+            <strong>Slate movement:</strong> {movement.moved}/{movement.comparable} matchups moved opener → current (
+            {movement.comparable ? Math.round((movement.moved / movement.comparable) * 100) : 0}%).
+            {movement.rows.filter((r) => r.moved).length > 0 ? (
+              <ul className="text-xs mono-data list-disc">
+                {movement.rows
+                  .filter((r) => r.moved)
+                  .slice(0, 4)
+                  .map((r) => (
+                    <li key={r.matchup}>
+                      {r.matchup}: {r.opener} → {r.current}
+                    </li>
+                  ))}
+              </ul>
+            ) : (
+              <span className="block text-xs" style={{ marginTop: "0.25rem" }}>Board held steady overnight — injury or rest news is the main catalyst to watch.</span>
+            )}
+          </div>
+        ) : null}
+
+        {slate.comparable > 0 && slate.pct !== null ? (
+          <p className="hi-callout hi-callout-success text-sm leading-relaxed mono-data">
+            Slate vs editorial: the posted favorite matches the desk&apos;s straight-up game read on{" "}
+            <strong style={{ color: "#047857" }}>
+              {slate.aligned}/{slate.comparable}
+            </strong>{" "}
+            games (<strong>{slate.pct}%</strong>). Where they differ, the cards below spell out the injury, rest, and pace context.
+          </p>
+        ) : null}
+      </div>
 
       <section className="mb-12" aria-labelledby="opener-archive-heading">
         <h2 id="opener-archive-heading" className="hi-th mb-3">
@@ -278,7 +268,7 @@ export default function BettingIntel() {
               </p>
               {"marketThesis" in g && typeof (g as { marketThesis?: unknown }).marketThesis === "string" ? (
                 <div
-                  className="mb-4 rounded-lg px-4 py-3 text-xs leading-relaxed"
+                  className="hi-callout mb-4 text-xs leading-relaxed"
                   style={{ background: "rgba(251,191,36,0.06)", border: "1px solid rgba(251,191,36,0.18)" }}
                 >
                   <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-400/90 mb-1">What moved the number</div>
@@ -290,7 +280,7 @@ export default function BettingIntel() {
                 return mb ? <BookConsensusPanel game={mb} /> : <BooksPendingNote />;
               })()}
               <div
-                className="rounded-lg p-4 text-xs leading-relaxed space-y-2"
+                className="hi-callout text-xs leading-relaxed space-y-2"
                 style={{ background: "rgba(142,200,240,0.06)", border: "1px solid rgba(142,200,240,0.12)" }}
               >
                 <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--hi-text)]/95 mb-1">How to read the number</div>

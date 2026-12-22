@@ -200,8 +200,7 @@ function ShareRecapButton({ className = "" }: { className?: string }) {
       <button
         type="button"
         data-testid="share-recap"
-        className="inline-flex items-center justify-center min-h-11 px-4 rounded-full text-sm font-semibold border"
-        style={{ borderColor: "var(--hi-control-border,#827C70)", color: "var(--hi-text,#14120B)", background: "var(--hi-surface,#fff)" }}
+        className="hi-pill min-h-11 text-sm font-semibold"
         onClick={() => {
           void shareMorningRecap().then(setNote);
         }}

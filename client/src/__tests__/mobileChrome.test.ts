@@ -34,8 +34,8 @@ describe("mobile chrome", () => {
     expect(gameCenter).toContain('href: "/scores"');
     expect(gameCenter).toContain('href="/tonight"');
     const home = readFileSync(join(srcDir, "components/mobile/MobileHomeDesk.tsx"), "utf8");
-    expect(home).toContain("var(--hi-cta,#14120B)");
-    expect(home).toContain("var(--hi-cta-ink,#ffffff)");
+    expect(home).toContain("hi-pill-primary");
+    expect(home).toContain("hi-pill");
     expect(home).not.toContain('background: "var(--hi-text,#141414)"');
     expect(header).toContain("mobileMastheadKicker");
     expect(header).toContain('data-testid="header-account-control"');

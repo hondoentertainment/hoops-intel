@@ -644,7 +644,7 @@ export default function SiteHeader({
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="hidden md:flex items-center justify-between gap-3 min-h-11 w-[min(100%,18.75rem)] min-w-0 max-w-[18.75rem] px-3.5 rounded-full text-sm whitespace-nowrap shrink"
+                className="hi-search-trigger hidden md:flex items-center justify-between gap-3 min-h-11 w-[min(100%,18.75rem)] min-w-0 max-w-[18.75rem] rounded-full text-sm whitespace-nowrap shrink"
                 style={{
                   background: "var(--hi-surface,#fff)",
                   border: "1px solid var(--hi-control-border,#827C70)",
@@ -655,7 +655,7 @@ export default function SiteHeader({
               >
                 <span>Search teams, players, editions</span>
                 <kbd
-                  className="hidden lg:inline-flex items-center justify-center min-h-[22px] px-1.5 rounded text-[11px] font-semibold"
+                  className="hi-search-kbd hidden lg:inline-flex items-center justify-center min-h-[22px] rounded text-[11px] font-semibold"
                   style={{ background: "var(--hi-surface-2,#EFECE4)", color: "var(--hi-muted,#686359)" }}
                 >
                   ⌘K

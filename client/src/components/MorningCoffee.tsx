@@ -256,8 +256,8 @@ export function MorningCoffeePanel({ model }: { model: MorningCoffeeModel }) {
           type="button"
           data-testid="recap-share"
           onClick={() => void share()}
-          className={`inline-flex items-center justify-center min-h-11 px-4 text-sm font-semibold ${focusRing}`}
-          style={{ background: red, color: "#fff" }}
+          className={`inline-flex items-center justify-center min-h-11 text-sm font-semibold ${focusRing}`}
+          style={{ background: red, color: "#fff", padding: "0.75rem 1.25rem" }}
         >
           Share recap
         </button>

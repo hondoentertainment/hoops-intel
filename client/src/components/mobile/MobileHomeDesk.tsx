@@ -110,16 +110,14 @@ export default function MobileHomeDesk({
         <div className="flex gap-2.5 pt-1">
           <a
             href="#mobile-edition"
-            className={`inline-flex flex-1 items-center justify-center min-h-11 px-4 rounded-full text-[14px] font-semibold whitespace-nowrap ${focusRing}`}
-            style={{ background: "var(--hi-cta,#14120B)", color: "var(--hi-cta-ink,#ffffff)" }}
+            className={`hi-pill-primary inline-flex flex-1 items-center justify-center min-h-11 text-[14px] font-semibold whitespace-nowrap ${focusRing}`}
           >
             Read the brief
           </a>
           <button
             type="button"
             data-testid="share-recap"
-            className={`inline-flex items-center justify-center min-h-11 px-4 rounded-full text-[14px] font-semibold whitespace-nowrap border ${focusRing}`}
-            style={{ borderColor: "var(--hi-control-border,#827C70)", color: "var(--hi-text,#141414)", background: "var(--hi-surface,#fff)" }}
+            className={`hi-pill inline-flex items-center justify-center min-h-11 text-[14px] font-semibold whitespace-nowrap ${focusRing}`}
             onClick={() => {
               void shareMorningRecap().then(setShareNote);
             }}
