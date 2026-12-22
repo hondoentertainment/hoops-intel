@@ -1594,6 +1594,14 @@ html.light [class*="text-sky-"] {
   padding-inline: 1rem;
 }
 
+[data-testid="mobile-home"] > .pb-5 {
+  padding-bottom: 1.25rem;
+}
+
+[data-testid="mobile-home"] > .pb-4 {
+  padding-bottom: 1rem;
+}
+
 [data-testid="mobile-last-night"] a,
 [data-testid="mobile-tonight-strip"] a {
   padding-inline: 0.75rem;

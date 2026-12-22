@@ -61,5 +61,26 @@ for (const width of [375, 768, 1440]) {
       await expect(main.getByRole("heading", { name: "Tonight", exact: true })).toBeVisible();
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
+
+    // Follow a real edition recap. Even if ESPN is unavailable, the request
+    // and recoverable date control must refer to the game the reader chose.
+    if (width === 1440 && gameResults.length) {
+      const id = gameResults[0]!.gameId;
+      const stamp = id.slice(-8);
+      await finals.first().click();
+      const health = page.getByTestId("game-injury-context").getByRole("link", { name: "Player health" });
+      await expect(health).toHaveAttribute("href", `/player-health?game=${id}`);
+      await page.route("**/api/player-health?*", (route) =>
+        route.fulfill({ status: 503, json: { message: "Slate temporarily unavailable" } }),
+      );
+      const request = page.waitForRequest((req) => new URL(req.url()).pathname === "/api/player-health"
+        && new URL(req.url()).searchParams.has("date"));
+      await health.click();
+      expect(new URL((await request).url()).searchParams.get("date")).toBe(stamp);
+      await expect(page.getByText("Slate temporarily unavailable", { exact: true })).toBeVisible();
+      await expect(page.getByLabel("Date", { exact: true })).toHaveValue(
+        `${stamp.slice(0, 4)}-${stamp.slice(4, 6)}-${stamp.slice(6)}`,
+      );
+    }
   });
 }
