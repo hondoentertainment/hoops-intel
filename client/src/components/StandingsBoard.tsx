@@ -72,8 +72,7 @@ function StandingsNotice({
         <button
           type="button"
           onClick={onRetry}
-          className="mt-3 inline-flex items-center min-h-11 px-4 rounded-full text-sm font-semibold"
-          style={{ background: "var(--hi-cta, #14120B)", color: "var(--hi-cta-ink, #F6F4EF)" }}
+          className="hi-pill-primary mt-3 inline-flex items-center min-h-11 text-sm font-semibold"
         >
           Retry
         </button>
@@ -538,10 +537,10 @@ export default function StandingsBoard({
       {data ? (
         <>
           <nav aria-label="Conferences" className="flex gap-2 mb-4">
-            <a href="#standings-east" className="inline-flex items-center min-h-11 px-4 rounded-full border text-sm font-semibold" style={{ borderColor: "var(--hi-control-border, #827C70)", color: "var(--hi-text, #14120B)" }}>
+            <a href="#standings-east" className="hi-pill inline-flex items-center min-h-11 text-sm font-semibold">
               East
             </a>
-            <a href="#standings-west" className="inline-flex items-center min-h-11 px-4 rounded-full border text-sm font-semibold" style={{ borderColor: "var(--hi-control-border, #827C70)", color: "var(--hi-text, #14120B)" }}>
+            <a href="#standings-west" className="hi-pill inline-flex items-center min-h-11 text-sm font-semibold">
               West
             </a>
           </nav>

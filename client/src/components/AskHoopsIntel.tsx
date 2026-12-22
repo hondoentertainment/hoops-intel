@@ -379,7 +379,7 @@ export function ChatInput({
         Ask Hoops Intel
       </label>
       <div
-        className="flex items-center gap-2 rounded-full px-4 py-1.5"
+        className="desk-field flex items-center gap-2 rounded-full"
         style={{
           background: "var(--hi-canvas-soft,#fafaf8)",
           border: "1px solid var(--hi-pill-border, rgba(10,10,10,0.16))",

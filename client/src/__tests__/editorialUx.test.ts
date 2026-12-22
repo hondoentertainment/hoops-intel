@@ -31,6 +31,11 @@ describe("editorial UX primitives", () => {
     expect(css).toMatch(/\.glass-card\.rounded-lg[\s\S]{0,180}var\(--hi-card-radius/);
     expect(css).toContain(".hi-pill-primary");
     expect(css).toContain(".ask-inflow-cta");
+    expect(css).toContain(".hi-search-trigger");
+    expect(css).toContain(".hi-callout-stack");
+    expect(css).toContain(".rounded-full.px-4");
+    expect(css).toMatch(/\.hi-pill,[\s\S]{0,220}padding: 0\.75rem 1\.25rem/);
+    expect(css).toMatch(/\.hi-callout[\s\S]{0,180}padding: 1rem 1\.25rem/);
     expect(css).not.toContain("#1ec8f5");
     expect(css).not.toContain("#050D1A");
   });

@@ -204,7 +204,7 @@ export default function PowerRankings() {
 
       {!loading && error && !feed ? (
         <EmptyState kicker="Held" title="The board is waiting on ESPN" body={error}>
-          <button type="button" onClick={() => void refresh()} className="inline-flex items-center min-h-11 px-4 rounded-full text-sm font-semibold" style={{ background: "var(--hi-cta, #14120B)", color: "var(--hi-cta-ink, #F6F4EF)" }}>
+          <button type="button" onClick={() => void refresh()} className="hi-pill-primary inline-flex items-center min-h-11 text-sm font-semibold">
             Retry
           </button>
         </EmptyState>
@@ -212,7 +212,7 @@ export default function PowerRankings() {
 
       {!loading && held ? (
         <EmptyState kicker="Held" title="No ranking until the table is complete" body={held} footnote="Nothing is filled in when record, point differential, or last 10 is missing.">
-          <button type="button" onClick={() => void refresh()} className="inline-flex items-center min-h-11 px-4 rounded-full text-sm font-semibold" style={{ background: "var(--hi-cta, #14120B)", color: "var(--hi-cta-ink, #F6F4EF)" }}>
+          <button type="button" onClick={() => void refresh()} className="hi-pill-primary inline-flex items-center min-h-11 text-sm font-semibold">
             Retry
           </button>
         </EmptyState>
@@ -230,7 +230,7 @@ export default function PowerRankings() {
               role="tab"
               aria-selected={viewingKey === currentKey}
               onClick={() => setSelectedWeek(null)}
-              className="shrink-0 inline-flex items-center justify-center min-h-11 px-5 rounded-full text-sm font-semibold leading-none border"
+              className="hi-pill shrink-0 inline-flex items-center justify-center min-h-11 text-sm font-semibold leading-none"
               style={{
                 borderColor: "var(--hi-control-border, #827C70)",
                 background: viewingKey === currentKey ? "var(--hi-cta, #14120B)" : "var(--hi-surface, #FFFFFF)",
@@ -249,7 +249,7 @@ export default function PowerRankings() {
                   role="tab"
                   aria-selected={viewingKey === week.weekKey}
                   onClick={() => setSelectedWeek(week.weekKey)}
-                  className="shrink-0 inline-flex items-center justify-center min-h-11 px-5 rounded-full text-sm font-semibold leading-none border"
+                  className="hi-pill shrink-0 inline-flex items-center justify-center min-h-11 text-sm font-semibold leading-none"
                   style={{
                     borderColor: "var(--hi-control-border, #827C70)",
                     background: viewingKey === week.weekKey ? "var(--hi-cta, #14120B)" : "var(--hi-surface, #FFFFFF)",
