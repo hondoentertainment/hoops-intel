@@ -8,6 +8,12 @@ import PlayerHealth from "../pages/PlayerHealth";
 import { nbaTodayYyyymmdd, shiftYyyymmdd, type PlayerHealthPayload, type PlayerHealthPlayer } from "../lib/playerHealth";
 import { resetPlayerHealthCache } from "../lib/usePlayerHealth";
 
+// The generated Game Center catalog changes daily. Keep the page's link cases deterministic.
+vi.mock("../lib/gameCenter", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../lib/gameCenter")>()),
+  getGameCenterById: (id: string) => id === "WAS-BRK-20261220" ? { gameId: id } : null,
+}));
+
 function player(partial: Partial<PlayerHealthPlayer> & Pick<PlayerHealthPlayer, "id" | "name" | "teamAbbr" | "status">): PlayerHealthPlayer {
   return {
     slug: partial.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
@@ -151,7 +157,49 @@ describe("PlayerHealth page", () => {
     expect(await screen.findByTestId("player-health-by-game")).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "By Game" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByText("ATL @ BOS")).toBeInTheDocument();
+    expect(fetch).toHaveBeenCalledWith("/api/player-health?date=20261220");
+    expect(screen.getByLabelText("Date")).toHaveValue("2026-12-20");
     window.history.replaceState({}, "", "/player-health");
+  });
+
+  it("opens a dated Game Center link and releases its matchup when All Games is selected", async () => {
+    const game = PAYLOAD.games[0]!;
+    const other = {
+      ...game,
+      id: "WAS-BRK-20261220",
+      away: { ...game.away, abbr: "WAS" },
+      home: { ...game.home, abbr: "BRK" },
+    };
+    vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify({ ...PAYLOAD, games: [game, other] })));
+    renderPage("/player-health?game=was-bkn-20261220");
+    expect(await screen.findByText("WAS @ BRK")).toBeInTheDocument();
+    expect(screen.queryByText("ATL @ BOS")).toBeNull();
+    expect(fetch).toHaveBeenCalledWith("/api/player-health?date=20261220");
+    fireEvent.click(screen.getByRole("button", { name: "All Games" }));
+    expect(screen.getByText("ATL @ BOS")).toBeInTheDocument();
+    expect(screen.getByText("WAS @ BRK")).toBeInTheDocument();
+    const params = new URLSearchParams(window.location.search);
+    expect(params.has("game")).toBe(false);
+    expect(params.get("date")).toBe("20261220");
+  });
+
+  it("honors an explicit date over an incompatible game filter", async () => {
+    renderPage("/player-health?date=2026-12-20&game=PHX-MIN-20261221");
+    expect(await screen.findByText("ATL @ BOS")).toBeInTheDocument();
+    expect(fetch).toHaveBeenCalledWith("/api/player-health?date=20261220");
+  });
+
+  it("drops the pinned game on a date change and never shows yesterday's cards after a failed request", async () => {
+    renderPage("/player-health?game=ATL-BOS-20261220");
+    expect(await screen.findByText("ATL @ BOS")).toBeInTheDocument();
+    vi.mocked(fetch).mockRejectedValueOnce(new Error("Slate unavailable"));
+    fireEvent.change(screen.getByLabelText("Date"), { target: { value: "2026-12-21" } });
+    expect(await screen.findByText("Slate unavailable")).toBeInTheDocument();
+    expect(screen.queryByText("ATL @ BOS")).toBeNull();
+    expect(fetch).toHaveBeenCalledWith("/api/player-health?date=20261221");
+    expect(new URLSearchParams(window.location.search).has("game")).toBe(false);
+    fireEvent.change(screen.getByLabelText("Date"), { target: { value: "2026-12-20" } });
+    expect(await screen.findByText("ATL @ BOS")).toBeInTheDocument();
   });
 
   it("defaults to the By Game view with listed players and game links", async () => {
@@ -272,9 +320,10 @@ describe("PlayerHealth page", () => {
         return Promise.resolve({ ok: true, json: async () => todayPayload });
       }),
     );
-    renderPage("/player-health?date=20261220");
+    renderPage(`/player-health?date=${today}`);
     expect(await screen.findByText("ATL @ BOS")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Tomorrow" }));
+    expect(screen.queryByText("ATL @ BOS")).toBeNull();
     fireEvent.click(await screen.findByRole("button", { name: "Today" }));
     expect(await screen.findByText("ATL @ BOS")).toBeInTheDocument();
     resolveTomorrow?.({ ok: true, json: async () => tomorrowPayload });

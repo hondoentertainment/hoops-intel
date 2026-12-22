@@ -90,7 +90,8 @@ export function usePlayerHealth(date?: string) {
 
   useEffect(() => {
     const cached = peekPlayerHealthCache(date) ?? (!date ? peekSsrHealth().data : null);
-    if (cached) setData(cached);
+    // A previous date's games cannot stand in for an uncached date, even on error.
+    setData(cached);
     setLoading(!cached && (!ssr || ssr.loading));
     setError(cached ? null : ssr?.error ?? null);
     void refresh(false);
