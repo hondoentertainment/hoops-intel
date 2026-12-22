@@ -118,7 +118,10 @@ describe("type + contrast presentation", () => {
     expect(ui).toContain("hi-lede");
     expect(ui).toContain("hi-stat");
     expect(ui).toContain("hi-empty-copy");
+    expect(ui).toContain("hi-empty-state");
+    expect(ui).toContain("hi-empty-card");
     expect(ui).toMatch(/export function EmptyState[\s\S]*hi-empty-copy/);
+    expect(ui).toMatch(/export function EmptyState[\s\S]*hi-empty-card/);
     expect(ui).toMatch(/export function PageHero[\s\S]*hi-lede/);
     expect(ui).toMatch(/export function StatCard[\s\S]*className="hi-stat/);
     expect(ui).not.toMatch(/export function StatCard[\s\S]*truncate/);

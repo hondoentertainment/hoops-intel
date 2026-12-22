@@ -220,7 +220,7 @@ export default function MobileTeam({
         </button>
       </div>
 
-      <header style={{ padding: "20px 16px 0" }}>
+      <header style={{ padding: "8px 16px 0" }}>
         {unavailable ? (
           <div style={{ marginBottom: 12 }}>
             <ErrorBlock
@@ -255,7 +255,7 @@ export default function MobileTeam({
         ) : null}
       </header>
 
-      <div style={{ margin: "16px 16px 0" }}>
+      <div style={{ margin: "8px 16px 0" }}>
         <HubTabs
           label="Team sections"
           value={tab}
@@ -265,7 +265,7 @@ export default function MobileTeam({
       </div>
 
       {tab === "overview" ? (
-        <div style={{ display: "flex", flexDirection: "column", gap: 22, padding: "22px 16px 0" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 22, padding: "8px 16px 0" }}>
           {desk}
           {playoff ? (
             <section>

@@ -161,6 +161,23 @@ describe("TeamHubBoard", () => {
     expect(screen.getByTestId("team-next-eight-scroller")).toHaveStyle({ overflowX: "auto" });
   });
 
+  it("keeps a single compact swipe cue on the next-eight strip", () => {
+    render(
+      <TeamNextEightStrip
+        abbr="MIN"
+        compact
+        scheduleStatus="ready"
+        upcoming={[
+          { id: "MIN-MIL-20261223", date: "2026-12-23", opponent: "MIL", home: false, restDays: 1, backToBack: false },
+          { id: "MIN-OKC-20261225", date: "2026-12-25", opponent: "OKC", home: true, restDays: 1, backToBack: false },
+          { id: "MIN-GSW-20261227", date: "2026-12-27", opponent: "GSW", home: false, restDays: 1, backToBack: false },
+        ]}
+      />,
+    );
+    expect(screen.getByText("Swipe →")).toBeInTheDocument();
+    expect(screen.queryByText("Swipe for the rest of the slate")).toBeNull();
+  });
+
   it("renders one team action bar with follow, calendar, share, compare, and RSS", () => {
     render(
       <TeamHubHeader
@@ -183,6 +200,35 @@ describe("TeamHubBoard", () => {
     expect(screen.getByRole("link", { name: "Season compare" })).toHaveAttribute("href", "/tools/compare");
     expect(screen.getByTestId("team-rss-link")).toHaveAttribute("href", "/team/min/feed.xml");
     fireEvent.click(screen.getByRole("button", { name: "Share ▾" }));
+    expect(screen.getByRole("menuitem", { name: "Copy Reddit team snapshot" })).toBeInTheDocument();
+  });
+
+  it("collapses compact team utilities into one More menu", () => {
+    render(
+      <TeamHubHeader
+        abbr="MIN"
+        fullName="Minnesota Timberwolves"
+        conferenceLabel="Western Conference"
+        record="20-9"
+        streak="L2"
+        last10="7-3"
+        sharePayload={teamShare({ abbr: "MIN", name: "Minnesota Timberwolves", record: "20-9" })}
+        upcoming={[]}
+        scheduleStatus="ready"
+        compact
+      />,
+    );
+    expect(screen.getByRole("button", { name: "Follow MIN" })).toHaveStyle({ minHeight: "44px" });
+    expect(screen.getByRole("button", { name: "More ▾" })).toHaveStyle({ minHeight: "44px" });
+    expect(screen.queryByRole("button", { name: "Share ▾" })).toBeNull();
+    expect(screen.queryByText("Subscribe .ics")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "More ▾" }));
+    expect(screen.getByTestId("team-calendar-subscribe")).toHaveAttribute(
+      "href",
+      "webcal://hoopsintel.net/team/min/schedule.ics",
+    );
+    expect(screen.getByRole("menuitem", { name: "Season compare" })).toHaveAttribute("href", "/tools/compare");
+    expect(screen.getByTestId("team-rss-link")).toHaveAttribute("href", "/team/min/feed.xml");
     expect(screen.getByRole("menuitem", { name: "Copy Reddit team snapshot" })).toBeInTheDocument();
   });
 
