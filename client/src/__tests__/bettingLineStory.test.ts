@@ -5,6 +5,8 @@ import {
   slateLineHonestyNotice,
   uniformSlateDelta,
   slateHeldAtMorningSnapshot,
+  compactBettingStatusLine,
+  compactBettingDisclaimer,
 } from "../lib/bettingLineStory";
 import { lineMovementRows } from "../lib/lineMovementData";
 import { slateHasExternalQuotes } from "../lib/oddsBooks";
@@ -121,5 +123,20 @@ describe("bettingLineStory", () => {
     if (!hasExternalQuotes && (uniformSlateDelta(rows) !== null || slateHeldAtMorningSnapshot(rows))) {
       expect(notice).not.toBeNull();
     }
+  });
+
+  it("builds a compact slate status line that still names the helpline", () => {
+    const line = compactBettingStatusLine({
+      honestyTitle: "Morning snapshot held",
+      moved: 0,
+      comparable: 10,
+      aligned: 10,
+      slateComparable: 10,
+    });
+    expect(line).toContain("Morning snapshot held");
+    expect(line).toContain("0/10 moved");
+    expect(line).toContain("Desk aligned 10/10");
+    expect(line).toContain(compactBettingDisclaimer());
+    expect(compactBettingDisclaimer()).toContain("1-800-GAMBLER");
   });
 });

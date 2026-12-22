@@ -104,9 +104,12 @@ export default function MobileStandings({
             : "Both conferences. Seeds 1–6 are playoff berths, 7–10 are the play-in."}
         </p>
         {race ? (
-          <p style={{ margin: "8px 0 0", fontSize: 12, lineHeight: "16px", color: "var(--hi-muted,#686359)" }}>
-            {STANDINGS_RACE_LEGEND}
-          </p>
+          <details className="hi-disclosure" data-testid="standings-methodology" style={{ marginTop: 8, marginBottom: 0 }}>
+            <summary>How cutlines, magic, and SOS work</summary>
+            <p style={{ margin: 0, fontSize: 12, lineHeight: "16px", color: "var(--hi-muted,#686359)" }}>
+              {STANDINGS_RACE_LEGEND}
+            </p>
+          </details>
         ) : null}
         <div
           role="tablist"

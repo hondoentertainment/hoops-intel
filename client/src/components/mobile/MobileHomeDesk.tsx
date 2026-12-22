@@ -9,6 +9,7 @@ import {
 } from "../../lib/mobileDesk";
 import { editionPublishLabel } from "../../lib/pacificTime";
 import { editionContextDeskLabel } from "../../lib/deskMode";
+import { frameHomepageDek, frameHomepageHeadline } from "../../lib/editorialCopy";
 import { gamePreviews, gameResults, narrative, pulseIndex, statLeaders } from "../../lib/pulseData";
 import { SEASON_DESK_LINKS } from "../../lib/siteNav";
 import { useRestContext } from "../../lib/useRestContext";
@@ -99,10 +100,10 @@ export default function MobileHomeDesk({
           className="text-[26px] leading-8 font-bold tracking-[-0.35px]"
           style={{ fontFamily: "var(--hi-font-display)", color: "var(--hi-text,#141414)" }}
         >
-          {narrative.headline}
+          {frameHomepageHeadline(narrative.headline)}
         </h1>
-        <p className="text-[16px] leading-6" style={{ fontFamily: "var(--hi-font-display)", color: "var(--hi-muted,#686359)" }}>
-          {narrative.subhead}
+        <p className="hi-dek-clamp text-[16px] leading-6" style={{ fontFamily: "var(--hi-font-display)", color: "var(--hi-muted,#686359)" }}>
+          {frameHomepageDek(narrative.subhead)}
         </p>
         <p className="text-[13px] leading-[18px] font-medium" style={{ color: "var(--hi-muted,#686359)" }}>
           By Will Henderson · Updated {editionPublishLabel()}

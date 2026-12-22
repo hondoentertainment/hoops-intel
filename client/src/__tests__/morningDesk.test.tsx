@@ -10,6 +10,7 @@ import { ThemeProvider } from "../contexts/ThemeContext";
 import { ToastProvider } from "../contexts/ToastContext";
 import { headerMoreNavLinks, headerNavLinks } from "../lib/siteNav";
 import { gameResults, narrative } from "../lib/pulseData";
+import { frameHomepageHeadline } from "../lib/editorialCopy";
 
 function renderAt(path: string, node: ReactNode) {
   const { hook } = memoryLocation({ path, static: true });
@@ -38,7 +39,7 @@ describe("morning desk homepage", () => {
       }),
     );
     renderAt("/", <Home />);
-    const desks = screen.getAllByRole("heading", { level: 1, name: narrative.headline });
+    const desks = screen.getAllByRole("heading", { level: 1, name: frameHomepageHeadline(narrative.headline) });
     expect(desks.length).toBeGreaterThanOrEqual(1);
     expect(screen.queryByText("Last night in 90 seconds")).not.toBeInTheDocument();
     expect(screen.queryByText(/does not send or save an address/)).not.toBeInTheDocument();

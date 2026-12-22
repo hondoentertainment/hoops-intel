@@ -62,6 +62,7 @@ import { formatLineMovementBadge } from "../lib/spreadMovement";
 import EnhancedDesk from "../components/enhanced/EnhancedDesk";
 import MobileHomeDesk from "../components/mobile/MobileHomeDesk";
 import { SEASON_DESK_LINKS } from "../lib/siteNav";
+import { frameHomepageDek, frameHomepageHeadline } from "../lib/editorialCopy";
 
 function shortenPulsePreview(text: string, max = 110) {
   const t = text.trim();
@@ -219,12 +220,12 @@ function HeroSection({ showMyPulse }: { showMyPulse: boolean }) {
             <DataTrustBadge variant="edition" />
           </div>
           <h1 className="display-heading text-white mb-4" style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)" }}>
-            {narrative.headline}
+            {frameHomepageHeadline(narrative.headline)}
           </h1>
-          <p className="text-base mb-4 max-w-2xl leading-relaxed" style={{ color: "var(--hi-muted,#5c5c58)" }}>
+          <p className="hi-dek-clamp text-base mb-4 max-w-2xl leading-relaxed" style={{ color: "var(--hi-muted,#5c5c58)" }}>
             {finalsOn
-              ? `${narrative.subhead} Follow the championship series on the Finals desk — live scores, series intel, and Pulse scoped to the last two teams standing.`
-              : narrative.subhead}
+              ? `${frameHomepageDek(narrative.subhead)} Follow the championship series on the Finals desk — live scores, series intel, and Pulse scoped to the last two teams standing.`
+              : frameHomepageDek(narrative.subhead)}
           </p>
           <div className="flex items-center gap-2 mb-6">
             <span className="text-xs font-semibold tracking-wide" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>BY</span>

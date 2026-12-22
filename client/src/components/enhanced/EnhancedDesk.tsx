@@ -29,6 +29,7 @@ import {
 import { editionPublishLabel } from "../../lib/pacificTime";
 import { deskRailTools } from "../../lib/siteNav";
 import { liveWireMonthGateClosed, editionContextDeskLabel } from "../../lib/deskMode";
+import { frameHomepageDek, frameHomepageHeadline } from "../../lib/editorialCopy";
 import {
   DeskFilterChip,
   DeskInset,
@@ -332,14 +333,18 @@ export function EnhancedTicker() {
   );
 }
 
+const LAST_NIGHT_RAIL_ROWS = 6;
+
 function LastNightRail() {
   const finals = gameResults;
+  const visibleFinals = finals.slice(0, LAST_NIGHT_RAIL_ROWS);
+  const clipped = finals.length > LAST_NIGHT_RAIL_ROWS;
   return (
     <aside
       id="scores"
       data-testid="last-night-rail"
       aria-labelledby="last-night-rail-title"
-      className="w-full lg:w-[400px] shrink-0 rounded-xl border overflow-hidden"
+      className="hi-last-night-rail w-full lg:w-[400px] shrink-0 rounded-xl border overflow-hidden"
       style={{ background: "var(--hi-surface,#fff)", borderColor: "var(--hi-control-border,#827C70)" }}
     >
       <div className="flex items-center justify-between gap-3 px-5 min-h-11 border-b" style={{ borderColor: "var(--hi-hairline,#E4E0D6)" }}>
@@ -351,13 +356,13 @@ function LastNightRail() {
         </a>
       </div>
       {finals.length > 0 ? (
-        <ul className="m-0 p-0 list-none">
-          {finals.map((game) => {
+        <ul className="hi-last-night-list m-0 p-0 list-none" data-clipped={clipped ? "true" : "false"}>
+          {visibleFinals.map((game) => {
             const awayWon = game.awayScore > game.homeScore;
             const homeWon = game.homeScore > game.awayScore;
             return (
               <li key={game.gameId} className="border-b last:border-b-0" style={{ borderColor: "var(--hi-hairline,#E4E0D6)" }}>
-                <a href={`/game/${game.gameId}`} className="block px-5 py-3 min-h-[103px]">
+                <a href={`/game/${game.gameId}`} className="hi-last-night-row block">
                   <span className="flex items-center justify-between gap-3 min-h-[26px]">
                     <span className="flex items-center gap-2 min-w-0">
                       <TeamLogo team={game.awayTeam} size={26} />
@@ -390,6 +395,11 @@ function LastNightRail() {
           No finals in this edition.
         </p>
       )}
+      {clipped ? (
+        <a href="/scores" className="hi-last-night-footer text-sm font-semibold" style={{ color: "var(--hi-brand,#C8102E)" }}>
+          All {finals.length} finals →
+        </a>
+      ) : null}
     </aside>
   );
 }
@@ -417,9 +427,9 @@ export default function EnhancedDesk({ showMyPulse }: { showMyPulse: boolean }) 
           <div id="today-desk" className="flex flex-col gap-2.5 max-w-[980px] min-w-0">
             <p className="enhanced-kicker">{editionContextDeskLabel()} · Morning edition</p>
             <h1 className="editorial-heading hi-title text-[var(--hi-text,#14120B)] text-[1.75rem] leading-tight md:text-[2.75rem] md:leading-[1.12]">
-              {narrative.headline}
+              {frameHomepageHeadline(narrative.headline)}
             </h1>
-            <p className="hi-lede">{narrative.subhead}</p>
+            <p className="hi-lede hi-dek-clamp">{frameHomepageDek(narrative.subhead)}</p>
           </div>
           <DeskPanel id="camp-intel" kicker="Before the slate" hint="Camp intel · storylines before tip-offs return">
             <div className="hidden md:flex flex-col gap-3">
@@ -477,10 +487,10 @@ export default function EnhancedDesk({ showMyPulse }: { showMyPulse: boolean }) 
               {editionContextDeskLabel()} · Morning edition
             </p>
             <h1 className="editorial-heading hi-title text-[var(--hi-text,#14120B)] text-[2rem] leading-tight md:text-[2.75rem] md:leading-[1.12]">
-              {narrative.headline}
+              {frameHomepageHeadline(narrative.headline)}
             </h1>
-            <p className="hi-lede text-[1.05rem] leading-7" style={{ color: "var(--hi-muted,#686359)" }}>
-              {narrative.subhead}
+            <p className="hi-lede hi-dek-clamp text-[1.05rem] leading-7" style={{ color: "var(--hi-muted,#686359)" }}>
+              {frameHomepageDek(narrative.subhead)}
             </p>
             <p className="text-sm" style={{ color: "var(--hi-muted,#686359)" }}>
               By Will Henderson · Updated {editionPublishLabel()} · {pulseEdition.edition}

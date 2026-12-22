@@ -483,22 +483,15 @@ export default function StandingsBoard({
         </div>
       ) : null}
 
-      <p className="text-sm mb-4 max-w-3xl" style={{ color: "var(--hi-muted, #686359)" }}>
-        {data
-          ? `${data.seasonLabel} records from ESPN. Seeds 1–6 are playoff berths, 7–10 are the play-in, and 11–15 are out. Updated ${formatUpdated(data.fetchedAt)}.`
-          : "Both conferences, all 30 teams. Seeds 1–6 are playoff berths, 7–10 are the play-in, and 11–15 are out."}
-      </p>
-
-      {race ? (
-        <p className="text-sm mb-4 max-w-3xl" style={{ color: "var(--hi-muted, #686359)" }}>
-          {STANDINGS_RACE_LEGEND}
-          {race.scheduleReady
-            ? ` ${race.remainingGames} remaining regular-season games are on the ESPN slate.`
-            : " Remaining games and SOS wait on the season schedule."}
+      {framed ? (
+        <p className="hi-standings-note text-sm" style={{ color: "var(--hi-muted, #686359)" }}>
+          {data
+            ? `${data.seasonLabel} · ESPN · updated ${formatUpdated(data.fetchedAt)}. Seeds 1–6 playoff, 7–10 play-in, 11–15 out.`
+            : "Both conferences, all 30 teams. Seeds 1–6 playoff, 7–10 play-in, 11–15 out."}
         </p>
       ) : null}
 
-      <ul className="flex flex-wrap gap-x-4 gap-y-2 mb-5 text-sm" aria-label="Seed cutoffs">
+      <ul className="flex flex-wrap gap-x-4 gap-y-2 mb-3 text-sm" aria-label="Seed cutoffs">
         {(["playoff", "play-in", "out"] as StandingZone[]).map((zone) => (
           <li key={zone} className="inline-flex items-center gap-2 min-h-11" style={{ color: "var(--hi-text, #14120B)" }}>
             <span aria-hidden className="inline-block w-3 h-3 rounded-sm" style={{ background: ZONE_RULE[zone] }} />
@@ -548,6 +541,17 @@ export default function StandingsBoard({
             <ConferenceTable title="Eastern Conference" rows={data.east} sortKey={sortKey} direction={direction} onSort={onSort} tableId="standings-east" race={race} />
             <ConferenceTable title="Western Conference" rows={data.west} sortKey={sortKey} direction={direction} onSort={onSort} tableId="standings-west" race={race} />
           </div>
+          {race ? (
+            <details className="hi-disclosure" data-testid="standings-methodology">
+              <summary>How cutlines, magic, and SOS work</summary>
+              <p className="hi-disclosure-body text-sm" style={{ color: "var(--hi-muted, #686359)" }}>
+                {STANDINGS_RACE_LEGEND}
+                {race.scheduleReady
+                  ? ` ${race.remainingGames} remaining regular-season games are on the ESPN slate.`
+                  : " Remaining games and SOS wait on the season schedule."}
+              </p>
+            </details>
+          ) : null}
           <p className="text-xs mt-4 max-w-4xl" style={{ color: "var(--hi-muted, #686359)" }}>
             {race
               ? "Cushion is games ahead of the team just below the cut. Elimination numbers count losses by the teams chasing. SOS is the average current win percentage of remaining opponents. "

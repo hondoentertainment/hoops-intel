@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import MobileScores from "../components/mobile/MobileScores";
 import MobileHomeDesk from "../components/mobile/MobileHomeDesk";
 import { narrative } from "../lib/pulseData";
+import { frameHomepageHeadline } from "../lib/editorialCopy";
 
 vi.mock("../lib/pulseData", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../lib/pulseData")>();
@@ -63,7 +64,7 @@ describe("mobile scores", () => {
 describe("mobile home", () => {
   it("leads with the edition headline, then last night and tonight", () => {
     render(<MobileHomeDesk onSetMyPulse={() => undefined} showMyPulse={false} />);
-    const heading = screen.getByRole("heading", { level: 1, name: narrative.headline });
+    const heading = screen.getByRole("heading", { level: 1, name: frameHomepageHeadline(narrative.headline) });
     const lastNight = screen.getByRole("heading", { name: /Last night/ });
     const tonight = screen.getByRole("heading", { name: /Tonight · \d+/ });
     expect(heading.compareDocumentPosition(lastNight) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
