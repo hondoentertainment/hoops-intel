@@ -750,8 +750,8 @@ h1.display-heading {
 
 .hi-hub-more-menu {
   position: absolute;
-  bottom: calc(100% + 6px);
-  top: auto;
+  top: calc(100% + 6px);
+  bottom: auto;
   right: 0;
   z-index: 40;
   display: flex;
@@ -760,11 +760,18 @@ h1.display-heading {
   min-width: 220px;
   max-width: min(280px, calc(100vw - 32px));
   padding: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   border-radius: 12px;
   border: 1px solid var(--hi-control-border, #827C70);
   background: var(--hi-surface, #FFFFFF);
   box-shadow: 0 8px 24px rgba(20, 18, 11, 0.12);
   box-sizing: border-box;
+}
+
+.hi-hub-more-menu[data-placement="up"] {
+  top: auto;
+  bottom: calc(100% + 6px);
 }
 
 .hi-hub-more-item {
