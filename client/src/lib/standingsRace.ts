@@ -305,7 +305,7 @@ export interface RaceStackCell {
 
 function cushionPrimary(value: number | null): string {
   const games = formatRaceGames(value);
-  return games === "—" ? "—" : `++${games} cushion`;
+  return games === "—" ? "—" : `+${games} cushion`;
 }
 
 function gbPrimary(value: number | null): string {

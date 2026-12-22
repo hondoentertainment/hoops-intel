@@ -17,6 +17,7 @@ import { attachOfficialBoxLines, collectEditionBoxErrors, gameResultBoxErrors, p
 import { cupFinalTeamStandings, isNbaCupChampionship, regularSeasonCompetition, stampCupFinalStandings } from "./lib/cup-standings.mjs";
 import { collectCommittedEditionGameErrors, gameRowsStructureErrors } from "./lib/edition-results-integrity.mjs";
 import { correctEditionProse } from "./lib/edition-prose-guard.mjs";
+import { collectHeadlineBudgetErrors } from "./lib/headline-budget.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -274,7 +275,7 @@ ${schema}
 ${currentPulse}
 ${playoffInstructions}${seasonWindowInstructions}
 ## Instructions
-1. Pick the night's best narrative — lead with the most dramatic/important game
+1. Pick the night's best narrative — lead with the most dramatic/important game. narrative.headline MUST be 65–85 characters and one lead story; do not comma-chain three games into the H1. narrative.subhead MUST be 1–2 sentences and at most 240 characters. Put secondary games in the dek and body, not the headline.
 2. gameResults MUST include every final game in Yesterday's Game Results, exactly one object per final, most significant first. Copy homeTeam, awayTeam, homeScore, awayScore, status and gameId from the official final orientation; NEVER reverse teams, repeat a matchup or provide any extra game. Do not publish a short list. topPerformer must be a player in that game's playerLines, and every PTS/REB/AST/STL/BLK/3PM number in topLine must equal that player's box line. Do not invent a counting stat, and do not name a scorer who is absent from playerLines. In recap and ticker text, points, rebounds, assists, threes made and attempted, who led the team or the game, and the final score must match that game's playerLines and ESPN score. Do not invent a made-attempt pair.
 3. Write crisp, sharp copy — not a box score recitation; actual insights
 4. Pulse Index: rank the top 10 performers editorially, not just by points. Players must be unique — never repeat a name to fill a rank. keyStats must be that player's own playerLines row. The note and rationale must be about that player, not a different one. For each player, add a \`rationale\` field: a single sentence explaining specifically why this player deserves their exact rank position relative to the players ranked just above and below them. statLeaders must be the slate high in playerLines for that category; a tie may name either player, and the value must equal the box.
@@ -389,6 +390,14 @@ Output ONLY the complete TypeScript file. Start with the comment header. No mark
     }
     if (parseErrors.length === 0) {
       parseErrors = gameRowsStructureErrors(scope.gamePreviews, { name: "gamePreviews", dateEspn: todayESPN });
+    }
+    if (parseErrors.length === 0) {
+      const budgetErrors = collectHeadlineBudgetErrors(scope);
+      if (budgetErrors.length && attempt === 1) {
+        parseErrors = budgetErrors;
+      } else if (budgetErrors.length) {
+        for (const warning of budgetErrors) console.warn(`⚠ ${warning} — publishing; the desk frames overlong copy`);
+      }
     }
     if (parseErrors.length === 0) break;
     console.error("❌ pulseData.ts failed parse validation:");

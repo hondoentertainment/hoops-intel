@@ -41,7 +41,7 @@ export default function Standings() {
   );
   const sharePayload = data ? standingsShare(data, race) : null;
   const meta = data
-    ? `${data.seasonLabel} · all 30 teams · ESPN`
+    ? `${data.seasonLabel} · all 30 teams · ESPN · updated ${new Date(data.fetchedAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" })}`
     : "All 30 teams · both conferences · ESPN";
 
   return (
@@ -49,15 +49,21 @@ export default function Standings() {
       subtitle="LEAGUE TABLE"
       title="Standings"
       sectionLabel="Conference standings"
-      description="Complete NBA standings for both conferences. Wins, losses, winning percentage, games behind, play-in cutlines, remaining games, and strength of remaining schedule come from ESPN's public standings and season schedule."
+      description="Live ESPN records and play-in cutlines for both conferences."
       heroMeta={meta}
       breadcrumbs={[{ label: "Today's desk", href: "/" }, { label: "Standings" }]}
       maxWidth="full"
       showRelated={false}
-      shellClassName="hi-mobile-standings"
+      shellClassName="hi-mobile-standings hi-standings-fold"
     >
+      <div className="hi-narrow-only">
+        <MobileStandings data={data} loading={loading} error={error} onRetry={() => void refresh()} race={race} />
+      </div>
       <div className="hi-wide-only">
-        <nav aria-label="Related indexes" className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-4">
+        <StandingsBoard data={data} loading={loading} error={error} onRetry={() => void refresh()} race={race} />
+      </div>
+      <div className="hi-wide-only">
+        <nav aria-label="Related indexes" className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-4">
           <a href="/tools/playoff-picture" className="text-sm min-h-11 inline-flex items-center underline" style={{ color: "#C8102E" }}>
             Playoff picture
           </a>
@@ -66,12 +72,6 @@ export default function Standings() {
           </a>
           <EmbedThisLink widget="conference-standings" />
         </nav>
-      </div>
-      <div className="hi-narrow-only">
-        <MobileStandings data={data} loading={loading} error={error} onRetry={() => void refresh()} race={race} />
-      </div>
-      <div className="hi-wide-only">
-        <StandingsBoard data={data} loading={loading} error={error} onRetry={() => void refresh()} race={race} />
       </div>
       {sharePayload ? (
         <div className="px-4 md:px-0">

@@ -73,9 +73,18 @@ test.describe("pill, search, and callout padding", () => {
     expect(searchBox.paddingRight).toBeGreaterThanOrEqual(10);
   });
 
-  test("betting intel callouts keep padding and stack gap at 375px", async ({ page }) => {
+  test("betting intel status strip and disclosure callouts keep padding at 375px", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/betting-intel", { waitUntil: "domcontentloaded" });
+    const strip = page.getByTestId("betting-status-strip");
+    await expect(strip).toBeVisible();
+    const stripBox = await paddingBox(page, strip);
+    expect(stripBox.paddingLeft).toBeGreaterThanOrEqual(12);
+    expect(stripBox.paddingRight).toBeGreaterThanOrEqual(12);
+    expect(stripBox.paddingTop).toBeGreaterThanOrEqual(12);
+    expect(stripBox.paddingBottom).toBeGreaterThanOrEqual(12);
+
+    await page.getByTestId("betting-lines-disclosure").locator("summary").click();
     const stack = page.locator(".hi-callout-stack");
     await expect(stack).toBeVisible();
     const callouts = stack.locator(".hi-callout");

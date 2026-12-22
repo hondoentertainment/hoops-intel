@@ -70,6 +70,29 @@ export function bettingDisclaimer(): string {
   return "Gambling regulated by jurisdiction. Hoops Intel shows editorial snapshots and narratives — never bet advice. Bet responsibly. If you or someone you know has a gambling problem, call 1-800-GAMBLER (US) or your local helpline.";
 }
 
+export function compactBettingDisclaimer(): string {
+  return "Not bet advice · Gambling regulated by jurisdiction · 1-800-GAMBLER";
+}
+
+export function compactBettingStatusLine(opts: {
+  honestyTitle?: string | null;
+  moved: number;
+  comparable: number;
+  aligned?: number | null;
+  slateComparable?: number | null;
+}): string {
+  const parts: string[] = [];
+  if (opts.honestyTitle) parts.push(opts.honestyTitle);
+  if (opts.comparable > 0) {
+    parts.push(`${opts.moved}/${opts.comparable} moved`);
+  }
+  if (opts.slateComparable && opts.slateComparable > 0 && opts.aligned != null) {
+    parts.push(`Desk aligned ${opts.aligned}/${opts.slateComparable}`);
+  }
+  parts.push(compactBettingDisclaimer());
+  return parts.join(" · ");
+}
+
 export interface SlateMovementRow {
   matchup: string;
   opener?: string;

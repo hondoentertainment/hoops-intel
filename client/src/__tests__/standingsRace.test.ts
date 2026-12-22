@@ -272,10 +272,10 @@ describe("standings race copy helpers", () => {
     expect(raceCutlineLines(orl)).toEqual(["1 GB of 6th", "+4 up on 11th"]);
     expect(raceCutlineLines(cle)).toEqual(["5 GB of 6th", "1 GB of 10th"]);
 
-    expect(topSixRaceCell(bos)).toEqual({ primary: "++6 cushion", secondary: "elimination 7" });
-    expect(topSixRaceCell(nyk)).toEqual({ primary: "++1 cushion", secondary: "holds 6th" });
+    expect(topSixRaceCell(bos)).toEqual({ primary: "+6 cushion", secondary: "elimination 7" });
+    expect(topSixRaceCell(nyk)).toEqual({ primary: "+1 cushion", secondary: "holds 6th" });
     expect(topSixRaceCell(orl)).toEqual({ primary: "1 GB", secondary: "elimination 1" });
-    expect(topTenRaceCell(ind)).toEqual({ primary: "++1 cushion", secondary: "holds 10th" });
+    expect(topTenRaceCell(ind)).toEqual({ primary: "+1 cushion", secondary: "holds 10th" });
     expect(topTenRaceCell(cle)).toEqual({ primary: "1 GB", secondary: "elimination 1" });
     expect(magicRaceCell(bos).secondary).toBe("top 6 · top 10");
     expect(magicRaceCell(orl).primary.startsWith("—")).toBe(true);

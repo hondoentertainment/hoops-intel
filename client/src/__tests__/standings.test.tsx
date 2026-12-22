@@ -148,7 +148,7 @@ describe("StandingsBoard", () => {
     expect(screen.getByRole("link", { name: /NYK/ })).toHaveAttribute("href", "/team/nyk");
     expect(screen.getByRole("link", { name: /BRK/ })).toHaveAttribute("href", "/team/brk");
     expect(screen.getByRole("link", { name: /UTA/ })).toHaveAttribute("href", "/team/uta");
-    expect(screen.getByText(/2026-27 records from ESPN/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Eastern Conference" })).toBeInTheDocument();
   });
 
   it("adds play-in cutlines, magic numbers, remaining games, and SOS when race data is present", () => {

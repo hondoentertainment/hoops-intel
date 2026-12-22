@@ -6,7 +6,7 @@ import { lineMovementForMatchup, spreadMoved } from "../lib/lineMovement";
 import { lineOpenersArchive } from "../lib/lineOpenersArchiveData";
 import { bookGamesMissingFromPreviews, booksForMatchup, oddsBooksGames, slateHasExternalQuotes, type OddsBooksGame } from "../lib/oddsBooks";
 import { slateMarketVsEditorialStats } from "../lib/editionPredictionStats";
-import { bettingDisclaimer, summarizeLineMovementEducation, slateLineMovementSummary, slateLineHonestyNotice } from "../lib/bettingLineStory";
+import { bettingDisclaimer, compactBettingStatusLine, summarizeLineMovementEducation, slateLineMovementSummary, slateLineHonestyNotice } from "../lib/bettingLineStory";
 import { makeGameId } from "../lib/gameCenter";
 import { formatLineMovementBadge } from "../lib/spreadMovement";
 import { liveWireMonthGateClosed } from "../lib/deskMode";
@@ -59,110 +59,77 @@ export default function BettingIntel() {
       subtitle="TOOLS"
       sectionLabel="Market context"
       title="Betting intel"
-      description="Openers freeze at the morning edition; closers sync from the edition board; current lines refresh via The Odds API on midday and post-game runs. Cards below show opener → closer → current, and what those numbers are responding to."
+      description="Morning openers, edition closers, and current lines — editorial snapshots, never bet advice."
     >
 
-      <div className="hi-callout-stack">
-        <p className="hi-callout hi-callout-danger text-xs leading-relaxed">
-          {bettingDisclaimer()}
+      <aside className="hi-status-strip" data-testid="betting-status-strip" role="status">
+        <p className="text-sm leading-5" style={{ color: "var(--hi-text,#14120B)" }}>
+          {compactBettingStatusLine({
+            honestyTitle: honesty?.title,
+            moved: movement.moved,
+            comparable: movement.comparable,
+            aligned: slate.aligned,
+            slateComparable: slate.comparable,
+          })}
         </p>
+      </aside>
 
-        {honesty ? (
-          <aside
-            role="status"
-            data-testid="betting-line-honesty-notice"
-            className="hi-callout hi-callout-neutral"
-            style={{
-              fontFamily: 'var(--hi-font-display, "Source Serif 4", "Iowan Old Style", Palatino, serif)',
-            }}
-          >
-            <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "#C8102E", marginBottom: "0.5rem" }}>
-              {honesty.title}
-            </p>
-            <p className="text-sm leading-relaxed" style={{ color: "#686359" }}>
-              {honesty.body}
-            </p>
-          </aside>
-        ) : null}
-
-        {movement.comparable > 0 ? (
-          <div className="hi-callout hi-callout-warn text-sm leading-relaxed">
-            <strong>Slate movement:</strong> {movement.moved}/{movement.comparable} matchups moved opener → current (
-            {movement.comparable ? Math.round((movement.moved / movement.comparable) * 100) : 0}%).
-            {movement.rows.filter((r) => r.moved).length > 0 ? (
-              <ul className="text-xs mono-data list-disc">
-                {movement.rows
-                  .filter((r) => r.moved)
-                  .slice(0, 4)
-                  .map((r) => (
-                    <li key={r.matchup}>
-                      {r.matchup}: {r.opener} → {r.current}
-                    </li>
-                  ))}
-              </ul>
-            ) : (
-              <span className="block text-xs" style={{ marginTop: "0.25rem" }}>Board held steady overnight — injury or rest news is the main catalyst to watch.</span>
-            )}
-          </div>
-        ) : null}
-
-        {slate.comparable > 0 && slate.pct !== null ? (
-          <p className="hi-callout hi-callout-success text-sm leading-relaxed mono-data">
-            Slate vs editorial: the posted favorite matches the desk&apos;s straight-up game read on{" "}
-            <strong style={{ color: "#047857" }}>
-              {slate.aligned}/{slate.comparable}
-            </strong>{" "}
-            games (<strong>{slate.pct}%</strong>). Where they differ, the cards below spell out the injury, rest, and pace context.
+      <details className="hi-disclosure" data-testid="betting-lines-disclosure">
+        <summary>How lines &amp; disclosures work</summary>
+        <div className="hi-disclosure-body hi-callout-stack">
+          <p className="hi-callout hi-callout-danger text-xs leading-relaxed">
+            {bettingDisclaimer()}
           </p>
-        ) : null}
-      </div>
-
-      <section className="mb-12" aria-labelledby="opener-archive-heading">
-        <h2 id="opener-archive-heading" className="hi-th mb-3">
-          Opener archive
-        </h2>
-        {lineOpenersArchive.length === 0 ? (
-          <p className="text-sm text-white/50">
-            No archived openers yet — morning <span className="mono-data">lines:snapshot</span> fills this when the
-            slate returns.
+          <p className="text-sm leading-relaxed" style={{ color: "var(--hi-muted,#686359)" }}>
+            Openers freeze at the morning edition; closers sync from the edition board; current lines refresh via The Odds API on midday and post-game runs. Cards below show opener → closer → current, and what those numbers are responding to.
           </p>
-        ) : (
-          <div className="overflow-x-auto rounded-xl border border-white/[0.08]">
-            <table className="w-full text-xs mono-data">
-              <thead>
-                <tr className="text-left hi-th border-b" style={{ borderColor: "var(--hi-border-soft, rgba(10,10,10,0.06))" }}>
-                  <th className="px-4 py-3 font-semibold">Date</th>
-                  <th className="px-4 py-3 font-semibold">Matchup</th>
-                  <th className="px-4 py-3 font-semibold">Opener</th>
-                  <th className="px-4 py-3 font-semibold">Closer</th>
-                  <th className="px-4 py-3 font-semibold">Δ</th>
-                </tr>
-              </thead>
-              <tbody>
-                {lineOpenersArchive.flatMap((ed) =>
-                  ed.games.map((g, i) => {
-                    const closer = g.closingSpread;
-                    const moved = closer && spreadMoved(g.openingSpread, closer);
-                    const badge =
-                      closer && moved ? formatLineMovementBadge(g.openingSpread, closer) : closer ? "flat" : "—";
-                    return (
-                      <tr key={`${ed.editionDate}-${g.awayTeam}-${g.homeTeam}-${i}`} className="border-t border-white/[0.05]">
-                        <td className="px-4 py-2.5 text-white/45 whitespace-nowrap">{ed.editionDate}</td>
-                        <td className="px-4 py-2.5 text-white/85">
-                          {g.awayTeam} @ {g.homeTeam}
-                        </td>
-                        <td className="px-4 py-2.5 text-white/70">{g.openingSpread || "—"}</td>
-                        <td className="px-4 py-2.5 text-white/70">{closer || "—"}</td>
-                        <td className="px-4 py-2.5 text-amber-200/90">{badge}</td>
-                      </tr>
-                    );
-                  }),
-                )}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </section>
+          {honesty ? (
+            <aside
+              data-testid="betting-line-honesty-notice"
+              className="hi-callout hi-callout-neutral"
+              style={{
+                fontFamily: 'var(--hi-font-display, "Source Serif 4", "Iowan Old Style", Palatino, serif)',
+              }}
+            >
+              <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "#C8102E", marginBottom: "0.5rem" }}>
+                {honesty.title}
+              </p>
+              <p className="text-sm leading-relaxed" style={{ color: "#686359" }}>
+                {honesty.body}
+              </p>
+            </aside>
+          ) : null}
+          {movement.comparable > 0 ? (
+            <div className="hi-callout hi-callout-warn text-sm leading-relaxed">
+              <strong>Slate movement:</strong> {movement.moved}/{movement.comparable} matchups moved opener → current (
+              {movement.comparable ? Math.round((movement.moved / movement.comparable) * 100) : 0}%).
+              {movement.rows.filter((r) => r.moved).length > 0 ? (
+                <ul className="text-xs mono-data list-disc">
+                  {movement.rows
+                    .filter((r) => r.moved)
+                    .slice(0, 4)
+                    .map((r) => (
+                      <li key={r.matchup}>
+                        {r.matchup}: {r.opener} → {r.current}
+                      </li>
+                    ))}
+                </ul>
+              ) : (
+                <span className="block text-xs" style={{ marginTop: "0.25rem" }}>Board held steady overnight — injury or rest news is the main catalyst to watch.</span>
+              )}
+            </div>
+          ) : null}
+          {slate.comparable > 0 && slate.pct !== null ? (
+            <p className="hi-callout hi-callout-success text-sm leading-relaxed mono-data">
+              Slate vs editorial: the posted favorite matches the desk&apos;s straight-up game read on{" "}
+              <strong style={{ color: "#047857" }}>
+                {slate.aligned}/{slate.comparable}
+              </strong>{" "}
+              games (<strong>{slate.pct}%</strong>). Where they differ, the cards below spell out the injury, rest, and pace context.
+            </p>
+          ) : null}
+        </div>
+      </details>
 
       {gamePreviews.length === 0 && oddsBooksGames.length === 0 ? (
         <CampDeskEmpty
@@ -205,6 +172,7 @@ export default function BettingIntel() {
           return (
             <article
               key={i}
+              data-testid="betting-matchup-card"
               className="rounded-xl p-6"
               style={{
                 background: "rgba(255,255,255,0.03)",
@@ -310,6 +278,53 @@ export default function BettingIntel() {
           intro="Odds API books[] with no editorial preview on today’s desk. Spreads below are the returned books only — no invented storyline or total."
         />
       ) : null}
+
+      <section className="mb-12" aria-labelledby="opener-archive-heading">
+        <h2 id="opener-archive-heading" className="hi-th mb-3">
+          Opener archive
+        </h2>
+        {lineOpenersArchive.length === 0 ? (
+          <p className="text-sm text-white/50">
+            No archived openers yet — morning <span className="mono-data">lines:snapshot</span> fills this when the
+            slate returns.
+          </p>
+        ) : (
+          <div className="overflow-x-auto rounded-xl border border-white/[0.08]">
+            <table className="w-full text-xs mono-data">
+              <thead>
+                <tr className="text-left hi-th border-b" style={{ borderColor: "var(--hi-border-soft, rgba(10,10,10,0.06))" }}>
+                  <th className="px-4 py-3 font-semibold">Date</th>
+                  <th className="px-4 py-3 font-semibold">Matchup</th>
+                  <th className="px-4 py-3 font-semibold">Opener</th>
+                  <th className="px-4 py-3 font-semibold">Closer</th>
+                  <th className="px-4 py-3 font-semibold">Δ</th>
+                </tr>
+              </thead>
+              <tbody>
+                {lineOpenersArchive.flatMap((ed) =>
+                  ed.games.map((g, i) => {
+                    const closer = g.closingSpread;
+                    const moved = closer && spreadMoved(g.openingSpread, closer);
+                    const badge =
+                      closer && moved ? formatLineMovementBadge(g.openingSpread, closer) : closer ? "flat" : "—";
+                    return (
+                      <tr key={`${ed.editionDate}-${g.awayTeam}-${g.homeTeam}-${i}`} className="border-t border-white/[0.05]">
+                        <td className="px-4 py-2.5 text-white/45 whitespace-nowrap">{ed.editionDate}</td>
+                        <td className="px-4 py-2.5 text-white/85">
+                          {g.awayTeam} @ {g.homeTeam}
+                        </td>
+                        <td className="px-4 py-2.5 text-white/70">{g.openingSpread || "—"}</td>
+                        <td className="px-4 py-2.5 text-white/70">{closer || "—"}</td>
+                        <td className="px-4 py-2.5 text-amber-200/90">{badge}</td>
+                      </tr>
+                    );
+                  }),
+                )}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
     </ToolPageLayout>
   );
 }
