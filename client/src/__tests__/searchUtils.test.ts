@@ -114,6 +114,8 @@ describe("searchUtils", () => {
       }
     });
 
+    // One globalSearch per archived edition. CI runners have less headroom
+    // than the 5s default once the archive is 100+ days deep.
     it("links every archive edition result to /edition/<id>", () => {
       expect(archiveEditions.length).toBeGreaterThan(100);
       for (const edition of archiveEditions) {
@@ -129,7 +131,7 @@ describe("searchUtils", () => {
         (hit) => hit.type === "story" && hit.date === archiveEditions[0]!.displayDate,
       );
       expect(headlineHit?.link).toBe(`/edition/${archiveEditionIso(archiveEditions[0]!)}`);
-    });
+    }, 15_000);
 
     it("returns all 30 NBA teams by abbreviation, nickname, city, and full name", () => {
       expect(Object.keys(TEAM_NAMES)).toHaveLength(30);
@@ -161,6 +163,8 @@ describe("searchUtils", () => {
       expect(globalSearch("BKN").some((hit) => hit.link === "/team/brk")).toBe(true);
     });
 
+    // One full-catalog search per active roster row (~530). Locally ~2s;
+    // GitHub-hosted runners have timed out at the 5s Vitest default.
     it("finds every active-roster player and links to /player/<slug>", () => {
       const roster = listActiveSearchPlayers();
       expect(roster.length).toBeGreaterThanOrEqual(530);
@@ -177,7 +181,7 @@ describe("searchUtils", () => {
       const thiero = globalSearch("Adou Thiero").find((hit) => hit.link === "/player/adou-thiero");
       expect(thiero?.type).toBe("player");
       expect(thiero?.subtitle).not.toMatch(/PPG|RPG|APG/);
-    });
+    }, 20_000);
 
     it("surfaces desk page shortcuts", () => {
       const shortcuts: Array<[string, string]> = [
