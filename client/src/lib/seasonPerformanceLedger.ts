@@ -4960,6 +4960,42 @@ export const seasonPerformanceLedger: SeasonPerformanceLedger = {
       "spread": "ORL -6.5",
       "featured": false,
       "season": "regular"
+    },
+    {
+      "gameId": "DAL-GSW-20261222",
+      "date": "2026-12-22",
+      "homeTeam": "GSW",
+      "awayTeam": "DAL",
+      "homeScore": 118,
+      "awayScore": 128,
+      "read": "DAL wins 115-110 — Dallas's superior offensive firepower and Golden State's inconsistent home defense give the Mavericks the edge in a closely contested Chase Center game.",
+      "spread": "DAL -1.0",
+      "featured": false,
+      "season": "regular"
+    },
+    {
+      "gameId": "DET-OKC-20261222",
+      "date": "2026-12-22",
+      "homeTeam": "OKC",
+      "awayTeam": "DET",
+      "homeScore": 117,
+      "awayScore": 127,
+      "read": "DET wins 112-108 — Detroit's depth advantage and OKC's interior vulnerability without Holmgren give the Pistons the edge in a close road game.",
+      "spread": "DET -1.5",
+      "featured": true,
+      "season": "regular"
+    },
+    {
+      "gameId": "TOR-WAS-20261222",
+      "date": "2026-12-22",
+      "homeTeam": "WAS",
+      "awayTeam": "TOR",
+      "homeScore": 109,
+      "awayScore": 102,
+      "read": "TOR wins 108-103 — Toronto's slightly superior roster depth and Washington's inconsistent home offense give the Raptors the edge in a tight Capital One Arena game.",
+      "spread": "TOR -1.5",
+      "featured": false,
+      "season": "regular"
     }
   ],
   "excludedFinalIds": [
