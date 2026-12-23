@@ -336,3 +336,101 @@ export async function getMyPickStats(): Promise<PickEmStats | null> {
     return null;
   }
 }
+
+// Daily trivia answers (see supabase/migrations/20261223_trivia_answers.sql)
+export interface TriviaAnswerRow {
+  question_date: string;
+  selected_index: number | null;
+  is_correct: boolean;
+  answered_at: string;
+}
+
+export type TriviaAnswersRemote =
+  | { ok: true; rows: TriviaAnswerRow[] }
+  | { ok: false; reason: "signed-out" | "unconfigured" | "unavailable" };
+
+function triviaTableMissing(status: number, body: string): boolean {
+  if (status === 404) return true;
+  return /PGRST205|42P01|Could not find the table|does not exist/i.test(body);
+}
+
+function parseTriviaAnswerRow(value: unknown): TriviaAnswerRow | null {
+  if (!value || typeof value !== "object") return null;
+  const row = value as Partial<TriviaAnswerRow>;
+  if (typeof row.question_date !== "string" || typeof row.is_correct !== "boolean") return null;
+  const selected =
+    row.selected_index === null || row.selected_index === undefined
+      ? null
+      : typeof row.selected_index === "number" && Number.isInteger(row.selected_index)
+        ? row.selected_index
+        : null;
+  return {
+    question_date: row.question_date,
+    selected_index: selected,
+    is_correct: row.is_correct,
+    answered_at: typeof row.answered_at === "string" ? row.answered_at : "",
+  };
+}
+
+/** Fetch the signed-in user's trivia answers. Missing table / network errors return unavailable. */
+export async function fetchMyTriviaAnswers(): Promise<TriviaAnswersRemote> {
+  if (!isSupabaseConfigured) return { ok: false, reason: "unconfigured" };
+  const token = getStoredToken();
+  if (!token) return { ok: false, reason: "signed-out" };
+
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/trivia_answers?select=question_date,selected_index,is_correct,answered_at&order=question_date.asc`,
+      {
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    );
+    const text = await res.text();
+    if (!res.ok) {
+      if (triviaTableMissing(res.status, text) || res.status === 401 || res.status === 403) {
+        return { ok: false, reason: res.status === 401 ? "signed-out" : "unavailable" };
+      }
+      return { ok: false, reason: "unavailable" };
+    }
+    const parsed = JSON.parse(text) as unknown;
+    if (!Array.isArray(parsed)) return { ok: false, reason: "unavailable" };
+    return { ok: true, rows: parsed.map(parseTriviaAnswerRow).filter((row): row is TriviaAnswerRow => row !== null) };
+  } catch {
+    return { ok: false, reason: "unavailable" };
+  }
+}
+
+export interface TriviaAnswerWrite {
+  user_id: string;
+  question_date: string;
+  selected_index: number | null;
+  is_correct: boolean;
+  answered_at?: string;
+}
+
+/** Upsert trivia answers for the signed-in user. False when the table is missing or the write fails. */
+export async function upsertMyTriviaAnswers(rows: TriviaAnswerWrite[]): Promise<boolean> {
+  if (!isSupabaseConfigured || rows.length === 0) return false;
+  const token = getStoredToken();
+  if (!token) return false;
+
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/trivia_answers?on_conflict=user_id,question_date`, {
+      method: "POST",
+      headers: {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+        Prefer: "resolution=merge-duplicates,return=minimal",
+      },
+      body: JSON.stringify(rows),
+    });
+    if (!res.ok) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}

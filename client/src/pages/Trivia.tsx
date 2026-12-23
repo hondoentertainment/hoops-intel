@@ -1,21 +1,18 @@
 import { useEffect, useState } from "react";
+import { Link } from "wouter";
 import ToolPageLayout from "../components/ToolPageLayout";
 import { syncEngagementBadges } from "../lib/badgeChecks";
 import { triviaQuestion } from "../lib/pulseData";
 import {
-  applyTriviaAnswer,
   formatTriviaDate,
-  loadTriviaResult,
-  loadTriviaStreak,
-  repairTriviaHistory,
-  saveTriviaResult,
-  saveTriviaStreak,
   triviaAccuracy,
   triviaShareText,
+  triviaStatusCopy,
   triviaWeek,
   type TriviaStreak,
   type TriviaWeekState,
 } from "../lib/triviaStreak";
+import { hydrateTriviaState, persistTriviaAnswer, type TriviaSyncStatus } from "../lib/triviaSync";
 
 const OPTION_LABELS = ["A", "B", "C", "D"];
 const ink = "var(--hi-text,#14120B)";
@@ -36,6 +33,8 @@ function weekMark(state: TriviaWeekState): { short: string; label: string } {
 export default function Trivia() {
   const [selected, setSelected] = useState<number | null>(null);
   const [revealed, setRevealed] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [syncStatus, setSyncStatus] = useState<TriviaSyncStatus>("guest");
   const [streak, setStreak] = useState<TriviaStreak>({
     lastDate: "",
     streak: 0,
@@ -47,30 +46,39 @@ export default function Trivia() {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    const saved = repairTriviaHistory(loadTriviaStreak(), loadTriviaResult(triviaQuestion.id));
-    setStreak(saved);
-    const savedResult = loadTriviaResult(triviaQuestion.id);
-    if (savedResult) {
-      setSelected(savedResult.selectedIndex);
-      setRevealed(true);
-    }
+    let cancelled = false;
+    void hydrateTriviaState(triviaQuestion.id).then((state) => {
+      if (cancelled) return;
+      setStreak(state.streak);
+      setSyncStatus(state.status);
+      if (state.todayResult) {
+        setSelected(state.todayResult.selectedIndex);
+        setRevealed(true);
+      }
+      setReady(true);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const isCorrect = selected !== null && selected === triviaQuestion.correctIndex;
   const accuracy = triviaAccuracy(streak.totalCorrect, streak.totalAnswered);
   const week = triviaWeek(triviaQuestion.id, streak.history);
   const difficulty = triviaQuestion.difficulty.charAt(0).toUpperCase() + triviaQuestion.difficulty.slice(1);
+  const statusCopy = triviaStatusCopy(syncStatus);
+  const recordScope = syncStatus === "synced" ? "on your account" : "on this device";
 
   function handleSelect(idx: number) {
-    if (revealed) return;
+    if (!ready || revealed) return;
     const correct = idx === triviaQuestion.correctIndex;
-    const updated = applyTriviaAnswer(loadTriviaStreak(), triviaQuestion.id, correct);
-    saveTriviaStreak(updated);
-    saveTriviaResult({ date: triviaQuestion.id, selectedIndex: idx, correct });
-    syncEngagementBadges();
-    setStreak(updated);
     setSelected(idx);
     setRevealed(true);
+    void persistTriviaAnswer(triviaQuestion.id, idx, correct).then((state) => {
+      syncEngagementBadges();
+      setStreak(state.streak);
+      setSyncStatus(state.status);
+    });
   }
 
   function handleShare() {
@@ -102,10 +110,28 @@ export default function Trivia() {
         >
           {streak.streak > 0 ? `${streak.streak}-day streak` : "Start today’s streak"}
         </h2>
-        <p style={{ margin: "8px 0 0", maxWidth: 640, fontSize: 15, lineHeight: "22px", color: muted }}>
-          A correct answer on the next calendar day extends the streak. A wrong answer or a skipped day resets it.
-          This streak stays in this browser. Hoops Intel accounts exist, but there is no trivia table, so signing in does not move it.
+        <p data-testid="trivia-sync-status" style={{ margin: "8px 0 0", maxWidth: 640, fontSize: 15, lineHeight: "22px", color: muted }}>
+          {statusCopy.body}
         </p>
+        {statusCopy.showAccountLink ? (
+          <p style={{ margin: "8px 0 0" }}>
+            <Link
+              href="/account"
+              className={focusRing}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                minHeight: 44,
+                padding: "0 4px",
+                color: brand,
+                fontSize: 15,
+                fontWeight: 700,
+              }}
+            >
+              Sign in to sync across devices
+            </Link>
+          </p>
+        ) : null}
         <dl
           style={{
             display: "grid",
@@ -154,11 +180,11 @@ export default function Trivia() {
         </ol>
         {streak.totalAnswered === 0 ? (
           <p style={{ margin: "12px 0 0", fontSize: 14, lineHeight: "20px", color: ink }}>
-            No answers on this device yet. Today’s question is {formatTriviaDate(triviaQuestion.id)}.
+            No answers {recordScope} yet. Today’s question is {formatTriviaDate(triviaQuestion.id)}.
           </p>
         ) : (
           <p style={{ margin: "12px 0 0", fontSize: 14, color: muted }}>
-            {streak.totalCorrect} correct out of {streak.totalAnswered} on this device.
+            {streak.totalCorrect} correct out of {streak.totalAnswered} {recordScope}.
           </p>
         )}
       </section>
@@ -193,7 +219,7 @@ export default function Trivia() {
                 type="button"
                 className={focusRing}
                 onClick={() => handleSelect(idx)}
-                disabled={revealed}
+                disabled={!ready || revealed}
                 aria-pressed={isSelected}
                 style={{
                   display: "flex",
@@ -208,7 +234,7 @@ export default function Trivia() {
                   background,
                   color: ink,
                   fontSize: 16,
-                  cursor: revealed ? "default" : "pointer",
+                  cursor: !ready || revealed ? "default" : "pointer",
                 }}
               >
                 <span style={{ fontWeight: 700, color: brand }}>{OPTION_LABELS[idx]}</span>

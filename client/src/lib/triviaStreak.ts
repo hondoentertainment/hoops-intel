@@ -1,4 +1,4 @@
-/** Daily Hoops IQ streak. Lives in localStorage — there is no trivia table. */
+/** Daily Hoops IQ streak. Local cache in localStorage; signed-in sync lives in triviaSync. */
 
 const STREAK_KEY = "hoops-iq-streak";
 const RESULT_KEY = "hoops-iq-result";
@@ -6,6 +6,14 @@ const HISTORY_CAP = 120;
 
 export interface TriviaHistoryEntry {
   date: string;
+  correct: boolean;
+  selectedIndex?: number;
+}
+
+/** Account row shape after the client maps question_date → date. */
+export interface TriviaRemoteAnswer {
+  date: string;
+  selectedIndex: number | null;
   correct: boolean;
 }
 
@@ -62,9 +70,20 @@ function normalizeHistory(value: unknown): TriviaHistoryEntry[] {
     if (!item || typeof item !== "object") continue;
     const row = item as Partial<TriviaHistoryEntry>;
     if (typeof row.date !== "string" || !isIsoDate(row.date) || typeof row.correct !== "boolean") continue;
-    entries.push({ date: row.date, correct: row.correct });
+    const selectedIndex = wholeIndex(row.selectedIndex);
+    entries.push(selectedIndex === null ? { date: row.date, correct: row.correct } : { date: row.date, correct: row.correct, selectedIndex });
   }
-  return entries.slice(-HISTORY_CAP);
+  return dedupeHistory(entries).slice(-HISTORY_CAP);
+}
+
+function wholeIndex(value: unknown): number | null {
+  return typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= 3 ? value : null;
+}
+
+function dedupeHistory(entries: TriviaHistoryEntry[]): TriviaHistoryEntry[] {
+  const byDate = new Map<string, TriviaHistoryEntry>();
+  for (const entry of entries) byDate.set(entry.date, entry);
+  return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
 }
 
 export function normalizeTriviaStreak(value: unknown): TriviaStreak {
@@ -115,7 +134,12 @@ export function weekdayLabel(iso: string): string {
  * Apply one day's answer. Same date is a no-op. A date older than lastDate
  * is ignored so a late write cannot rewrite the streak.
  */
-export function applyTriviaAnswer(prev: TriviaStreak, date: string, correct: boolean): TriviaStreak {
+export function applyTriviaAnswer(
+  prev: TriviaStreak,
+  date: string,
+  correct: boolean,
+  selectedIndex?: number,
+): TriviaStreak {
   if (!isIsoDate(date)) return prev;
   if (prev.lastDate === date || prev.history.some((entry) => entry.date === date)) return prev;
   if (prev.lastDate) {
@@ -130,13 +154,150 @@ export function applyTriviaAnswer(prev: TriviaStreak, date: string, correct: boo
     else streak = correct ? 1 : 0;
   }
 
+  const index = wholeIndex(selectedIndex);
+  const entry: TriviaHistoryEntry = index === null ? { date, correct } : { date, correct, selectedIndex: index };
+
   return {
     lastDate: date,
     streak,
     longest: Math.max(prev.longest, streak),
     totalCorrect: prev.totalCorrect + (correct ? 1 : 0),
     totalAnswered: prev.totalAnswered + 1,
-    history: [...prev.history, { date, correct }].slice(-HISTORY_CAP),
+    history: [...prev.history, entry].slice(-HISTORY_CAP),
+  };
+}
+
+function historyExplainsTotals(streak: TriviaStreak): boolean {
+  return streak.history.length > 0 && streak.history.length >= streak.totalAnswered;
+}
+
+function preservePeaks(base: TriviaStreak, ...others: TriviaStreak[]): TriviaStreak {
+  let longest = base.longest;
+  let totalCorrect = base.totalCorrect;
+  let totalAnswered = base.totalAnswered;
+  for (const other of others) {
+    longest = Math.max(longest, other.longest, other.streak);
+    totalCorrect = Math.max(totalCorrect, other.totalCorrect);
+    totalAnswered = Math.max(totalAnswered, other.totalAnswered);
+  }
+  return { ...base, longest, totalCorrect, totalAnswered };
+}
+
+/** Replay dated answers in calendar order. Duplicate dates keep the last write. */
+export function rebuildTriviaStreakFromHistory(history: TriviaHistoryEntry[]): TriviaStreak {
+  const ordered = dedupeHistory(normalizeHistory(history));
+  let next = emptyTriviaStreak();
+  for (const entry of ordered) {
+    next = applyTriviaAnswer(next, entry.date, entry.correct, entry.selectedIndex);
+  }
+  return next;
+}
+
+function remoteToHistory(remote: TriviaRemoteAnswer[]): TriviaHistoryEntry[] {
+  const entries: TriviaHistoryEntry[] = [];
+  for (const row of remote) {
+    if (!isIsoDate(row.date) || typeof row.correct !== "boolean") continue;
+    const selectedIndex = wholeIndex(row.selectedIndex);
+    entries.push(
+      selectedIndex === null
+        ? { date: row.date, correct: row.correct }
+        : { date: row.date, correct: row.correct, selectedIndex },
+    );
+  }
+  return entries;
+}
+
+function mergeHistoryEntries(local: TriviaHistoryEntry[], remote: TriviaRemoteAnswer[]): TriviaHistoryEntry[] {
+  const byDate = new Map<string, TriviaHistoryEntry>();
+  for (const entry of normalizeHistory(local)) byDate.set(entry.date, entry);
+  for (const entry of remoteToHistory(remote)) {
+    const existing = byDate.get(entry.date);
+    if (!existing) {
+      byDate.set(entry.date, entry);
+      continue;
+    }
+    // Account row wins on a date both sides already locked.
+    const selectedIndex = entry.selectedIndex ?? existing.selectedIndex;
+    byDate.set(
+      entry.date,
+      selectedIndex === undefined
+        ? { date: entry.date, correct: entry.correct }
+        : { date: entry.date, correct: entry.correct, selectedIndex },
+    );
+  }
+  return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date)).slice(-HISTORY_CAP);
+}
+
+function applyLaterDays(prefix: TriviaStreak, history: TriviaHistoryEntry[]): TriviaStreak {
+  let next = { ...prefix, history: prefix.history };
+  for (const entry of history) {
+    if (prefix.lastDate && entry.date <= prefix.lastDate) continue;
+    next = applyTriviaAnswer(next, entry.date, entry.correct, entry.selectedIndex);
+  }
+  return { ...next, history };
+}
+
+/**
+ * Union local browser history with account history, then rebuild the streak.
+ * Legacy local streaks with empty history keep their count unless a later
+ * merged day actually breaks or extends them.
+ */
+export function mergeTriviaHistories(local: TriviaStreak, remote: TriviaRemoteAnswer[]): TriviaStreak {
+  const localNorm = normalizeTriviaStreak(local);
+  const mergedHistory = mergeHistoryEntries(localNorm.history, remote);
+  const rebuilt = rebuildTriviaStreakFromHistory(mergedHistory);
+  const remoteOnly = rebuildTriviaStreakFromHistory(remoteToHistory(remote));
+
+  if (mergedHistory.length === 0) {
+    return preservePeaks(localNorm, remoteOnly);
+  }
+
+  if (historyExplainsTotals(localNorm) || localNorm.totalAnswered === 0) {
+    return preservePeaks({ ...rebuilt, history: mergedHistory }, localNorm, remoteOnly);
+  }
+
+  if (!localNorm.lastDate) {
+    return preservePeaks({ ...rebuilt, history: mergedHistory }, localNorm, remoteOnly);
+  }
+
+  const extended = applyLaterDays(localNorm, mergedHistory);
+  const lastMerged = mergedHistory[mergedHistory.length - 1]?.date ?? "";
+  if (lastMerged && localNorm.lastDate > lastMerged) {
+    return preservePeaks({ ...localNorm, history: mergedHistory }, rebuilt, remoteOnly);
+  }
+
+  return preservePeaks(
+    {
+      ...extended,
+      history: mergedHistory,
+      lastDate: lastMerged && lastMerged > localNorm.lastDate ? extended.lastDate : localNorm.lastDate,
+      streak: lastMerged && localNorm.lastDate > lastMerged ? localNorm.streak : extended.streak,
+    },
+    rebuilt,
+    remoteOnly,
+    localNorm,
+  );
+}
+
+export function triviaStatusCopy(status: "guest" | "synced" | "signed-in-local"): {
+  body: string;
+  showAccountLink: boolean;
+} {
+  if (status === "synced") {
+    return {
+      body: "A correct answer on the next calendar day extends the streak. A wrong answer or a skipped day resets it. This streak is synced to your Hoops Intel account.",
+      showAccountLink: false,
+    };
+  }
+  if (status === "signed-in-local") {
+    return {
+      body: "A correct answer on the next calendar day extends the streak. A wrong answer or a skipped day resets it. This streak saves on this device.",
+      showAccountLink: false,
+    };
+  }
+  return {
+    body: "A correct answer on the next calendar day extends the streak. A wrong answer or a skipped day resets it. This streak saves on this device. Sign in to sync it across devices.",
+    showAccountLink: true,
   };
 }
 
@@ -147,7 +308,7 @@ export function repairTriviaHistory(streak: TriviaStreak, result: TriviaDayResul
   if (streak.history.some((entry) => entry.date === result.date)) return streak;
   return {
     ...streak,
-    history: [...streak.history, { date: result.date, correct: result.correct }].slice(-HISTORY_CAP),
+    history: [...streak.history, { date: result.date, correct: result.correct, selectedIndex: result.selectedIndex }].slice(-HISTORY_CAP),
   };
 }
 
@@ -204,8 +365,8 @@ export function loadTriviaResult(questionId: string): TriviaDayResult | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<TriviaDayResult>;
     if (parsed.date !== questionId) return null;
-    if (typeof parsed.selectedIndex !== "number" || typeof parsed.correct !== "boolean") return null;
-    return { date: parsed.date, selectedIndex: parsed.selectedIndex, correct: parsed.correct };
+    if (wholeIndex(parsed.selectedIndex) === null || typeof parsed.correct !== "boolean") return null;
+    return { date: parsed.date, selectedIndex: parsed.selectedIndex as number, correct: parsed.correct };
   } catch {
     return null;
   }
