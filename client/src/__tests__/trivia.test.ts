@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import {
+  addCalendarDays,
   applyTriviaAnswer,
   calendarDaysBetween,
   emptyTriviaStreak,
@@ -198,6 +199,24 @@ describe("trivia history merge", () => {
     ]);
     expect(extended.streak).toBe(5);
     expect(extended.longest).toBe(5);
+  });
+
+  it("replays more than 120 account answers before capping stored history", () => {
+    const remote = [];
+    let date = "2026-07-01";
+    for (let i = 0; i < 150; i += 1) {
+      remote.push({ date, selectedIndex: 1, correct: true });
+      const next = addCalendarDays(date, 1);
+      if (!next) throw new Error("expected a valid next date");
+      date = next;
+    }
+    const merged = mergeTriviaHistories(emptyTriviaStreak(), remote);
+    expect(merged.totalAnswered).toBe(150);
+    expect(merged.totalCorrect).toBe(150);
+    expect(merged.streak).toBe(150);
+    expect(merged.longest).toBe(150);
+    expect(merged.history).toHaveLength(120);
+    expect(merged.lastDate).toBe(remote[149]?.date);
   });
 
   it("lets the account row win when both sides locked the same date", () => {

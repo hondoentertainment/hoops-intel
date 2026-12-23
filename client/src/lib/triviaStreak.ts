@@ -2,6 +2,7 @@
 
 const STREAK_KEY = "hoops-iq-streak";
 const RESULT_KEY = "hoops-iq-result";
+const OWNER_KEY = "hoops-iq-streak-owner";
 const HISTORY_CAP = 120;
 
 export interface TriviaHistoryEntry {
@@ -63,7 +64,7 @@ function whole(value: unknown): number {
   return typeof value === "number" && Number.isInteger(value) && value >= 0 && value < 100000 ? value : 0;
 }
 
-function normalizeHistory(value: unknown): TriviaHistoryEntry[] {
+function normalizeHistory(value: unknown, cap = HISTORY_CAP): TriviaHistoryEntry[] {
   if (!Array.isArray(value)) return [];
   const entries: TriviaHistoryEntry[] = [];
   for (const item of value) {
@@ -73,7 +74,12 @@ function normalizeHistory(value: unknown): TriviaHistoryEntry[] {
     const selectedIndex = wholeIndex(row.selectedIndex);
     entries.push(selectedIndex === null ? { date: row.date, correct: row.correct } : { date: row.date, correct: row.correct, selectedIndex });
   }
-  return dedupeHistory(entries).slice(-HISTORY_CAP);
+  const ordered = dedupeHistory(entries);
+  return cap > 0 ? ordered.slice(-cap) : ordered;
+}
+
+function capStoredHistory(history: TriviaHistoryEntry[]): TriviaHistoryEntry[] {
+  return history.slice(-HISTORY_CAP);
 }
 
 function wholeIndex(value: unknown): number | null {
@@ -185,12 +191,12 @@ function preservePeaks(base: TriviaStreak, ...others: TriviaStreak[]): TriviaStr
 
 /** Replay dated answers in calendar order. Duplicate dates keep the last write. */
 export function rebuildTriviaStreakFromHistory(history: TriviaHistoryEntry[]): TriviaStreak {
-  const ordered = dedupeHistory(normalizeHistory(history));
+  const ordered = dedupeHistory(normalizeHistory(history, 0));
   let next = emptyTriviaStreak();
   for (const entry of ordered) {
     next = applyTriviaAnswer(next, entry.date, entry.correct, entry.selectedIndex);
   }
-  return next;
+  return { ...next, history: capStoredHistory(ordered) };
 }
 
 function remoteToHistory(remote: TriviaRemoteAnswer[]): TriviaHistoryEntry[] {
@@ -225,7 +231,7 @@ function mergeHistoryEntries(local: TriviaHistoryEntry[], remote: TriviaRemoteAn
         : { date: entry.date, correct: entry.correct, selectedIndex },
     );
   }
-  return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date)).slice(-HISTORY_CAP);
+  return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
 }
 
 function applyLaterDays(prefix: TriviaStreak, history: TriviaHistoryEntry[]): TriviaStreak {
@@ -248,28 +254,30 @@ export function mergeTriviaHistories(local: TriviaStreak, remote: TriviaRemoteAn
   const rebuilt = rebuildTriviaStreakFromHistory(mergedHistory);
   const remoteOnly = rebuildTriviaStreakFromHistory(remoteToHistory(remote));
 
+  const storedHistory = capStoredHistory(mergedHistory);
+
   if (mergedHistory.length === 0) {
     return preservePeaks(localNorm, remoteOnly);
   }
 
   if (historyExplainsTotals(localNorm) || localNorm.totalAnswered === 0) {
-    return preservePeaks({ ...rebuilt, history: mergedHistory }, localNorm, remoteOnly);
+    return preservePeaks({ ...rebuilt, history: storedHistory }, localNorm, remoteOnly);
   }
 
   if (!localNorm.lastDate) {
-    return preservePeaks({ ...rebuilt, history: mergedHistory }, localNorm, remoteOnly);
+    return preservePeaks({ ...rebuilt, history: storedHistory }, localNorm, remoteOnly);
   }
 
   const extended = applyLaterDays(localNorm, mergedHistory);
   const lastMerged = mergedHistory[mergedHistory.length - 1]?.date ?? "";
   if (lastMerged && localNorm.lastDate > lastMerged) {
-    return preservePeaks({ ...localNorm, history: mergedHistory }, rebuilt, remoteOnly);
+    return preservePeaks({ ...localNorm, history: storedHistory }, rebuilt, remoteOnly);
   }
 
   return preservePeaks(
     {
       ...extended,
-      history: mergedHistory,
+      history: storedHistory,
       lastDate: lastMerged && lastMerged > localNorm.lastDate ? extended.lastDate : localNorm.lastDate,
       streak: lastMerged && localNorm.lastDate > lastMerged ? localNorm.streak : extended.streak,
     },
@@ -376,6 +384,34 @@ export function saveTriviaResult(result: TriviaDayResult): void {
   if (typeof localStorage === "undefined") return;
   try {
     localStorage.setItem(RESULT_KEY, JSON.stringify(result));
+  } catch {
+    // ignore
+  }
+}
+
+export function loadTriviaCacheOwner(): string {
+  if (typeof localStorage === "undefined") return "";
+  try {
+    return localStorage.getItem(OWNER_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+export function saveTriviaCacheOwner(owner: string): void {
+  if (typeof localStorage === "undefined") return;
+  try {
+    if (owner) localStorage.setItem(OWNER_KEY, owner);
+    else localStorage.removeItem(OWNER_KEY);
+  } catch {
+    // ignore
+  }
+}
+
+export function clearTriviaDayResult(): void {
+  if (typeof localStorage === "undefined") return;
+  try {
+    localStorage.removeItem(RESULT_KEY);
   } catch {
     // ignore
   }

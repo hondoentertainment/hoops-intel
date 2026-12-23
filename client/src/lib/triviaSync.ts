@@ -8,10 +8,14 @@ import {
 } from "./supabaseClient";
 import {
   applyTriviaAnswer,
+  clearTriviaDayResult,
+  emptyTriviaStreak,
+  loadTriviaCacheOwner,
   loadTriviaResult,
   loadTriviaStreak,
   mergeTriviaHistories,
   repairTriviaHistory,
+  saveTriviaCacheOwner,
   saveTriviaResult,
   saveTriviaStreak,
   type TriviaDayResult,
@@ -61,9 +65,16 @@ function todayFromRemote(questionId: string, remote: TriviaRemoteAnswer[]): Triv
   return { date: questionId, selectedIndex: hit.selectedIndex, correct: hit.correct };
 }
 
-function persistLocal(streak: TriviaStreak, today: TriviaDayResult | null): void {
+function persistLocal(streak: TriviaStreak, today: TriviaDayResult | null, owner?: string): void {
   saveTriviaStreak(streak);
   if (today) saveTriviaResult(today);
+  else clearTriviaDayResult();
+  if (owner !== undefined) saveTriviaCacheOwner(owner);
+}
+
+function cacheBelongsToOtherAccount(userId: string): boolean {
+  const owner = loadTriviaCacheOwner();
+  return Boolean(owner) && owner !== userId;
 }
 
 /**
@@ -87,6 +98,10 @@ export async function hydrateTriviaState(questionId: string): Promise<TriviaSync
 
   const remote = await fetchMyTriviaAnswers();
   if (!remote.ok) {
+    const user = await getUser();
+    if (user && cacheBelongsToOtherAccount(user.id)) {
+      return { streak: emptyTriviaStreak(), todayResult: null, status: "signed-in-local" };
+    }
     persistLocal(localStreak, localResult);
     return {
       streak: localStreak,
@@ -95,25 +110,35 @@ export async function hydrateTriviaState(questionId: string): Promise<TriviaSync
     };
   }
 
-  const remoteAnswers = rowsToRemote(remote.rows);
-  const merged = mergeTriviaHistories(localStreak, remoteAnswers);
-  const todayResult = todayFromRemote(questionId, remoteAnswers) ?? localResult;
-  const repaired = repairTriviaHistory(merged, todayResult);
-  persistLocal(repaired, todayResult);
-
   const user = await getUser();
-  if (user) {
-    const remoteDates = new Set(remoteAnswers.map((row) => row.date));
-    const missing = localAnswersForUpload(repaired, todayResult).filter((row) => !remoteDates.has(row.date));
-    if (missing.length > 0) {
-      await upsertMyTriviaAnswers(
-        missing.map((row) => ({
-          user_id: user.id,
-          question_date: row.date,
-          selected_index: row.selectedIndex,
-          is_correct: row.correct,
-        })),
-      );
+  if (!user) {
+    persistLocal(localStreak, localResult);
+    return { streak: localStreak, todayResult: localResult, status: "guest" };
+  }
+
+  const importLocal = !cacheBelongsToOtherAccount(user.id);
+  const sourceStreak = importLocal ? localStreak : emptyTriviaStreak();
+  const sourceResult = importLocal ? localResult : null;
+
+  const remoteAnswers = rowsToRemote(remote.rows);
+  const merged = mergeTriviaHistories(sourceStreak, remoteAnswers);
+  const todayResult = todayFromRemote(questionId, remoteAnswers) ?? sourceResult;
+  const repaired = repairTriviaHistory(merged, todayResult);
+  persistLocal(repaired, todayResult, user.id);
+
+  const remoteDates = new Set(remoteAnswers.map((row) => row.date));
+  const missing = localAnswersForUpload(repaired, todayResult).filter((row) => !remoteDates.has(row.date));
+  if (missing.length > 0) {
+    const uploaded = await upsertMyTriviaAnswers(
+      missing.map((row) => ({
+        user_id: user.id,
+        question_date: row.date,
+        selected_index: row.selectedIndex,
+        is_correct: row.correct,
+      })),
+    );
+    if (!uploaded) {
+      return { streak: repaired, todayResult, status: "signed-in-local" };
     }
   }
 
@@ -142,6 +167,7 @@ export async function persistTriviaAnswer(
     return { streak: updated, todayResult, status: "guest" };
   }
 
+  saveTriviaCacheOwner(user.id);
   const wrote = await upsertMyTriviaAnswers([
     {
       user_id: user.id,

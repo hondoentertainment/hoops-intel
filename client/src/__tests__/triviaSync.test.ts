@@ -45,12 +45,16 @@ describe("trivia account sync", () => {
 
     vi.stubGlobal(
       "fetch",
-      vi.fn().mockResolvedValue(
-        jsonResponse(404, {
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes("/auth/v1/user")) {
+          return jsonResponse(200, { id: "user-123", email: "reader@example.com", created_at: "2026-01-01" });
+        }
+        return jsonResponse(404, {
           code: "PGRST205",
           message: "Could not find the table 'public.trivia_answers' in the schema cache",
-        }),
-      ),
+        });
+      }),
     );
 
     const { hydrateTriviaState } = await import("../lib/triviaSync");
@@ -153,5 +157,82 @@ describe("trivia account sync", () => {
     expect(state.status).toBe("signed-in-local");
     expect(state.streak.streak).toBe(1);
     expect(loadTriviaStreak().history[0]).toMatchObject({ date: "2026-12-23", selectedIndex: 3, correct: true });
+  });
+
+  it("does not report synced when uploading local-only answers fails", async () => {
+    localStorage.setItem(TOKEN_KEY, "valid-token");
+    const { saveTriviaStreak, applyTriviaAnswer, emptyTriviaStreak } = await import("../lib/triviaStreak");
+    saveTriviaStreak(applyTriviaAnswer(emptyTriviaStreak(), "2026-12-16", true, 3));
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        if (url.includes("/auth/v1/user")) {
+          return jsonResponse(200, { id: "user-123", email: "reader@example.com", created_at: "2026-01-01" });
+        }
+        if (url.includes("/rest/v1/trivia_answers") && init?.method === "POST") {
+          return jsonResponse(500, { message: "write failed" });
+        }
+        if (url.includes("/rest/v1/trivia_answers")) {
+          return jsonResponse(200, [
+            {
+              question_date: "2026-12-15",
+              selected_index: 1,
+              is_correct: true,
+              answered_at: "2026-12-15T12:00:00Z",
+            },
+          ]);
+        }
+        return jsonResponse(500, {});
+      }),
+    );
+
+    const { hydrateTriviaState } = await import("../lib/triviaSync");
+    const state = await hydrateTriviaState("2026-12-16");
+
+    expect(state.status).toBe("signed-in-local");
+    expect(state.streak.streak).toBe(2);
+  });
+
+  it("does not import or upload another account's cached answers", async () => {
+    const { saveTriviaStreak, saveTriviaCacheOwner, applyTriviaAnswer, emptyTriviaStreak, loadTriviaStreak } =
+      await import("../lib/triviaStreak");
+    saveTriviaStreak(applyTriviaAnswer(emptyTriviaStreak(), "2026-12-22", true, 2));
+    saveTriviaCacheOwner("user-a");
+    localStorage.setItem(TOKEN_KEY, "token-b");
+
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url.includes("/auth/v1/user")) {
+        return jsonResponse(200, { id: "user-b", email: "b@example.com", created_at: "2026-01-01" });
+      }
+      if (url.includes("/rest/v1/trivia_answers") && init?.method === "POST") {
+        return jsonResponse(201, []);
+      }
+      if (url.includes("/rest/v1/trivia_answers")) {
+        return jsonResponse(200, [
+          {
+            question_date: "2026-12-21",
+            selected_index: 0,
+            is_correct: true,
+            answered_at: "2026-12-21T12:00:00Z",
+          },
+        ]);
+      }
+      return jsonResponse(500, {});
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const { hydrateTriviaState } = await import("../lib/triviaSync");
+    const state = await hydrateTriviaState("2026-12-23");
+
+    expect(state.status).toBe("synced");
+    expect(state.streak.history.map((entry) => entry.date)).toEqual(["2026-12-21"]);
+    expect(state.streak.history.some((entry) => entry.date === "2026-12-22")).toBe(false);
+    expect(loadTriviaStreak().history.map((entry) => entry.date)).toEqual(["2026-12-21"]);
+
+    const upsert = fetchMock.mock.calls.find((call) => String(call[0]).includes("on_conflict=user_id,question_date"));
+    expect(upsert).toBeUndefined();
   });
 });
