@@ -122,7 +122,6 @@ export default function Trivia() {
                 display: "inline-flex",
                 alignItems: "center",
                 minHeight: 44,
-                padding: "0 4px",
                 color: brand,
                 fontSize: 15,
                 fontWeight: 700,
