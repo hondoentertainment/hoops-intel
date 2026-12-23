@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { gameResults } from "../client/src/lib/pulseData";
 
 async function settle(page: Page) {
   await page.waitForLoadState("domcontentloaded");
@@ -58,7 +59,13 @@ test("desktop last-night rail shows complete rows at 1440x900", async ({ page })
     if (fullyAboveFold) fullyVisible += 1;
   }
   expect(fullyVisible).toBe(count);
-  await expect(rail.getByRole("link", { name: /All \d+ finals/ })).toBeVisible();
+  const finalsFooter = rail.getByRole("link", { name: /All \d+ finals/ });
+  if (gameResults.length > 6) {
+    await expect(finalsFooter).toBeVisible();
+  } else {
+    await expect(finalsFooter).toHaveCount(0);
+    await expect(rail.getByRole("link", { name: /All scores/i })).toBeVisible();
+  }
 });
 
 test("betting intel shows the first matchup card at 375px", async ({ page }) => {
