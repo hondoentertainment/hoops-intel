@@ -81,6 +81,7 @@ function PlanCard({
   disabled: boolean;
 }) {
   const blocked = loading || disabled || !checkoutReady;
+  const livePrimary = Boolean(highlighted && checkoutReady && !blocked);
   return (
     <div
       className="enhanced-card flex flex-col"
@@ -109,12 +110,19 @@ function PlanCard({
         type="button"
         onClick={onSelect}
         disabled={blocked}
-        className={highlighted ? "hi-pill-primary" : "hi-pill"}
+        className={livePrimary ? "hi-pill-primary" : "hi-pill"}
         style={{
           cursor: blocked ? "not-allowed" : "pointer",
           minHeight: 44,
           width: "100%",
           padding: "12px 16px",
+          ...(blocked
+            ? {
+                background: "var(--hi-surface-2,#EFECE4)",
+                color: "var(--hi-text,#14120B)",
+                borderColor: "var(--hi-control-border,#827C70)",
+              }
+            : {}),
         }}
       >
         {loading ? "OPENING CHECKOUT..." : checkoutReady ? `GO PRO ${cadence.toUpperCase()}` : "CHECKOUT NOT OPEN YET"}

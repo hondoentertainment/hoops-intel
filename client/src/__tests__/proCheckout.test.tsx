@@ -80,7 +80,14 @@ describe("Pro checkout first paint", () => {
     expect(within(desktop).getByTestId("pro-checkout-unavailable")).toHaveTextContent(
       "Hoops Intel Pro is coming soon",
     );
-    expect(within(desktop).getAllByRole("button", { name: "CHECKOUT NOT OPEN YET" })).toHaveLength(2);
+    const closedButtons = within(desktop).getAllByRole("button", { name: "CHECKOUT NOT OPEN YET" });
+    expect(closedButtons).toHaveLength(2);
+    for (const button of closedButtons) {
+      expect(button).toBeDisabled();
+      expect(button).toHaveClass("hi-pill");
+      expect(button).not.toHaveClass("hi-pill-primary");
+      expect(button).toHaveStyle({ color: "rgb(20, 18, 11)" });
+    }
 
     const mobile = screen.getByTestId("mobile-pro");
     expect(within(mobile).getByText("$5/month")).toBeInTheDocument();
@@ -98,6 +105,8 @@ describe("Pro checkout first paint", () => {
       expect(within(desktop).getByRole("button", { name: "GO PRO MONTH" })).toBeEnabled();
     });
     expect(within(desktop).getByRole("button", { name: "GO PRO YEAR" })).toBeEnabled();
+    expect(within(desktop).getByRole("button", { name: "GO PRO YEAR" })).toHaveClass("hi-pill-primary");
+    expect(within(desktop).getByRole("button", { name: "GO PRO MONTH" })).toHaveClass("hi-pill");
     expect(within(desktop).queryByTestId("pro-checkout-unavailable")).toBeNull();
     expect(within(desktop).getByText("$5/month")).toBeInTheDocument();
     expect(within(desktop).getByText("$40/year")).toBeInTheDocument();
