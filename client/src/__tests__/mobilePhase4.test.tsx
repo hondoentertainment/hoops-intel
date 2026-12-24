@@ -281,7 +281,6 @@ describe("mobile pro screen", () => {
         annualPrice="$40"
         monthlyPrice="$5"
         checkoutReady={false}
-        opsLoaded
         isPro={false}
         planLabel=""
         renewsLabel=""
@@ -296,8 +295,9 @@ describe("mobile pro screen", () => {
       />,
     );
     expect(screen.getByRole("heading", { name: /Sharper basketball/ })).toBeInTheDocument();
-    expect(screen.getByText("$40")).toBeInTheDocument();
-    expect(screen.getByText("$5")).toBeInTheDocument();
+    expect(screen.getByText("$40/year")).toBeInTheDocument();
+    expect(screen.getByText("$5/month")).toBeInTheDocument();
+    expect(screen.queryByText(/Checking checkout/)).toBeNull();
     expect(screen.getByText(/nothing is charged/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("radio", { name: /Monthly/ }));
     fireEvent.click(screen.getByRole("button", { name: "Create an account" }));
