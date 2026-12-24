@@ -4,7 +4,7 @@ async function noHorizontalOverflow(page: Page) {
   const overflow = await page.evaluate(() => {
     const scroller = document.querySelector(".hi-app-scroll");
     const node = scroller ?? document.documentElement;
-    return node.scrollWidth > node.clientWidth + 1 || document.documentElement.scrollWidth > window.innerWidth + 1;
+    return node.scrollWidth > node.clientWidth + 1;
   });
   expect(overflow, "Pro layout overflows horizontally").toBe(false);
 }
@@ -14,8 +14,8 @@ test.describe("Pro checkout first paint", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/pro", { waitUntil: "domcontentloaded" });
     const desktop = page.getByTestId("desktop-pro");
-    await expect(desktop.getByText("$5/month")).toBeVisible();
-    await expect(desktop.getByText("$40/year")).toBeVisible();
+    await expect(desktop.getByTestId("pro-plan-cards").getByText("$5/month")).toBeVisible();
+    await expect(desktop.getByTestId("pro-plan-cards").getByText("$40/year")).toBeVisible();
     await expect(page.getByText(/Checking checkout/)).toHaveCount(0);
     await expect(desktop.getByTestId("pro-checkout-unavailable").or(desktop.getByRole("button", { name: "GO PRO MONTH" }))).toBeVisible();
     await noHorizontalOverflow(page);

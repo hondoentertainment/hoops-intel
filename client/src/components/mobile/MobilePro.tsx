@@ -212,7 +212,7 @@ export default function MobilePro({
             ) : null}
           </div>
         ) : (
-          <div role="radiogroup" aria-label="Plan" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginTop: 18 }}>
+          <div role="radiogroup" aria-label="Plan" style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", gap: 10, marginTop: 18 }}>
             {plans.map((item) => {
               const selected = plan === item.id;
               return (
@@ -226,6 +226,7 @@ export default function MobilePro({
                   onClick={() => setPlan(item.id)}
                   style={{
                     minHeight: 108,
+                    minWidth: 0,
                     padding: 14,
                     textAlign: "left",
                     borderRadius: 16,
@@ -251,10 +252,11 @@ export default function MobilePro({
                       display: "block",
                       marginTop: 4,
                       fontFamily: display,
-                      fontSize: 32,
-                      lineHeight: "36px",
+                      fontSize: 26,
+                      lineHeight: "30px",
                       fontWeight: 650,
                       fontVariantNumeric: "tabular-nums",
+                      overflowWrap: "anywhere",
                     }}
                   >
                     {item.label}
