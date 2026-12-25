@@ -84,9 +84,10 @@ test("Pro at 390px uses the phone paywall", async ({ page }) => {
   await expect(paywall).toBeVisible();
   await expect(paywall.getByRole("heading", { name: /Sharper basketball/ })).toBeVisible();
   await expect(paywall.getByRole("link", { name: "More" })).toBeVisible();
-  await expect(paywall.getByText("$40")).toBeVisible();
-  await expect(paywall.getByText("$5")).toBeVisible();
-  const account = paywall.getByRole("button", { name: /Create an account|Go to account|Go Pro|Manage billing|Checking checkout/ });
+  await expect(paywall.getByText("$40/year")).toBeVisible();
+  await expect(paywall.getByText("$5/month")).toBeVisible();
+  await expect(paywall.getByText(/Checking checkout/)).toHaveCount(0);
+  const account = paywall.getByRole("button", { name: /Create an account|Go to account|Go Pro|Manage billing/ });
   await expect(account).toBeVisible();
   const box = await account.boundingBox();
   expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);

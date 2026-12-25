@@ -1,5 +1,11 @@
 import { test, expect, type Page } from "@playwright/test";
 
+import { publishedGamePreviews as gamePreviews } from "../client/src/lib/publishedGamePreviews";
+import { lineMovementForMatchup } from "../client/src/lib/lineMovement";
+import { slateLineHonestyNotice, slateLineMovementSummary } from "../client/src/lib/bettingLineStory";
+import { slateHasExternalQuotes } from "../client/src/lib/oddsBooks";
+import { slateMarketVsEditorialStats } from "../client/src/lib/editionPredictionStats";
+
 async function paddingBox(page: Page, locator: ReturnType<Page["locator"]>) {
   return locator.evaluate((node) => {
     const cs = getComputedStyle(node);
@@ -89,8 +95,17 @@ test.describe("pill, search, and callout padding", () => {
     await expect(stack).toBeVisible();
     const callouts = stack.locator(".hi-callout");
     await expect(callouts.first()).toBeVisible();
-    const count = await callouts.count();
-    expect(count).toBeGreaterThanOrEqual(3);
+    // The disclaimer is unconditional; the other callouts need comparable
+    // lines or evidence of an uncertain market. Never infer these from DOM count.
+    const movement = slateLineMovementSummary(gamePreviews, (away, home) => lineMovementForMatchup(away, home));
+    const honesty = slateLineHonestyNotice(movement.rows, { hasExternalQuotes: slateHasExternalQuotes(gamePreviews) });
+    const alignment = slateMarketVsEditorialStats(gamePreviews);
+    const count = 1 + Number(Boolean(honesty)) + Number(movement.comparable > 0) + Number(alignment.comparable > 0);
+    await expect(callouts).toHaveCount(count);
+    await expect(stack.locator(".hi-callout-danger")).toContainText(/1-800-GAMBLER/);
+    await expect(stack.getByTestId("betting-line-honesty-notice")).toHaveCount(honesty ? 1 : 0);
+    await expect(stack.locator(".hi-callout-warn")).toHaveCount(movement.comparable > 0 ? 1 : 0);
+    await expect(stack.locator(".hi-callout-success")).toHaveCount(alignment.comparable > 0 ? 1 : 0);
 
     for (let i = 0; i < count; i += 1) {
       const box = await paddingBox(page, callouts.nth(i));
@@ -103,9 +118,16 @@ test.describe("pill, search, and callout padding", () => {
     const gap = await stack.evaluate((node) => parseFloat(getComputedStyle(node).gap || getComputedStyle(node).rowGap));
     expect(gap).toBeGreaterThanOrEqual(8);
 
-    const first = await callouts.nth(0).boundingBox();
-    const second = await callouts.nth(1).boundingBox();
-    expect(first && second).toBeTruthy();
-    expect((second!.y - (first!.y + first!.height))).toBeGreaterThanOrEqual(8);
+    // The explanatory paragraph also participates in the disclosure's stack.
+    // Check each adjacent child's separation, even on a one-callout slate.
+    const children = stack.locator(":scope > *");
+    const childCount = await children.count();
+    expect(childCount).toBeGreaterThanOrEqual(2);
+    for (let i = 1; i < childCount; i += 1) {
+      const previous = await children.nth(i - 1).boundingBox();
+      const next = await children.nth(i).boundingBox();
+      expect(previous && next).toBeTruthy();
+      expect(next!.y - (previous!.y + previous!.height)).toBeGreaterThanOrEqual(8);
+    }
   });
 });

@@ -1,0 +1,206 @@
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { renderToString } from "react-dom/server";
+import { Router } from "wouter";
+import { memoryLocation } from "wouter/memory-location";
+import type { ReactNode } from "react";
+import Pro from "../pages/Pro";
+import MobilePro from "../components/mobile/MobilePro";
+import { ThemeProvider } from "../contexts/ThemeContext";
+import { ToastProvider } from "../contexts/ToastContext";
+
+function wrap(node: ReactNode, path = "/pro") {
+  const { hook } = memoryLocation({ path, static: true });
+  return (
+    <ThemeProvider>
+      <ToastProvider>
+        <Router hook={hook}>{node}</Router>
+      </ToastProvider>
+    </ThemeProvider>
+  );
+}
+
+function jsonResponse(body: unknown, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json" },
+  });
+}
+
+function stubOpsFetch(handler: (url: string, init?: RequestInit) => Promise<Response> | Response) {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url.includes("/api/ops-readiness")) return handler(url, init);
+      return jsonResponse([]);
+    }),
+  );
+}
+
+describe("Pro checkout first paint", () => {
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  it("SSR HTML shows $5/month and $40/year on desktop and mobile with no checking copy", () => {
+    const html = renderToString(
+      <ThemeProvider>
+        <ToastProvider>
+          <Router ssrPath="/pro">
+            <Pro />
+          </Router>
+        </ToastProvider>
+      </ThemeProvider>,
+    );
+    expect(html).not.toContain("Checking checkout");
+    expect(html).toContain("$5/month");
+    expect(html).toContain("$40/year");
+    expect(html).toContain("Hoops Intel Pro is coming soon");
+    expect(html).toContain("Checkout is not open yet");
+    expect(html).toContain("Checkout isn’t open yet");
+    expect(html).toContain('data-testid="desktop-pro"');
+    expect(html).toContain('data-testid="mobile-pro"');
+    expect(html).toContain('data-testid="pro-plan-cards"');
+    expect(html).toContain('data-testid="pro-checkout-unavailable"');
+  });
+
+  it("renders prices and the coming-soon fallback before ops-readiness resolves", () => {
+    stubOpsFetch(() => new Promise(() => {}));
+    render(wrap(<Pro />));
+
+    expect(screen.queryByText(/Checking checkout/)).toBeNull();
+
+    const desktop = screen.getByTestId("desktop-pro");
+    expect(within(desktop).getByText("$5/month")).toBeInTheDocument();
+    expect(within(desktop).getByText("$40/year")).toBeInTheDocument();
+    expect(within(desktop).getByTestId("pro-checkout-unavailable")).toHaveTextContent(
+      "Hoops Intel Pro is coming soon",
+    );
+    const closedButtons = within(desktop).getAllByRole("button", { name: "CHECKOUT NOT OPEN YET" });
+    expect(closedButtons).toHaveLength(2);
+    for (const button of closedButtons) {
+      expect(button).toBeDisabled();
+      expect(button).toHaveClass("hi-pill");
+      expect(button).not.toHaveClass("hi-pill-primary");
+      expect(button).toHaveStyle({ color: "rgb(20, 18, 11)" });
+    }
+
+    const mobile = screen.getByTestId("mobile-pro");
+    expect(within(mobile).getByText("$5/month")).toBeInTheDocument();
+    expect(within(mobile).getByText("$40/year")).toBeInTheDocument();
+    expect(within(mobile).getByRole("button", { name: "Create an account" })).toBeEnabled();
+    expect(within(mobile).getByText(/nothing is charged/)).toBeInTheDocument();
+  });
+
+  it("upgrades plan cards to live checkout CTAs when stripe.checkoutReady is true", async () => {
+    stubOpsFetch(() => jsonResponse({ stripe: { checkoutReady: true, webhookReady: true } }));
+    render(wrap(<Pro />));
+
+    const desktop = screen.getByTestId("desktop-pro");
+    await waitFor(() => {
+      expect(within(desktop).getByRole("button", { name: "GO PRO MONTH" })).toBeEnabled();
+    });
+    expect(within(desktop).getByRole("button", { name: "GO PRO YEAR" })).toBeEnabled();
+    expect(within(desktop).getByRole("button", { name: "GO PRO YEAR" })).toHaveClass("hi-pill-primary");
+    expect(within(desktop).getByRole("button", { name: "GO PRO MONTH" })).toHaveClass("hi-pill");
+    expect(within(desktop).queryByTestId("pro-checkout-unavailable")).toBeNull();
+    expect(within(desktop).getByText("$5/month")).toBeInTheDocument();
+    expect(within(desktop).getByText("$40/year")).toBeInTheDocument();
+
+    const mobile = screen.getByTestId("mobile-pro");
+    expect(within(mobile).getByRole("button", { name: "Go Pro yearly" })).toBeEnabled();
+    expect(within(mobile).queryByText(/nothing is charged/)).toBeNull();
+  });
+
+  it("keeps the coming-soon fallback when ops-readiness fails", async () => {
+    stubOpsFetch(() => Promise.reject(new Error("offline")));
+    render(wrap(<Pro />));
+
+    await waitFor(() => {
+      expect(screen.getByTestId("pro-checkout-unavailable")).toBeInTheDocument();
+    });
+    expect(screen.queryByText(/Checking checkout/)).toBeNull();
+    expect(screen.getByTestId("desktop-pro")).toHaveTextContent("$5/month");
+    expect(screen.getByTestId("desktop-pro")).toHaveTextContent("$40/year");
+    expect(screen.getByTestId("mobile-pro")).toHaveTextContent("$5/month");
+    expect(screen.queryByRole("button", { name: "GO PRO MONTH" })).toBeNull();
+  });
+
+  it("aborts a hung ops-readiness fetch after 2 seconds and keeps the fallback", async () => {
+    vi.useFakeTimers();
+    let captured: AbortSignal | undefined;
+    stubOpsFetch((_url, init) => {
+      captured = init?.signal;
+      return new Promise((_resolve, reject) => {
+        init?.signal?.addEventListener("abort", () => {
+          reject(Object.assign(new Error("Aborted"), { name: "AbortError" }));
+        });
+      });
+    });
+
+    render(wrap(<Pro />));
+    expect(screen.queryByText(/Checking checkout/)).toBeNull();
+    expect(screen.getByTestId("desktop-pro")).toHaveTextContent("$5/month");
+    expect(captured?.aborted).toBe(false);
+
+    await vi.advanceTimersByTimeAsync(1999);
+    expect(captured?.aborted).toBe(false);
+
+    await vi.advanceTimersByTimeAsync(1);
+    expect(captured?.aborted).toBe(true);
+    expect(screen.getByTestId("pro-checkout-unavailable")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "GO PRO MONTH" })).toBeNull();
+    expect(screen.getByTestId("mobile-pro")).toHaveTextContent("Create an account");
+  });
+
+  it("upgrades the phone paywall CTA only after checkoutReady is true", () => {
+    const { rerender } = render(
+      <MobilePro
+        features={[{ title: "Ad-free desk" }]}
+        annualPrice="$40"
+        monthlyPrice="$5"
+        checkoutReady={false}
+        isPro={false}
+        planLabel=""
+        renewsLabel=""
+        signedIn={false}
+        error=""
+        portalError=""
+        checkoutLoading={null}
+        portalLoading={false}
+        onCheckout={() => {}}
+        onPortal={() => {}}
+        onSignIn={() => {}}
+      />,
+    );
+    expect(screen.queryByText(/Checking checkout/)).toBeNull();
+    expect(screen.getByText("$5/month")).toBeInTheDocument();
+    expect(screen.getByText("$40/year")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Create an account" })).toBeEnabled();
+
+    rerender(
+      <MobilePro
+        features={[{ title: "Ad-free desk" }]}
+        annualPrice="$40"
+        monthlyPrice="$5"
+        checkoutReady
+        isPro={false}
+        planLabel=""
+        renewsLabel=""
+        signedIn={false}
+        error=""
+        portalError=""
+        checkoutLoading={null}
+        portalLoading={false}
+        onCheckout={() => {}}
+        onPortal={() => {}}
+        onSignIn={() => {}}
+      />,
+    );
+    expect(screen.getByRole("button", { name: "Go Pro yearly" })).toBeEnabled();
+  });
+});

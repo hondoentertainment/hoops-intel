@@ -20,7 +20,6 @@ export default function MobilePro({
   annualPrice,
   monthlyPrice,
   checkoutReady,
-  opsLoaded,
   isPro,
   planLabel,
   renewsLabel,
@@ -37,7 +36,6 @@ export default function MobilePro({
   annualPrice: string;
   monthlyPrice: string;
   checkoutReady: boolean;
-  opsLoaded: boolean;
   isPro: boolean;
   planLabel: string;
   renewsLabel: string;
@@ -72,29 +70,27 @@ export default function MobilePro({
     }
   }
 
-  const plans: { id: PlanId; title: string; price: string; cadence: string }[] = [
-    { id: "annual", title: "Yearly", price: annualPrice, cadence: "per year" },
-    { id: "monthly", title: "Monthly", price: monthlyPrice, cadence: "per month" },
+  const plans: { id: PlanId; title: string; label: string }[] = [
+    { id: "annual", title: "Yearly", label: `${annualPrice}/year` },
+    { id: "monthly", title: "Monthly", label: `${monthlyPrice}/month` },
   ];
 
-  const primaryLabel = !opsLoaded
-    ? "Checking checkout…"
-    : isPro
-      ? portalLoading
-        ? "Opening Stripe…"
-        : "Manage billing"
-      : !checkoutReady
-        ? signedIn
-          ? "Go to account"
-          : "Create an account"
-        : checkoutLoading
-          ? "Opening checkout…"
-          : plan === "annual"
-            ? "Go Pro yearly"
-            : "Go Pro monthly";
+  const primaryLabel = isPro
+    ? portalLoading
+      ? "Opening Stripe…"
+      : "Manage billing"
+    : !checkoutReady
+      ? signedIn
+        ? "Go to account"
+        : "Create an account"
+      : checkoutLoading
+        ? "Opening checkout…"
+        : plan === "annual"
+          ? "Go Pro yearly"
+          : "Go Pro monthly";
 
   function onPrimary() {
-    if (!opsLoaded || checkoutLoading || portalLoading) return;
+    if (checkoutLoading || portalLoading) return;
     if (isPro) {
       onPortal();
       return;
@@ -176,7 +172,7 @@ export default function MobilePro({
           >
             Hoops Intel Pro
           </p>
-          {!isPro && opsLoaded && !checkoutReady ? (
+          {!isPro && !checkoutReady ? (
             <span
               style={{
                 padding: "4px 8px",
@@ -216,7 +212,7 @@ export default function MobilePro({
             ) : null}
           </div>
         ) : (
-          <div role="radiogroup" aria-label="Plan" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginTop: 18 }}>
+          <div role="radiogroup" aria-label="Plan" style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", gap: 10, marginTop: 18 }}>
             {plans.map((item) => {
               const selected = plan === item.id;
               return (
@@ -225,14 +221,16 @@ export default function MobilePro({
                   type="button"
                   role="radio"
                   aria-checked={selected}
+                  aria-label={`${item.title} ${item.label}`}
                   className={focusRing}
                   onClick={() => setPlan(item.id)}
                   style={{
                     minHeight: 108,
+                    minWidth: 0,
                     padding: 14,
                     textAlign: "left",
                     borderRadius: 16,
-                    border: selected ? `2px solid ${ink}` : `1px solid ${hairline}`,
+                    border: selected ? `2px solid ${ink}` : `1px solid var(--hi-control-border,#827C70)`,
                     background: surface,
                     color: ink,
                   }}
@@ -249,10 +247,20 @@ export default function MobilePro({
                   >
                     {item.title}
                   </span>
-                  <span style={{ display: "block", marginTop: 4, fontFamily: display, fontSize: 36, lineHeight: "40px", fontWeight: 650 }}>
-                    {item.price}
+                  <span
+                    style={{
+                      display: "block",
+                      marginTop: 4,
+                      fontFamily: display,
+                      fontSize: 26,
+                      lineHeight: "30px",
+                      fontWeight: 650,
+                      fontVariantNumeric: "tabular-nums",
+                      overflowWrap: "anywhere",
+                    }}
+                  >
+                    {item.label}
                   </span>
-                  <span style={{ display: "block", marginTop: 2, fontSize: 14, color: muted }}>{item.cadence}</span>
                 </button>
               );
             })}
@@ -262,7 +270,7 @@ export default function MobilePro({
         <button
           type="button"
           onClick={onPrimary}
-          disabled={!opsLoaded || checkoutLoading !== null || portalLoading}
+          disabled={checkoutLoading !== null || portalLoading}
           className={focusRing}
           style={{
             width: "100%",
@@ -274,12 +282,12 @@ export default function MobilePro({
             color: "#fff",
             fontSize: 16,
             fontWeight: 650,
-            cursor: !opsLoaded || checkoutLoading || portalLoading ? "not-allowed" : "pointer",
+            cursor: checkoutLoading || portalLoading ? "not-allowed" : "pointer",
           }}
         >
           {primaryLabel}
         </button>
-        {!isPro && opsLoaded && !checkoutReady ? (
+        {!isPro && !checkoutReady ? (
           <p style={{ margin: "10px 0 0", fontSize: 13, lineHeight: "18px", color: muted, textAlign: "center" }}>
             Checkout isn’t open yet — nothing is charged from this page.
           </p>

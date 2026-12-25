@@ -15,6 +15,8 @@ import MobilePro from "../components/mobile/MobilePro";
 
 type OpsStripe = { checkoutReady?: boolean; webhookReady?: boolean };
 
+const OPS_READINESS_TIMEOUT_MS = 2000;
+
 function getStoredAuthToken(): string | null {
   if (typeof localStorage === "undefined") return null;
   return localStorage.getItem("hoops-intel-auth-token");
@@ -64,6 +66,7 @@ function PlanCard({
   price,
   cadence,
   highlighted,
+  checkoutReady,
   onSelect,
   loading,
   disabled,
@@ -72,38 +75,57 @@ function PlanCard({
   price: string;
   cadence: string;
   highlighted?: boolean;
+  checkoutReady: boolean;
   onSelect: () => void;
   loading: boolean;
   disabled: boolean;
 }) {
+  const blocked = loading || disabled || !checkoutReady;
+  const livePrimary = Boolean(highlighted && checkoutReady && !blocked);
   return (
     <div
-      className="enhanced-card p-6 flex flex-col"
+      className="enhanced-card flex flex-col"
       style={{
-        background: highlighted ? "var(--hi-canvas-soft,#fafaf8)" : "var(--hi-surface,#eeeeec)",
+        background: highlighted ? "var(--hi-canvas-soft,#FBF9F4)" : "var(--hi-surface,#FFFFFF)",
+        borderColor: "var(--hi-control-border,#827C70)",
+        padding: 24,
+        gap: 8,
       }}
     >
-      <div className="section-label mb-1" style={{ color: highlighted ? "var(--hi-chip,#ff7a17)" : "var(--hi-text-secondary,#5c5c58)" }}>
+      <div className="section-label" style={{ color: highlighted ? "var(--hi-brand,#C8102E)" : "var(--hi-text-secondary,#686359)" }}>
         {title}
       </div>
-      <div className="flex items-baseline gap-1 mb-2">
-        <span className="display-heading text-4xl" style={{ color: "var(--hi-text,#0a0a0a)" }}>
-          {price}
+      <div style={{ display: "flex", alignItems: "baseline", gap: 4 }}>
+        <span
+          className="display-heading text-4xl"
+          style={{ color: "var(--hi-text,#14120B)", fontVariantNumeric: "tabular-nums" }}
+        >
+          {price}/{cadence}
         </span>
-        <span className="text-sm" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>/ {cadence}</span>
       </div>
-      <p className="text-xs mb-4" style={{ color: "var(--hi-muted,#5c5c58)" }}>
+      <p className="text-xs" style={{ color: "var(--hi-muted,#686359)", marginBottom: 8 }}>
         Cancel anytime. Refunds honored in the first 7 days.
       </p>
       <button
+        type="button"
         onClick={onSelect}
-        disabled={loading || disabled}
-        className={highlighted ? "hi-pill-primary py-3" : "hi-pill py-3"}
+        disabled={blocked}
+        className={livePrimary ? "hi-pill-primary" : "hi-pill"}
         style={{
-          cursor: loading || disabled ? "not-allowed" : "pointer",
+          cursor: blocked ? "not-allowed" : "pointer",
+          minHeight: 44,
+          width: "100%",
+          padding: "12px 16px",
+          ...(blocked
+            ? {
+                background: "var(--hi-surface-2,#EFECE4)",
+                color: "var(--hi-text,#14120B)",
+                borderColor: "var(--hi-control-border,#827C70)",
+              }
+            : {}),
         }}
       >
-        {loading ? "OPENING CHECKOUT..." : `GO PRO ${cadence.toUpperCase()}`}
+        {loading ? "OPENING CHECKOUT..." : checkoutReady ? `GO PRO ${cadence.toUpperCase()}` : "CHECKOUT NOT OPEN YET"}
       </button>
     </div>
   );
@@ -117,14 +139,34 @@ export default function Pro() {
   const [portalError, setPortalError] = useState("");
   const [showAuth, setShowAuth] = useState(false);
   const [stripeOps, setStripeOps] = useState<OpsStripe | null>(null);
-  const [opsLoaded, setOpsLoaded] = useState(false);
 
   useEffect(() => {
-    fetch("/api/ops-readiness")
-      .then((r) => r.json())
-      .then((b: { stripe?: OpsStripe }) => setStripeOps(b.stripe ?? null))
-      .catch(() => setStripeOps(null))
-      .finally(() => setOpsLoaded(true));
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), OPS_READINESS_TIMEOUT_MS);
+    let active = true;
+
+    fetch("/api/ops-readiness", { signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("ops-readiness unavailable");
+        return response.json() as Promise<{ stripe?: OpsStripe }>;
+      })
+      .then((body) => {
+        if (!active) return;
+        setStripeOps(body.stripe ?? null);
+      })
+      .catch(() => {
+        if (!active) return;
+        setStripeOps(null);
+      })
+      .finally(() => {
+        window.clearTimeout(timer);
+      });
+
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+      controller.abort();
+    };
   }, []);
 
   const checkoutReady = stripeOps?.checkoutReady === true;
@@ -189,7 +231,6 @@ export default function Pro() {
             annualPrice="$40"
             monthlyPrice="$5"
             checkoutReady={checkoutReady}
-            opsLoaded={opsLoaded}
             isPro={sub.isPro}
             planLabel={sub.plan === "annual" ? "Annual plan" : "Monthly plan"}
             renewsLabel={
@@ -207,7 +248,7 @@ export default function Pro() {
             onSignIn={() => setShowAuth(true)}
           />
         </div>
-        <div className="hi-wide-only">
+        <div className="hi-wide-only" data-testid="desktop-pro">
         {!sub.isPro && checkoutReady && !hasLocalAuthToken() ? (
           <GuestNotice page="pro" />
         ) : null}
@@ -216,7 +257,7 @@ export default function Pro() {
         ) : null}
 
         {sub.isPro ? (
-          <div className="rounded-xl p-6 mb-10" style={{ background: "rgba(16,185,129,0.08)", border: "1px solid rgba(16,185,129,0.3)" }}>
+          <div className="rounded-xl mb-10" style={{ background: "rgba(16,185,129,0.08)", border: "1px solid rgba(16,185,129,0.3)", padding: 24 }}>
             <div className="flex flex-wrap items-center gap-2 mb-2">
               <div className="section-label" style={{ color: "#10B981" }}>PRO ACTIVE</div>
               <span className="desk-chip" style={{ background: "rgba(31,157,106,0.12)", color: "var(--hi-success,#1f9d6a)" }}>
@@ -259,53 +300,55 @@ export default function Pro() {
           </div>
         ) : (
           <>
-            {!opsLoaded ? (
-              <p className="text-sm mb-10" role="status" style={{ color: "var(--hi-muted,#5c5c58)" }}>
-                Checking checkout…
-              </p>
-            ) : checkoutReady ? (
-              <>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
-                  <PlanCard
-                    title="Monthly"
-                    price="$5"
-                    cadence="month"
-                    onSelect={() => handleCheckout("monthly")}
-                    loading={checkoutLoading === "monthly"}
-                    disabled={checkoutLoading !== null}
-                  />
-                  <PlanCard
-                    title="Annual (33% off)"
-                    price="$40"
-                    cadence="year"
-                    highlighted
-                    onSelect={() => handleCheckout("annual")}
-                    loading={checkoutLoading === "annual"}
-                    disabled={checkoutLoading !== null}
-                  />
+            <div
+              className="grid grid-cols-1 md:grid-cols-2 mb-10"
+              data-testid="pro-plan-cards"
+              style={{ gap: 16 }}
+            >
+              <PlanCard
+                title="Monthly"
+                price="$5"
+                cadence="month"
+                checkoutReady={checkoutReady}
+                onSelect={() => handleCheckout("monthly")}
+                loading={checkoutLoading === "monthly"}
+                disabled={checkoutLoading !== null}
+              />
+              <PlanCard
+                title="Annual (33% off)"
+                price="$40"
+                cadence="year"
+                highlighted
+                checkoutReady={checkoutReady}
+                onSelect={() => handleCheckout("annual")}
+                loading={checkoutLoading === "annual"}
+                disabled={checkoutLoading !== null}
+              />
+            </div>
+            {checkoutReady ? (
+              error ? (
+                <div className="hi-notice-warn mb-10" role="alert">
+                  <p className="text-sm font-semibold">{error}</p>
                 </div>
-                {error ? (
-                  <div className="hi-notice-warn mb-10" role="alert">
-                    <p className="text-sm font-semibold">{error}</p>
-                  </div>
-                ) : null}
-              </>
+              ) : null
             ) : (
               <section
-                className="enhanced-card p-6 mb-10"
+                className="enhanced-card mb-10"
                 data-testid="pro-checkout-unavailable"
                 aria-labelledby="pro-checkout-status"
+                style={{ padding: 24, borderColor: "var(--hi-control-border,#827C70)" }}
               >
-                <p className="enhanced-kicker mb-2">Hoops Intel Pro</p>
-                <h2 id="pro-checkout-status" className="text-lg font-semibold hi-title text-[var(--hi-text,#0a0a0a)]">
+                <p className="enhanced-kicker" style={{ marginBottom: 8 }}>Hoops Intel Pro</p>
+                <h2 id="pro-checkout-status" className="text-lg font-semibold hi-title" style={{ color: "var(--hi-text,#14120B)" }}>
                   Hoops Intel Pro is coming soon
                 </h2>
-                <p className="text-sm mt-2 mb-4" style={{ color: "var(--hi-muted,#686359)" }}>
-                  Plans stay $5 a month or $40 a year. Checkout is not open yet, so nothing is charged from this page.
+                <p className="text-sm" style={{ color: "var(--hi-muted,#686359)", marginTop: 8, marginBottom: 16 }}>
+                  Plans stay $5/month or $40/year. Checkout is not open yet, so nothing is charged from this page.
                 </p>
                 <a
                   href="/account"
-                  className="hi-pill-primary inline-flex items-center justify-center min-h-12 px-5"
+                  className="hi-pill-primary inline-flex items-center justify-center"
+                  style={{ minHeight: 48, padding: "0 20px" }}
                 >
                   {hasLocalAuthToken() ? "Go to account" : "Create an account"}
                 </a>
