@@ -34,7 +34,7 @@ export interface MomentumData {
 }
 
 export const momentumData: MomentumData = {
-  generatedDate: "2026-12-24",
+  generatedDate: "2026-12-25",
   date: "December 24, 2026",
   gameOfTheNight: "POR-BOS-20261223",
   topClutchPerformer: {
