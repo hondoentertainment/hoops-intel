@@ -15,9 +15,38 @@ export interface LineOpenerArchiveEdition {
 /** Recent opener (and optional closer) snapshots for Betting Intel history. */
 export const lineOpenersArchive: LineOpenerArchiveEdition[] = [
   {
-    editionDate: "December 24, 2026",
+    editionDate: "December 25, 2026",
     games: [
-
+      {
+        awayTeam: "SAS",
+        homeTeam: "NYK",
+        openingSpread: "SAS -7.5",
+        closingSpread: "SAS -7.5",
+      },
+      {
+        awayTeam: "MIA",
+        homeTeam: "BOS",
+        openingSpread: "BOS -4.5",
+        closingSpread: "BOS -4.5",
+      },
+      {
+        awayTeam: "PHI",
+        homeTeam: "LAL",
+        openingSpread: "LAL -5.5",
+        closingSpread: "LAL -5.5",
+      },
+      {
+        awayTeam: "OKC",
+        homeTeam: "MIN",
+        openingSpread: "MIN -6.5",
+        closingSpread: "MIN -6.5",
+      },
+      {
+        awayTeam: "DEN",
+        homeTeam: "GSW",
+        openingSpread: "EVEN",
+        closingSpread: "EVEN",
+      }
     ],
   }
 ];

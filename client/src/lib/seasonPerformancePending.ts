@@ -653,5 +653,50 @@ export const seasonPerformancePending: OpenDeskReads = [
     "read": "BOS wins — the Celtics' home court and Tatum's current form make this an expected outcome against a Wizards team that has struggled against top-three Eastern opponents all season.",
     "spread": "BOS -10.5",
     "featured": false
+  },
+  {
+    "gameId": "DEN-GSW-20261225",
+    "date": "2026-12-25",
+    "homeTeam": "GSW",
+    "awayTeam": "DEN",
+    "read": "DEN wins 122-116 — Murray's explosive recent form, Jokic's relentless playmaking, and Denver's current momentum edge out a Golden State team still searching for defensive consistency.",
+    "spread": "EVEN",
+    "featured": false
+  },
+  {
+    "gameId": "MIA-BOS-20261225",
+    "date": "2026-12-25",
+    "homeTeam": "BOS",
+    "awayTeam": "MIA",
+    "read": "BOS wins 112-107 — Boston's home-court edge, Tatum's Christmas Day pedigree, and Miami's lingering defensive fatigue make the Celtics the more reliable play.",
+    "spread": "BOS -4.5",
+    "featured": false
+  },
+  {
+    "gameId": "OKC-MIN-20261225",
+    "date": "2026-12-25",
+    "homeTeam": "MIN",
+    "awayTeam": "OKC",
+    "read": "MIN wins 108-99 — Gobert's rebounding dominance against a Holmgren-less OKC front and Minnesota's home crowd give the Wolves a comfortable margin.",
+    "spread": "MIN -6.5",
+    "featured": false
+  },
+  {
+    "gameId": "PHI-LAL-20261225",
+    "date": "2026-12-25",
+    "homeTeam": "LAL",
+    "awayTeam": "PHI",
+    "read": "LAL wins 119-111 — Luka Doncic's Christmas Day scoring pedigree and Los Angeles's overall roster depth give the Lakers the edge in a high-scoring prime-time showcase.",
+    "spread": "LAL -5.5",
+    "featured": true
+  },
+  {
+    "gameId": "SAS-NYK-20261225",
+    "date": "2026-12-25",
+    "homeTeam": "NYK",
+    "awayTeam": "SAS",
+    "read": "SAS wins 118-104 — Wembanyama's two-way dominance is simply too much for a Knicks roster without a credible answer at center.",
+    "spread": "SAS -7.5",
+    "featured": false
   }
 ];
