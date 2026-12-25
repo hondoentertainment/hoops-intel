@@ -8,7 +8,8 @@ import {
   repoPlayerHealthCardModel,
 } from "../client/src/lib/ogCards";
 import { decodePng, isPng, pngSize } from "../client/src/lib/ogRaster";
-import { gamePreviews, injuryUpdates } from "../client/src/lib/pulseData";
+import { injuryUpdates } from "../client/src/lib/pulseData";
+import { publishedGamePreviews as gamePreviews } from "../client/src/lib/publishedGamePreviews";
 import type { PlayerHealthPayload } from "../client/src/lib/playerHealth";
 
 const PAYLOAD: PlayerHealthPayload = {
@@ -141,14 +142,18 @@ describe("player-health OG card", () => {
     if (gamePreviews[0]) {
       expect(model.title).toBe(`${gamePreviews[0].awayTeam} at ${gamePreviews[0].homeTeam}`);
       expect(model.lines[0]?.text).toContain(gamePreviews[0].awayTeam);
+    } else {
+      expect(model.title).toBe("Tonight's slate health");
+      expect(model.lines[0]?.text).toContain("no games on tonight's slate");
+      expect(model.teams).toEqual([]);
     }
   });
 
   it("does not relabel the published fallback slate with a different requested date", () => {
-    const model = repoPlayerHealthCardModel("2026-12-25");
+    const model = repoPlayerHealthCardModel("2099-12-31");
     expect(model.meta).toContain("live data for");
     expect(model.meta).toContain("unavailable");
-    expect(model.meta).not.toMatch(/^Fri, Dec 25, 2026/);
+    expect(model.meta).not.toMatch(/^Thu, Dec 31, 2099/);
     if (gamePreviews[0]) {
       expect(model.lines[0]?.text).toContain(gamePreviews[0].awayTeam);
     }

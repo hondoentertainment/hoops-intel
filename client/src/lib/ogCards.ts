@@ -16,7 +16,6 @@ import { findPlayerBySlug, getPlayerIntelBySlug } from "./playerIntel";
 import { playoffSeries } from "./playoffData";
 import {
   eastStandings,
-  gamePreviews,
   gameResults,
   injuryUpdates,
   pulseEdition,
@@ -26,6 +25,7 @@ import {
   statLeaders,
   westStandings,
 } from "./pulseData";
+import { publishedGamePreviews as gamePreviews } from "./publishedGamePreviews";
 import { drawText, fitSize, wrapText, type OgFace } from "./ogFont";
 import {
   INK,

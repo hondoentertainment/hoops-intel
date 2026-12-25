@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   TeamCalendarLinks,
   TeamFollowButton,
@@ -9,17 +9,30 @@ import {
   TeamHubHeader,
   TeamNextEightStrip,
 } from "../components/TeamHubBoard";
-import { playerShare } from "../lib/shareKit";
+import { playerShare, teamShare } from "../lib/shareKit";
 import { getGameCenterById } from "../lib/gameCenter";
-import { gamePreviews } from "../lib/pulseData";
-import { teamShare } from "../lib/shareKit";
+import { publishedGamePreviews as gamePreviews } from "../lib/publishedGamePreviews";
+
+// A published preview and an unknown schedule entry must remain distinct even
+// on days when the real edition has no games.
+vi.mock("../lib/pulseData", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../lib/pulseData")>();
+  return {
+    ...actual,
+    gamePreviews: [{
+      gameId: "NYK-BOS-20991220", awayTeam: "NYK", homeTeam: "BOS",
+      awayRecord: "10-5", homeRecord: "11-4", time: "7:30 PM ET", tv: "ESPN",
+      spread: "BOS -3.5", overUnder: "220.5", prediction: "BOS wins",
+      featured: true, keyMatchup: "Fixture matchup", storyline: "Fixture preview",
+    }],
+  };
+});
 
 describe("TeamHubBoard", () => {
   it("links upcoming games only when a Game Center page exists", () => {
-    const preview = gamePreviews.find((game) => game.gameId);
-    expect(preview?.gameId).toBeTruthy();
-    expect(getGameCenterById(preview!.gameId!)).toBeTruthy();
-    expect(getGameCenterById("PHX-MIN-20990101")).toBeNull();
+    const preview = gamePreviews[0]!;
+    expect(getGameCenterById(preview.gameId!)).toMatchObject({ source: "preview", status: "preview" });
+    expect(getGameCenterById("PHX-BOS-20991221")).toBeNull();
 
     render(
       <TeamHubBoard
@@ -29,16 +42,16 @@ describe("TeamHubBoard", () => {
         recent={[]}
         upcoming={[
           {
-            id: preview!.gameId!,
-            date: "2026-12-20",
-            opponent: preview!.awayTeam === "BOS" ? preview!.homeTeam : preview!.awayTeam,
-            home: preview!.homeTeam === "BOS",
+            id: preview.gameId!,
+            date: "2099-12-20",
+            opponent: preview.awayTeam === "BOS" ? preview.homeTeam : preview.awayTeam,
+            home: preview.homeTeam === "BOS",
             restDays: 1,
             backToBack: false,
           },
           {
-            id: "PHX-MIN-20990101",
-            date: "2026-12-21",
+            id: "PHX-BOS-20991221",
+            date: "2099-12-21",
             opponent: "PHX",
             home: true,
             restDays: 2,
@@ -50,7 +63,7 @@ describe("TeamHubBoard", () => {
 
     const rows = screen.getAllByTestId("team-upcoming-game");
     expect(rows[0]?.tagName).toBe("A");
-    expect(rows[0]).toHaveAttribute("href", `/game/${preview!.gameId}`);
+    expect(rows[0]).toHaveAttribute("href", `/game/${preview.gameId}`);
     expect(rows[1]?.tagName).toBe("DIV");
     expect(rows[1]).not.toHaveAttribute("href");
   });
@@ -109,7 +122,7 @@ describe("TeamHubBoard", () => {
         upcoming={[
           {
             id: "PHX-MIN-20261221",
-            date: "2026-12-21",
+            date: "2099-12-21",
             opponent: "PHX",
             home: true,
             restDays: 2,

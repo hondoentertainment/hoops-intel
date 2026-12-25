@@ -1,5 +1,8 @@
 import { test, expect, type Page } from "@playwright/test";
 import { gameResults } from "../client/src/lib/pulseData";
+import { publishedGamePreviews as gamePreviews } from "../client/src/lib/publishedGamePreviews";
+
+import { oddsBooksGames } from "../client/src/lib/oddsBooks";
 
 async function settle(page: Page) {
   await page.waitForLoadState("domcontentloaded");
@@ -68,7 +71,7 @@ test("desktop last-night rail shows complete rows at 1440x900", async ({ page })
   }
 });
 
-test("betting intel shows the first matchup card at 375px", async ({ page }) => {
+test("betting intel shows the published board or honest empty state at 375px", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/betting-intel", { waitUntil: "domcontentloaded" });
   await settle(page);
@@ -78,9 +81,18 @@ test("betting intel shows the first matchup card at 375px", async ({ page }) => 
   await expect(strip.getByText(/1-800-GAMBLER/)).toBeVisible();
   await expect(page.getByTestId("betting-lines-disclosure")).toBeVisible();
 
-  const card = page.getByTestId("betting-matchup-card").first();
-  await expect(card).toBeVisible();
-  const cardBox = await card.boundingBox();
+  const cards = page.getByTestId("betting-matchup-card");
+  await expect(cards).toHaveCount(gamePreviews.length);
+  const board = gamePreviews.length > 0
+    ? cards.first()
+    : oddsBooksGames.length > 0
+      ? page.getByRole("heading", { name: "Books on the board" })
+      : page.locator(".hi-empty-state").filter({ hasText: "No live board" });
+  await expect(board).toBeVisible();
+  if (gamePreviews.length === 0 && oddsBooksGames.length === 0) {
+    await expect(board).toContainText(/does not invent spreads/);
+  }
+  const cardBox = await board.boundingBox();
   const tabbar = page.locator(".mobile-bottom-nav");
   const tabBox = await tabbar.boundingBox();
   expect(cardBox && tabBox).toBeTruthy();

@@ -14,6 +14,18 @@ import type { PlayerHealthPayload, PlayerHealthPlayer } from "../lib/playerHealt
 import { injuryUpdates, pulseEdition, pulseIndex } from "../lib/pulseData";
 import { loadPlayerHealth, resetPlayerHealthCache } from "../lib/usePlayerHealth";
 
+// Keep the injury fallback contract independent of who appears on today's wire.
+vi.mock("../lib/pulseData", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../lib/pulseData")>();
+  return {
+    ...actual,
+    injuryUpdates: [
+      { player: "Cooper Flagg", team: "DAL", status: "Questionable", injury: "Ankle", timeline: "Re-evaluate", impact: "medium" },
+      { player: "Anthony Edwards", team: "MIN", status: "Out", injury: "Knee", timeline: "Re-evaluate", impact: "high" },
+    ],
+  };
+});
+
 function player(
   partial: Partial<PlayerHealthPlayer> & Pick<PlayerHealthPlayer, "id" | "name" | "teamAbbr" | "status">,
 ): PlayerHealthPlayer {
@@ -233,7 +245,7 @@ describe("team and game injury resolution", () => {
       live: incomplete,
     });
     expect(flagg?.source).toBe("morning-wire");
-    expect(flagg?.label).toBe(injuryUpdates.find((row) => row.player === "Cooper Flagg")?.status ?? CLEAR_AVAILABILITY_LABEL);
+    expect(flagg).toMatchObject({ kind: "listed", label: "Questionable", source: "morning-wire", injury: "Ankle" });
 
     const team = resolveTeamInjuries({
       team: "DAL",
@@ -241,7 +253,13 @@ describe("team and game injury resolution", () => {
       live: incomplete,
     });
     expect(team.sourceLabel).toBe(MORNING_WIRE_LABEL);
-    expect(team.rows.some((row) => row.player === "Cooper Flagg")).toBe(true);
+    expect(team.rows).toEqual([expect.objectContaining({
+      player: "Cooper Flagg", team: "DAL", status: "Questionable", injury: "Ankle",
+    })]);
+    const noMorningListing = resolveTeamInjuries({ team: "DAL", morning: [], live: incomplete });
+    expect(noMorningListing).toMatchObject({ rows: [], source: "morning-wire", sourceLabel: MORNING_WIRE_LABEL });
+    const completeFeed = resolveTeamInjuries({ team: "DAL", morning: injuryUpdates, live: PAYLOAD });
+    expect(completeFeed).toMatchObject({ rows: [], source: "live" });
   });
 });
 
