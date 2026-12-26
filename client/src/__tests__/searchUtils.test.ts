@@ -1,11 +1,11 @@
 import { describe, it, expect } from "vitest";
 import { searchContext } from "../lib/hoopsSearch";
 import { getAllTeams, globalSearch, slugify } from "../lib/searchUtils";
-import { pulseIndex } from "../lib/pulseData";
+import { narrative, pulseEdition, pulseIndex } from "../lib/pulseData";
 import { archiveEditions } from "../lib/archiveData";
 import { TEAM_NAMES } from "../lib/identity";
 import { listActiveSearchPlayers } from "../lib/siteSearchCatalog";
-import { archiveEditionIso } from "../lib/editionPermalinks";
+import { archiveEditionIso, liveEditionIso } from "../lib/editionPermalinks";
 
 describe("searchUtils", () => {
   describe("slugify", () => {
@@ -112,6 +112,16 @@ describe("searchUtils", () => {
       } else {
         expect(ask).toContain("No live counting line");
       }
+    });
+
+    it("uses the live edition permalink and deduplicates the same archived headline", () => {
+      const iso = liveEditionIso();
+      expect(iso).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      const stories = globalSearch(narrative.headline, 40).filter(
+        (hit) => hit.type === "story" && hit.title === narrative.headline && hit.date === pulseEdition.date,
+      );
+      expect(stories).toHaveLength(1);
+      expect(stories[0]?.link).toBe(`/edition/${iso}`);
     });
 
     // One globalSearch per archived edition. CI runners have less headroom
