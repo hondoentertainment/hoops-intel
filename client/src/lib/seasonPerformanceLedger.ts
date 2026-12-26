@@ -5176,6 +5176,66 @@ export const seasonPerformanceLedger: SeasonPerformanceLedger = {
       "spread": "NYK -9.0",
       "featured": false,
       "season": "regular"
+    },
+    {
+      "gameId": "DEN-GSW-20261225",
+      "date": "2026-12-25",
+      "homeTeam": "GSW",
+      "awayTeam": "DEN",
+      "homeScore": 108,
+      "awayScore": 116,
+      "read": "DEN wins 122-116 — Murray's explosive recent form, Jokic's relentless playmaking, and Denver's current momentum edge out a Golden State team still searching for defensive consistency.",
+      "spread": "EVEN",
+      "featured": false,
+      "season": "regular"
+    },
+    {
+      "gameId": "MIA-BOS-20261225",
+      "date": "2026-12-25",
+      "homeTeam": "BOS",
+      "awayTeam": "MIA",
+      "homeScore": 131,
+      "awayScore": 85,
+      "read": "BOS wins 112-107 — Boston's home-court edge, Tatum's Christmas Day pedigree, and Miami's lingering defensive fatigue make the Celtics the more reliable play.",
+      "spread": "BOS -4.5",
+      "featured": false,
+      "season": "regular"
+    },
+    {
+      "gameId": "OKC-MIN-20261225",
+      "date": "2026-12-25",
+      "homeTeam": "MIN",
+      "awayTeam": "OKC",
+      "homeScore": 107,
+      "awayScore": 114,
+      "read": "MIN wins 108-99 — Gobert's rebounding dominance against a Holmgren-less OKC front and Minnesota's home crowd give the Wolves a comfortable margin.",
+      "spread": "MIN -6.5",
+      "featured": false,
+      "season": "regular"
+    },
+    {
+      "gameId": "PHI-LAL-20261225",
+      "date": "2026-12-25",
+      "homeTeam": "LAL",
+      "awayTeam": "PHI",
+      "homeScore": 104,
+      "awayScore": 126,
+      "read": "LAL wins 119-111 — Luka Doncic's Christmas Day scoring pedigree and Los Angeles's overall roster depth give the Lakers the edge in a high-scoring prime-time showcase.",
+      "spread": "LAL -5.5",
+      "featured": true,
+      "season": "regular"
+    },
+    {
+      "gameId": "SAS-NYK-20261225",
+      "date": "2026-12-25",
+      "homeTeam": "NYK",
+      "awayTeam": "SAS",
+      "homeScore": 91,
+      "awayScore": 93,
+      "read": "SAS wins 118-104 — Wembanyama's two-way dominance is simply too much for a Knicks roster without a credible answer at center.",
+      "spread": "SAS -7.5",
+      "featured": false,
+      "season": "regular"
     }
   ],
   "excludedFinalIds": [

@@ -15,37 +15,55 @@ export interface LineOpenerArchiveEdition {
 /** Recent opener (and optional closer) snapshots for Betting Intel history. */
 export const lineOpenersArchive: LineOpenerArchiveEdition[] = [
   {
-    editionDate: "December 25, 2026",
+    editionDate: "December 26, 2026",
     games: [
       {
-        awayTeam: "SAS",
-        homeTeam: "NYK",
-        openingSpread: "SAS -7.5",
-        closingSpread: "SAS -7.5",
+        awayTeam: "PHX",
+        homeTeam: "DAL",
+        openingSpread: "DAL -4.5",
+        closingSpread: "DAL -4.5",
       },
       {
-        awayTeam: "MIA",
-        homeTeam: "BOS",
-        openingSpread: "BOS -4.5",
-        closingSpread: "BOS -4.5",
+        awayTeam: "POR",
+        homeTeam: "WAS",
+        openingSpread: "POR -5.5",
+        closingSpread: "POR -5.5",
       },
       {
-        awayTeam: "PHI",
-        homeTeam: "LAL",
-        openingSpread: "LAL -5.5",
-        closingSpread: "LAL -5.5",
+        awayTeam: "CHA",
+        homeTeam: "ATL",
+        openingSpread: "ATL -7.0",
+        closingSpread: "ATL -7.0",
       },
       {
-        awayTeam: "OKC",
-        homeTeam: "MIN",
-        openingSpread: "MIN -6.5",
-        closingSpread: "MIN -6.5",
+        awayTeam: "IND",
+        homeTeam: "UTA",
+        openingSpread: "IND -3.5",
+        closingSpread: "IND -3.5",
       },
       {
-        awayTeam: "DEN",
-        homeTeam: "GSW",
-        openingSpread: "EVEN",
-        closingSpread: "EVEN",
+        awayTeam: "NOP",
+        homeTeam: "BRK",
+        openingSpread: "BRK -2.0",
+        closingSpread: "BRK -2.0",
+      },
+      {
+        awayTeam: "TOR",
+        homeTeam: "ORL",
+        openingSpread: "ORL -4.0",
+        closingSpread: "ORL -4.0",
+      },
+      {
+        awayTeam: "DET",
+        homeTeam: "CHI",
+        openingSpread: "DET -1.5",
+        closingSpread: "DET -1.5",
+      },
+      {
+        awayTeam: "MEM",
+        homeTeam: "LAC",
+        openingSpread: "MEM -9.0",
+        closingSpread: "MEM -9.0",
       }
     ],
   }
