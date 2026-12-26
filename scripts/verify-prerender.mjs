@@ -7,7 +7,8 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pulseCardThinShellLocs } from "./validate-generated-structure.mjs";
-import { substantivePulseNames } from "./generate-sitemap.mjs";
+import { substantivePulsePlayerSlugs } from "./generate-sitemap.mjs";
+import { PULSE_ONLY_PLAYER_SLUGS } from "./lib/player-substantive.mjs";
 import { THIN_PLAYER_SHELLS } from "./lib/thin-player-shells.mjs";
 import { extractLiveEdition } from "./generate-rss.mjs";
 
@@ -155,21 +156,14 @@ for (const slug of starSlugs) {
   }
 }
 
-const pulseOnlyNames = {
-  "chris-paul": "Chris Paul",
-  "kawhi-leonard": "Kawhi Leonard",
-  "vj-edgecombe": "VJ Edgecombe",
-};
-const substantivePulse = substantivePulseNames(
-  pulseFile.match(/export const pulseIndex\s*=\s*\[([\s\S]*?)\]/)?.[1] ?? "",
-);
-for (const slug of ["chris-paul", "kawhi-leonard", "vj-edgecombe"]) {
+const substantivePulse = substantivePulsePlayerSlugs(pulseFile);
+for (const slug of PULSE_ONLY_PLAYER_SLUGS) {
   const page = pages.find((entry) => entry.route === `/player/${slug}`);
   if (!page) {
     fail(`/player/${slug} was not prerendered`);
     continue;
   }
-  const lifted = substantivePulse.has(pulseOnlyNames[slug]);
+  const lifted = substantivePulse.has(slug);
   const onSitemap = sitemap.includes(`https://hoopsintel.net/player/${slug}</loc>`);
   if (lifted) {
     if (/noindex/i.test(page.robots)) fail(`/player/${slug} has a Pulse card and must be indexable`);

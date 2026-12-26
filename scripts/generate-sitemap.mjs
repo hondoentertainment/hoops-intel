@@ -17,7 +17,7 @@ import {
 import { pacificIsoDate } from "./lib/daily-dates.mjs";
 import { describePulseSlate } from "./lib/edition-date-alignment.mjs";
 import { isPulseOnlyThinShell, isThinPlayerShellName } from "./lib/thin-player-shells.mjs";
-import { playerHasEspnProfileData, playerHasSubstantiveIndexData } from "./lib/player-substantive.mjs";
+import { PULSE_ONLY_PLAYER_SLUGS, playerHasEspnProfileData, playerHasSubstantiveIndexData } from "./lib/player-substantive.mjs";
 import { writePulseEditionMeta } from "./pulse-edition-meta-plugin.mjs";
 import { collectRssEditions } from "./generate-rss.mjs";
 import { buildNewsSitemapXml, recentNewsEditions } from "./lib/edition-permalinks.mjs";
@@ -126,6 +126,32 @@ export function substantivePulseNames(pulseIndexSource) {
     if (player && keyStats && note && score) names.add(canonicalPlayerName(player));
   }
   return names;
+}
+
+function pulseIndexBlock(pulseFile) {
+  return String(pulseFile).match(/export const pulseIndex\s*=\s*\[([\s\S]*?)\]/);
+}
+
+/** The same edition-local card evidence used by sitemap generation and SSR checks. */
+export function substantivePulsePlayerSlugs(pulseFile) {
+  return new Set([...substantivePulseNames(pulseIndexBlock(pulseFile)?.[1] ?? "")].map(slugify));
+}
+
+/** Pulse-only profiles are indexed iff today's substantive card exists. */
+export function assertPulseOnlyPlayerSitemap(locs, pulseFile) {
+  const substantive = substantivePulsePlayerSlugs(pulseFile);
+  const present = new Set(locs);
+  for (const slug of PULSE_ONLY_PLAYER_SLUGS) {
+    const loc = `${BASE}/player/${slug}`;
+    const eligible = substantive.has(slug);
+    if (present.has(loc) !== eligible) {
+      throw new Error(
+        eligible
+          ? `${loc} has a substantive Pulse card and must be in the sitemap`
+          : `${loc} violates thin-player-shell: remove from the sitemap until a substantive Pulse card (keyStats, note, and indexScore) exists`,
+      );
+    }
+  }
 }
 
 /**
@@ -761,10 +787,10 @@ export function generate({ write = true, pulseSource = null, playoffSource = nul
     bumpMention(m[1]);
   }
   const pulseIndexPlayers = new Set();
-  const pulseIndexBlock = pulseFile.match(/export const pulseIndex\s*=\s*\[([\s\S]*?)\]/);
-  const substantivePlayers = substantivePulseNames(pulseIndexBlock ? pulseIndexBlock[1] : "");
-  if (pulseIndexBlock) {
-    for (const m of pulseIndexBlock[1].matchAll(/\bplayer:\s*"([^"]+)"/g)) {
+  const indexBlock = pulseIndexBlock(pulseFile);
+  const substantivePlayers = substantivePulsePlayerSlugs(pulseFile);
+  if (indexBlock) {
+    for (const m of indexBlock[1].matchAll(/\bplayer:\s*"([^"]+)"/g)) {
       pulseIndexPlayers.add(canonicalPlayerName(m[1]));
     }
   }
@@ -784,8 +810,8 @@ export function generate({ write = true, pulseSource = null, playoffSource = nul
       !isSitemapIndexablePlayer(
         canonical,
         {
-          inPulse: substantivePlayers.has(canonical),
-          substantive: substantivePlayers.has(canonical),
+          inPulse: substantivePlayers.has(slug),
+          substantive: substantivePlayers.has(slug),
           mentions,
         },
         rosterLists,

@@ -14,6 +14,7 @@ import {
   slugify,
   lastmodForLoc,
   substantivePulseNames,
+  assertPulseOnlyPlayerSitemap,
   playerContentLastmods,
   playerSitemapMeta,
   sanitizeLastmod,
@@ -702,14 +703,13 @@ test("generate writes a well-formed sitemap with complete player profile URLs", 
   }
 });
 
-test("linked stars with ESPN roster data are sitemap-indexable; thin shells stay out", () => {
+test("linked stars with ESPN roster data are sitemap-indexable; Pulse-only shells follow current cards", () => {
   const { urls } = generate({ write: false });
   for (const slug of ["luka-doncic", "anthony-edwards", "anthony-davis", "bam-adebayo", "amen-thompson"]) {
     assert.equal(urls.some((u) => u.loc === `/player/${slug}`), true, `${slug} should be on the sitemap`);
   }
-  for (const slug of ["chris-paul", "kawhi-leonard", "vj-edgecombe"]) {
-    assert.equal(urls.some((u) => u.loc === `/player/${slug}`), false, `${slug} must stay off the sitemap`);
-  }
+  const pulseFile = readFileSync(join(ROOT, "client/src/lib/pulseData.ts"), "utf8");
+  assertPulseOnlyPlayerSitemap(urls.map((u) => `https://hoopsintel.net${u.loc}`), pulseFile);
 });
 
 test("committed sitemap player locs match generate() so new profiles ship on publish", () => {

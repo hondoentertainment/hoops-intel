@@ -14,7 +14,7 @@ import { playoffSeries } from "./playoffData.js";
 import { getPlayerRosterStatus } from "./playerRosterStatus.js";
 import { playerQueryScore } from "./playerQueryRank.js";
 import { espnCurrentTeam } from "./espnRoster.js";
-import { archiveEditionIso, editionPermalinkPath, isEditionDate } from "./editionPermalinks.js";
+import { archiveEditionIso, editionPermalinkPath, isEditionDate, liveEditionIso } from "./editionPermalinks.js";
 import {
   listActiveSearchPlayers,
   listSearchTeams,
@@ -199,11 +199,12 @@ export function globalSearch(query: string, limit = 20): SearchResult[] {
   // Search narrative
   if (narrative.headline.toLowerCase().includes(q) ||
       narrative.body.some((p: string) => p.toLowerCase().includes(q))) {
+    const iso = liveEditionIso();
     results.push({
       type: "story",
       title: narrative.headline,
       subtitle: pulseEdition.edition,
-      link: "/",
+      link: iso ? editionPermalinkPath(iso) : "/",
       date: pulseEdition.date,
     });
   }
