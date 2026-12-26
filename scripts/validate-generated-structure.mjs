@@ -14,7 +14,7 @@ import { validateOutput } from "./lib/validate-output.mjs";
 import { GAME_ID_PATTERN, isEspnSyncedTeamAbbrev } from "./lib/content-quality-constants.mjs";
 import { collectCommittedEditionGameErrors } from "./lib/edition-results-integrity.mjs";
 import { collectCommittedEditionDateErrors } from "./lib/edition-date-alignment.mjs";
-import { slugify, substantivePulseNames } from "./generate-sitemap.mjs";
+import { assertPulseOnlyPlayerSitemap, substantivePulsePlayerSlugs } from "./generate-sitemap.mjs";
 import { THIN_PLAYER_SHELLS, isPulseOnlyThinShell, thinShellViolation } from "./lib/thin-player-shells.mjs";
 import { playerHasEspnProfileData, playerHasSubstantiveIndexData } from "./lib/player-substantive.mjs";
 
@@ -26,10 +26,9 @@ function ruleFailure(url, rule, fix) {
 }
 
 export function pulseCardThinShellLocs(pulseFile) {
-  const block = String(pulseFile).match(/export const pulseIndex\s*=\s*\[([\s\S]*?)\]/);
-  const names = substantivePulseNames(block ? block[1] : "");
+  const slugs = substantivePulsePlayerSlugs(pulseFile);
   return THIN_PLAYER_SHELLS.filter((row) => {
-    if (names.has(row.name)) return true;
+    if (slugs.has(row.slug)) return true;
     if (isPulseOnlyThinShell(row.name)) return false;
     return playerHasEspnProfileData(row.name);
   }).map((row) => row.loc);
@@ -250,25 +249,8 @@ export function validateWorldClassRoutes() {
       ruleFailure(account ?? "/account", "private-route", "remove the account hub from the sitemap"),
     );
     assertThinPlayerShells(locs, pulse);
-    const pulseIndexBlock = String(pulse).match(/export const pulseIndex\s*=\s*\[([\s\S]*?)\]/)?.[1] ?? "";
-    const substantive = substantivePulseNames(pulseIndexBlock);
-    const paulOnSitemap = locs.some((loc) => loc.includes("/player/chris-paul"));
-    if (substantive.has("Chris Paul")) {
-      assertCond(
-        paulOnSitemap,
-        "Chris Paul has a substantive Pulse card and should be indexed",
-      );
-    } else {
-      assertCond(
-        !paulOnSitemap,
-        ruleFailure(
-          "https://hoopsintel.net/player/chris-paul",
-          "thin-player-shell",
-          "remove this URL from the sitemap, or add a substantive Pulse card (keyStats, note, and indexScore) for Chris Paul before indexing",
-        ),
-      );
-    }
-    const substantiveSlugs = new Set([...substantive].map((name) => slugify(name)));
+    assertPulseOnlyPlayerSitemap(locs, pulse);
+    const substantiveSlugs = substantivePulsePlayerSlugs(pulse);
     for (const loc of locs) {
       if (!String(loc).includes("/player/")) continue;
       const slug = String(loc).split("/player/")[1]?.replace(/\/$/, "");
