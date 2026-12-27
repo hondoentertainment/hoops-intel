@@ -1,5 +1,5 @@
 import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
-import type { ReactNode } from "react";
+import { StrictMode, type ReactNode } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Router } from "wouter";
@@ -275,6 +275,25 @@ describe("playoffs page states", () => {
     document.dispatchEvent(new Event("visibilitychange"));
     expect(fetchMock.mock.calls.filter((call) => call[0] === "/api/standings")).toHaveLength(1);
     release?.(jsonResponse(standingsFixture()));
+    await waitFor(() => expect(screen.getByTestId("seeding-leader-team-east")).toHaveTextContent("49-11"));
+  });
+
+  it("still hydrates live standings after a Strict Mode remount", async () => {
+    const fetchMock = vi.fn(async (url: string) => {
+      if (url !== "/api/standings") return jsonResponse({ error: "missing" }, 404);
+      return jsonResponse(standingsFixture());
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const { hook } = memoryLocation({ path: "/playoffs", static: true });
+    render(
+      <StrictMode>
+        <ToastProvider>
+          <Router hook={hook}>
+            <PlayoffsDesk series={[]} />
+          </Router>
+        </ToastProvider>
+      </StrictMode>,
+    );
     await waitFor(() => expect(screen.getByTestId("seeding-leader-team-east")).toHaveTextContent("49-11"));
   });
 
