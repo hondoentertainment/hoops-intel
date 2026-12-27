@@ -1,13 +1,13 @@
 // Generated from pulseData.ts by scripts/generate-sitemap.mjs.
 // The shell imports this stamp so the morning edition is not in the entry bundle.
 export const pulseEdition = {
-  "date": "December 26, 2026",
-  "edition": "Vol. 2026 · No. 332",
-  "subtitle": "Wembanyama Drops 41 in Christmas Win at MSG · Celtics Rout Heat by 46 · 76ers Stun Lakers on the Road",
+  "date": "December 27, 2026",
+  "edition": "Vol. 2026 · No. 333",
+  "subtitle": "Flagg Drops 41-15 to Torch Suns · Memphis Routs Clippers by 22 · Wizards Upset Portland",
   "editionContext": "regular"
 } as const;
 
 export const narrative = {
-  "headline": "Wembanyama's 41-Point Christmas Masterpiece Silences MSG",
-  "subhead": "Victor Wembanyama delivered the defining performance of Christmas Day, posting 41 points and 13 rebounds to lead the 27-6 Spurs past the Knicks 93-91 in a game that wasn't as close as the final score suggests."
+  "headline": "Cooper Flagg Delivers a 41-Point, 15-Assist Masterpiece in Dallas",
+  "subhead": "The rookie phenom authored the most complete individual line of the post-Christmas slate, leading the Mavericks past Phoenix 117-109 in a performance that reshapes the entire ROY conversation."
 } as const;

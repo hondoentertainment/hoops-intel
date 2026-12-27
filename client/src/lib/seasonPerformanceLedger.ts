@@ -5236,6 +5236,102 @@ export const seasonPerformanceLedger: SeasonPerformanceLedger = {
       "spread": "SAS -7.5",
       "featured": false,
       "season": "regular"
+    },
+    {
+      "gameId": "CHA-ATL-20261226",
+      "date": "2026-12-26",
+      "homeTeam": "ATL",
+      "awayTeam": "CHA",
+      "homeScore": 107,
+      "awayScore": 111,
+      "read": "ATL wins 118-109 — Atlanta's offensive firepower at home is too much for Charlotte's porous road defense.",
+      "spread": "ATL -7.0",
+      "featured": false,
+      "season": "regular"
+    },
+    {
+      "gameId": "DET-CHI-20261226",
+      "date": "2026-12-26",
+      "homeTeam": "CHI",
+      "awayTeam": "DET",
+      "homeScore": 106,
+      "awayScore": 115,
+      "read": "DET wins 113-109 — Detroit's superior roster depth and recent form give them the edge even on the road at Chicago.",
+      "spread": "DET -1.5",
+      "featured": false,
+      "season": "regular"
+    },
+    {
+      "gameId": "IND-UTA-20261226",
+      "date": "2026-12-26",
+      "homeTeam": "UTA",
+      "awayTeam": "IND",
+      "homeScore": 114,
+      "awayScore": 118,
+      "read": "IND wins 122-116 — Indiana's offensive execution and bench depth edge out a Utah team that plays hard but lacks the talent to close out.",
+      "spread": "IND -3.5",
+      "featured": false,
+      "season": "regular"
+    },
+    {
+      "gameId": "MEM-LAC-20261226",
+      "date": "2026-12-26",
+      "homeTeam": "LAC",
+      "awayTeam": "MEM",
+      "homeScore": 100,
+      "awayScore": 122,
+      "read": "MEM wins 120-108 — Memphis's talent advantage over a rebuilding Clippers team is simply too significant to overcome.",
+      "spread": "MEM -9.0",
+      "featured": false,
+      "season": "regular"
+    },
+    {
+      "gameId": "NOP-BRK-20261226",
+      "date": "2026-12-26",
+      "homeTeam": "BRK",
+      "awayTeam": "NOP",
+      "homeScore": 113,
+      "awayScore": 110,
+      "read": "BRK wins 108-104 — Brooklyn's home advantage in a close, low-stakes game gives them the slight edge.",
+      "spread": "BRK -2.0",
+      "featured": false,
+      "season": "regular"
+    },
+    {
+      "gameId": "PHX-DAL-20261226",
+      "date": "2026-12-26",
+      "homeTeam": "DAL",
+      "awayTeam": "PHX",
+      "homeScore": 117,
+      "awayScore": 109,
+      "read": "DAL wins 115-108 — Dallas's home advantage and roster depth give them the edge over an inconsistent Suns squad.",
+      "spread": "DAL -4.5",
+      "featured": true,
+      "season": "regular"
+    },
+    {
+      "gameId": "POR-WAS-20261226",
+      "date": "2026-12-26",
+      "homeTeam": "WAS",
+      "awayTeam": "POR",
+      "homeScore": 123,
+      "awayScore": 113,
+      "read": "POR wins 112-105 — Portland's overall roster depth and playoff motivation carry them past a rebuilding Wizards team.",
+      "spread": "POR -5.5",
+      "featured": false,
+      "season": "regular"
+    },
+    {
+      "gameId": "TOR-ORL-20261226",
+      "date": "2026-12-26",
+      "homeTeam": "ORL",
+      "awayTeam": "TOR",
+      "homeScore": 94,
+      "awayScore": 84,
+      "read": "ORL wins 107-99 — Orlando's home defensive structure and rebounding advantage over a young Raptors team gives them a comfortable win.",
+      "spread": "ORL -4.0",
+      "featured": false,
+      "season": "regular"
     }
   ],
   "excludedFinalIds": [
