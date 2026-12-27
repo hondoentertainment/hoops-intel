@@ -43,6 +43,22 @@ function liveStandingsRecord(html, team) {
   }
 }
 
+function decodeHtml(text) {
+  return String(text ?? "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&#x27;/g, "'")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"');
+}
+
+function weeklyNarrativeSource(source) {
+  return source.match(/weeklyNarrative:\s*"((?:\\.|[^"\\])*)"/)?.[1] ?? "";
+}
+
+function recordTokens(text) {
+  return [...String(text ?? "").matchAll(/\b(\d{1,2}-\d{1,2})\b/g)].map((match) => match[1]);
+}
+
 function spaPatterns() {
   const vercel = JSON.parse(readFileSync(join(ROOT, "vercel.json"), "utf8"));
   return (vercel.rewrites ?? [])
@@ -272,11 +288,25 @@ try {
     if (path === "/community-pulse") {
       const liveSasRecord = liveStandingsRecord(weeklyHtml, "SAS");
       const expectedSas = liveSasRecord || editionSasRecord;
-      if (expectedSas && !weeklyHtml.includes(expectedSas)) {
-        fail(`/community-pulse prerender is missing the current SAS record ${expectedSas}`);
+      const narrativeHtml = weeklyHtml.match(/data-testid="weekly-narrative"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? "";
+      const narrativeText = decodeHtml(narrativeHtml);
+      if (!narrativeText) fail("/community-pulse prerender is missing the weekly narrative");
+      if (expectedSas && !narrativeText.includes(expectedSas)) {
+        fail(`/community-pulse narrative is missing the current SAS record ${expectedSas}`);
       }
-      if (weeklySasRecord && expectedSas && weeklySasRecord !== expectedSas && weeklyHtml.includes(`sitting at ${weeklySasRecord}`)) {
-        fail(`/community-pulse prerender still cites the stale weekly SAS record ${weeklySasRecord}`);
+      const frozenNarrative = weeklyNarrativeSource(weeklyPulseFile);
+      const staleTokens = new Set(
+        [...recordTokens(frozenNarrative), weeklySasRecord].filter((token) => token && token !== expectedSas),
+      );
+      for (const token of staleTokens) {
+        const tiedToSpurs =
+          token === weeklySasRecord ||
+          new RegExp(`(?:Spurs|SAS|San Antonio)[\\s\\S]{0,40}${token}|${token}[\\s\\S]{0,40}(?:Spurs|SAS|San Antonio)`).test(
+            frozenNarrative,
+          );
+        if (tiedToSpurs && narrativeText.includes(token)) {
+          fail(`/community-pulse narrative still cites the stale weekly SAS record ${token}`);
+        }
       }
     }
   }
