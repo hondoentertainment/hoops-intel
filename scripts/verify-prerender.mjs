@@ -29,6 +29,20 @@ function attr(html, re) {
   return html.match(re)?.[1] ?? "";
 }
 
+function liveStandingsRecord(html, team) {
+  const raw = html.match(/<script type="application\/json" id="hi-ssr-live">([\s\S]*?)<\/script>/)?.[1];
+  if (!raw) return "";
+  try {
+    const data = JSON.parse(raw);
+    const rows = [...(data?.standings?.west ?? []), ...(data?.standings?.east ?? [])];
+    const row = rows.find((entry) => entry?.team === team);
+    if (!row || !Number.isFinite(row.wins) || !Number.isFinite(row.losses)) return "";
+    return `${row.wins}-${row.losses}`;
+  } catch {
+    return "";
+  }
+}
+
 function spaPatterns() {
   const vercel = JSON.parse(readFileSync(join(ROOT, "vercel.json"), "utf8"));
   return (vercel.rewrites ?? [])
@@ -241,8 +255,10 @@ try {
     fail("/standings prerender must include team links or a clean unavailable fallback");
   }
   const pulseFileForRecords = readFileSync(join(ROOT, "client/src/lib/pulseData.ts"), "utf8");
+  const weeklyPulseFile = readFileSync(join(ROOT, "client/src/lib/communityPulseData.ts"), "utf8");
   const sasWins = pulseFileForRecords.match(/team: "SAS",wins:(\d+),losses:(\d+)/);
-  const sasRecord = sasWins ? `${sasWins[1]}-${sasWins[2]}` : "";
+  const editionSasRecord = sasWins ? `${sasWins[1]}-${sasWins[2]}` : "";
+  const weeklySasRecord = weeklyPulseFile.match(/team: "SAS",[\s\S]{0,80}?record: "(\d{1,2}-\d{1,2})"/)?.[1] ?? "";
   for (const path of ["/community-pulse", "/trade-value", "/lineups"]) {
     const weekly = await fetch(`http://127.0.0.1:${port}${path}`);
     const weeklyHtml = await weekly.text();
@@ -254,11 +270,13 @@ try {
       fail(`${path} prerender is missing the next weekly update date`);
     }
     if (path === "/community-pulse") {
-      if (weeklyHtml.includes("sitting at 24-6")) {
-        fail("/community-pulse prerender still cites the stale weekly 24-6 Spurs record");
+      const liveSasRecord = liveStandingsRecord(weeklyHtml, "SAS");
+      const expectedSas = liveSasRecord || editionSasRecord;
+      if (expectedSas && !weeklyHtml.includes(expectedSas)) {
+        fail(`/community-pulse prerender is missing the current SAS record ${expectedSas}`);
       }
-      if (sasRecord && !weeklyHtml.includes(sasRecord)) {
-        fail(`/community-pulse prerender is missing the daily SAS record ${sasRecord}`);
+      if (weeklySasRecord && expectedSas && weeklySasRecord !== expectedSas && weeklyHtml.includes(`sitting at ${weeklySasRecord}`)) {
+        fail(`/community-pulse prerender still cites the stale weekly SAS record ${weeklySasRecord}`);
       }
     }
   }
