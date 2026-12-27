@@ -1981,6 +1981,240 @@ main.hi-standings-fold > .mb-8 {
   color: var(--hi-text, #0a0a0a);
 }
 
+/* Regular-season /playoffs preview. Spacing lives here so the unlayered
+   * reset cannot strip Tailwind margin and padding utilities. */
+.playoff-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hi-space-5, 24px);
+  min-width: 0;
+  max-width: 100%;
+  background: #F6F4EF;
+  color: #14120B;
+  font-family: var(--hi-font-body);
+}
+
+.playoff-preview-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hi-space-3, 12px);
+  min-width: 0;
+  max-width: 42rem;
+}
+
+.playoff-preview-kicker {
+  color: #C8102E;
+  font-family: var(--hi-font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.playoff-preview-title {
+  margin: 0;
+  color: #14120B;
+  font-family: var(--hi-font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.playoff-preview-lock,
+.playoff-preview-note,
+.playoff-preview-source,
+.playoff-preview-vs {
+  margin: 0;
+  color: #686359;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.playoff-preview-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hi-space-3, 12px);
+  min-width: 0;
+}
+
+.playoff-preview-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 12px 16px;
+  border: 1px solid #827C70;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: #14120B;
+  font-family: var(--hi-font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.playoff-preview-cta-primary {
+  border-color: #C8102E;
+  background: #C8102E;
+  color: #F6F4EF;
+}
+
+.playoff-preview-board,
+.playoff-preview-conference,
+.playoff-preview-block,
+.playoff-preview-pair {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.playoff-preview-board {
+  gap: var(--hi-space-4, 16px);
+}
+
+.playoff-preview-conferences {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--hi-space-6, 32px);
+  min-width: 0;
+}
+
+.playoff-preview-conference {
+  gap: var(--hi-space-4, 16px);
+}
+
+.playoff-preview-conference-title,
+.playoff-preview-block-title,
+.playoff-preview-card-title,
+.playoff-preview-name {
+  margin: 0;
+  color: #14120B;
+  font-family: var(--hi-font-display);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.playoff-preview-conference-title {
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.playoff-preview-block {
+  gap: var(--hi-space-3, 12px);
+}
+
+.playoff-preview-block-title {
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+.playoff-preview-card {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #827C70;
+  border-radius: 16px;
+  background: #FFFFFF;
+}
+
+.playoff-preview-card-title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.playoff-preview-pair {
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.playoff-preview-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 4px;
+  color: #14120B;
+  text-decoration: none;
+}
+
+.playoff-preview-seed {
+  flex: 0 0 1.75rem;
+  color: #C8102E;
+  font-family: var(--hi-font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.playoff-preview-club {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.playoff-preview-name {
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+.playoff-preview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  color: #686359;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.playoff-preview-cutlines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.playoff-preview-cutline {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #827C70;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: #14120B;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .playoff-preview-title {
+    font-size: 2.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .playoff-preview-conferences {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
 @media print {
   .has-mobile-tabbar,
   .hi-app-shell:not(.hi-app-shell--chromeless),

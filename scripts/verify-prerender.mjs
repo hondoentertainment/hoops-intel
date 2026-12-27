@@ -333,6 +333,25 @@ try {
       }
     }
   }
+  const playoffs = await fetch(`http://127.0.0.1:${port}/playoffs`);
+  const playoffsHtml = await playoffs.text();
+  if (playoffs.status !== 200) fail(`/playoffs returned ${playoffs.status}`);
+  if (playoffsHtml.includes("Loading conference standings")) {
+    fail("/playoffs prerender still says Loading conference standings");
+  }
+  if (playoffsHtml.includes('data-testid="playoff-holding"')) {
+    if (!playoffsHtml.includes("If the Playoffs Started Today")) {
+      fail("/playoffs prerender is missing the projected preview title");
+    }
+    if (!/href="\/team\/[a-z]{2,3}"/i.test(playoffsHtml)) {
+      fail("/playoffs prerender must include team links for projected seeds");
+    }
+    if (!playoffsHtml.includes("7 vs 8") || !playoffsHtml.includes("9 vs 10")) {
+      fail("/playoffs prerender must include Play-In matchups");
+    }
+  } else if (!playoffsHtml.includes("LIVE BOARD")) {
+    fail("/playoffs prerender must show the projected preview or the live board");
+  }
   const home = await fetch(`http://127.0.0.1:${port}/`);
   const homeHtml = await home.text();
   if (homeHtml.includes("<title>NBA Standings | Hoops Intel</title>")) fail("home reused the standings title");
