@@ -1,8 +1,9 @@
 // Community Pulse Vote Page — Your Rankings vs. AI
 // Route: /community-pulse
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useMemo } from "react";
 import ToolPageLayout from "../components/ToolPageLayout";
+import { WeeklyCadence } from "../components/WeeklyCadence";
 import {
   communityPulseData,
   MVP_LADDER_SCORE_NOTE,
@@ -13,6 +14,9 @@ import {
   type CommunityBiggestDisagreement,
 } from "../lib/communityPulseView";
 import { ratablePlayers } from "../lib/communityRatablePlayers";
+import { hydrateLeagueRecordCopy, resolvedTeamRecordMap } from "../lib/teamRecords";
+import { useStandings } from "../lib/useStandings";
+import { weeklyCadence } from "../lib/weeklyCadence";
 
 // ═══════════════════════════════════════════════════════════
 // TYPES
@@ -348,6 +352,11 @@ function BiggestDisagreementCard({ pick }: { pick: CommunityBiggestDisagreement 
 export default function CommunityPulse() {
   const [, setRefresh] = useState(0);
   const data = communityPulseData;
+  const { data: standings } = useStandings();
+  const liveRecords = useMemo(() => resolvedTeamRecordMap(standings), [standings]);
+  const narrative = hydrateLeagueRecordCopy(data.narrative, liveRecords);
+  const snapshotShort = weeklyCadence(data.generatedDate)?.snapshotShort ?? data.displayDate;
+  const spursRecord = liveRecords.get("SAS");
   const sortedByCommunity = votesByCommunityRank(data.votes);
   const communityRanks = scoreRanks(data.votes, "communityScore");
   const aiRanks = scoreRanks(data.votes, "aiScore");
@@ -361,6 +370,10 @@ export default function CommunityPulse() {
       maxWidth="md"
     >
       <div className="flex flex-col gap-6">
+        <WeeklyCadence
+          generatedDate={data.generatedDate}
+          liveRecord={spursRecord ? `SAS ${spursRecord}` : null}
+        />
         <p
           className="text-sm m-0"
           style={{ color: "var(--hi-muted,#686359)", fontFamily: "var(--hi-font-body)" }}
@@ -470,10 +483,17 @@ export default function CommunityPulse() {
             Weekly Narrative
           </h2>
           <p
+            className="hi-weekly-snapshot-badge"
+            data-testid="weekly-narrative-badge"
+          >
+            Weekly snapshot · Generated {snapshotShort}
+          </p>
+          <p
             className="text-sm leading-relaxed"
+            data-testid="weekly-narrative"
             style={{ color: "var(--hi-muted,#686359)", fontFamily: "var(--hi-font-body)" }}
           >
-            {data.narrative}
+            {narrative}
           </p>
         </section>
       </div>

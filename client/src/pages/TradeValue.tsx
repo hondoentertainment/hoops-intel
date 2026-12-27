@@ -9,7 +9,8 @@ import { slugify } from "../lib/searchUtils";
 import { tradeValueData, type TVIPlayer } from "../lib/tradeValueData";
 import { useSubscription } from "../lib/useSubscription";
 import { useStandings } from "../lib/useStandings";
-import { displayedTeamRecord, hydrateRecordCopy, teamRecordMap, weeklyStaleRecords } from "../lib/teamRecords";
+import { WeeklyCadence } from "../components/WeeklyCadence";
+import { displayedTeamRecord, hydrateRecordCopy, resolvedTeamRecordMap, weeklyStaleRecords } from "../lib/teamRecords";
 // Trade Value Index — data from `generate-trade-value.mjs` → tradeValueData.ts
 
 /** Free preview: 6 ranks by default; 10 once the weekly file lists a full board (see NEXT-STEPS.md). */
@@ -212,7 +213,7 @@ export default function TradeValue() {
   const sub = useSubscription();
   const { generatedDate, weekLabel, players } = tradeValueData;
   const { data: standings } = useStandings();
-  const liveRecords = useMemo(() => teamRecordMap(standings), [standings]);
+  const liveRecords = useMemo(() => resolvedTeamRecordMap(standings), [standings]);
   const staleRecords = useMemo(() => weeklyStaleRecords(), []);
   const gated = sub.loading ? false : !sub.isPro;
   const previewCount = Math.min(freePreviewRankCount(players.length), players.length);
@@ -237,11 +238,9 @@ export default function TradeValue() {
       description="Updated weekly by Hoops Intel AI"
       heroMeta={toolUpdatedLabel(`${generatedDate} · ${weekLabel}`)}
     >
-        <div className="flex items-center gap-3 flex-wrap mb-8">
+        <div className="hi-weekly-cadence-wrap">
           <SeasonChip>{weekLabel}</SeasonChip>
-          <span className="text-xs" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
-            Generated {generatedDate}
-          </span>
+          <WeeklyCadence generatedDate={generatedDate} />
         </div>
 
         <DeskPanel kicker="Methodology" className="mb-8">

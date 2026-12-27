@@ -133,7 +133,14 @@ async function loadTeamResults(abbr: string): Promise<TeamResultsPayload | null>
 }
 
 export async function prepareSsrLiveCatalog(routes: string[]): Promise<SsrLiveCatalog> {
-  const needsTeamBoard = routes.some((route) => route === "/standings" || /^\/team\//i.test(route));
+  const needsTeamBoard = routes.some(
+    (route) =>
+      route === "/standings" ||
+      route === "/community-pulse" ||
+      route === "/trade-value" ||
+      route === "/lineups" ||
+      /^\/team\//i.test(route),
+  );
   const [health, standings, schedule] = await Promise.all([
     loadSsrHealth().catch(() => null),
     needsTeamBoard ? loadSsrStandings().catch(() => null) : Promise.resolve(null),
@@ -199,7 +206,7 @@ export function snapshotForRoute(route: string, catalog: SsrLiveCatalog): SsrLiv
 
   if (route === "/players") return snapshot;
 
-  if (route === "/standings") {
+  if (route === "/standings" || route === "/community-pulse" || route === "/trade-value" || route === "/lineups") {
     attachBoard(snapshot, catalog);
     return snapshot;
   }

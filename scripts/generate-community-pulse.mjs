@@ -7,6 +7,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { readFileSync, writeFileSync } from "fs";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
+import { standingsPromptBlock, syncCommunityPulseRecords } from "./lib/weekly-standings.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -62,6 +63,7 @@ async function main() {
   console.log(`🗳️  Generating Community Pulse for ${weekLabel}`);
 
   const pulseContext = readPulseContext();
+  const standingsContext = standingsPromptBlock();
   console.log("📊 Loaded pulseData.ts context");
 
   // ── Generate communityPulseData.ts ──────────────────────
@@ -71,6 +73,9 @@ async function main() {
 
 ## Current Pulse Context
 ${pulseContext}
+
+## Current daily standings snapshot (use these W-L records exactly)
+${standingsContext}
 
 ## Week Info
 - Week: ${weekLabel}
@@ -150,6 +155,8 @@ export { ratablePlayers } from "./communityRatablePlayers";
 - prevRank: plausible previous week's rank (can differ by 1-5 spots).
 - All text should feel like authentic fan/community voice.
 - Base rankings on actual current standings and narratives from pulseData.
+- Every powerRankings.record MUST match the daily standings snapshot above. Do not invent or freeze a stale W-L.
+- If a team is missing from the snapshot, keep the best available current record and never copy last week's figure.
 - The file MUST end with the line: export { ratablePlayers } from "./communityRatablePlayers";
   (do NOT redefine ratablePlayers — it lives in its own file so it survives weekly regeneration. The build will fail if this re-export is missing or if you redeclare ratablePlayers locally.)
 
@@ -186,7 +193,11 @@ Output ONLY the complete TypeScript file. No markdown fences, no explanation.`;
     process.exit(1);
   }
 
-  writeFileSync(join(ROOT, "client/src/lib/communityPulseData.ts"), content, "utf8");
+  writeFileSync(
+    join(ROOT, "client/src/lib/communityPulseData.ts"),
+    syncCommunityPulseRecords(content),
+    "utf8",
+  );
   console.log("✓ communityPulseData.ts written");
   console.log(`\n✅ Community Pulse complete for ${weekLabel}`);
 }

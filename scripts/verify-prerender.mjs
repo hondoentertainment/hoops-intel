@@ -240,6 +240,28 @@ try {
   if (!standingsHasTeamLinks && !standingsFallback) {
     fail("/standings prerender must include team links or a clean unavailable fallback");
   }
+  const pulseFileForRecords = readFileSync(join(ROOT, "client/src/lib/pulseData.ts"), "utf8");
+  const sasWins = pulseFileForRecords.match(/team: "SAS",wins:(\d+),losses:(\d+)/);
+  const sasRecord = sasWins ? `${sasWins[1]}-${sasWins[2]}` : "";
+  for (const path of ["/community-pulse", "/trade-value", "/lineups"]) {
+    const weekly = await fetch(`http://127.0.0.1:${port}${path}`);
+    const weeklyHtml = await weekly.text();
+    if (weekly.status !== 200) fail(`${path} returned ${weekly.status}`);
+    if (!weeklyHtml.includes("Weekly snapshot · Generated Dec 21") && !/Weekly snapshot · Generated [A-Z][a-z]{2} \d{1,2}/.test(weeklyHtml)) {
+      fail(`${path} prerender is missing the weekly snapshot badge`);
+    }
+    if (!/Next update: [A-Z][a-z]{2} \d{1,2}/.test(weeklyHtml)) {
+      fail(`${path} prerender is missing the next weekly update date`);
+    }
+    if (path === "/community-pulse") {
+      if (weeklyHtml.includes("sitting at 24-6")) {
+        fail("/community-pulse prerender still cites the stale weekly 24-6 Spurs record");
+      }
+      if (sasRecord && !weeklyHtml.includes(sasRecord)) {
+        fail(`/community-pulse prerender is missing the daily SAS record ${sasRecord}`);
+      }
+    }
+  }
   const home = await fetch(`http://127.0.0.1:${port}/`);
   const homeHtml = await home.text();
   if (homeHtml.includes("<title>NBA Standings | Hoops Intel</title>")) fail("home reused the standings title");

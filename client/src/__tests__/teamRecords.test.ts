@@ -5,12 +5,17 @@ import {
   conferenceSlices,
   displayedTeamRecord,
   editionStandingsSourceLabel,
+  editionTeamRecordMap,
+  hydrateLeagueRecordCopy,
   hydrateRecordCopy,
   liveStandingsSourceLabel,
   resolveTeamHubRecord,
+  resolvedTeamRecordMap,
   teamRecordMap,
   weeklyStaleRecords,
 } from "../lib/teamRecords";
+import { communityPulseData } from "../lib/communityPulseData";
+import { westStandings } from "../lib/pulseData";
 import type { NbaStandings } from "../lib/standings";
 
 function board(): NbaStandings {
@@ -149,5 +154,26 @@ describe("standings-backed team records", () => {
     const mia = lineupData.teams.find((row) => row.team === "MIA");
     expect(sas?.teamRecord).toBe("24-6");
     expect(mia?.teamRecord).toBe("19-9");
+  });
+
+  it("syncs weekly pages to the daily edition standings before live ESPN returns", () => {
+    const edition = editionTeamRecordMap();
+    const sas = westStandings.find((row) => row.team === "SAS");
+    expect(sas).toBeTruthy();
+    expect(edition.get("SAS")).toBe(`${sas!.wins}-${sas!.losses}`);
+    expect(resolvedTeamRecordMap(null).get("SAS")).toBe(edition.get("SAS"));
+    expect(displayedTeamRecord("SAS", "24-6", resolvedTeamRecordMap(null))).toBe(edition.get("SAS"));
+    const live = resolvedTeamRecordMap(board());
+    expect(live.get("SAS")).toBe("23-6");
+  });
+
+  it("rewrites unique weekly W-L tokens in league-wide community prose", () => {
+    const narrative = communityPulseData.weeklyNarrative;
+    expect(narrative).toContain("24-6");
+    const hydrated = hydrateLeagueRecordCopy(narrative, editionTeamRecordMap());
+    const liveSas = editionTeamRecordMap().get("SAS");
+    expect(liveSas).toBeTruthy();
+    expect(hydrated).toContain(liveSas);
+    expect(hydrated).not.toContain("24-6");
   });
 });
