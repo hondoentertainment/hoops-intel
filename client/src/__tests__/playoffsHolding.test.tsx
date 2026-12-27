@@ -261,6 +261,23 @@ describe("playoffs page states", () => {
     await waitFor(() => expect(fetchMock.mock.calls.length).toBeGreaterThan(callsAfterMount));
   });
 
+  it("does not start a second standings refresh while the first is still in flight", async () => {
+    let release: ((value: Response) => void) | undefined;
+    const fetchMock = vi.fn((url: string) => {
+      if (url !== "/api/standings") return Promise.resolve(jsonResponse({ error: "missing" }, 404));
+      return new Promise<Response>((resolve) => {
+        release = resolve;
+      });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    renderDesk([]);
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+    document.dispatchEvent(new Event("visibilitychange"));
+    expect(fetchMock.mock.calls.filter((call) => call[0] === "/api/standings")).toHaveLength(1);
+    release?.(jsonResponse(standingsFixture()));
+    await waitFor(() => expect(screen.getByTestId("seeding-leader-team-east")).toHaveTextContent("49-11"));
+  });
+
   it("hydrates the East and West preview from the live standings feed", async () => {
     const fetchMock = vi.fn(async (url: string) => {
       if (url !== "/api/standings") return jsonResponse({ error: "missing" }, 404);

@@ -339,26 +339,31 @@ function PlayoffHoldingState() {
   const snapshot = useMemo(() => editionPlayoffPreview(), []);
   const [board, setBoard] = useState<PlayoffPreviewBoard>(snapshot);
   const fetchedAt = useRef(0);
+  const inFlight = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
     const refresh = () => {
+      if (inFlight.current) return;
+      inFlight.current = true;
+      fetchedAt.current = Date.now();
       fetchStandings()
         .then((live) => {
           if (cancelled) return;
-          fetchedAt.current = Date.now();
           const next = livePlayoffPreview(live);
           if (next) setBoard(next);
         })
         .catch(() => {
-          if (cancelled) return;
-          fetchedAt.current = Date.now();
           // Keep the bundled edition snapshot when the live table fails or times out.
+        })
+        .finally(() => {
+          inFlight.current = false;
         });
     };
     refresh();
     const onVisible = () => {
       if (cancelled || document.visibilityState === "hidden") return;
+      if (inFlight.current) return;
       if (Date.now() - fetchedAt.current >= STANDINGS_REFRESH_MS) refresh();
     };
     document.addEventListener("visibilitychange", onVisible);
