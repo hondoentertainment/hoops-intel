@@ -81,7 +81,9 @@ describe("playoff preview snapshot", () => {
     };
     const preview = livePlayoffPreview(live);
     expect(preview?.source).toBe("live");
+    expect(preview?.sourceLabel).toContain("Live ESPN");
     expect(preview?.east.map((row) => row.team)).toEqual(east.map((row) => row.team));
     expect(rowBySeed(preview!.west, 8)?.wins).toBe(34);
+    expect(livePlayoffPreview({ ...live, stale: true })).toBeNull();
   });
 });

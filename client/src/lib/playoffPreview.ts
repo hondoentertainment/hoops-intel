@@ -105,6 +105,7 @@ export function editionPlayoffPreview(): PlayoffPreviewBoard {
 }
 
 export function livePlayoffPreview(board: NbaStandings): PlayoffPreviewBoard | null {
+  if (board.stale) return null;
   if (!board.east.length || !board.west.length) return null;
   const east = sortBySeed(board.east.map(fromLiveRow));
   const west = sortBySeed(board.west.map(fromLiveRow));

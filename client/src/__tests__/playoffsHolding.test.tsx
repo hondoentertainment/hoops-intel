@@ -167,6 +167,7 @@ describe("playoffs page states", () => {
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
+    vi.restoreAllMocks();
   });
 
   it("prerenders projected seeds and Play-In games from the edition snapshot", () => {
@@ -223,6 +224,41 @@ describe("playoffs page states", () => {
     expect(screen.getByTestId("seeding-leader-team-east")).toHaveTextContent(eastLeader.name);
     expect(screen.queryByText("Conference standings are unavailable. No records were filled in.")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Try standings again" })).not.toBeInTheDocument();
+  });
+
+  it("keeps the edition snapshot when the standings feed returns a stale table", async () => {
+    const snapshot = editionPlayoffPreview();
+    const eastLeader = rowBySeed(snapshot.east, 1)!;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        if (url !== "/api/standings") return jsonResponse({ error: "missing" }, 404);
+        return jsonResponse({ ...standingsFixture(), stale: true });
+      }),
+    );
+    renderDesk([]);
+    expect(screen.getByTestId("seeding-leader-team-east")).toHaveTextContent(recordLabel(eastLeader));
+    await waitFor(() => expect(vi.mocked(fetch).mock.calls[0]?.[0]).toBe("/api/standings"));
+    expect(screen.getByTestId("seeding-leader-team-east")).toHaveTextContent(eastLeader.name);
+    expect(screen.getByTestId("seeding-leader-team-east")).toHaveTextContent(recordLabel(eastLeader));
+    expect(screen.getByTestId("playoff-seeding-board")).not.toHaveTextContent("Live ESPN");
+    expect(screen.getByTestId("playoff-seeding-board")).not.toHaveTextContent("49-11");
+  });
+
+  it("refreshes live standings when the tab becomes visible after five minutes", async () => {
+    let now = 1_700_000_000_000;
+    vi.spyOn(Date, "now").mockImplementation(() => now);
+    const fetchMock = vi.fn(async (url: string) => {
+      if (url !== "/api/standings") return jsonResponse({ error: "missing" }, 404);
+      return jsonResponse(standingsFixture());
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    renderDesk([]);
+    await waitFor(() => expect(screen.getByTestId("seeding-leader-team-east")).toHaveTextContent("49-11"));
+    const callsAfterMount = fetchMock.mock.calls.length;
+    now += 5 * 60 * 1000;
+    document.dispatchEvent(new Event("visibilitychange"));
+    await waitFor(() => expect(fetchMock.mock.calls.length).toBeGreaterThan(callsAfterMount));
   });
 
   it("hydrates the East and West preview from the live standings feed", async () => {

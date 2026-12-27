@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { playoffBoardReady, playoffMovers, playoffSeries, type PlayoffSeries } from "../../lib/playoffData";
 import { nextPendingGame, playoffSnapshot, todayISOLocal } from "../../lib/playoffAnalytics";
 import { filterPlayoffBoard, playoffBoardCounts, sortPlayoffBoard, type PlayoffBoardMode } from "../../lib/playoffBoardFilter";
@@ -171,6 +171,7 @@ function SeriesHeroStrip({
 }
 
 const LINK_FOCUS = "focus:outline-none focus-visible:ring-[3px] focus-visible:ring-[#1D4E89]";
+const STANDINGS_REFRESH_MS = 5 * 60 * 1000;
 
 function teamHref(team: string): string {
   return canonicalTeamPath(team) ?? `/team/${team.toLowerCase()}`;
@@ -337,20 +338,33 @@ function HoldingNav() {
 function PlayoffHoldingState() {
   const snapshot = useMemo(() => editionPlayoffPreview(), []);
   const [board, setBoard] = useState<PlayoffPreviewBoard>(snapshot);
+  const fetchedAt = useRef(0);
 
   useEffect(() => {
     let cancelled = false;
-    fetchStandings()
-      .then((live) => {
-        if (cancelled) return;
-        const next = livePlayoffPreview(live);
-        if (next) setBoard(next);
-      })
-      .catch(() => {
-        // Keep the bundled edition snapshot when the live table fails or times out.
-      });
+    const refresh = () => {
+      fetchStandings()
+        .then((live) => {
+          if (cancelled) return;
+          fetchedAt.current = Date.now();
+          const next = livePlayoffPreview(live);
+          if (next) setBoard(next);
+        })
+        .catch(() => {
+          if (cancelled) return;
+          fetchedAt.current = Date.now();
+          // Keep the bundled edition snapshot when the live table fails or times out.
+        });
+    };
+    refresh();
+    const onVisible = () => {
+      if (cancelled || document.visibilityState === "hidden") return;
+      if (Date.now() - fetchedAt.current >= STANDINGS_REFRESH_MS) refresh();
+    };
+    document.addEventListener("visibilitychange", onVisible);
     return () => {
       cancelled = true;
+      document.removeEventListener("visibilitychange", onVisible);
     };
   }, []);
 
