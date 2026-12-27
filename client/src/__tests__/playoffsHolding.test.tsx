@@ -1,13 +1,21 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-import type { ReactNode } from "react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { StrictMode, type ReactNode } from "react";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Router } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
 import { PlayoffsDesk, PlayoffsPage } from "../components/playoffs/PlayoffsPage";
+import { ThemeProvider } from "../contexts/ThemeContext";
 import { ToastProvider } from "../contexts/ToastContext";
 import { TEAM_NAMES } from "../lib/identity";
 import { playoffBoardReady, playoffSeries, type PlayoffSeries } from "../lib/playoffData";
+import {
+  PLAYOFF_PREVIEW_LOCK_COPY,
+  PLAYOFF_PREVIEW_TITLE,
+  editionPlayoffPreview,
+  recordLabel,
+  rowBySeed,
+} from "../lib/playoffPreview";
 import { zoneForSeed, type ConferenceId, type NbaStandings, type StandingRow } from "../lib/standings";
 import { STANDINGS_SESSION_KEY } from "../lib/standingsFeed";
 
@@ -44,12 +52,6 @@ const EAST = ["BOS", "NYK", "CLE", "MIL", "ORL", "PHI", "MIA", "IND", "ATL", "CH
 const WEST = ["OKC", "DEN", "MIN", "DAL", "LAC", "PHX", "SAC", "NOP", "GSW", "LAL", "HOU", "MEM", "SAS", "POR", "UTA"] as const;
 
 function recordFor(seed: number): Pick<StandingRow, "wins" | "losses" | "gb" | "gbValue" | "last10" | "streak" | "streakValue"> {
-  if (seed === 11) {
-    return { wins: 39, losses: 21, gb: "10", gbValue: 10, last10: "5-5", streak: "L1", streakValue: -1 };
-  }
-  if (seed === 12) {
-    return { wins: 39, losses: 20, gb: "9.5", gbValue: 9.5, last10: "6-4", streak: "W1", streakValue: 1 };
-  }
   const wins = 50 - seed;
   const losses = 10 + seed;
   return {
@@ -115,6 +117,18 @@ function renderDesk(series: readonly PlayoffSeries[]) {
   return renderAt(<PlayoffsDesk series={series} />);
 }
 
+function prerenderHoldingHtml(): string {
+  return renderToString(
+    <ThemeProvider>
+      <ToastProvider>
+        <Router ssrPath="/playoffs">
+          <PlayoffsDesk series={[]} />
+        </Router>
+      </ToastProvider>
+    </ThemeProvider>,
+  );
+}
+
 describe("playoffBoardReady", () => {
   it("is false when the ledger is empty", () => {
     expect(playoffBoardReady([])).toBe(false);
@@ -153,53 +167,137 @@ describe("playoffs page states", () => {
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
+    vi.restoreAllMocks();
   });
 
-  it("shows the regular-season holding state when no series or seeding is on file", async () => {
+  it("prerenders projected seeds and Play-In games from the edition snapshot", () => {
+    const html = prerenderHoldingHtml();
+    const snapshot = editionPlayoffPreview();
+    const eastLeader = rowBySeed(snapshot.east, 1)!;
+    const westLeader = rowBySeed(snapshot.west, 1)!;
+    expect(html).not.toContain("Loading conference standings");
+    expect(html).toContain(PLAYOFF_PREVIEW_TITLE);
+    expect(html).toContain("Official series lock in mid-April");
+    expect(html).toContain(eastLeader.name);
+    expect(html).toContain(westLeader.name);
+    expect(html).toContain("Projected");
+    expect(html).toContain("1 vs 8");
+    expect(html).toContain("7 vs 8");
+    expect(html).toContain("9 vs 10");
+    expect(html).toContain("See current playoff picture");
+    expect(html).toContain('href="/tools/playoff-picture"');
+    expect(html).toContain('href="/standings"');
+    expect(html).toContain(`href="/team/${eastLeader.team.toLowerCase()}"`);
+    expect(html).toContain('data-testid="playoff-holding"');
+    expect(html).toContain('data-testid="seeding-playin-east-7-8"');
+    expect(html).toContain('data-testid="seeding-playin-west-9-10"');
+  });
+
+  it("shows the snapshot preview immediately and keeps it when live standings fail", async () => {
+    const snapshot = editionPlayoffPreview();
+    const eastLeader = rowBySeed(snapshot.east, 1)!;
     renderDesk([]);
     const holding = screen.getByTestId("playoff-holding");
     expect(holding).toHaveStyle({ backgroundColor: "#F6F4EF", color: "#14120B" });
-    const title = screen.getByRole("heading", { name: "The bracket unlocks at playoff seeding" });
-    expect(title).toHaveStyle({ color: "#14120B", fontFamily: '"Source Serif 4", "Iowan Old Style", Palatino, "Palatino Linotype", serif' });
-    expect(screen.getByText("No series or seeds are on file. The live board returns when the bracket is set in mid-April.")).toHaveStyle({
-      color: "#686359",
-    });
-    expect(screen.getByTestId("playoff-holding-loading")).toBeInTheDocument();
-    expect(screen.queryByTestId("playoff-seeding-board")).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: PLAYOFF_PREVIEW_TITLE })).toBeInTheDocument();
+    expect(screen.getByText(PLAYOFF_PREVIEW_LOCK_COPY)).toBeInTheDocument();
+    expect(screen.queryByText("Loading conference standings…")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("playoff-holding-loading")).not.toBeInTheDocument();
+    expect(screen.getByTestId("playoff-seeding-board")).toBeInTheDocument();
+    expect(screen.getByTestId("seeding-leader-team-east")).toHaveTextContent(eastLeader.name);
+    expect(screen.getByTestId("seeding-leader-team-east")).toHaveTextContent(recordLabel(eastLeader));
+    expect(screen.getByTestId("seeding-pair-east-1-8")).toHaveTextContent("Projected");
+    expect(screen.getByTestId("seeding-playin-east-7-8")).toHaveTextContent("7 vs 8");
+    expect(screen.getByTestId("seeding-playin-east-9-10")).toHaveTextContent("9 vs 10");
+    expect(screen.getByTestId("seeding-cutlines-east")).toHaveTextContent("Playoff cutline");
+    expect(screen.getByTestId("seeding-cutlines-east")).toHaveTextContent("Play-In cutline");
     expect(screen.queryByText("LIVE BOARD")).not.toBeInTheDocument();
-    expect(screen.queryByText(/0 teams/)).not.toBeInTheDocument();
-    expect(screen.queryByText("0-0")).not.toBeInTheDocument();
-    expect(holding).toHaveTextContent(/mid-April/);
-    expect(holding).not.toHaveTextContent(/\b(May|June|20\d{2})\b/);
     expect(holding).not.toHaveTextContent(/odds/i);
 
-    const picture = within(holding).getByRole("link", { name: /Playoff picture/ });
-    const standings = within(holding).getByRole("link", { name: /Standings/ });
-    const tonight = within(holding).getByRole("link", { name: /Tonight/ });
-    const pulse = within(holding).getByRole("link", { name: /Pulse Index/ });
-    const links = within(holding).getAllByRole("link");
-    expect(links[0]).toBe(picture);
+    const picture = within(holding).getByRole("link", { name: "See current playoff picture →" });
+    const standings = within(holding).getByRole("link", { name: "Standings" });
     expect(picture).toHaveAttribute("href", "/tools/playoff-picture");
-    expect(picture).toHaveStyle({ minHeight: "44px", padding: "14px 16px", borderColor: "#C8102E", backgroundColor: "#C8102E", color: "#F6F4EF" });
     expect(standings).toHaveAttribute("href", "/standings");
-    expect(tonight).toHaveAttribute("href", "/tonight");
-    expect(pulse).toHaveAttribute("href", "/#pulse-index");
-    for (const link of [standings, tonight, pulse]) {
-      expect(link).toHaveStyle({ minHeight: "44px", padding: "14px 16px", borderColor: "#827C70", color: "#14120B" });
-    }
-    expect(within(holding).getByText("Playoffs")).toHaveStyle({ color: "#C8102E" });
+    expect(screen.getByTestId("seeding-seed-east-1")).toHaveAttribute("href", `/team/${rowBySeed(snapshot.east, 1)!.team.toLowerCase()}`);
 
-    expect(await screen.findByTestId("playoff-holding-fallback")).toBeInTheDocument();
-    expect(screen.queryByTestId("playoff-holding-loading")).not.toBeInTheDocument();
-    expect(screen.queryByTestId("playoff-seeding-board")).not.toBeInTheDocument();
-    expect(screen.queryByText("0-0")).not.toBeInTheDocument();
-    expect(holding).toHaveTextContent(/mid-April/);
-    expect(holding).not.toHaveTextContent(/\b(May|June|20\d{2})\b/);
-    expect(screen.getByRole("button", { name: "Try standings again" })).toHaveStyle({ minHeight: "44px" });
-    expect(vi.mocked(fetch).mock.calls[0]?.[0]).toBe("/api/standings");
+    await waitFor(() => expect(vi.mocked(fetch).mock.calls[0]?.[0]).toBe("/api/standings"));
+    expect(screen.getByTestId("seeding-leader-team-east")).toHaveTextContent(eastLeader.name);
+    expect(screen.queryByText("Conference standings are unavailable. No records were filled in.")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Try standings again" })).not.toBeInTheDocument();
   });
 
-  it("renders the East and West seeding board from the standings feed", async () => {
+  it("keeps the edition snapshot when the standings feed returns a stale table", async () => {
+    const snapshot = editionPlayoffPreview();
+    const eastLeader = rowBySeed(snapshot.east, 1)!;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        if (url !== "/api/standings") return jsonResponse({ error: "missing" }, 404);
+        return jsonResponse({ ...standingsFixture(), stale: true });
+      }),
+    );
+    renderDesk([]);
+    expect(screen.getByTestId("seeding-leader-team-east")).toHaveTextContent(recordLabel(eastLeader));
+    await waitFor(() => expect(vi.mocked(fetch).mock.calls[0]?.[0]).toBe("/api/standings"));
+    expect(screen.getByTestId("seeding-leader-team-east")).toHaveTextContent(eastLeader.name);
+    expect(screen.getByTestId("seeding-leader-team-east")).toHaveTextContent(recordLabel(eastLeader));
+    expect(screen.getByTestId("playoff-seeding-board")).not.toHaveTextContent("Live ESPN");
+    expect(screen.getByTestId("playoff-seeding-board")).not.toHaveTextContent("49-11");
+  });
+
+  it("refreshes live standings when the tab becomes visible after five minutes", async () => {
+    let now = 1_700_000_000_000;
+    vi.spyOn(Date, "now").mockImplementation(() => now);
+    const fetchMock = vi.fn(async (url: string) => {
+      if (url !== "/api/standings") return jsonResponse({ error: "missing" }, 404);
+      return jsonResponse(standingsFixture());
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    renderDesk([]);
+    await waitFor(() => expect(screen.getByTestId("seeding-leader-team-east")).toHaveTextContent("49-11"));
+    const callsAfterMount = fetchMock.mock.calls.length;
+    now += 5 * 60 * 1000;
+    document.dispatchEvent(new Event("visibilitychange"));
+    await waitFor(() => expect(fetchMock.mock.calls.length).toBeGreaterThan(callsAfterMount));
+  });
+
+  it("does not start a second standings refresh while the first is still in flight", async () => {
+    let release: ((value: Response) => void) | undefined;
+    const fetchMock = vi.fn((url: string) => {
+      if (url !== "/api/standings") return Promise.resolve(jsonResponse({ error: "missing" }, 404));
+      return new Promise<Response>((resolve) => {
+        release = resolve;
+      });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    renderDesk([]);
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+    document.dispatchEvent(new Event("visibilitychange"));
+    expect(fetchMock.mock.calls.filter((call) => call[0] === "/api/standings")).toHaveLength(1);
+    release?.(jsonResponse(standingsFixture()));
+    await waitFor(() => expect(screen.getByTestId("seeding-leader-team-east")).toHaveTextContent("49-11"));
+  });
+
+  it("still hydrates live standings after a Strict Mode remount", async () => {
+    const fetchMock = vi.fn(async (url: string) => {
+      if (url !== "/api/standings") return jsonResponse({ error: "missing" }, 404);
+      return jsonResponse(standingsFixture());
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const { hook } = memoryLocation({ path: "/playoffs", static: true });
+    render(
+      <StrictMode>
+        <ToastProvider>
+          <Router hook={hook}>
+            <PlayoffsDesk series={[]} />
+          </Router>
+        </ToastProvider>
+      </StrictMode>,
+    );
+    await waitFor(() => expect(screen.getByTestId("seeding-leader-team-east")).toHaveTextContent("49-11"));
+  });
+
+  it("hydrates the East and West preview from the live standings feed", async () => {
     const fetchMock = vi.fn(async (url: string) => {
       if (url !== "/api/standings") return jsonResponse({ error: "missing" }, 404);
       return jsonResponse(standingsFixture());
@@ -207,11 +305,11 @@ describe("playoffs page states", () => {
     vi.stubGlobal("fetch", fetchMock);
     renderDesk([]);
 
-    const board = await screen.findByTestId("playoff-seeding-board");
-    expect(board).toHaveTextContent("If the playoffs started today");
-    expect(board).toHaveTextContent("2025-26 ESPN standings");
-    expect(board).toHaveTextContent("1 vs 8, 2 vs 7, 3 vs 6, and 4 vs 5");
-    expect(board).toHaveTextContent("The 7-seed and the 8-seed come from the Play-In");
+    expect(screen.queryByText("Loading conference standings…")).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.getByTestId("seeding-leader-team-east")).toHaveTextContent("49-11"));
+
+    const board = screen.getByTestId("playoff-seeding-board");
+    expect(board).toHaveTextContent("2025-26");
     expect(board).not.toHaveTextContent(/odds/i);
     expect(screen.queryByText("LIVE BOARD")).not.toBeInTheDocument();
     expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/standings");
@@ -221,23 +319,17 @@ describe("playoffs page states", () => {
     expect(first).toHaveTextContent("Boston Celtics");
     expect(first).toHaveTextContent("49-11");
     expect(first).toHaveTextContent("GB —");
-    expect(first).toHaveTextContent("L10 7-3");
-    expect(first).toHaveTextContent("W3");
     expect(first).toHaveAttribute("href", "/team/bos");
 
     const oneVsEight = east.getByTestId("seeding-pair-east-1-8");
+    expect(oneVsEight).toHaveTextContent("Projected");
     expect(oneVsEight).toHaveTextContent("1 vs 8");
-    expect(oneVsEight).toHaveTextContent("The 8-seed comes from the Play-In.");
-    expect(oneVsEight).not.toHaveTextContent("Indiana Pacers");
+    expect(oneVsEight).toHaveTextContent("Boston Celtics");
+    expect(oneVsEight).toHaveTextContent("Indiana Pacers");
 
     const twoVsSeven = east.getByTestId("seeding-pair-east-2-7");
     expect(twoVsSeven).toHaveTextContent("New York Knicks");
-    expect(twoVsSeven).toHaveTextContent("48-12");
-    expect(twoVsSeven).toHaveTextContent("GB 1");
-    expect(twoVsSeven).toHaveTextContent("L10 6-4");
-    expect(twoVsSeven).toHaveTextContent("L2");
-    expect(twoVsSeven).toHaveTextContent("The 7-seed comes from the Play-In.");
-    expect(twoVsSeven).not.toHaveTextContent("Miami Heat");
+    expect(twoVsSeven).toHaveTextContent("Miami Heat");
 
     const threeVsSix = east.getByTestId("seeding-pair-east-3-6");
     expect(threeVsSix).toHaveTextContent("3 vs 6");
@@ -245,61 +337,23 @@ describe("playoffs page states", () => {
     expect(threeVsSix).toHaveTextContent("Philadelphia 76ers");
 
     const fourVsFive = east.getByTestId("seeding-pair-east-4-5");
-    expect(fourVsFive).toHaveTextContent("4 vs 5");
     expect(fourVsFive).toHaveTextContent("Milwaukee Bucks");
     expect(fourVsFive).toHaveTextContent("Orlando Magic");
 
-    const sevenVsEight = east.getByTestId("seeding-playin-east-7-8");
-    expect(sevenVsEight).toHaveTextContent("7 vs 8");
-    expect(sevenVsEight).toHaveTextContent("Miami Heat");
-    expect(sevenVsEight).toHaveTextContent("Indiana Pacers");
+    expect(east.getByTestId("seeding-playin-east-7-8")).toHaveTextContent("Miami Heat");
+    expect(east.getByTestId("seeding-playin-east-7-8")).toHaveTextContent("Indiana Pacers");
     expect(east.getByTestId("seeding-playin-east-9-10")).toHaveTextContent("Atlanta Hawks");
     expect(east.getByTestId("seeding-playin-east-9-10")).toHaveTextContent("Chicago Bulls");
-    expect(east.getByText("7 vs 8 and 9 vs 10.")).toBeInTheDocument();
-
-    const bubble = east.getByTestId("seeding-bubble-east");
-    expect(bubble).toHaveTextContent("Brooklyn Nets");
-    expect(bubble).toHaveTextContent("1 game back of the 10-seed (Chicago Bulls)");
-    expect(bubble).toHaveTextContent("Toronto Raptors");
-    expect(bubble).toHaveTextContent("0.5 games back of the 10-seed (Chicago Bulls)");
-    expect(bubble).not.toHaveTextContent("Detroit Pistons");
-    expect(east.queryByText("Washington Wizards")).not.toBeInTheDocument();
+    expect(east.getByTestId("seeding-cutlines-east")).toHaveTextContent("Philadelphia 76ers");
+    expect(east.getByTestId("seeding-cutlines-east")).toHaveTextContent("Chicago Bulls");
 
     const west = within(screen.getByTestId("seeding-conference-west"));
-    const westOne = west.getByTestId("seeding-pair-west-1-8");
-    expect(westOne).toHaveTextContent("Oklahoma City Thunder");
-    expect(westOne).toHaveTextContent("The 8-seed comes from the Play-In.");
-    expect(westOne).not.toHaveTextContent("New Orleans Pelicans");
+    expect(west.getByTestId("seeding-pair-west-1-8")).toHaveTextContent("Oklahoma City Thunder");
+    expect(west.getByTestId("seeding-pair-west-1-8")).toHaveTextContent("New Orleans Pelicans");
     expect(west.getByTestId("seeding-playin-west-7-8")).toHaveTextContent("Sacramento Kings");
     expect(west.getByTestId("seeding-playin-west-7-8")).toHaveTextContent("New Orleans Pelicans");
     expect(west.getByTestId("seeding-playin-west-9-10")).toHaveTextContent("Golden State Warriors");
     expect(west.getByTestId("seeding-playin-west-9-10")).toHaveTextContent("Los Angeles Lakers");
-    expect(west.getByTestId("seeding-bubble-west")).toHaveTextContent("1 game back of the 10-seed (Los Angeles Lakers)");
-    expect(west.getByTestId("seeding-bubble-west")).toHaveTextContent("0.5 games back of the 10-seed (Los Angeles Lakers)");
-    expect(west.queryByText("Utah Jazz")).not.toBeInTheDocument();
-
-    const picture = within(board.parentElement ?? board).getByRole("link", { name: /Playoff picture/ });
-    expect(picture).toHaveAttribute("href", "/tools/playoff-picture");
-  });
-
-  it("keeps the link list when standings recover only after a retry", async () => {
-    const user = userEvent.setup();
-    let calls = 0;
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () => {
-        calls += 1;
-        if (calls <= 2) return unavailableResponse();
-        return jsonResponse(standingsFixture());
-      }),
-    );
-    renderDesk([]);
-    expect(await screen.findByTestId("playoff-holding-fallback")).toBeInTheDocument();
-    expect(screen.queryByText("Boston Celtics")).not.toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Try standings again" }));
-    expect(await screen.findByTestId("playoff-seeding-board")).toBeInTheDocument();
-    expect(screen.queryByTestId("playoff-holding-fallback")).not.toBeInTheDocument();
-    expect(screen.getByText("Boston Celtics")).toBeInTheDocument();
   });
 
   it("keeps the live board when series data exists", async () => {
@@ -326,7 +380,8 @@ describe("playoffs page states", () => {
     } else {
       expect(screen.getByTestId("playoff-holding")).toBeInTheDocument();
       expect(screen.queryByText("LIVE BOARD")).not.toBeInTheDocument();
-      expect(await screen.findByTestId("playoff-holding-fallback")).toBeInTheDocument();
+      expect(screen.getByTestId("playoff-seeding-board")).toBeInTheDocument();
+      expect(screen.queryByText("Loading conference standings…")).not.toBeInTheDocument();
     }
   });
 });
