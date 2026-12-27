@@ -1,5 +1,6 @@
 import { communityPulseData } from "./communityPulseData";
 import { lineupData } from "./lineupData";
+import { standings as editionStandings } from "./pulseData";
 import { allStandingRows, type ConferenceId, type NbaStandings, type StandingRow } from "./standings";
 import { normalizeTeam } from "./teamColors";
 
@@ -210,6 +211,24 @@ export function teamRecordMap(board: NbaStandings | null | undefined): Map<strin
   return map;
 }
 
+/** Daily desk standings baked into pulseData. First paint uses this before ESPN returns. */
+export function editionTeamRecordMap(): Map<string, string> {
+  const map = new Map<string, string>();
+  for (const row of editionStandings) {
+    const team = normalizeTeam(row.team);
+    if (!team || !Number.isFinite(row.wins) || !Number.isFinite(row.losses)) continue;
+    map.set(team, formatTeamRecord(row.wins, row.losses));
+  }
+  return map;
+}
+
+/** Live ESPN wins. Daily edition fills gaps so prerender never flashes the weekly freeze. */
+export function resolvedTeamRecordMap(board: NbaStandings | null | undefined): Map<string, string> {
+  const map = editionTeamRecordMap();
+  for (const [team, record] of teamRecordMap(board)) map.set(team, record);
+  return map;
+}
+
 export function displayedTeamRecord(
   team: string,
   fallback: string,
@@ -246,6 +265,33 @@ export function hydrateRecordCopy(
     if (!stale || stale === liveRecord) continue;
     const token = stale.replace("-", "\\-");
     next = next.replace(new RegExp(`(?<![\\d-])${token}(?![\\d-])`, "g"), liveRecord);
+  }
+  return next;
+}
+
+/**
+ * League-wide weekly prose can mention several clubs. Only rewrite a W-L token
+ * when that frozen record belonged to exactly one team in the weekly snapshot.
+ */
+export function hydrateLeagueRecordCopy(
+  text: string,
+  live: Map<string, string> | null | undefined,
+  stale: Map<string, Set<string>> = weeklyStaleRecords(),
+): string {
+  if (!text || !live?.size) return text;
+  const owners = new Map<string, string[]>();
+  for (const [team, records] of stale) {
+    for (const record of records) {
+      const list = owners.get(record) ?? [];
+      list.push(team);
+      owners.set(record, list);
+    }
+  }
+  let next = text;
+  for (const [record, teams] of owners) {
+    if (teams.length !== 1) continue;
+    const team = teams[0]!;
+    next = hydrateRecordCopy(next, team, live.get(team), [record]);
   }
   return next;
 }

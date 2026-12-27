@@ -223,6 +223,9 @@ async function main() {
         liveCatalog &&
         (route === "/players" ||
           route === "/standings" ||
+          route === "/community-pulse" ||
+          route === "/trade-value" ||
+          route === "/lineups" ||
           route.startsWith("/player/") ||
           route.startsWith("/team/"))
           ? mod.snapshotForRoute(route, liveCatalog)

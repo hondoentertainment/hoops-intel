@@ -2258,3 +2258,40 @@ main.hi-standings-fold > .mb-8 {
     widows: 2;
   }
 }
+
+/* Weekly snapshot cadence — /community-pulse, /trade-value, /lineups.
+   Kept in its own block so other index.css edits (including /playoffs) do not collide. */
+.hi-weekly-cadence-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hi-space-3, 12px);
+  margin: 0 0 var(--hi-space-6, 32px);
+}
+
+.hi-weekly-cadence {
+  margin: 0;
+  color: var(--hi-muted, #686359);
+  font-family: var(--hi-font-body);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.hi-weekly-cadence-record {
+  color: var(--hi-text, #14120B);
+  font-variant-numeric: tabular-nums;
+}
+
+.hi-weekly-snapshot-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0 0 var(--hi-space-3, 12px);
+  padding: 0;
+  color: var(--hi-muted, #686359);
+  font-family: var(--hi-font-body);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}

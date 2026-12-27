@@ -10,6 +10,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { readFileSync, writeFileSync } from "fs";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
+import { standingsPromptBlock } from "./lib/weekly-standings.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -74,6 +75,9 @@ function buildPrompt(weekLabel, pulseContext) {
 
 Context: ${pulseContext}
 
+Current daily standings snapshot (use these W-L records exactly in rationales):
+${standingsPromptBlock()}
+
 Week: ${weekLabel}
 
 The TVI scores players 0–100 on their real-world trade value to an acquiring team right now.
@@ -118,6 +122,7 @@ Rules:
 - Include exactly 30 players
 - prevRank should reflect a plausible last week's ranking (can vary by 1–5 spots from current)
 - Rationale must be specific to THIS week's news, injuries, team context — not generic
+- Any team W-L cited in a rationale MUST match the daily standings snapshot above
 - Contract format: "X yrs / $YYM remaining" or "X yrs / $YYM remaining (rookie)" for rookie deals
 - tradeValue: 95–100 for generational stars on good contracts, lower for aging/expensive/injured
 - The TypeScript must be syntactically valid and importable`;

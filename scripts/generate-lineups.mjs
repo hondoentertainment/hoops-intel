@@ -11,6 +11,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { readFileSync, writeFileSync } from "fs";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
+import { standingsPromptBlock, syncLineupRecords } from "./lib/weekly-standings.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -82,6 +83,9 @@ function buildPrompt(weekLabel, generatedDate, pulseContext) {
 Context from current pulseData.ts:
 ${pulseContext}
 
+Current daily standings snapshot (use these W-L records exactly for teamRecord):
+${standingsPromptBlock()}
+
 Week: ${weekLabel}
 Generated: ${generatedDate}
 
@@ -152,6 +156,7 @@ Rules:
 - Death lineup = the unit used in the final 5 minutes of close games
 - Players must be real current NBA players on the correct teams
 - Narratives must be specific, editorial, and reference recent performance
+- teamRecord MUST match the daily standings snapshot above. Do not invent or freeze a stale W-L.
 - The TypeScript must be syntactically valid and importable`;
 }
 
@@ -159,7 +164,7 @@ Rules:
 
 function writeOutput(content) {
   const outPath = join(ROOT, "client", "src", "lib", "lineupData.ts");
-  writeFileSync(outPath, content, "utf8");
+  writeFileSync(outPath, syncLineupRecords(content), "utf8");
   return outPath;
 }
 

@@ -10,7 +10,8 @@ import TeamLogo from "../components/TeamLogo";
 import { PlayerNameLink } from "../components/PlayerNameLink";
 import { TeamPageLinks } from "../components/TeamPageLinks";
 import { useStandings } from "../lib/useStandings";
-import { displayedTeamRecord, hydrateRecordCopy, teamRecordMap, weeklyStaleRecords } from "../lib/teamRecords";
+import { WeeklyCadence } from "../components/WeeklyCadence";
+import { displayedTeamRecord, hydrateRecordCopy, resolvedTeamRecordMap, weeklyStaleRecords } from "../lib/teamRecords";
 
 // ═══════════════════════════════════════════════════════════
 // NET RATING BAR
@@ -503,7 +504,7 @@ function LeagueTable() {
 export default function LineupIntel() {
   const { generatedDate, weekLabel, teams, biggestSurprise } = lineupData;
   const { data: standings } = useStandings();
-  const liveRecords = useMemo(() => teamRecordMap(standings), [standings]);
+  const liveRecords = useMemo(() => resolvedTeamRecordMap(standings), [standings]);
   const staleRecords = useMemo(() => weeklyStaleRecords(), []);
   const surpriseCopy = hydrateRecordCopy(
     biggestSurprise.description,
@@ -519,11 +520,9 @@ export default function LineupIntel() {
       title="Lineup intelligence"
       description="AI-analyzed lineup combinations, death lineups, and rotation insights"
     >
-        <div className="flex items-center gap-3 flex-wrap mb-8">
+        <div className="hi-weekly-cadence-wrap">
           <SeasonChip>{weekLabel}</SeasonChip>
-          <span className="text-xs" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
-            Generated {generatedDate}
-          </span>
+          <WeeklyCadence generatedDate={generatedDate} />
         </div>
 
         <TeamPageLinks id="lineup-teams" />

@@ -217,9 +217,15 @@ describe("SSR live snapshot", () => {
     const min = snapshotForRoute("/team/min", catalog);
     const directory = snapshotForRoute("/players", catalog);
     const standings = snapshotForRoute("/standings", catalog);
+    const community = snapshotForRoute("/community-pulse", catalog);
+    const tradeValue = snapshotForRoute("/trade-value", catalog);
+    const lineups = snapshotForRoute("/lineups", catalog);
     expect(directory.health?.players).toHaveLength(2);
     expect(directory.healthAttempted).toBe(true);
     expect(standings.standingsAttempted).toBe(true);
+    expect(community.standingsAttempted).toBe(true);
+    expect(tradeValue.standingsAttempted).toBe(true);
+    expect(lineups.standingsAttempted).toBe(true);
     expect(standings.standingsFailed).toBe(true);
     expect(standings.standings).toBeNull();
     expect(min.health?.players.map((player) => player.teamAbbr).sort()).toEqual(["LAL", "MIN"]);

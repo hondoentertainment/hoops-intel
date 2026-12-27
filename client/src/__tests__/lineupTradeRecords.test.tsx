@@ -4,9 +4,14 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { Router } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
 import { ToastProvider } from "../contexts/ToastContext";
+import CommunityPulse from "../pages/CommunityPulse";
 import LineupIntel from "../pages/LineupIntel";
 import TradeValue from "../pages/TradeValue";
+import { westStandings } from "../lib/pulseData";
 import { espnStandingsPayload, jsonResponse } from "./espnStandingsFixture";
+
+const editionSas = westStandings.find((row) => row.team === "SAS");
+const editionSasRecord = editionSas ? `${editionSas.wins}-${editionSas.losses}` : "";
 
 function renderPage(path: string, node: ReactNode) {
   const { hook } = memoryLocation({ path, static: true });
@@ -70,11 +75,13 @@ describe("lineups and trade value hydrate live W-L records", () => {
     expect(screen.queryByText("12-17")).not.toBeInTheDocument();
   });
 
-  it("falls back to the weekly lineup records when standings are unavailable", async () => {
+  it("falls back to the daily edition records when live standings are unavailable", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
     renderPage("/lineups", <LineupIntel />);
-    expect(await screen.findByText("24-6")).toBeInTheDocument();
-    expect(screen.getByText("19-9")).toBeInTheDocument();
+    expect(await screen.findByText(editionSasRecord)).toBeInTheDocument();
+    expect(screen.queryByText("24-6")).not.toBeInTheDocument();
+    expect(screen.getByTestId("weekly-cadence")).toHaveTextContent("Weekly snapshot · Generated Dec 21");
+    expect(screen.getByTestId("weekly-next-update")).toHaveTextContent("Next update: Dec 28");
   });
 
   it("shows live records on trade-value cards and keeps the weekly copy when standings fail", async () => {
@@ -94,6 +101,18 @@ describe("lineups and trade value hydrate live W-L records", () => {
     cleanup();
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
     renderPage("/trade-value", <TradeValue />);
-    expect(await screen.findByText(/league-best 24-6 Spurs/)).toBeInTheDocument();
+    expect(await screen.findByText(new RegExp(`league-best ${editionSasRecord} Spurs`))).toBeInTheDocument();
+    expect(screen.queryByText(/league-best 24-6 Spurs/)).not.toBeInTheDocument();
+    expect(screen.getByTestId("weekly-next-update")).toHaveTextContent("Next update: Dec 28");
+  });
+
+  it("hydrates the community pulse narrative from daily standings and badges the weekly snapshot", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
+    renderPage("/community-pulse", <CommunityPulse />);
+    expect(await screen.findByTestId("weekly-narrative")).toHaveTextContent(editionSasRecord);
+    expect(screen.getByTestId("weekly-narrative")).not.toHaveTextContent("24-6");
+    expect(screen.getByTestId("weekly-snapshot-label")).toHaveTextContent("Weekly snapshot · Generated Dec 21");
+    expect(screen.getByTestId("weekly-next-update")).toHaveTextContent("Next update: Dec 28");
+    expect(screen.getByTestId("weekly-live-record")).toHaveTextContent(`Live SAS ${editionSasRecord}`);
   });
 });
