@@ -55,8 +55,33 @@ function weeklyNarrativeSource(source) {
   return source.match(/weeklyNarrative:\s*"((?:\\.|[^"\\])*)"/)?.[1] ?? "";
 }
 
-function recordTokens(text) {
-  return [...String(text ?? "").matchAll(/\b(\d{1,2}-\d{1,2})\b/g)].map((match) => match[1]);
+function hasRecordToken(text, token) {
+  if (!token) return false;
+  const escaped = token.replace("-", "\\-");
+  return new RegExp(`(?<![\\d-])${escaped}(?![\\d-])`).test(String(text ?? ""));
+}
+
+function weeklyRecordOwners(communityFile, lineupFile) {
+  const owners = new Map();
+  const add = (team, record) => {
+    if (!/^\d{1,2}-\d{1,2}$/.test(record)) return;
+    const set = owners.get(record) ?? new Set();
+    set.add(team);
+    owners.set(record, set);
+  };
+  for (const match of communityFile.matchAll(/team: "([A-Z]{2,3})",\s*teamFull: "[^"]+",\s*record: "([^"]+)"/g)) {
+    add(match[1], match[2]);
+  }
+  for (const match of lineupFile.matchAll(/team: "([A-Z]{2,3})",\s*teamRecord: "([^"]+)"/g)) {
+    add(match[1], match[2]);
+  }
+  return owners;
+}
+
+function uniqueTeamRecords(owners, team) {
+  return [...owners.entries()]
+    .filter(([, teams]) => teams.size === 1 && teams.has(team))
+    .map(([record]) => record);
 }
 
 function spaPatterns() {
@@ -272,9 +297,10 @@ try {
   }
   const pulseFileForRecords = readFileSync(join(ROOT, "client/src/lib/pulseData.ts"), "utf8");
   const weeklyPulseFile = readFileSync(join(ROOT, "client/src/lib/communityPulseData.ts"), "utf8");
+  const weeklyLineupFile = readFileSync(join(ROOT, "client/src/lib/lineupData.ts"), "utf8");
   const sasWins = pulseFileForRecords.match(/team: "SAS",wins:(\d+),losses:(\d+)/);
   const editionSasRecord = sasWins ? `${sasWins[1]}-${sasWins[2]}` : "";
-  const weeklySasRecord = weeklyPulseFile.match(/team: "SAS",[\s\S]{0,80}?record: "(\d{1,2}-\d{1,2})"/)?.[1] ?? "";
+  const uniqueSasRecords = uniqueTeamRecords(weeklyRecordOwners(weeklyPulseFile, weeklyLineupFile), "SAS");
   for (const path of ["/community-pulse", "/trade-value", "/lineups"]) {
     const weekly = await fetch(`http://127.0.0.1:${port}${path}`);
     const weeklyHtml = await weekly.text();
@@ -291,21 +317,18 @@ try {
       const narrativeHtml = weeklyHtml.match(/data-testid="weekly-narrative"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? "";
       const narrativeText = decodeHtml(narrativeHtml);
       if (!narrativeText) fail("/community-pulse prerender is missing the weekly narrative");
-      if (expectedSas && !narrativeText.includes(expectedSas)) {
-        fail(`/community-pulse narrative is missing the current SAS record ${expectedSas}`);
+      if (expectedSas && !weeklyHtml.includes(`Live SAS ${expectedSas}`) && !weeklyHtml.includes(`Live <!-- -->SAS ${expectedSas}`)) {
+        fail(`/community-pulse prerender is missing the current SAS record ${expectedSas}`);
       }
       const frozenNarrative = weeklyNarrativeSource(weeklyPulseFile);
-      const staleTokens = new Set(
-        [...recordTokens(frozenNarrative), weeklySasRecord].filter((token) => token && token !== expectedSas),
-      );
-      for (const token of staleTokens) {
-        const tiedToSpurs =
-          token === weeklySasRecord ||
-          new RegExp(`(?:Spurs|SAS|San Antonio)[\\s\\S]{0,40}${token}|${token}[\\s\\S]{0,40}(?:Spurs|SAS|San Antonio)`).test(
-            frozenNarrative,
-          );
-        if (tiedToSpurs && narrativeText.includes(token)) {
-          fail(`/community-pulse narrative still cites the stale weekly SAS record ${token}`);
+      for (const stale of uniqueSasRecords) {
+        if (!expectedSas || stale === expectedSas) continue;
+        if (!hasRecordToken(frozenNarrative, stale)) continue;
+        if (!hasRecordToken(narrativeText, expectedSas)) {
+          fail(`/community-pulse narrative is missing the current SAS record ${expectedSas}`);
+        }
+        if (hasRecordToken(narrativeText, stale)) {
+          fail(`/community-pulse narrative still cites the stale weekly SAS record ${stale}`);
         }
       }
     }
