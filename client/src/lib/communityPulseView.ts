@@ -132,7 +132,7 @@ export function votesByCommunityRank(votes: readonly CommunityVoteRow[]): Commun
 
 const votes = buildVotes(communityPulseRaw.mvpRankings);
 
-const communityChrome = weeklyPageChrome(communityPulseRaw.generatedDate);
+const communityChrome = weeklyPageChrome(communityPulseRaw.generatedDate, communityPulseRaw.weekLabel);
 
 export const communityPulseData: CommunityPulseData = {
   ...communityPulseRaw,

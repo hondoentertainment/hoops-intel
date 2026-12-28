@@ -212,8 +212,8 @@ function PlayerCard({
 
 export default function TradeValue() {
   const sub = useSubscription();
-  const { generatedDate: storedGeneratedDate, players } = tradeValueData;
-  const { updatedDate: generatedDate, weekLabel } = weeklyPageChrome(storedGeneratedDate);
+  const { generatedDate: storedGeneratedDate, weekLabel: storedWeekLabel, players } = tradeValueData;
+  const { updatedDate: generatedDate, weekLabel } = weeklyPageChrome(storedGeneratedDate, storedWeekLabel);
   const { data: standings } = useStandings();
   const liveRecords = useMemo(() => resolvedTeamRecordMap(standings), [standings]);
   const staleRecords = useMemo(() => weeklyStaleRecords(), []);

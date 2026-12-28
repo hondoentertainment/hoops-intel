@@ -353,7 +353,7 @@ function BiggestDisagreementCard({ pick }: { pick: CommunityBiggestDisagreement 
 export default function CommunityPulse() {
   const [, setRefresh] = useState(0);
   const data = communityPulseData;
-  const { weekLabel } = weeklyPageChrome(data.generatedDate);
+  const { weekLabel } = weeklyPageChrome(data.generatedDate, data.weekLabel);
   const { data: standings } = useStandings();
   const liveRecords = useMemo(() => resolvedTeamRecordMap(standings), [standings]);
   const narrative = hydrateLeagueRecordCopy(data.narrative, liveRecords);

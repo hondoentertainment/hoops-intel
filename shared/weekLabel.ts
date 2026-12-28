@@ -98,14 +98,18 @@ export function toIsoDay(day: CalendarDay): string {
 }
 
 /**
- * A weekly stamp cannot land in a later calendar year than the edition.
- * Year-end weeks may still name next year on the Sunday side of the range.
+ * Claude copied the Sunday year onto the run date (`December 28, 2027` on a
+ * December 28, 2026 edition). Only that same month-day, next-year stamp is
+ * rewritten. A real January date in the next year stays in that year.
  */
 export function clampDayToEditionYear(day: CalendarDay, editionDate?: string | null): CalendarDay {
   const edition = parseCalendarDay(editionDate);
-  if (!edition || day.year <= edition.year) return day;
-  const clamped = { ...day, year: edition.year };
-  return isValidDay(clamped) ? clamped : day;
+  if (!edition) return day;
+  if (day.year === edition.year + 1 && day.month === edition.month && day.day === edition.day) {
+    const clamped = { ...day, year: edition.year };
+    return isValidDay(clamped) ? clamped : day;
+  }
+  return day;
 }
 
 /** Updated / Generated stamp. Always the real calendar year of that date. */
@@ -152,12 +156,18 @@ export function formatMondayWeekLabel(monday: CalendarDay, monthStyle: MonthStyl
 export function weeklySnapshotChrome(
   generatedDate: string,
   editionDate?: string | null,
-  options?: WeekLabelOptions,
+  options?: WeekLabelOptions & { storedWeekLabel?: string | null },
 ): { updatedDate: string; weekLabel: string } {
   const updatedDate = formatUpdatedDate(generatedDate, editionDate);
+  const computed = formatWeekRangeLabel(updatedDate, options);
+  const stored = options?.storedWeekLabel?.trim() ?? "";
+  const storedOk =
+    stored.startsWith("Week of ") &&
+    !(editionDate && labelShowsYearAfterEdition(stored, editionDate)) &&
+    !/–\d{1,2}, 20\d{2}$/.test(stored);
   return {
     updatedDate,
-    weekLabel: formatWeekRangeLabel(updatedDate, options),
+    weekLabel: storedOk ? stored : computed,
   };
 }
 

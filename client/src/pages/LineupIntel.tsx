@@ -503,8 +503,8 @@ function LeagueTable() {
 // ═══════════════════════════════════════════════════════════
 
 export default function LineupIntel() {
-  const { generatedDate: storedGeneratedDate, teams, biggestSurprise } = lineupData;
-  const { updatedDate: generatedDate, weekLabel } = weeklyPageChrome(storedGeneratedDate);
+  const { generatedDate: storedGeneratedDate, weekLabel: storedWeekLabel, teams, biggestSurprise } = lineupData;
+  const { updatedDate: generatedDate, weekLabel } = weeklyPageChrome(storedGeneratedDate, storedWeekLabel);
   const { data: standings } = useStandings();
   const liveRecords = useMemo(() => resolvedTeamRecordMap(standings), [standings]);
   const staleRecords = useMemo(() => weeklyStaleRecords(), []);

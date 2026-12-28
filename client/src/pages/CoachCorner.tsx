@@ -307,13 +307,14 @@ function HotSeatCard({ coach, team, reason, temperature }: {
 export default function CoachCorner() {
   const {
     generatedDate: storedGeneratedDate,
+    weekLabel: storedWeekLabel,
     weeklyNarrative,
     schemeOfTheWeek,
     breakdowns,
     trendingTactics,
     coachHotSeat,
   } = tacticsData;
-  const { updatedDate: generatedDate, weekLabel } = weeklyPageChrome(storedGeneratedDate);
+  const { updatedDate: generatedDate, weekLabel } = weeklyPageChrome(storedGeneratedDate, storedWeekLabel);
 
   return (
     <ToolPageLayout

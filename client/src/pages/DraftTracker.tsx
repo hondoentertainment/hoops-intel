@@ -36,7 +36,7 @@ function GradeBar({ value, max = 100 }: { value: number; max?: number }) {
 export default function DraftTracker() {
   const [expandedRow, setExpandedRow] = useState<number | null>(null);
   const [showTankWatch, setShowTankWatch] = useState(false);
-  const { updatedDate, weekLabel } = weeklyPageChrome(draftData.generatedDate);
+  const { updatedDate, weekLabel } = weeklyPageChrome(draftData.generatedDate, draftData.weekLabel);
 
   return (
     <ToolPageLayout

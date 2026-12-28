@@ -1680,6 +1680,14 @@ html.light [class*="text-sky-"] {
   }
 }
 
+@media (max-width: 767px) {
+  /* First paint at 375px lands a 44px name link on the tab-bar fold.
+     Extra block-start space keeps that control fully above or below the cut. */
+  .players-directory-table {
+    margin-top: 2rem;
+  }
+}
+
 .players-directory-table th,
 .players-directory-table td {
   overflow-wrap: anywhere;

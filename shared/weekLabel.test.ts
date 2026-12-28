@@ -23,6 +23,17 @@ describe("weekly snapshot calendar labels", () => {
       updatedDate: "December 28, 2026",
       weekLabel: "Week of December 28, 2026 – January 3, 2027",
     });
+    expect(formatUpdatedDate("January 4, 2027", "December 28, 2026")).toBe("January 4, 2027");
+    expect(
+      weeklySnapshotChrome("March 23, 2026", "December 28, 2026", {
+        storedWeekLabel: "Week of March 23–29, 2026",
+      }).weekLabel,
+    ).toBe("Week of March 23–29, 2026");
+    expect(
+      weeklySnapshotChrome("December 28, 2026", "December 28, 2026", {
+        storedWeekLabel: "Week of December 28–3, 2027",
+      }).weekLabel,
+    ).toBe("Week of December 28, 2026 – January 3, 2027");
   });
 
   it("keeps Dec 31, 2026 on the Dec 28 week and names both years", () => {

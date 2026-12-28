@@ -9,9 +9,10 @@ import {
 /** Weekly tool chrome bound to the current edition calendar year. */
 export function weeklyPageChrome(
   generatedDate: string,
+  storedWeekLabel?: string | null,
   monthStyle: MonthStyle = "long",
 ): { updatedDate: string; weekLabel: string } {
-  return weeklySnapshotChrome(generatedDate, pulseEdition.date, { monthStyle });
+  return weeklySnapshotChrome(generatedDate, pulseEdition.date, { monthStyle, storedWeekLabel });
 }
 
 export function weeklyUpdatedDate(generatedDate: string): string {

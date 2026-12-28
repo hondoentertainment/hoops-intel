@@ -292,7 +292,7 @@ function WeeklyHighlight() {
 }
 
 export default function ClutchFactor() {
-  const { updatedDate, weekLabel } = weeklyPageChrome(clutchData.generatedDate);
+  const { updatedDate, weekLabel } = weeklyPageChrome(clutchData.generatedDate, clutchData.weekLabel);
   return (
     <ToolPageLayout
       subtitle="CLUTCH FACTOR"

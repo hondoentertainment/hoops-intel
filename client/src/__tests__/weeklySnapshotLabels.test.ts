@@ -9,7 +9,7 @@ import { lineupData } from "../lib/lineupData";
 import { draftData } from "../lib/draftData";
 import { tradeSimData } from "../lib/tradeSimData";
 import { weeklyPageChrome, weeklyUpdatedDate } from "../lib/weeklySnapshot";
-import { labelShowsYearAfterEdition } from "../../../shared/weekLabel";
+import { formatWeekRangeLabel, labelShowsYearAfterEdition } from "../../../shared/weekLabel";
 
 const weeklySnapshots = [
   { name: "trade-value", generatedDate: tradeValueData.generatedDate, weekLabel: tradeValueData.weekLabel },
@@ -22,16 +22,14 @@ const weeklySnapshots = [
 ];
 
 describe("weekly snapshot headers", () => {
-  it("keeps Updated years on the edition calendar and names both years across New Year", () => {
+  it("derives current snapshot labels from each generated date", () => {
     for (const snapshot of weeklySnapshots) {
-      const chrome = weeklyPageChrome(snapshot.generatedDate);
+      const chrome = weeklyPageChrome(snapshot.generatedDate, snapshot.weekLabel);
       expect(labelShowsYearAfterEdition(chrome.updatedDate, pulseEdition.date), snapshot.name).toBe(false);
       expect(labelShowsYearAfterEdition(chrome.weekLabel, pulseEdition.date), snapshot.name).toBe(false);
-      expect(chrome.weekLabel).toBe("Week of December 28, 2026 – January 3, 2027");
+      expect(chrome.weekLabel).toBe(formatWeekRangeLabel(chrome.updatedDate));
       expect(snapshot.weekLabel).toBe(chrome.weekLabel);
     }
-    expect(weeklyUpdatedDate(tradeSimData.generatedDate)).toBe("December 28, 2026");
-    expect(tradeValueData.generatedDate).toBe("December 28, 2026");
-    expect(communityPulseRaw.weekLabel).toBe("Week of December 28, 2026 – January 3, 2027");
+    expect(labelShowsYearAfterEdition(weeklyUpdatedDate(tradeSimData.generatedDate), pulseEdition.date)).toBe(false);
   });
 });

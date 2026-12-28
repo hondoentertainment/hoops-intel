@@ -348,13 +348,14 @@ function KeyStretches({ teams }: { teams: TeamProjection[] }) {
 export default function Projections() {
   const {
     generatedDate: storedGeneratedDate,
+    weekLabel: storedWeekLabel,
     weeklyNarrative,
     biggestRiser,
     biggestFaller,
     teams,
     projectedBracket,
   } = projectionsData;
-  const { updatedDate: generatedDate, weekLabel } = weeklyPageChrome(storedGeneratedDate);
+  const { updatedDate: generatedDate, weekLabel } = weeklyPageChrome(storedGeneratedDate, storedWeekLabel);
 
   const eastTeams = teams.filter((t) => t.conference === "east");
   const westTeams = teams.filter((t) => t.conference === "west");
