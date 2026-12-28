@@ -3,6 +3,7 @@ import {
   type CommunityMVPRanking,
   type CommunityPulseData as CommunityPulseBase,
 } from "./communityPulseData";
+import { weeklyPageChrome } from "./weeklySnapshot";
 
 export interface CommunityVoteRow {
   player: string;
@@ -131,8 +132,12 @@ export function votesByCommunityRank(votes: readonly CommunityVoteRow[]): Commun
 
 const votes = buildVotes(communityPulseRaw.mvpRankings);
 
+const communityChrome = weeklyPageChrome(communityPulseRaw.generatedDate);
+
 export const communityPulseData: CommunityPulseData = {
   ...communityPulseRaw,
+  generatedDate: communityChrome.updatedDate,
+  weekLabel: communityChrome.weekLabel,
   votes,
   biggestDisagreement: buildBiggestDisagreement(votes),
   narrative: communityPulseRaw.weeklyNarrative,

@@ -7,6 +7,7 @@ import { matchesPlayerQuery, readQueryParam } from "../lib/playerToolLinks";
 import { PlayerNameLink } from "../components/PlayerNameLink";
 import { slugify } from "../lib/searchUtils";
 import { tradeValueData, type TVIPlayer } from "../lib/tradeValueData";
+import { weeklyPageChrome } from "../lib/weeklySnapshot";
 import { useSubscription } from "../lib/useSubscription";
 import { useStandings } from "../lib/useStandings";
 import { WeeklyCadence } from "../components/WeeklyCadence";
@@ -211,7 +212,8 @@ function PlayerCard({
 
 export default function TradeValue() {
   const sub = useSubscription();
-  const { generatedDate, weekLabel, players } = tradeValueData;
+  const { generatedDate: storedGeneratedDate, players } = tradeValueData;
+  const { updatedDate: generatedDate, weekLabel } = weeklyPageChrome(storedGeneratedDate);
   const { data: standings } = useStandings();
   const liveRecords = useMemo(() => resolvedTeamRecordMap(standings), [standings]);
   const staleRecords = useMemo(() => weeklyStaleRecords(), []);
