@@ -655,111 +655,39 @@ export const seasonPerformancePending: OpenDeskReads = [
     "featured": false
   },
   {
-    "gameId": "ATL-SAS-20261227",
-    "date": "2026-12-27",
-    "homeTeam": "SAS",
-    "awayTeam": "ATL",
-    "read": "SAS wins 116-104 — San Antonio's home dominance and Wembanyama's two-way impact are simply too much for a rattled Hawks defense.",
-    "spread": "SAS -8.5",
-    "featured": false
-  },
-  {
-    "gameId": "BRK-NYK-20261227",
-    "date": "2026-12-27",
-    "homeTeam": "NYK",
-    "awayTeam": "BRK",
-    "read": "NYK wins 112-107 — the Knicks' home crowd and interior advantage edge out a Nets team riding a short winning streak.",
-    "spread": "NYK -4.0",
-    "featured": false
-  },
-  {
-    "gameId": "CHA-MIA-20261227",
-    "date": "2026-12-27",
-    "homeTeam": "MIA",
-    "awayTeam": "CHA",
-    "read": "MIA wins 114-106 — Miami's home defensive structure and superior roster depth overcome Charlotte's momentum from Friday.",
-    "spread": "MIA -6.5",
-    "featured": false
-  },
-  {
-    "gameId": "IND-DEN-20261227",
-    "date": "2026-12-27",
-    "homeTeam": "DEN",
-    "awayTeam": "IND",
-    "read": "DEN wins 120-113 — Jokic's gravitational impact and Ball Arena's altitude advantage make Denver a comfortable pick at home.",
-    "spread": "DEN -4.5",
-    "featured": false
-  },
-  {
-    "gameId": "MEM-LAL-20261227",
-    "date": "2026-12-27",
-    "homeTeam": "LAL",
-    "awayTeam": "MEM",
-    "read": "LAL wins 118-114 — the Lakers' home-court advantage and depth edge out a road-weary Memphis team on a back-to-back.",
-    "spread": "LAL -3.5",
+    "gameId": "CLE-BOS-20261228",
+    "date": "2026-12-28",
+    "homeTeam": "BOS",
+    "awayTeam": "CLE",
+    "read": "BOS wins 116-108 — Boston's home defensive structure and roster depth are too much for a Cleveland team facing the East's toughest opponent on a back-to-back.",
+    "spread": "BOS -6.5",
     "featured": true
   },
   {
-    "gameId": "MIL-ORL-20261227",
-    "date": "2026-12-27",
-    "homeTeam": "ORL",
-    "awayTeam": "MIL",
-    "read": "ORL wins 108-92 — Orlando's defensive structure is the worst possible matchup for a Milwaukee team lacking offensive creation.",
-    "spread": "ORL -11.0",
+    "gameId": "GSW-PHX-20261228",
+    "date": "2026-12-28",
+    "homeTeam": "PHX",
+    "awayTeam": "GSW",
+    "read": "GSW wins 114-109 — Curry's shooting and Golden State's momentum from their win over Minnesota carry them past a Phoenix team that lacks a consistent defensive anchor.",
+    "spread": "GSW -1.0",
     "featured": false
   },
   {
-    "gameId": "MIN-GSW-20261227",
-    "date": "2026-12-27",
-    "homeTeam": "GSW",
+    "gameId": "MIN-DEN-20261228",
+    "date": "2026-12-28",
+    "homeTeam": "DEN",
     "awayTeam": "MIN",
-    "read": "MIN wins 115-110 — Minnesota's overall roster quality and defensive continuity give them the edge over a Golden State team still finding its identity.",
-    "spread": "MIN -2.5",
+    "read": "DEN wins 121-115 — Jokic's gravitational impact and Ball Arena's altitude advantage make Denver a comfortable pick at home over a Minnesota team depleted by back-to-back road travel.",
+    "spread": "MIN -1.5",
     "featured": false
   },
   {
-    "gameId": "OKC-HOU-20261227",
-    "date": "2026-12-27",
-    "homeTeam": "HOU",
-    "awayTeam": "OKC",
-    "read": "HOU wins 115-108 — Houston's home efficiency and OKC's depleted roster makes this a comfortable Rockets win.",
-    "spread": "HOU -5.5",
-    "featured": false
-  },
-  {
-    "gameId": "PHI-LAC-20261227",
-    "date": "2026-12-27",
-    "homeTeam": "LAC",
-    "awayTeam": "PHI",
-    "read": "PHI wins 122-108 — Philadelphia's talent advantage and momentum from Christmas make this a straightforward road win.",
-    "spread": "PHI -9.5",
-    "featured": false
-  },
-  {
-    "gameId": "POR-DET-20261227",
-    "date": "2026-12-27",
-    "homeTeam": "DET",
-    "awayTeam": "POR",
-    "read": "DET wins 116-111 — Detroit's home crowd and backcourt advantage contain a Portland team depleted of confidence after Friday's loss.",
-    "spread": "DET -3.0",
-    "featured": false
-  },
-  {
-    "gameId": "UTA-SAC-20261227",
-    "date": "2026-12-27",
-    "homeTeam": "SAC",
-    "awayTeam": "UTA",
-    "read": "UTA wins 118-112 — Utah's slightly superior roster and overall depth edge out a Kings team with one of the league's worst records.",
-    "spread": "UTA -1.5",
-    "featured": false
-  },
-  {
-    "gameId": "WAS-CLE-20261227",
-    "date": "2026-12-27",
-    "homeTeam": "CLE",
-    "awayTeam": "WAS",
-    "read": "CLE wins 108-104 — Cleveland's home defensive structure gives them enough to slow Washington's young guns in a close game.",
-    "spread": "CLE -3.0",
+    "gameId": "NOP-TOR-20261228",
+    "date": "2026-12-28",
+    "homeTeam": "TOR",
+    "awayTeam": "NOP",
+    "read": "TOR wins 112-106 — Toronto's home-court edge and slight roster depth advantage over a depleted Pelicans team is enough to close out a low-stakes lottery matchup.",
+    "spread": "TOR -4.0",
     "featured": false
   }
 ];
