@@ -16,27 +16,27 @@ export const lineMovementRows: LineMovementRow[] = [
     homeTeam: "BOS",
     openingSpread: "BOS -6.5",
     closingSpread: "BOS -6.5",
-    updatedAt: "2026-12-29T06:42:52.067Z",
+    updatedAt: "2026-12-29T08:14:27.004Z",
   },
   {
     awayTeam: "NOP",
     homeTeam: "TOR",
     openingSpread: "TOR -4.0",
     closingSpread: "TOR -4.0",
-    updatedAt: "2026-12-29T06:42:52.067Z",
+    updatedAt: "2026-12-29T08:14:27.004Z",
   },
   {
     awayTeam: "GSW",
     homeTeam: "PHX",
     openingSpread: "GSW -1.0",
     closingSpread: "GSW -1.0",
-    updatedAt: "2026-12-29T06:42:52.067Z",
+    updatedAt: "2026-12-29T08:14:27.004Z",
   },
   {
     awayTeam: "MIN",
     homeTeam: "DEN",
     openingSpread: "MIN -1.5",
     closingSpread: "MIN -1.5",
-    updatedAt: "2026-12-29T06:42:52.067Z",
+    updatedAt: "2026-12-29T08:14:27.004Z",
   }
 ];
