@@ -2278,7 +2278,7 @@ main.hi-standings-fold > .mb-8 {
 }
 
 .hi-momentum-unavailable {
-  margin: 0 0 var(--hi-space-6, 32px);
+  margin: var(--hi-space-5, 24px) 0 var(--hi-space-6, 32px);
   padding: var(--hi-space-6, 32px) var(--hi-space-4, 16px);
   background: var(--hi-surface, #ffffff);
   border: 1px solid var(--hi-control-border, #827C70);
