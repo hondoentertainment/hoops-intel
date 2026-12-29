@@ -4,8 +4,16 @@ import { readFileSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 import { parseMomentumGames } from "../generate-momentum.mjs";
+import { extractExportLiteral } from "../lib/pulse-export-parse.mjs";
+import {
+  filterMomentumAgainstFinals,
+  finalsFromRows,
+  momentumGameMatchesFinal,
+  resolveOfficialFinals,
+} from "../lib/momentum-integrity.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const SLATE = "20261228";
 
 function event(homeAbbr, awayAbbr, completed = true) {
   return {
@@ -23,14 +31,56 @@ function event(homeAbbr, awayAbbr, completed = true) {
   };
 }
 
+const OFFICIAL = finalsFromRows(
+  [
+    {
+      awayTeam: "MIN",
+      homeTeam: "DEN",
+      awayScore: 113,
+      homeScore: 101,
+      status: "final",
+      gameId: "MIN-DEN-20261228",
+    },
+    {
+      awayTeam: "GSW",
+      homeTeam: "PHX",
+      awayScore: 107,
+      homeScore: 110,
+      status: "final",
+      gameId: "GSW-PHX-20261228",
+    },
+  ],
+  SLATE,
+);
+
+function swing(overrides = {}) {
+  return {
+    gameId: "MIN-DEN-20261228",
+    teams: { home: "DEN", away: "MIN" },
+    finalScore: { home: 101, away: 113 },
+    swings: [],
+    clutchPlays: [
+      {
+        player: "Rudy Gobert",
+        team: "MIN",
+        description: "Gobert finished the possession.",
+        timeRemaining: "0:40",
+        winProbabilityShift: 12,
+      },
+    ],
+    narrative: "Minnesota closed the road win.",
+    ...overrides,
+  };
+}
+
 test("parseMomentumGames drops exhibition clubs and keeps NBA finals", () => {
   const games = parseMomentumGames({
     events: [event("POR", "LON"), event("ATL", "OKC"), event("WAS", "WSH")],
   });
-  assert.equal(games.length, 2);
+  assert.equal(games.length, 1);
   assert.deepEqual(
     games.map((g) => `${g.awayTeam}-${g.homeTeam}`),
-    ["OKC-ATL", "WSH-WAS"],
+    ["OKC-ATL"],
   );
   assert.equal(games[0].status, "final");
 });
@@ -41,6 +91,169 @@ test("generate-momentum retries truncated writes at 16K tokens", () => {
   assert.match(src, /retries:\s*2/);
   assert.match(src, /MOMENTUM_MAX_TOKENS\s*=\s*16384/);
   assert.match(src, /isNbaFranchiseAbbrev/);
+  assert.match(src, /filterMomentumAgainstFinals/);
+  assert.match(src, /resolveOfficialFinals/);
+  assert.match(src, /Fail closed/);
+  assert.doesNotMatch(src, /left game narratives unchanged/);
+});
+
+test("a valid momentum game matches the official final", () => {
+  assert.equal(momentumGameMatchesFinal(swing(), OFFICIAL[0]), true);
+  const filtered = filterMomentumAgainstFinals(
+    {
+      generatedDate: "2026-12-29",
+      date: "December 28, 2026",
+      gameOfTheNight: "MIN-DEN-20261228",
+      topClutchPerformer: {
+        player: "Rudy Gobert",
+        team: "MIN",
+        clutchRating: 91,
+        description: "Gobert finished the possession.",
+      },
+      games: [swing()],
+    },
+    OFFICIAL,
+    { generatedDate: "2026-12-29", slateEspnDate: SLATE },
+  );
+  assert.equal(filtered.unavailable, false);
+  assert.equal(filtered.games.length, 1);
+  assert.equal(filtered.games[0].gameId, "MIN-DEN-20261228");
+  assert.equal(filtered.gameOfTheNight, "MIN-DEN-20261228");
+  assert.equal(filtered.topClutchPerformer.player, "Rudy Gobert");
+});
+
+test("a mismatched matchup is dropped and derived sections are recomputed", () => {
+  const invented = swing({
+    gameId: "MIN-GSW-20261228",
+    teams: { home: "GSW", away: "MIN" },
+    finalScore: { home: 105, away: 104 },
+    clutchPlays: [
+      {
+        player: "Stephen Curry",
+        team: "GSW",
+        description: "Curry closed a game that was not on this slate.",
+        timeRemaining: "0:22",
+        winProbabilityShift: 28,
+      },
+    ],
+  });
+  const filtered = filterMomentumAgainstFinals(
+    {
+      generatedDate: "2026-12-29",
+      date: "December 28, 2026",
+      gameOfTheNight: "MIN-GSW-20261228",
+      topClutchPerformer: {
+        player: "Stephen Curry",
+        team: "GSW",
+        clutchRating: 97,
+        description: "Curry closed a game that was not on this slate.",
+      },
+      games: [invented, swing()],
+    },
+    OFFICIAL,
+    { generatedDate: "2026-12-29", slateEspnDate: SLATE },
+  );
+  assert.equal(filtered.games.length, 1);
+  assert.equal(filtered.games[0].gameId, "MIN-DEN-20261228");
+  assert.equal(filtered.gameOfTheNight, "MIN-DEN-20261228");
+  assert.equal(filtered.topClutchPerformer.player, "Rudy Gobert");
+  assert.equal(filtered.dropped.length, 1);
+  assert.equal(filtered.dropped[0].gameId, "MIN-GSW-20261228");
+});
+
+test("a mismatched score is dropped even when the teams are right", () => {
+  const wrongScore = swing({ finalScore: { home: 105, away: 104 } });
+  assert.equal(momentumGameMatchesFinal(wrongScore, OFFICIAL[0]), false);
+  const filtered = filterMomentumAgainstFinals(
+    { games: [wrongScore], gameOfTheNight: wrongScore.gameId, topClutchPerformer: null },
+    OFFICIAL,
+    { generatedDate: "2026-12-29", slateEspnDate: SLATE },
+  );
+  assert.equal(filtered.games.length, 0);
+  assert.equal(filtered.unavailable, true);
+  assert.equal(filtered.gameOfTheNight, "");
+  assert.equal(filtered.topClutchPerformer, null);
+});
+
+test("a wrong date is dropped even when teams and score match a real final", () => {
+  const stale = swing({ gameId: "MIN-DEN-20261227" });
+  assert.equal(momentumGameMatchesFinal(stale, OFFICIAL[0]), false);
+  const filtered = filterMomentumAgainstFinals(
+    {
+      games: [stale],
+      gameOfTheNight: stale.gameId,
+      topClutchPerformer: {
+        player: "Rudy Gobert",
+        team: "MIN",
+        clutchRating: 91,
+        description: "Stale night.",
+      },
+    },
+    OFFICIAL,
+    { generatedDate: "2026-12-29", slateEspnDate: SLATE },
+  );
+  assert.equal(filtered.games.length, 0);
+  assert.equal(filtered.unavailable, true);
+  assert.match(filtered.unavailableReason, /unavailable for this slate/i);
+});
+
+test("unverified finals fail closed instead of publishing", () => {
+  const unresolved = resolveOfficialFinals({
+    espnGames: null,
+    gameResults: null,
+    slateEspnDate: SLATE,
+    espnError: "ESPN API returned 503",
+  });
+  assert.equal(unresolved.ok, false);
+  assert.match(unresolved.reason, /could not be verified/);
+});
+
+test("desk finals are accepted when they cover the slate", () => {
+  const resolved = resolveOfficialFinals({
+    espnGames: null,
+    espnError: "offline",
+    slateEspnDate: SLATE,
+    gameResults: [
+      {
+        awayTeam: "MIN",
+        homeTeam: "DEN",
+        awayScore: 113,
+        homeScore: 101,
+        status: "final",
+        gameId: "MIN-DEN-20261228",
+      },
+    ],
+  });
+  assert.equal(resolved.ok, true);
+  assert.equal(resolved.source, "desk");
+  assert.equal(resolved.finals[0].gameId, "MIN-DEN-20261228");
+});
+
+test("committed momentum games match desk finals or the file is unavailable", () => {
+  const momentum = extractExportLiteral(
+    readFileSync(join(ROOT, "client/src/lib/momentumData.ts"), "utf8"),
+    "momentumData",
+  );
+  const gameResults = extractExportLiteral(
+    readFileSync(join(ROOT, "client/src/lib/pulseData.ts"), "utf8"),
+    "gameResults",
+  );
+  const slate = gameResults[0]?.gameId?.slice(-8);
+  const finals = finalsFromRows(gameResults, slate);
+  const filtered = filterMomentumAgainstFinals(momentum, finals, {
+    generatedDate: momentum.generatedDate,
+    slateEspnDate: slate,
+  });
+  assert.equal(filtered.games.length, momentum.games.length);
+  if (momentum.games.length === 0) {
+    assert.equal(Boolean(momentum.unavailable) || filtered.unavailable, true);
+  }
+  for (const game of momentum.games) {
+    assert.ok(
+      finals.some((final) => momentumGameMatchesFinal(game, final)),
+      `${game.gameId} must match a desk final`,
+    );
+  }
 });
 
 test("midday workflow does not commit when refresh validation fails", () => {

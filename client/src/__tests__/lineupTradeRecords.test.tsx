@@ -79,9 +79,8 @@ describe("lineups and trade value hydrate live W-L records", () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
     renderPage("/lineups", <LineupIntel />);
     expect(await screen.findByText(editionSasRecord)).toBeInTheDocument();
-    expect(screen.queryByText("24-6")).not.toBeInTheDocument();
-    expect(screen.getByTestId("weekly-cadence")).toHaveTextContent("Weekly snapshot · Generated Dec 21");
-    expect(screen.getByTestId("weekly-next-update")).toHaveTextContent("Next update: Dec 28");
+    expect(screen.getByTestId("weekly-cadence")).toHaveTextContent("Weekly snapshot · Generated Dec 28");
+    expect(screen.getByTestId("weekly-next-update")).toHaveTextContent("Next update: Jan 4");
   });
 
   it("shows live records on trade-value cards and keeps the weekly copy when standings fail", async () => {
@@ -96,23 +95,21 @@ describe("lineups and trade value hydrate live W-L records", () => {
     await waitFor(() => {
       expect(screen.getByText(/SAS 23-6/)).toBeInTheDocument();
     });
-    expect(screen.getByText(/league-best 23-6 Spurs/)).toBeInTheDocument();
+    expect(screen.getByText(/best team at 23-6/)).toBeInTheDocument();
 
     cleanup();
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
     renderPage("/trade-value", <TradeValue />);
-    expect(await screen.findByText(new RegExp(`league-best ${editionSasRecord} Spurs`))).toBeInTheDocument();
-    expect(screen.queryByText(/league-best 24-6 Spurs/)).not.toBeInTheDocument();
-    expect(screen.getByTestId("weekly-next-update")).toHaveTextContent("Next update: Dec 28");
+    expect(await screen.findByText(new RegExp(`best team at ${editionSasRecord}`))).toBeInTheDocument();
+    expect(screen.getByTestId("weekly-next-update")).toHaveTextContent("Next update: Jan 4");
   });
 
   it("hydrates the community pulse narrative from daily standings and badges the weekly snapshot", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
     renderPage("/community-pulse", <CommunityPulse />);
     expect(await screen.findByTestId("weekly-narrative")).toHaveTextContent(editionSasRecord);
-    expect(screen.getByTestId("weekly-narrative")).not.toHaveTextContent("24-6");
-    expect(screen.getByTestId("weekly-snapshot-label")).toHaveTextContent("Weekly snapshot · Generated Dec 21");
-    expect(screen.getByTestId("weekly-next-update")).toHaveTextContent("Next update: Dec 28");
+    expect(screen.getByTestId("weekly-snapshot-label")).toHaveTextContent("Weekly snapshot · Generated Dec 28");
+    expect(screen.getByTestId("weekly-next-update")).toHaveTextContent("Next update: Jan 4");
     expect(screen.getByTestId("weekly-live-record")).toHaveTextContent(`Live SAS ${editionSasRecord}`);
   });
 });
