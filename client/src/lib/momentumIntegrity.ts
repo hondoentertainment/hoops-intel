@@ -98,17 +98,7 @@ function remainingTopClutch(
   ) {
     return previous;
   }
-  const plays = games.flatMap((game) => game.clutchPlays);
-  if (!plays.length) return null;
-  const best = plays.reduce((winner, play) =>
-    Math.abs(play.winProbabilityShift) > Math.abs(winner.winProbabilityShift) ? play : winner,
-  );
-  return {
-    player: best.player,
-    team: normalizeTeam(best.team),
-    clutchRating: Math.abs(best.winProbabilityShift),
-    description: best.description,
-  };
+  return null;
 }
 
 function closestGameId(games: MomentumSwing[]): string {

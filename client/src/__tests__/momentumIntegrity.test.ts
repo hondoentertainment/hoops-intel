@@ -72,6 +72,39 @@ describe("verifiedMomentumView", () => {
     );
     expect(view.games.map((row) => row.gameId)).toEqual(["MIN-DEN-20261228"]);
     expect(view.gameOfTheNight).toBe("MIN-DEN-20261228");
+    expect(view.topClutchPerformer?.player).toBe("Rudy Gobert");
+    expect(view.topClutchPerformer?.clutchRating).toBe(91);
+  });
+
+  it("drops a clutch performer from a removed game instead of inventing a rating", () => {
+    const invented = game({
+      gameId: "MIN-GSW-20261227",
+      teams: { home: "GSW", away: "MIN" },
+      finalScore: { home: 105, away: 104 },
+      clutchPlays: [
+        {
+          player: "Stephen Curry",
+          team: "GSW",
+          description: "Curry closed a game that was not on this slate.",
+          timeRemaining: "0:22",
+          winProbabilityShift: 28,
+        },
+      ],
+    });
+    const view = verifiedMomentumView(
+      payload([invented, game()], {
+        gameOfTheNight: invented.gameId,
+        topClutchPerformer: {
+          player: "Stephen Curry",
+          team: "GSW",
+          clutchRating: 97,
+          description: "Curry closed a game that was not on this slate.",
+        },
+      }),
+      deskFinals,
+    );
+    expect(view.games).toHaveLength(1);
+    expect(view.topClutchPerformer).toBeNull();
   });
 
   it("drops a mismatched score", () => {

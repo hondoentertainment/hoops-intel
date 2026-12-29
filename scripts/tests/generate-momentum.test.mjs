@@ -156,7 +156,7 @@ test("a mismatched matchup is dropped and derived sections are recomputed", () =
   assert.equal(filtered.games.length, 1);
   assert.equal(filtered.games[0].gameId, "MIN-DEN-20261228");
   assert.equal(filtered.gameOfTheNight, "MIN-DEN-20261228");
-  assert.equal(filtered.topClutchPerformer.player, "Rudy Gobert");
+  assert.equal(filtered.topClutchPerformer, null);
   assert.equal(filtered.dropped.length, 1);
   assert.equal(filtered.dropped[0].gameId, "MIN-GSW-20261228");
 });
@@ -206,6 +206,24 @@ test("unverified finals fail closed instead of publishing", () => {
   });
   assert.equal(unresolved.ok, false);
   assert.match(unresolved.reason, /could not be verified/);
+});
+
+test("an empty ESPN slate fails closed unless the desk confirms no finals", () => {
+  const unresolved = resolveOfficialFinals({
+    espnGames: [],
+    gameResults: null,
+    slateEspnDate: SLATE,
+  });
+  assert.equal(unresolved.ok, false);
+  assert.match(unresolved.reason, /could not confirm an empty slate/);
+
+  const confirmedEmpty = resolveOfficialFinals({
+    espnGames: [],
+    gameResults: [],
+    slateEspnDate: SLATE,
+  });
+  assert.equal(confirmedEmpty.ok, true);
+  assert.equal(confirmedEmpty.finals.length, 0);
 });
 
 test("desk finals are accepted when they cover the slate", () => {

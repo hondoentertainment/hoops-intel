@@ -117,7 +117,17 @@ export function resolveOfficialFinals({ espnGames, gameResults, slateEspnDate, e
   }
 
   if (desk) return { ok: true, finals: desk, source: "desk" };
-  if (espn) return { ok: true, finals: espn, source: "espn" };
+  if (espn) {
+    // A 200 with zero completed games is not proof of an off night unless
+    // the desk slate also confirms it. Otherwise keep the previous file.
+    if (espn.length === 0) {
+      return {
+        ok: false,
+        reason: "ESPN returned no completed games and desk finals could not confirm an empty slate",
+      };
+    }
+    return { ok: true, finals: espn, source: "espn" };
+  }
   return {
     ok: false,
     reason: espnError
@@ -168,17 +178,9 @@ function clutchFromRemaining(games, previous) {
     return previous;
   }
 
-  const plays = games.flatMap((game) => game.clutchPlays ?? []);
-  if (!plays.length) return null;
-  const best = plays.reduce((winner, play) =>
-    Math.abs(play.winProbabilityShift ?? 0) > Math.abs(winner.winProbabilityShift ?? 0) ? play : winner,
-  );
-  return {
-    player: best.player,
-    team: canonicalTeam(best.team),
-    clutchRating: Math.abs(best.winProbabilityShift ?? 0),
-    description: best.description,
-  };
+  // clutchRating is a 0-100 editorial score. Do not invent one from a WP shift
+  // when the original performer was on a dropped game.
+  return null;
 }
 
 export function unavailableMomentum({ generatedDate, slateEspnDate, reason } = {}) {
