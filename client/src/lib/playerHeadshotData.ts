@@ -129,7 +129,6 @@ export const playerHeadshotIds: Record<string, number> = {
   "deandre jordan": 3442,
   "deanthony melton": 4066436,
   "dejounte murray": 3907497,
-  "demar derozan": 3978,
   "deni avdija": 4683021,
   "dennis schroder": 3032979,
   "dereck lively": 4683688,

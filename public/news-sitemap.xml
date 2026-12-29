@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://hoopsintel.net/edition/2026-12-29</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Hoops Intel</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29</news:publication_date>
+      <news:title>Gobert&apos;s Historic 20-20 Night Powers Wolves Past Denver as Pritchard, Booker Star</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://hoopsintel.net/edition/2026-12-28</loc>
     <news:news>
       <news:publication>
@@ -21,17 +32,6 @@
       </news:publication>
       <news:publication_date>2026-12-27</news:publication_date>
       <news:title>Flagg Drops 41-15 to Torch Suns · Memphis Routs Clippers by 22 · Wizards Upset Portland</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://hoopsintel.net/edition/2026-12-26</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Hoops Intel</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26</news:publication_date>
-      <news:title>Wembanyama&apos;s 41-Point Christmas Masterpiece Silences MSG</news:title>
     </news:news>
   </url>
 </urlset>

@@ -5476,6 +5476,54 @@ export const seasonPerformanceLedger: SeasonPerformanceLedger = {
       "spread": "CLE -3.0",
       "featured": false,
       "season": "regular"
+    },
+    {
+      "gameId": "CLE-BOS-20261228",
+      "date": "2026-12-28",
+      "homeTeam": "BOS",
+      "awayTeam": "CLE",
+      "homeScore": 134,
+      "awayScore": 120,
+      "read": "BOS wins 116-108 — Boston's home defensive structure and roster depth are too much for a Cleveland team facing the East's toughest opponent on a back-to-back.",
+      "spread": "BOS -6.5",
+      "featured": true,
+      "season": "regular"
+    },
+    {
+      "gameId": "GSW-PHX-20261228",
+      "date": "2026-12-28",
+      "homeTeam": "PHX",
+      "awayTeam": "GSW",
+      "homeScore": 110,
+      "awayScore": 107,
+      "read": "GSW wins 114-109 — Curry's shooting and Golden State's momentum from their win over Minnesota carry them past a Phoenix team that lacks a consistent defensive anchor.",
+      "spread": "GSW -1.0",
+      "featured": false,
+      "season": "regular"
+    },
+    {
+      "gameId": "MIN-DEN-20261228",
+      "date": "2026-12-28",
+      "homeTeam": "DEN",
+      "awayTeam": "MIN",
+      "homeScore": 101,
+      "awayScore": 113,
+      "read": "DEN wins 121-115 — Jokic's gravitational impact and Ball Arena's altitude advantage make Denver a comfortable pick at home over a Minnesota team depleted by back-to-back road travel.",
+      "spread": "MIN -1.5",
+      "featured": false,
+      "season": "regular"
+    },
+    {
+      "gameId": "NOP-TOR-20261228",
+      "date": "2026-12-28",
+      "homeTeam": "TOR",
+      "awayTeam": "NOP",
+      "homeScore": 108,
+      "awayScore": 95,
+      "read": "TOR wins 112-106 — Toronto's home-court edge and slight roster depth advantage over a depleted Pelicans team is enough to close out a low-stakes lottery matchup.",
+      "spread": "TOR -4.0",
+      "featured": false,
+      "season": "regular"
     }
   ],
   "excludedFinalIds": [
