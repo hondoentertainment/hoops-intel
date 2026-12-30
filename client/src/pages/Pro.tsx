@@ -9,7 +9,7 @@ import ToolPageLayout from "../components/ToolPageLayout";
 import AuthModal from "../components/AuthModal";
 import { GuestNotice, SignedInNextNotice } from "../components/GuestNotice";
 import { lastUpdatedStamp } from "../lib/dataTrust";
-import { hasLocalAuthToken } from "../lib/guestAuth";
+import { AUTH_CHANGE_EVENT, hasLocalAuthToken } from "../lib/guestAuth";
 import { comingSoonCopy, publicFeatureError } from "../lib/comingSoon";
 import { isSupabaseConfigured } from "../lib/supabaseClient";
 import MobilePro from "../components/mobile/MobilePro";
@@ -170,9 +170,11 @@ export default function Pro() {
     syncSignedIn();
     window.addEventListener("focus", syncSignedIn);
     window.addEventListener("storage", syncSignedIn);
+    window.addEventListener(AUTH_CHANGE_EVENT, syncSignedIn);
     return () => {
       window.removeEventListener("focus", syncSignedIn);
       window.removeEventListener("storage", syncSignedIn);
+      window.removeEventListener(AUTH_CHANGE_EVENT, syncSignedIn);
     };
   }, []);
 

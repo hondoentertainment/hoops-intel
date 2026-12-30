@@ -1,9 +1,16 @@
 const TOKEN_KEY = "hoops-intel-auth-token";
+export const AUTH_CHANGE_EVENT = "hoops-intel-auth-change";
 
 /** Local JWT only — does not hit Supabase. Honest guest vs signed-in UI. */
 export function hasLocalAuthToken(): boolean {
   if (typeof localStorage === "undefined") return false;
   return Boolean(localStorage.getItem(TOKEN_KEY));
+}
+
+/** Same-tab session writes do not fire `storage`, so auth UI listens for this. */
+export function notifyAuthChange(): void {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new Event(AUTH_CHANGE_EVENT));
 }
 
 export type FunnelPage = "account" | "pro" | "badges" | "pick-em" | "my-pulse";

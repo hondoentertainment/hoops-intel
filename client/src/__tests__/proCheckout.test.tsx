@@ -171,7 +171,7 @@ describe("Pro checkout first paint", () => {
     });
 
     localStorage.setItem("hoops-intel-auth-token", "session-token");
-    window.dispatchEvent(new Event("focus"));
+    window.dispatchEvent(new Event("hoops-intel-auth-change"));
 
     await waitFor(() => {
       expect(within(desktop).getAllByRole("link", { name: "Go to account" }).length).toBeGreaterThanOrEqual(2);
