@@ -1,13 +1,13 @@
 // Generated from pulseData.ts by scripts/generate-sitemap.mjs.
 // The shell imports this stamp so the morning edition is not in the entry bundle.
 export const pulseEdition = {
-  "date": "December 29, 2026",
-  "edition": "Vol. 2026 · No. 335",
-  "subtitle": "Pritchard Drops 28 Off the Bench to Sink Cleveland · Wolves Topple Nuggets Behind Gobert's 20-20 · Booker Erupts for 32 to Edge Warriors",
+  "date": "December 30, 2026",
+  "edition": "Vol. 2026 · No. 336",
+  "subtitle": "Cooper Flagg Posts 39-11-10 as Dallas Routs Miami · SGA Drops 40 in OKC Win · Doncic & Luka Torch Houston for 40 in Lakers Blowout",
   "editionContext": "regular"
 } as const;
 
 export const narrative = {
-  "headline": "Rudy Gobert Posts 20 Pts & 20 Rebs as Wolves Down Denver",
-  "subhead": "Gobert's historic 20-20 night powered Minnesota to a 113-101 road win at Ball Arena, snapping Denver's three-game win streak and tightening the Western Conference race."
+  "headline": "Cooper Flagg Delivers 39-Point Triple-Double to Torch Miami",
+  "subhead": "The Dallas rookie put up 39 points, 11 rebounds, 10 assists, 3 steals and 3 blocks in a 115-99 blowout of the Heat on NBC, announcing himself as the season's defining individual force."
 } as const;
