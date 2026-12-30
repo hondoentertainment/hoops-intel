@@ -9,6 +9,18 @@ import MobilePro from "../components/mobile/MobilePro";
 import { ThemeProvider } from "../contexts/ThemeContext";
 import { ToastProvider } from "../contexts/ToastContext";
 
+const authState = vi.hoisted(() => ({ configured: false }));
+
+vi.mock("../lib/supabaseClient", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../lib/supabaseClient")>();
+  return {
+    ...actual,
+    get isSupabaseConfigured() {
+      return authState.configured;
+    },
+  };
+});
+
 function wrap(node: ReactNode, path = "/pro") {
   const { hook } = memoryLocation({ path, static: true });
   return (
@@ -43,6 +55,7 @@ const PULSE_CTA = "Explore the free Pulse Index";
 describe("Pro checkout first paint", () => {
   afterEach(() => {
     cleanup();
+    authState.configured = false;
     vi.unstubAllGlobals();
     vi.useRealTimers();
     vi.restoreAllMocks();
@@ -127,7 +140,8 @@ describe("Pro checkout first paint", () => {
     expect(within(mobile).queryByText(/nothing is charged/)).toBeNull();
   });
 
-  it("keeps Create an account CTAs when accounts are ready and checkout is not", async () => {
+  it("keeps Create an account CTAs when client auth is configured and checkout is not", async () => {
+    authState.configured = true;
     stubOpsFetch(() =>
       jsonResponse({
         stripe: { checkoutReady: false, webhookReady: false },
@@ -144,6 +158,23 @@ describe("Pro checkout first paint", () => {
 
     const mobile = screen.getByTestId("mobile-pro");
     expect(within(mobile).getByRole("button", { name: "Create an account" })).toBeEnabled();
+  });
+
+  it("keeps Pulse Index links when server auth is ready but the client cannot sign in", async () => {
+    stubOpsFetch(() =>
+      jsonResponse({
+        stripe: { checkoutReady: false, webhookReady: false },
+        supabase: { serverReady: true },
+      }),
+    );
+    render(wrap(<Pro />));
+
+    await waitFor(() => {
+      expect(screen.getByTestId("pro-checkout-unavailable")).toBeInTheDocument();
+    });
+    expect(screen.getAllByRole("link", { name: PULSE_CTA }).length).toBeGreaterThanOrEqual(2);
+    expect(screen.queryByRole("link", { name: "Create an account" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Create an account" })).toBeNull();
   });
 
   it("keeps the coming-soon fallback when ops-readiness fails", async () => {

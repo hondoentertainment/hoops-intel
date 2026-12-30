@@ -15,7 +15,7 @@ import { isSupabaseConfigured } from "../lib/supabaseClient";
 import MobilePro from "../components/mobile/MobilePro";
 
 type OpsStripe = { checkoutReady?: boolean; webhookReady?: boolean };
-type OpsReadiness = { stripe?: OpsStripe; supabase?: { serverReady?: boolean } };
+type OpsReadiness = { stripe?: OpsStripe };
 
 const OPS_READINESS_TIMEOUT_MS = 2000;
 const FREE_PULSE_HREF = "/pulse";
@@ -160,7 +160,11 @@ export default function Pro() {
   const [portalError, setPortalError] = useState("");
   const [showAuth, setShowAuth] = useState(false);
   const [stripeOps, setStripeOps] = useState<OpsStripe | null>(null);
-  const [accountsOpsReady, setAccountsOpsReady] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
+
+  useEffect(() => {
+    setSignedIn(hasLocalAuthToken());
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -175,12 +179,10 @@ export default function Pro() {
       .then((body) => {
         if (!active) return;
         setStripeOps(body.stripe ?? null);
-        setAccountsOpsReady(body.supabase?.serverReady === true);
       })
       .catch(() => {
         if (!active) return;
         setStripeOps(null);
-        setAccountsOpsReady(false);
       })
       .finally(() => {
         window.clearTimeout(timer);
@@ -194,8 +196,7 @@ export default function Pro() {
   }, []);
 
   const checkoutReady = stripeOps?.checkoutReady === true;
-  const accountsReady = isSupabaseConfigured || accountsOpsReady;
-  const signedIn = hasLocalAuthToken();
+  const accountsReady = isSupabaseConfigured;
   const closedCta = closedCheckoutCta(accountsReady, signedIn);
 
   const handleCheckout = async (plan: "monthly" | "annual") => {
