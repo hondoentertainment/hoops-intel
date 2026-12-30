@@ -508,6 +508,18 @@ body {
   color: var(--hi-text, #14120B);
 }
 
+.hi-pro-checkout-note {
+  margin-top: var(--hi-space-3, 12px);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: var(--hi-muted, #686359);
+}
+
+.hi-pro-plan-cta {
+  width: 100%;
+  min-height: 44px;
+}
+
 button:disabled,
 .hi-pill:disabled,
 .hi-pill-primary:disabled,

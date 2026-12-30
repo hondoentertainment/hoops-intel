@@ -38,6 +38,8 @@ function stubOpsFetch(handler: (url: string, init?: RequestInit) => Promise<Resp
   );
 }
 
+const PULSE_CTA = "Explore the free Pulse Index";
+
 describe("Pro checkout first paint", () => {
   afterEach(() => {
     cleanup();
@@ -66,9 +68,14 @@ describe("Pro checkout first paint", () => {
     expect(html).toContain('data-testid="mobile-pro"');
     expect(html).toContain('data-testid="pro-plan-cards"');
     expect(html).toContain('data-testid="pro-checkout-unavailable"');
+    expect(html).toContain(PULSE_CTA);
+    expect(html).toContain('href="/pulse"');
+    expect(html).not.toContain("Billing is handled by Stripe");
+    expect(html).not.toContain("Stripe keys");
+    expect(html).not.toContain("CHECKOUT NOT OPEN YET");
   });
 
-  it("renders prices and the coming-soon fallback before ops-readiness resolves", () => {
+  it("renders prices and Pulse Index links before ops-readiness resolves", () => {
     stubOpsFetch(() => new Promise(() => {}));
     render(wrap(<Pro />));
 
@@ -80,20 +87,24 @@ describe("Pro checkout first paint", () => {
     expect(within(desktop).getByTestId("pro-checkout-unavailable")).toHaveTextContent(
       "Hoops Intel Pro is coming soon",
     );
-    const closedButtons = within(desktop).getAllByRole("button", { name: "CHECKOUT NOT OPEN YET" });
-    expect(closedButtons).toHaveLength(2);
-    for (const button of closedButtons) {
-      expect(button).toBeDisabled();
-      expect(button).toHaveClass("hi-pill");
-      expect(button).not.toHaveClass("hi-pill-primary");
-      expect(button).toHaveStyle({ color: "rgb(20, 18, 11)" });
+    const pulseLinks = within(desktop).getAllByRole("link", { name: PULSE_CTA });
+    expect(pulseLinks.length).toBeGreaterThanOrEqual(2);
+    for (const link of pulseLinks) {
+      expect(link).toHaveAttribute("href", "/pulse");
+      expect(link).not.toHaveAttribute("aria-disabled", "true");
     }
+    expect(within(desktop).queryByRole("button", { name: "CHECKOUT NOT OPEN YET" })).toBeNull();
+    expect(within(desktop).getByTestId("pro-plan-checkout-note")).toHaveTextContent(/nothing is charged/);
+    expect(desktop).not.toHaveTextContent("Billing is handled by Stripe");
+    expect(desktop).toHaveTextContent("Billing by Stripe when checkout opens");
 
     const mobile = screen.getByTestId("mobile-pro");
     expect(within(mobile).getByText("$5/month")).toBeInTheDocument();
     expect(within(mobile).getByText("$40/year")).toBeInTheDocument();
-    expect(within(mobile).getByRole("button", { name: "Create an account" })).toBeEnabled();
+    const mobileCta = within(mobile).getByRole("link", { name: PULSE_CTA });
+    expect(mobileCta).toHaveAttribute("href", "/pulse");
     expect(within(mobile).getByText(/nothing is charged/)).toBeInTheDocument();
+    expect(mobile).not.toHaveTextContent("Billing is handled by Stripe");
   });
 
   it("upgrades plan cards to live checkout CTAs when stripe.checkoutReady is true", async () => {
@@ -116,6 +127,25 @@ describe("Pro checkout first paint", () => {
     expect(within(mobile).queryByText(/nothing is charged/)).toBeNull();
   });
 
+  it("keeps Create an account CTAs when accounts are ready and checkout is not", async () => {
+    stubOpsFetch(() =>
+      jsonResponse({
+        stripe: { checkoutReady: false, webhookReady: false },
+        supabase: { serverReady: true },
+      }),
+    );
+    render(wrap(<Pro />));
+
+    const desktop = screen.getByTestId("desktop-pro");
+    await waitFor(() => {
+      expect(within(desktop).getAllByRole("link", { name: "Create an account" }).length).toBeGreaterThanOrEqual(2);
+    });
+    expect(within(desktop).queryByRole("link", { name: PULSE_CTA })).toBeNull();
+
+    const mobile = screen.getByTestId("mobile-pro");
+    expect(within(mobile).getByRole("button", { name: "Create an account" })).toBeEnabled();
+  });
+
   it("keeps the coming-soon fallback when ops-readiness fails", async () => {
     stubOpsFetch(() => Promise.reject(new Error("offline")));
     render(wrap(<Pro />));
@@ -128,6 +158,7 @@ describe("Pro checkout first paint", () => {
     expect(screen.getByTestId("desktop-pro")).toHaveTextContent("$40/year");
     expect(screen.getByTestId("mobile-pro")).toHaveTextContent("$5/month");
     expect(screen.queryByRole("button", { name: "GO PRO MONTH" })).toBeNull();
+    expect(screen.getAllByRole("link", { name: PULSE_CTA }).length).toBeGreaterThanOrEqual(2);
   });
 
   it("aborts a hung ops-readiness fetch after 2 seconds and keeps the fallback", async () => {
@@ -154,7 +185,7 @@ describe("Pro checkout first paint", () => {
     expect(captured?.aborted).toBe(true);
     expect(screen.getByTestId("pro-checkout-unavailable")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "GO PRO MONTH" })).toBeNull();
-    expect(screen.getByTestId("mobile-pro")).toHaveTextContent("Create an account");
+    expect(screen.getByTestId("mobile-pro")).toHaveTextContent(PULSE_CTA);
   });
 
   it("upgrades the phone paywall CTA only after checkoutReady is true", () => {
@@ -164,6 +195,7 @@ describe("Pro checkout first paint", () => {
         annualPrice="$40"
         monthlyPrice="$5"
         checkoutReady={false}
+        accountsReady={false}
         isPro={false}
         planLabel=""
         renewsLabel=""
@@ -180,7 +212,7 @@ describe("Pro checkout first paint", () => {
     expect(screen.queryByText(/Checking checkout/)).toBeNull();
     expect(screen.getByText("$5/month")).toBeInTheDocument();
     expect(screen.getByText("$40/year")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Create an account" })).toBeEnabled();
+    expect(screen.getByRole("link", { name: PULSE_CTA })).toHaveAttribute("href", "/pulse");
 
     rerender(
       <MobilePro
@@ -188,6 +220,7 @@ describe("Pro checkout first paint", () => {
         annualPrice="$40"
         monthlyPrice="$5"
         checkoutReady
+        accountsReady={false}
         isPro={false}
         planLabel=""
         renewsLabel=""

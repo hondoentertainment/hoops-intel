@@ -203,6 +203,18 @@ describe("soft-launch and desk SEO", () => {
     expect(STATIC_SITEMAP_PATHS).not.toContain("/embed-stats");
   });
 
+  it("describes /pro as coming soon without operator checkout diagnostics", () => {
+    const seo = resolveRouteSeo("/pro");
+    const meta = toMetaTags(seo!);
+    expect(seo?.description).toBe(
+      "Hoops Intel Pro is coming soon: full Pulse ranks, My Pulse alerts, an ad-free desk and early morning delivery for $5/month or $40/year.",
+    );
+    expect(meta.description).toBe(seo?.description);
+    expect(meta.description).not.toMatch(/Stripe keys/i);
+    expect(meta.description).not.toMatch(/pending/i);
+    expect(seo?.canonicalPath).toBe("/pro");
+  });
+
   it("indexes the draft board (populated weekly, not a stub)", () => {
     expect(NOINDEX_PATHS.has("/draft")).toBe(false);
     const seo = resolveRouteSeo("/draft");
