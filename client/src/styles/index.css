@@ -1614,7 +1614,8 @@ html.light [class*="text-sky-"] {
 }
 
 [data-testid="mobile-home"] > .pb-5 {
-  padding-bottom: 1.25rem;
+  /* Keep the last fully visible score row above the tab bar on a 9-game night. */
+  padding-bottom: 0.5rem;
 }
 
 [data-testid="mobile-home"] > .pb-4 {

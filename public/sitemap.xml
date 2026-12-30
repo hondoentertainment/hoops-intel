@@ -122,13 +122,13 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/pick-em</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://hoopsintel.net/widgets</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -146,7 +146,7 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/clutch</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -164,7 +164,7 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/tactics</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -188,7 +188,7 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/rivals</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -200,55 +200,55 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/guest-pulse</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-09-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.55</priority>
   </url>
   <url>
     <loc>https://hoopsintel.net/pulse-methodology</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.55</priority>
   </url>
   <url>
     <loc>https://hoopsintel.net/about</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-11-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://hoopsintel.net/methodology</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-11-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://hoopsintel.net/privacy</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-11-09</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://hoopsintel.net/terms</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-11-09</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://hoopsintel.net/contact</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-11-09</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://hoopsintel.net/tools</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.55</priority>
   </url>
   <url>
     <loc>https://hoopsintel.net/trade-value</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.55</priority>
   </url>
@@ -272,19 +272,19 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/tools/compare</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.55</priority>
   </url>
   <url>
     <loc>https://hoopsintel.net/tools/playoff-picture</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.55</priority>
   </url>
   <url>
     <loc>https://hoopsintel.net/trade-simulator</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -296,19 +296,19 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/82-0</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-09-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://hoopsintel.net/badges</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-09-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://hoopsintel.net/player/victor-wembanyama</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.65</priority>
   </url>
@@ -326,13 +326,13 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/player/tyrese-maxey</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://hoopsintel.net/player/anthony-edwards</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -380,13 +380,13 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/player/amen-thompson</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://hoopsintel.net/player/keyonte-george</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -410,19 +410,19 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/player/lebron-james</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://hoopsintel.net/player/cade-cunningham</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://hoopsintel.net/player/donovan-mitchell</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -434,13 +434,13 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/player/alperen-sengun</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://hoopsintel.net/player/paolo-banchero</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.65</priority>
   </url>
@@ -464,7 +464,7 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/player/scottie-barnes</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -476,7 +476,7 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/player/trae-young</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -494,7 +494,7 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/player/jamal-murray</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -512,7 +512,7 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/player/jayson-tatum</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -536,13 +536,13 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/player/nikola-jokic</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://hoopsintel.net/player/brandon-miller</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -596,7 +596,7 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/player/franz-wagner</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -650,7 +650,7 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/player/kristaps-porzingis</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -746,7 +746,7 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/player/dylan-harper</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -776,7 +776,7 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/player/kevin-durant</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -788,7 +788,7 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/player/mikal-bridges</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -806,7 +806,7 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/player/stephon-castle</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -842,7 +842,7 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/player/evan-mobley</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -902,7 +902,7 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/player/de-aaron-fox</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1010,7 +1010,7 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/player/austin-reaves</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1154,7 +1154,7 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/player/ja-morant</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1364,25 +1364,25 @@
   </url>
   <url>
     <loc>https://hoopsintel.net/player/yaxel-lendeborg</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://hoopsintel.net/player/jared-mccain</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://hoopsintel.net/player/darius-acuff-jr</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://hoopsintel.net/player/zach-lavine</loc>
-    <lastmod>2027-12-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
