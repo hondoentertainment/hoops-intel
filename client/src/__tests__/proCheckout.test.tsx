@@ -160,6 +160,25 @@ describe("Pro checkout first paint", () => {
     expect(within(mobile).getByRole("button", { name: "Create an account" })).toBeEnabled();
   });
 
+  it("refreshes closed-checkout account labels after a local session appears", async () => {
+    authState.configured = true;
+    stubOpsFetch(() => jsonResponse({ stripe: { checkoutReady: false, webhookReady: false } }));
+    render(wrap(<Pro />));
+
+    const desktop = screen.getByTestId("desktop-pro");
+    await waitFor(() => {
+      expect(within(desktop).getAllByRole("link", { name: "Create an account" }).length).toBeGreaterThanOrEqual(2);
+    });
+
+    localStorage.setItem("hoops-intel-auth-token", "session-token");
+    window.dispatchEvent(new Event("focus"));
+
+    await waitFor(() => {
+      expect(within(desktop).getAllByRole("link", { name: "Go to account" }).length).toBeGreaterThanOrEqual(2);
+    });
+    expect(within(screen.getByTestId("mobile-pro")).getByRole("button", { name: "Go to account" })).toBeEnabled();
+  });
+
   it("keeps Pulse Index links when server auth is ready but the client cannot sign in", async () => {
     stubOpsFetch(() =>
       jsonResponse({

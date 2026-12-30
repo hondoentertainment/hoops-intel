@@ -162,8 +162,18 @@ export default function Pro() {
   const [stripeOps, setStripeOps] = useState<OpsStripe | null>(null);
   const [signedIn, setSignedIn] = useState(false);
 
-  useEffect(() => {
+  const syncSignedIn = () => {
     setSignedIn(hasLocalAuthToken());
+  };
+
+  useEffect(() => {
+    syncSignedIn();
+    window.addEventListener("focus", syncSignedIn);
+    window.addEventListener("storage", syncSignedIn);
+    return () => {
+      window.removeEventListener("focus", syncSignedIn);
+      window.removeEventListener("storage", syncSignedIn);
+    };
   }, []);
 
   useEffect(() => {
@@ -278,10 +288,16 @@ export default function Pro() {
           />
         </div>
         <div className="hi-wide-only" data-testid="desktop-pro">
-        {!sub.isPro && checkoutReady && !hasLocalAuthToken() ? (
-          <GuestNotice page="pro" />
+        {!sub.isPro && checkoutReady && !signedIn ? (
+          <GuestNotice
+            page="pro"
+            onAuth={() => {
+              syncSignedIn();
+              sub.refreshSubscription();
+            }}
+          />
         ) : null}
-        {!sub.isPro && checkoutReady && hasLocalAuthToken() ? (
+        {!sub.isPro && checkoutReady && signedIn ? (
           <SignedInNextNotice page="pro" />
         ) : null}
 
@@ -442,6 +458,7 @@ export default function Pro() {
           onClose={() => setShowAuth(false)}
           onAuth={() => {
             setShowAuth(false);
+            syncSignedIn();
             sub.refreshSubscription();
             setError("");
           }}
