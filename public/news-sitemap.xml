@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://hoopsintel.net/edition/2026-12-31</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Hoops Intel</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-31</news:publication_date>
+      <news:title>Booker and Bridges Torch Philly as Suns Hold Off 76ers</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://hoopsintel.net/edition/2026-12-30</loc>
     <news:news>
       <news:publication>
@@ -21,17 +32,6 @@
       </news:publication>
       <news:publication_date>2026-12-29</news:publication_date>
       <news:title>Gobert&apos;s Historic 20-20 Night Powers Wolves Past Denver as Pritchard, Booker Star</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://hoopsintel.net/edition/2026-12-28</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Hoops Intel</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28</news:publication_date>
-      <news:title>Murray Erupts for 38 to Torch Indiana · Reaves Drops 40 to Down Memphis · Spurs Crush Hawks by 36</news:title>
     </news:news>
   </url>
 </urlset>

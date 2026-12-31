@@ -5632,6 +5632,78 @@ export const seasonPerformanceLedger: SeasonPerformanceLedger = {
       "spread": "SAS -3.5",
       "featured": true,
       "season": "regular"
+    },
+    {
+      "gameId": "BOS-CHI-20261230",
+      "date": "2026-12-30",
+      "homeTeam": "CHI",
+      "awayTeam": "BOS",
+      "homeScore": 100,
+      "awayScore": 115,
+      "read": "BOS wins 118-108 — Boston's depth and defensive structure are too much for a Chicago team still searching for identity.",
+      "spread": "BOS -6.5",
+      "featured": true,
+      "season": "regular"
+    },
+    {
+      "gameId": "HOU-GSW-20261230",
+      "date": "2026-12-30",
+      "homeTeam": "GSW",
+      "awayTeam": "HOU",
+      "homeScore": 106,
+      "awayScore": 105,
+      "read": "HOU wins 115-110 — Houston's frontcourt depth and Sengun's interior dominance prove decisive on the road.",
+      "spread": "HOU -2.0",
+      "featured": false,
+      "season": "regular"
+    },
+    {
+      "gameId": "NOP-DET-20261230",
+      "date": "2026-12-30",
+      "homeTeam": "DET",
+      "awayTeam": "NOP",
+      "homeScore": 115,
+      "awayScore": 97,
+      "read": "DET wins 118-104 — Detroit's home advantage and roster depth overwhelm a New Orleans team that has limited fight left.",
+      "spread": "DET -10.5",
+      "featured": false,
+      "season": "regular"
+    },
+    {
+      "gameId": "NYK-UTA-20261230",
+      "date": "2026-12-30",
+      "homeTeam": "UTA",
+      "awayTeam": "NYK",
+      "homeScore": 111,
+      "awayScore": 115,
+      "read": "NYK wins 114-104 — New York's frontcourt depth and competitive urgency give them a comfortable road win over a rebuilding Utah squad.",
+      "spread": "NYK -7.5",
+      "featured": false,
+      "season": "regular"
+    },
+    {
+      "gameId": "PHI-PHX-20261230",
+      "date": "2026-12-30",
+      "homeTeam": "PHX",
+      "awayTeam": "PHI",
+      "homeScore": 123,
+      "awayScore": 117,
+      "read": "PHI wins 116-112 — Philadelphia's depth and playmaking prove too much for Phoenix even in a road environment.",
+      "spread": "PHI -1.5",
+      "featured": false,
+      "season": "regular"
+    },
+    {
+      "gameId": "WAS-TOR-20261230",
+      "date": "2026-12-30",
+      "homeTeam": "TOR",
+      "awayTeam": "WAS",
+      "homeScore": 113,
+      "awayScore": 100,
+      "read": "TOR wins 112-106 — Toronto's home advantage and Barrett's scoring consistency give the Raptors the edge in a low-drama Eastern contest.",
+      "spread": "TOR -3.0",
+      "featured": false,
+      "season": "regular"
     }
   ],
   "excludedFinalIds": [
