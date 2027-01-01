@@ -15,61 +15,43 @@ export interface LineOpenerArchiveEdition {
 /** Recent opener (and optional closer) snapshots for Betting Intel history. */
 export const lineOpenersArchive: LineOpenerArchiveEdition[] = [
   {
-    editionDate: "December 31, 2026",
+    editionDate: "January 1, 2027",
     games: [
       {
-        awayTeam: "LAL",
-        homeTeam: "NOP",
-        openingSpread: "LAL -9.5",
-        closingSpread: "LAL -9.5",
-      },
-      {
-        awayTeam: "NYK",
-        homeTeam: "PHX",
-        openingSpread: "PHX -1.0",
-        closingSpread: "PHX -1.0",
-      },
-      {
-        awayTeam: "MIA",
-        homeTeam: "OKC",
-        openingSpread: "MIA -1.0",
-        closingSpread: "MIA -1.0",
-      },
-      {
-        awayTeam: "DEN",
-        homeTeam: "MIN",
-        openingSpread: "MIN -4.5",
-        closingSpread: "MIN -4.5",
+        awayTeam: "DAL",
+        homeTeam: "HOU",
+        openingSpread: "HOU -2.5",
+        closingSpread: "HOU -2.5",
       },
       {
         awayTeam: "SAS",
-        homeTeam: "CHA",
-        openingSpread: "SAS -11.0",
-        closingSpread: "SAS -11.0",
-      },
-      {
-        awayTeam: "MIL",
-        homeTeam: "ATL",
-        openingSpread: "ATL -15.0",
-        closingSpread: "ATL -15.0",
-      },
-      {
-        awayTeam: "LAC",
-        homeTeam: "CLE",
-        openingSpread: "CLE -9.0",
-        closingSpread: "CLE -9.0",
+        homeTeam: "WAS",
+        openingSpread: "SAS -14.5",
+        closingSpread: "SAS -14.5",
       },
       {
         awayTeam: "ORL",
-        homeTeam: "IND",
-        openingSpread: "ORL -1.5",
-        closingSpread: "ORL -1.5",
+        homeTeam: "DET",
+        openingSpread: "DET -3.0",
+        closingSpread: "DET -3.0",
       },
       {
-        awayTeam: "BRK",
-        homeTeam: "SAC",
-        openingSpread: "BRK -4.0",
-        closingSpread: "BRK -4.0",
+        awayTeam: "LAC",
+        homeTeam: "TOR",
+        openingSpread: "TOR -9.5",
+        closingSpread: "TOR -9.5",
+      },
+      {
+        awayTeam: "PHI",
+        homeTeam: "MIL",
+        openingSpread: "PHI -13.5",
+        closingSpread: "PHI -13.5",
+      },
+      {
+        awayTeam: "BOS",
+        homeTeam: "UTA",
+        openingSpread: "BOS -10.5",
+        closingSpread: "BOS -10.5",
       }
     ],
   }

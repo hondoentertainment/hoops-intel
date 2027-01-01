@@ -1,13 +1,13 @@
 // Generated from pulseData.ts by scripts/generate-sitemap.mjs.
 // The shell imports this stamp so the morning edition is not in the entry bundle.
 export const pulseEdition = {
-  "date": "December 31, 2026",
-  "edition": "Vol. 2026 · No. 337",
-  "subtitle": "Devin Booker & Miles Bridges Outscore Philadelphia's Stars in Phoenix Win · Payton Pritchard Drops 27 as Boston Rolls Chicago · RJ Barrett Erupts for 35 in Toronto's New Year's Eve Eve Win",
+  "date": "January 1, 2027",
+  "edition": "Vol. 2026 · No. 338",
+  "subtitle": "Wembanyama Dominates as Spurs Roll Charlotte · Mitchell Drops 42 in Cleveland Win · Doncic & Reaves Combine for 69 in Lakers Road Win",
   "editionContext": "regular"
 } as const;
 
 export const narrative = {
-  "headline": "Booker and Bridges Torch Philly as Suns Hold Off 76ers",
-  "subhead": "Devin Booker poured in 36 points and Miles Bridges added 33 with 6 made threes as Phoenix edged Philadelphia 123-117 in a high-octane New Year's Eve thriller at Mortgage Matchup Center."
+  "headline": "Shai and the Thunder Hold Off Giannis and the Heat on New Year's Eve",
+  "subhead": "Shai Gilgeous-Alexander poured in 40 points and Jared McCain splashed six threes as Oklahoma City edged Miami 114-109 in the night's most competitive finish."
 } as const;
