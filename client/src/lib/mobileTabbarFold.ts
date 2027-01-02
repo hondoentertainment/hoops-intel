@@ -44,15 +44,28 @@ function firstPaintRect(el: Element, scroller: HTMLElement): FoldRect {
   };
 }
 
+function currentFoldExtra(): number {
+  const raw = getComputedStyle(document.documentElement).getPropertyValue("--hi-tabbar-fold-extra").trim();
+  const value = Number.parseFloat(raw);
+  return Number.isFinite(value) ? value : 0;
+}
+
+function writeFoldExtra(extra: number): void {
+  const next = extra > 0 ? `${extra}px` : "";
+  const current = document.documentElement.style.getPropertyValue("--hi-tabbar-fold-extra").trim();
+  if (next === current) return;
+  if (next) document.documentElement.style.setProperty("--hi-tabbar-fold-extra", next);
+  else document.documentElement.style.removeProperty("--hi-tabbar-fold-extra");
+}
+
 export function applyMobileTabbarFoldClear(): void {
   const shell = document.querySelector(".hi-app-shell");
   if (!(shell instanceof HTMLElement) || shell.classList.contains("hi-app-shell--chromeless")) {
     return;
   }
 
-  document.documentElement.style.removeProperty("--hi-tabbar-fold-extra");
-
   if (typeof window.matchMedia === "function" && !window.matchMedia("(max-width: 767px)").matches) {
+    writeFoldExtra(0);
     return;
   }
 
@@ -60,12 +73,12 @@ export function applyMobileTabbarFoldClear(): void {
   const scroller = document.querySelector(".hi-app-scroll");
   if (!(nav instanceof HTMLElement) || !(scroller instanceof HTMLElement)) return;
 
-  const floor = scroller.clientHeight;
+  // A scrolled reader keeps the first-paint inset so the scrollport does not jump.
+  if (scroller.scrollTop > 1) return;
+
+  const floor = scroller.clientHeight + currentFoldExtra();
   const rects = [...document.querySelectorAll("main a, main button, h1")]
     .filter((el) => shown(el) && !nav.contains(el))
     .map((el) => firstPaintRect(el, scroller));
-  const extra = tabbarFoldExtra(floor, rects);
-  if (extra > 0) {
-    document.documentElement.style.setProperty("--hi-tabbar-fold-extra", `${extra}px`);
-  }
+  writeFoldExtra(tabbarFoldExtra(floor, rects));
 }
