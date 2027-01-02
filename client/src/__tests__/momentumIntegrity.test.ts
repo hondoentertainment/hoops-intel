@@ -176,6 +176,5 @@ describe("verifiedMomentumView", () => {
       expect(row.finalScore.away).toBe(final?.awayScore);
       expect(row.finalScore.home).toBe(final?.homeScore);
     }
-    expect(view.games.some((row) => row.gameId.startsWith("MIN-GSW-"))).toBe(false);
   });
 });

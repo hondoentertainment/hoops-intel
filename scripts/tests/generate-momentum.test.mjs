@@ -480,7 +480,7 @@ test("play-by-play derivation fails closed when any official final is missing", 
   assert.deepEqual(derived.missing, ["DAL-HOU-20270101"]);
 });
 
-test("committed momentum games match desk finals or the file is unavailable", () => {
+test("committed momentum games match desk finals, lag behind, or are unavailable", () => {
   const momentum = extractExportLiteral(
     readFileSync(join(ROOT, "client/src/lib/momentumData.ts"), "utf8"),
     "momentumData",
@@ -495,10 +495,21 @@ test("committed momentum games match desk finals or the file is unavailable", ()
     generatedDate: momentum.generatedDate,
     slateEspnDate: slate,
   });
-  assert.equal(filtered.games.length, momentum.games.length);
   if (momentum.games.length === 0) {
     assert.equal(Boolean(momentum.unavailable) || filtered.unavailable, true);
+    return;
   }
+  // A failed morning run leaves the previous slate on disk until the midday
+  // catch-up. /momentum hides it, so only a same-slate file must match.
+  const committedSlates = new Set(momentum.games.map((game) => String(game.gameId).match(/-(\d{8})$/)?.[1]));
+  assert.equal(committedSlates.size, 1, "committed momentum mixes slates");
+  const [committedSlate] = committedSlates;
+  assert.ok(committedSlate, "committed momentum game ids carry a slate date");
+  if (!slate || committedSlate < slate) {
+    assert.equal(filtered.games.length, 0);
+    return;
+  }
+  assert.equal(filtered.games.length, momentum.games.length);
   for (const game of momentum.games) {
     assert.ok(
       finals.some((final) => momentumGameMatchesFinal(game, final)),

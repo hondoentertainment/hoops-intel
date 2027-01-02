@@ -110,27 +110,6 @@ export default function Trivia() {
         >
           {streak.streak > 0 ? `${streak.streak}-day streak` : "Start today’s streak"}
         </h2>
-        <p data-testid="trivia-sync-status" style={{ margin: "8px 0 0", maxWidth: 640, fontSize: 15, lineHeight: "22px", color: muted }}>
-          {statusCopy.body}
-        </p>
-        {statusCopy.showAccountLink ? (
-          <p style={{ margin: "8px 0 0" }}>
-            <Link
-              href="/account"
-              className={focusRing}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                minHeight: 44,
-                color: brand,
-                fontSize: 15,
-                fontWeight: 700,
-              }}
-            >
-              Sign in to sync across devices
-            </Link>
-          </p>
-        ) : null}
         <dl
           style={{
             display: "grid",
@@ -270,6 +249,30 @@ export default function Trivia() {
       ) : (
         <p style={{ margin: "12px 0 0", fontSize: 14, color: muted }}>One answer. It locks for this question.</p>
       )}
+
+      <div style={{ marginTop: 24 }}>
+          <p data-testid="trivia-sync-status" style={{ margin: 0, maxWidth: 640, fontSize: 15, lineHeight: "22px", color: muted }}>
+            {statusCopy.body}
+          </p>
+          {statusCopy.showAccountLink ? (
+            <p style={{ margin: "8px 0 0" }}>
+              <Link
+                href="/account"
+                className={focusRing}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  minHeight: 44,
+                  color: brand,
+                  fontSize: 15,
+                  fontWeight: 700,
+                }}
+              >
+                Sign in to sync across devices
+              </Link>
+            </p>
+          ) : null}
+      </div>
     </ToolPageLayout>
   );
 }

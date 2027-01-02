@@ -221,6 +221,9 @@ describe("SSR live snapshot", () => {
     const tradeValue = snapshotForRoute("/trade-value", catalog);
     const lineups = snapshotForRoute("/lineups", catalog);
     expect(directory.health?.players).toHaveLength(2);
+    const injuryReport = snapshotForRoute("/injuries", catalog);
+    expect(injuryReport.health?.players).toHaveLength(2);
+    expect(injuryReport.standingsAttempted).toBe(false);
     expect(directory.healthAttempted).toBe(true);
     expect(standings.standingsAttempted).toBe(true);
     expect(community.standingsAttempted).toBe(true);
