@@ -89,3 +89,18 @@ test("coverage split keeps private hubs and thin players out of the public gap",
   assert.equal(coverage.urlCount, 2);
   assert.equal(coverage.lastmodCount, 2);
 });
+
+test("noindex publisher dashboards are intentional sitemap exclusions", () => {
+  const coverage = classifySitemapCoverage(
+    ["/widgets/analytics", "/embed-stats", "/account", "/82-0"],
+    "<urlset></urlset>",
+  );
+  assert.deepEqual(coverage.privateAbsent, ["/widgets/analytics", "/embed-stats", "/account"]);
+  assert.deepEqual(coverage.publicAbsent, ["/82-0"]);
+});
+
+test("every monitored static route is unique and covered or intentionally excluded", () => {
+  assert.equal(new Set(SITE_REVIEW_PATHS).size, SITE_REVIEW_PATHS.length);
+  const xml = readFileSync(join(ROOT, "public/sitemap.xml"), "utf8");
+  assert.deepEqual(classifySitemapCoverage(SITE_REVIEW_PATHS, xml).publicAbsent, []);
+});
