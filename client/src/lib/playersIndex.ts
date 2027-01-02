@@ -32,12 +32,11 @@ export function listBrowsePlayers(): BrowsePlayer[] {
     ]),
   );
 
-  const injuryByName = new Map(
-    (injuryUpdates as Array<{ player: string; status: string; injury: string }>).map((row) => [
-      canonicalizePlayerName(row.player),
-      row,
-    ]),
-  );
+  const injuryByName = new Map<string, { player: string; status: string; injury: string }>();
+  for (const row of injuryUpdates as Array<{ player: string; status: string; injury: string }>) {
+    const key = canonicalizePlayerName(row.player);
+    if (!injuryByName.has(key)) injuryByName.set(key, row);
+  }
 
   browseCache = getAllPlayers()
     .map((player) => {

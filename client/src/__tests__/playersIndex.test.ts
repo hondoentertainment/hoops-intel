@@ -151,9 +151,8 @@ describe("player availability badges", () => {
     const wired = injuryUpdates[0];
     expect(wired).toBeTruthy();
     const card = rows.find((p) => p.name === wired!.player);
-    const latestWire = [...injuryUpdates].reverse().find((row) => row.player === wired!.player);
-    expect(card?.injuryStatus).toBe(latestWire!.status);
-    expect(card?.injuryNote).toBe(latestWire!.injury);
+    expect(card?.injuryStatus).toBe(wired!.status);
+    expect(card?.injuryNote).toBe(wired!.injury);
 
     expect(findPlayerInjury("Not On The Injury Wire")).toBeNull();
     expect(findPlayerInjury(wired!.player)?.status).toBe(wired!.status);

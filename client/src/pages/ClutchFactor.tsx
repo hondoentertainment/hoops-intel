@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import ToolPageLayout from "../components/ToolPageLayout";
 import { PlayerNameLink } from "../components/PlayerNameLink";
 import { clutchData, ClutchPlayer } from "../lib/clutchData";
+import { weeklyPageChrome } from "../lib/weeklySnapshot";
 
 function getMedalStyle(rank: number): React.CSSProperties | null {
   if (rank === 1) return { color: "#B45309", fontWeight: 800 };
@@ -291,13 +292,14 @@ function WeeklyHighlight() {
 }
 
 export default function ClutchFactor() {
+  const { updatedDate, weekLabel } = weeklyPageChrome(clutchData.generatedDate, clutchData.weekLabel);
   return (
     <ToolPageLayout
       subtitle="CLUTCH FACTOR"
       sectionLabel="Clutch factor"
       title="Who owns the last two minutes"
-      description={`${clutchData.weekLabel} · Generated ${clutchData.generatedDate}`}
-      heroMeta={`Updated ${clutchData.generatedDate} · ${clutchData.weekLabel}`}
+      description={`${weekLabel} · Generated ${updatedDate}`}
+      heroMeta={`Updated ${updatedDate} · ${weekLabel}`}
       maxWidth="2xl"
       showBreadcrumbs={false}
     >

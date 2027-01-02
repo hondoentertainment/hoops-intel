@@ -12,6 +12,7 @@ import { TeamPageLinks } from "../components/TeamPageLinks";
 import { useStandings } from "../lib/useStandings";
 import { WeeklyCadence } from "../components/WeeklyCadence";
 import { displayedTeamRecord, hydrateRecordCopy, resolvedTeamRecordMap, weeklyStaleRecords } from "../lib/teamRecords";
+import { weeklyPageChrome } from "../lib/weeklySnapshot";
 
 // ═══════════════════════════════════════════════════════════
 // NET RATING BAR
@@ -502,7 +503,8 @@ function LeagueTable() {
 // ═══════════════════════════════════════════════════════════
 
 export default function LineupIntel() {
-  const { generatedDate, weekLabel, teams, biggestSurprise } = lineupData;
+  const { generatedDate: storedGeneratedDate, weekLabel: storedWeekLabel, teams, biggestSurprise } = lineupData;
+  const { updatedDate: generatedDate, weekLabel } = weeklyPageChrome(storedGeneratedDate, storedWeekLabel);
   const { data: standings } = useStandings();
   const liveRecords = useMemo(() => resolvedTeamRecordMap(standings), [standings]);
   const staleRecords = useMemo(() => weeklyStaleRecords(), []);

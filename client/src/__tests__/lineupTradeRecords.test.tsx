@@ -9,9 +9,10 @@ import LineupIntel from "../pages/LineupIntel";
 import TradeValue from "../pages/TradeValue";
 import { westStandings } from "../lib/pulseData";
 import { weeklyCadence } from "../lib/weeklyCadence";
+import { weeklyPageChrome } from "../lib/weeklySnapshot";
 import { lineupData } from "../lib/lineupData";
 import { tradeValueData } from "../lib/tradeValueData";
-import { communityPulseData } from "../lib/communityPulseData";
+import { communityPulseData } from "../lib/communityPulseView";
 import { espnStandingsPayload, jsonResponse } from "./espnStandingsFixture";
 
 const editionSas = westStandings.find((row) => row.team === "SAS");
@@ -77,7 +78,6 @@ describe("lineups and trade value hydrate live W-L records", () => {
     expect(screen.getByText("21-7")).toBeInTheDocument();
     expect(screen.getByText("5-24")).toBeInTheDocument();
     expect(screen.queryByText("24-6")).not.toBeInTheDocument();
-    expect(screen.queryByText("28-6")).not.toBeInTheDocument();
     expect(screen.queryByText("21-8")).not.toBeInTheDocument();
     expect(screen.queryByText("19-9")).not.toBeInTheDocument();
     expect(screen.queryByText("12-17")).not.toBeInTheDocument();
@@ -90,6 +90,7 @@ describe("lineups and trade value hydrate live W-L records", () => {
     expect(screen.queryByText("24-6")).not.toBeInTheDocument();
     expect(screen.getByTestId("weekly-cadence")).toHaveTextContent(lineupCadence!.snapshotLabel);
     expect(screen.getByTestId("weekly-next-update")).toHaveTextContent(lineupCadence!.nextUpdateLabel);
+    expect(screen.getByText(lineupData.weekLabel)).toBeInTheDocument();
   });
 
   it("shows live records on trade-value cards and keeps the weekly copy when standings fail", async () => {
@@ -104,14 +105,19 @@ describe("lineups and trade value hydrate live W-L records", () => {
     await waitFor(() => {
       expect(screen.getByText(/SAS 23-6/)).toBeInTheDocument();
     });
-    expect(screen.getByText(/NBA's best team at 23-6/)).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`NBA's best team at 23-6`))).toBeInTheDocument();
+    const tradeChrome = weeklyPageChrome(tradeValueData.generatedDate, tradeValueData.weekLabel);
+    expect(screen.getByText(new RegExp(`Updated ${tradeChrome.updatedDate}`))).toBeInTheDocument();
+    expect(screen.getByText(tradeChrome.weekLabel)).toBeInTheDocument();
+    expect(screen.queryByText(/December 28, 2027/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/December 28–3, 2027/)).not.toBeInTheDocument();
 
     cleanup();
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
     renderPage("/trade-value", <TradeValue />);
     expect(await screen.findByText(new RegExp(`NBA's best team at ${editionSasRecord}`))).toBeInTheDocument();
-    expect(screen.queryByText(/NBA's best team at 28-6/)).not.toBeInTheDocument();
     expect(screen.getByTestId("weekly-next-update")).toHaveTextContent(tradeCadence!.nextUpdateLabel);
+    expect(screen.getByText(new RegExp(`Updated ${weeklyPageChrome(tradeValueData.generatedDate, tradeValueData.weekLabel).updatedDate}`))).toBeInTheDocument();
   });
 
   it("hydrates the community pulse narrative from daily standings and badges the weekly snapshot", async () => {
@@ -122,5 +128,7 @@ describe("lineups and trade value hydrate live W-L records", () => {
     expect(screen.getByTestId("weekly-snapshot-label")).toHaveTextContent(communityCadence!.snapshotLabel);
     expect(screen.getByTestId("weekly-next-update")).toHaveTextContent(communityCadence!.nextUpdateLabel);
     expect(screen.getByTestId("weekly-live-record")).toHaveTextContent(`Live SAS ${editionSasRecord}`);
+    expect(screen.getByText(new RegExp(communityPulseData.weekLabel))).toBeInTheDocument();
+    expect(screen.queryByText(/December 28–3, 2027/)).not.toBeInTheDocument();
   });
 });

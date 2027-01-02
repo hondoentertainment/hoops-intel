@@ -17,6 +17,7 @@ import { ratablePlayers } from "../lib/communityRatablePlayers";
 import { hydrateLeagueRecordCopy, resolvedTeamRecordMap } from "../lib/teamRecords";
 import { useStandings } from "../lib/useStandings";
 import { weeklyCadence } from "../lib/weeklyCadence";
+import { weeklyPageChrome } from "../lib/weeklySnapshot";
 
 // ═══════════════════════════════════════════════════════════
 // TYPES
@@ -352,6 +353,7 @@ function BiggestDisagreementCard({ pick }: { pick: CommunityBiggestDisagreement 
 export default function CommunityPulse() {
   const [, setRefresh] = useState(0);
   const data = communityPulseData;
+  const { weekLabel } = weeklyPageChrome(data.generatedDate, data.weekLabel);
   const { data: standings } = useStandings();
   const liveRecords = useMemo(() => resolvedTeamRecordMap(standings), [standings]);
   const narrative = hydrateLeagueRecordCopy(data.narrative, liveRecords);
@@ -366,7 +368,7 @@ export default function CommunityPulse() {
       subtitle="COMMUNITY PULSE"
       sectionLabel="Community Pulse"
       title="Your rankings vs. AI"
-      description={`${data.weekLabel} · ${MVP_LADDER_SCORE_NOTE}`}
+      description={`${weekLabel} · ${MVP_LADDER_SCORE_NOTE}`}
       maxWidth="md"
     >
       <div className="flex flex-col gap-6">
