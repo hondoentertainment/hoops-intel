@@ -11,6 +11,7 @@ import { substantivePulsePlayerSlugs } from "./generate-sitemap.mjs";
 import { PULSE_ONLY_PLAYER_SLUGS } from "./lib/player-substantive.mjs";
 import { THIN_PLAYER_SHELLS } from "./lib/thin-player-shells.mjs";
 import { extractLiveEdition } from "./generate-rss.mjs";
+import { labelShowsYearAfterEdition } from "../shared/weekLabel.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -310,6 +311,23 @@ try {
     }
     if (!/Next update: [A-Z][a-z]{2} \d{1,2}/.test(weeklyHtml)) {
       fail(`${path} prerender is missing the next weekly update date`);
+    }
+    if (path === "/trade-value" || path === "/community-pulse") {
+      const editionDate = pulseFileForRecords.match(/date:"([^"]+)"/)?.[1] ?? "";
+      const headerBits = [
+        weeklyHtml.match(/Updated [^<]+/)?.[0] ?? "",
+        weeklyHtml.match(/Week of [^<·]+/)?.[0] ?? "",
+        decodeHtml(weeklyHtml),
+      ];
+      if (!editionDate) fail(`${path} prerender check could not read the edition date`);
+      for (const bit of headerBits) {
+        if (bit && labelShowsYearAfterEdition(bit, editionDate)) {
+          fail(`${path} prerender shows a year later than the edition date ${editionDate}`);
+        }
+      }
+      if (/December 28, 2027/.test(weeklyHtml) || /December 28–3, 2027/.test(weeklyHtml)) {
+        fail(`${path} prerender still shows the year-rollover snapshot header`);
+      }
     }
     if (path === "/community-pulse") {
       const liveSasRecord = liveStandingsRecord(weeklyHtml, "SAS");

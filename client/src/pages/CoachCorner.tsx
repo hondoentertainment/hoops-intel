@@ -1,6 +1,7 @@
 // Coach's Corner — Weekly Tactical Breakdowns
 import { useState } from "react";
 import { tacticsData, type TacticalBreakdown } from "../lib/tacticsData";
+import { weeklyPageChrome } from "../lib/weeklySnapshot";
 import ToolPageLayout from "../components/ToolPageLayout";
 import { DeskPanel, SeasonChip } from "../components/enhanced/EnhancedUi";
 
@@ -305,14 +306,15 @@ function HotSeatCard({ coach, team, reason, temperature }: {
 
 export default function CoachCorner() {
   const {
-    generatedDate,
-    weekLabel,
+    generatedDate: storedGeneratedDate,
+    weekLabel: storedWeekLabel,
     weeklyNarrative,
     schemeOfTheWeek,
     breakdowns,
     trendingTactics,
     coachHotSeat,
   } = tacticsData;
+  const { updatedDate: generatedDate, weekLabel } = weeklyPageChrome(storedGeneratedDate, storedWeekLabel);
 
   return (
     <ToolPageLayout

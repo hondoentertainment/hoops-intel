@@ -35,7 +35,7 @@ export interface LineupData {
 
 export const lineupData: LineupData = {
   generatedDate: "December 28, 2026",
-  weekLabel: "Week of December 28–3, 2027",
+  weekLabel: "Week of December 28, 2026 – January 3, 2027",
   leagueWideBest: [
     {
       players: ["Dylan Harper", "Stephon Castle", "Devin Vassell", "Julian Champagnie", "Victor Wembanyama"],

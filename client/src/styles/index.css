@@ -1614,6 +1614,13 @@ html.light [class*="text-sky-"] {
   padding-inline: 0.75rem;
 }
 
+@media (max-width: 767px) {
+  /* January slate length puts a 48px final on the 375px tab-bar fold. */
+  [data-testid="mobile-home"] section[aria-labelledby="mobile-last-night-title"] {
+    margin-top: 1.25rem;
+  }
+}
+
 .hi-tonight-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1677,6 +1684,14 @@ html.light [class*="text-sky-"] {
 @media (max-width: 639px) {
   .players-directory-table {
     table-layout: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  /* First paint at 375px lands a 44px name link on the tab-bar fold.
+     Extra block-start space keeps that control fully above or below the cut. */
+  .players-directory-table {
+    margin-top: 2rem;
   }
 }
 

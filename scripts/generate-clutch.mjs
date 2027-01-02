@@ -10,6 +10,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { readFileSync, writeFileSync } from "fs";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
+import { pacificDisplayDate, pacificWeekLabel, stampWeeklySnapshotFile } from "./lib/stamp-weekly-snapshot.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -25,27 +26,12 @@ function getArg(flag) {
   return null;
 }
 
-// Compute default week label: "Week of <Mon>–<Sun>, YYYY"
 function defaultWeekLabel() {
-  const now = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles" }));
-  // Find Monday of current week (day 0=Sun, 1=Mon … 6=Sat)
-  const dayOfWeek = now.getDay(); // 0=Sun
-  const daysToMon = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
-  const mon = new Date(now);
-  mon.setDate(now.getDate() + daysToMon);
-  const sun = new Date(mon);
-  sun.setDate(mon.getDate() + 6);
-
-  const fmt = (d) =>
-    d.toLocaleDateString("en-US", { month: "long", day: "numeric" });
-  const year = sun.getFullYear();
-  return `Week of ${fmt(mon)}–${fmt(sun).replace(/\D.*/, sun.getDate().toString())}, ${year}`;
+  return pacificWeekLabel();
 }
 
 function displayDate() {
-  return new Date(
-    new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles" })
-  ).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  return pacificDisplayDate();
 }
 
 // ── Read pulseData.ts as context ────────────────────────────
@@ -201,6 +187,7 @@ async function main() {
   let outPath;
   try {
     outPath = writeOutput(responseText);
+    stampWeeklySnapshotFile(outPath, { generatedDate, weekLabel });
   } catch (err) {
     console.error("❌ Failed to write output:", err.message);
     process.exit(1);
