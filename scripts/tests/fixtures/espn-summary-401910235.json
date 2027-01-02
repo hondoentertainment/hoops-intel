@@ -1,0 +1,4583 @@
+{
+  "eventId": "401910235",
+  "header": {
+    "competitions": [
+      {
+        "competitors": [
+          {
+            "id": "27",
+            "homeAway": "home",
+            "score": "101",
+            "team": {
+              "id": "27",
+              "abbreviation": "WSH"
+            }
+          },
+          {
+            "id": "24",
+            "homeAway": "away",
+            "score": "120",
+            "team": {
+              "id": "24",
+              "abbreviation": "SA"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "plays": [
+    {
+      "id": "4019102359",
+      "text": "AJ Dybantsa makes 8-foot driving floating jump shot (Trae Young assists)",
+      "awayScore": 0,
+      "homeScore": 2,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "11:26"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "40191023522",
+      "text": "Dylan Harper makes free throw 2 of 2",
+      "awayScore": 1,
+      "homeScore": 2,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "10:43"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "40191023523",
+      "text": "Bilal Coulibaly makes 22-foot three point jumper (Trae Young assists)",
+      "awayScore": 1,
+      "homeScore": 5,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "10:22"
+      },
+      "scoringPlay": true,
+      "scoreValue": 3,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "40191023527",
+      "text": "Dylan Harper makes 14-foot two point shot",
+      "awayScore": 3,
+      "homeScore": 5,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "9:47"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "40191023530",
+      "text": "Bilal Coulibaly makes 2-foot tip in dunk",
+      "awayScore": 3,
+      "homeScore": 7,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "9:28"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "40191023533",
+      "text": "Dylan Harper makes 27-foot three point jumper (Victor Wembanyama assists)",
+      "awayScore": 6,
+      "homeScore": 7,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "9:09"
+      },
+      "scoringPlay": true,
+      "scoreValue": 3,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "40191023535",
+      "text": "Bub Carrington makes 24-foot three point step back jumpshot (Bilal Coulibaly assists)",
+      "awayScore": 6,
+      "homeScore": 10,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "8:49"
+      },
+      "scoringPlay": true,
+      "scoreValue": 3,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "40191023536",
+      "text": "Devin Vassell makes 5-foot two point shot (Dylan Harper assists)",
+      "awayScore": 8,
+      "homeScore": 10,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "8:40"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "40191023541",
+      "text": "Victor Wembanyama makes 15-foot jumper (Dylan Harper assists)",
+      "awayScore": 10,
+      "homeScore": 10,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "8:06"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "40191023545",
+      "text": "Victor Wembanyama makes 4-foot running jump shot (Carter Bryant assists)",
+      "awayScore": 12,
+      "homeScore": 10,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "7:47"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "40191023547",
+      "text": "Bilal Coulibaly makes 2-foot dunk (Alex Sarr assists)",
+      "awayScore": 12,
+      "homeScore": 12,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "7:23"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "40191023551",
+      "text": "Bub Carrington makes 27-foot running pullup jump shot",
+      "awayScore": 12,
+      "homeScore": 15,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "7:03"
+      },
+      "scoringPlay": true,
+      "scoreValue": 3,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "40191023560",
+      "text": "Dylan Harper makes free throw 2 of 2",
+      "awayScore": 13,
+      "homeScore": 15,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "6:46"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "40191023561",
+      "text": "AJ Dybantsa makes 15-foot pullup jump shot (Trae Young assists)",
+      "awayScore": 13,
+      "homeScore": 17,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "6:31"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "40191023563",
+      "text": "Devin Vassell makes 14-foot pullup jump shot (Luke Kornet assists)",
+      "awayScore": 15,
+      "homeScore": 17,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "6:15"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "40191023565",
+      "text": "Bilal Coulibaly makes 23-foot jumper (Trae Young assists)",
+      "awayScore": 15,
+      "homeScore": 19,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "6:03"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "40191023567",
+      "text": "Ja'Kobi Gillespie makes 28-foot three point jumper (Dylan Harper assists)",
+      "awayScore": 18,
+      "homeScore": 19,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "5:47"
+      },
+      "scoringPlay": true,
+      "scoreValue": 3,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "40191023572",
+      "text": "Ja'Kobi Gillespie makes 32-foot three point jumper (Carter Bryant assists)",
+      "awayScore": 21,
+      "homeScore": 19,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "5:14"
+      },
+      "scoringPlay": true,
+      "scoreValue": 3,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "40191023589",
+      "text": "Jordan McLaughlin makes running layup",
+      "awayScore": 23,
+      "homeScore": 19,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "4:47"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "40191023592",
+      "text": "Tre Johnson makes 24-foot three pointer (Deandre Ayton assists)",
+      "awayScore": 23,
+      "homeScore": 22,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "4:25"
+      },
+      "scoringPlay": true,
+      "scoreValue": 3,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "40191023594",
+      "text": "Tobias Harris makes 16-foot pullup jump shot",
+      "awayScore": 25,
+      "homeScore": 22,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "4:06"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "40191023597",
+      "text": "Devin Vassell makes 17-foot pullup jump shot (Jordan McLaughlin assists)",
+      "awayScore": 27,
+      "homeScore": 22,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "3:18"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "40191023599",
+      "text": "Deandre Ayton makes 3-foot alley oop dunk (Tre Johnson assists)",
+      "awayScore": 27,
+      "homeScore": 24,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "2:56"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235107",
+      "text": "AJ Dybantsa makes free throw 1 of 2",
+      "awayScore": 27,
+      "homeScore": 25,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "2:29"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235114",
+      "text": "AJ Dybantsa makes free throw 2 of 2",
+      "awayScore": 27,
+      "homeScore": 26,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "2:29"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235115",
+      "text": "Tobias Harris makes 3-foot two point shot (Jordan McLaughlin assists)",
+      "awayScore": 29,
+      "homeScore": 26,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "2:17"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235123",
+      "text": "AJ Dybantsa makes free throw 1 of 2",
+      "awayScore": 29,
+      "homeScore": 27,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "1:51"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235128",
+      "text": "AJ Dybantsa makes free throw 2 of 2",
+      "awayScore": 29,
+      "homeScore": 28,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "1:51"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235129",
+      "text": "Tobias Harris makes 27-foot three point jumper (Dylan Harper assists)",
+      "awayScore": 32,
+      "homeScore": 28,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "1:32"
+      },
+      "scoringPlay": true,
+      "scoreValue": 3,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235134",
+      "text": "Victor Wembanyama makes finger roll layup",
+      "awayScore": 34,
+      "homeScore": 28,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "1:06"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235141",
+      "text": "Victor Wembanyama makes free throw 1 of 2",
+      "awayScore": 35,
+      "homeScore": 28,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "32.9"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235142",
+      "text": "Victor Wembanyama makes free throw 2 of 2",
+      "awayScore": 36,
+      "homeScore": 28,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "32.9"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235143",
+      "text": "Trae Young makes 20-foot pullup jump shot",
+      "awayScore": 36,
+      "homeScore": 30,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "20.3"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235148",
+      "text": "Trae Young makes free throw 1 of 1",
+      "awayScore": 36,
+      "homeScore": 31,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "20.3"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235149",
+      "text": "Victor Wembanyama makes 19-foot pullup jump shot (Dylan Harper assists)",
+      "awayScore": 38,
+      "homeScore": 31,
+      "period": {
+        "number": 1,
+        "displayValue": "1st Quarter"
+      },
+      "clock": {
+        "displayValue": "4.9"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235168",
+      "text": "Victor Wembanyama makes 25-foot three point jumper (Harrison Barnes assists)",
+      "awayScore": 41,
+      "homeScore": 31,
+      "period": {
+        "number": 2,
+        "displayValue": "2nd Quarter"
+      },
+      "clock": {
+        "displayValue": "11:22"
+      },
+      "scoringPlay": true,
+      "scoreValue": 3,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235170",
+      "text": "Trae Young makes 5-foot driving floating jump shot",
+      "awayScore": 41,
+      "homeScore": 33,
+      "period": {
+        "number": 2,
+        "displayValue": "2nd Quarter"
+      },
+      "clock": {
+        "displayValue": "11:03"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235176",
+      "text": "Alex Sarr makes running dunk (Tre Johnson assists)",
+      "awayScore": 41,
+      "homeScore": 35,
+      "period": {
+        "number": 2,
+        "displayValue": "2nd Quarter"
+      },
+      "clock": {
+        "displayValue": "10:31"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235189",
+      "text": "Victor Wembanyama makes 2-foot layup (Ja'Kobi Gillespie assists)",
+      "awayScore": 43,
+      "homeScore": 35,
+      "period": {
+        "number": 2,
+        "displayValue": "2nd Quarter"
+      },
+      "clock": {
+        "displayValue": "9:33"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235193",
+      "text": "Carter Bryant makes running dunk (David Jones Garcia assists)",
+      "awayScore": 45,
+      "homeScore": 35,
+      "period": {
+        "number": 2,
+        "displayValue": "2nd Quarter"
+      },
+      "clock": {
+        "displayValue": "9:17"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235228",
+      "text": "AJ Dybantsa makes 14-foot pullup jump shot",
+      "awayScore": 45,
+      "homeScore": 37,
+      "period": {
+        "number": 2,
+        "displayValue": "2nd Quarter"
+      },
+      "clock": {
+        "displayValue": "7:16"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235241",
+      "text": "AJ Dybantsa makes two point shot",
+      "awayScore": 45,
+      "homeScore": 39,
+      "period": {
+        "number": 2,
+        "displayValue": "2nd Quarter"
+      },
+      "clock": {
+        "displayValue": "6:33"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235242",
+      "text": "Jordan McLaughlin makes 10-foot driving floating jump shot (Tobias Harris assists)",
+      "awayScore": 47,
+      "homeScore": 39,
+      "period": {
+        "number": 2,
+        "displayValue": "2nd Quarter"
+      },
+      "clock": {
+        "displayValue": "6:26"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235246",
+      "text": "Dylan Harper makes 28-foot three pointer",
+      "awayScore": 50,
+      "homeScore": 39,
+      "period": {
+        "number": 2,
+        "displayValue": "2nd Quarter"
+      },
+      "clock": {
+        "displayValue": "5:44"
+      },
+      "scoringPlay": true,
+      "scoreValue": 3,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235249",
+      "text": "Tobias Harris makes running layup (Jordan McLaughlin assists)",
+      "awayScore": 52,
+      "homeScore": 39,
+      "period": {
+        "number": 2,
+        "displayValue": "2nd Quarter"
+      },
+      "clock": {
+        "displayValue": "5:22"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235264",
+      "text": "AJ Dybantsa makes 12-foot turnaround jump shot (Trae Young assists)",
+      "awayScore": 52,
+      "homeScore": 41,
+      "period": {
+        "number": 2,
+        "displayValue": "2nd Quarter"
+      },
+      "clock": {
+        "displayValue": "4:41"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235272",
+      "text": "John Ukomadu makes free throw 1 of 2",
+      "awayScore": 52,
+      "homeScore": 42,
+      "period": {
+        "number": 2,
+        "displayValue": "2nd Quarter"
+      },
+      "clock": {
+        "displayValue": "3:58"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235275",
+      "text": "John Ukomadu makes free throw 2 of 2",
+      "awayScore": 52,
+      "homeScore": 43,
+      "period": {
+        "number": 2,
+        "displayValue": "2nd Quarter"
+      },
+      "clock": {
+        "displayValue": "3:58"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235276",
+      "text": "Devin Vassell makes 29-foot three point jumper (Dylan Harper assists)",
+      "awayScore": 55,
+      "homeScore": 43,
+      "period": {
+        "number": 2,
+        "displayValue": "2nd Quarter"
+      },
+      "clock": {
+        "displayValue": "3:46"
+      },
+      "scoringPlay": true,
+      "scoreValue": 3,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235278",
+      "text": "John Ukomadu makes 24-foot three point jumper (AJ Dybantsa assists)",
+      "awayScore": 55,
+      "homeScore": 46,
+      "period": {
+        "number": 2,
+        "displayValue": "2nd Quarter"
+      },
+      "clock": {
+        "displayValue": "3:29"
+      },
+      "scoringPlay": true,
+      "scoreValue": 3,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235282",
+      "text": "Trae Young makes 31-foot three pointer",
+      "awayScore": 55,
+      "homeScore": 49,
+      "period": {
+        "number": 2,
+        "displayValue": "2nd Quarter"
+      },
+      "clock": {
+        "displayValue": "3:05"
+      },
+      "scoringPlay": true,
+      "scoreValue": 3,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235287",
+      "text": "Tobias Harris makes free throw 1 of 2",
+      "awayScore": 56,
+      "homeScore": 49,
+      "period": {
+        "number": 2,
+        "displayValue": "2nd Quarter"
+      },
+      "clock": {
+        "displayValue": "2:34"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235290",
+      "text": "Tobias Harris makes free throw 2 of 2",
+      "awayScore": 57,
+      "homeScore": 49,
+      "period": {
+        "number": 2,
+        "displayValue": "2nd Quarter"
+      },
+      "clock": {
+        "displayValue": "2:34"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235299",
+      "text": "Ja'Kobi Gillespie makes running layup (Dylan Harper assists)",
+      "awayScore": 59,
+      "homeScore": 49,
+      "period": {
+        "number": 2,
+        "displayValue": "2nd Quarter"
+      },
+      "clock": {
+        "displayValue": "1:53"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235303",
+      "text": "AJ Dybantsa makes free throw 1 of 2",
+      "awayScore": 59,
+      "homeScore": 50,
+      "period": {
+        "number": 2,
+        "displayValue": "2nd Quarter"
+      },
+      "clock": {
+        "displayValue": "1:37"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235310",
+      "text": "AJ Dybantsa makes free throw 2 of 2",
+      "awayScore": 59,
+      "homeScore": 51,
+      "period": {
+        "number": 2,
+        "displayValue": "2nd Quarter"
+      },
+      "clock": {
+        "displayValue": "1:37"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235313",
+      "text": "Dylan Harper makes free throw 1 of 2",
+      "awayScore": 60,
+      "homeScore": 51,
+      "period": {
+        "number": 2,
+        "displayValue": "2nd Quarter"
+      },
+      "clock": {
+        "displayValue": "1:26"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235316",
+      "text": "Trae Young makes 6-foot two point shot (AJ Dybantsa assists)",
+      "awayScore": 60,
+      "homeScore": 53,
+      "period": {
+        "number": 2,
+        "displayValue": "2nd Quarter"
+      },
+      "clock": {
+        "displayValue": "1:10"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235322",
+      "text": "Dylan Harper makes running layup",
+      "awayScore": 62,
+      "homeScore": 53,
+      "period": {
+        "number": 2,
+        "displayValue": "2nd Quarter"
+      },
+      "clock": {
+        "displayValue": "22.6"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235334",
+      "text": "Devin Vassell makes running layup (Carter Bryant assists)",
+      "awayScore": 64,
+      "homeScore": 53,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "11:32"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235346",
+      "text": "Devin Vassell makes free throw 1 of 2",
+      "awayScore": 65,
+      "homeScore": 53,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "10:48"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235347",
+      "text": "Devin Vassell makes free throw 2 of 2",
+      "awayScore": 66,
+      "homeScore": 53,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "10:48"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235350",
+      "text": "Carter Bryant makes 24-foot running jump shot (Devin Vassell assists)",
+      "awayScore": 69,
+      "homeScore": 53,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "10:25"
+      },
+      "scoringPlay": true,
+      "scoreValue": 3,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235354",
+      "text": "Devin Vassell makes 25-foot three point jumper (Dylan Harper assists)",
+      "awayScore": 72,
+      "homeScore": 53,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "9:46"
+      },
+      "scoringPlay": true,
+      "scoreValue": 3,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235362",
+      "text": "Ja'Kobi Gillespie makes two point shot",
+      "awayScore": 74,
+      "homeScore": 53,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "9:11"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235376",
+      "text": "Victor Wembanyama makes free throw 1 of 2",
+      "awayScore": 75,
+      "homeScore": 53,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "8:08"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235377",
+      "text": "Victor Wembanyama makes free throw 2 of 2",
+      "awayScore": 76,
+      "homeScore": 53,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "8:08"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235378",
+      "text": "Tre Johnson makes 12-foot two point shot",
+      "awayScore": 76,
+      "homeScore": 55,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "7:55"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235386",
+      "text": "Carter Bryant makes 3-foot dunk (Dylan Harper assists)",
+      "awayScore": 78,
+      "homeScore": 55,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "7:35"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235390",
+      "text": "Carter Bryant makes free throw 1 of 1",
+      "awayScore": 79,
+      "homeScore": 55,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "7:35"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235396",
+      "text": "AJ Dybantsa makes 1-foot dunk (Trae Young assists)",
+      "awayScore": 79,
+      "homeScore": 57,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "7:19"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235404",
+      "text": "Trae Young makes free throw 1 of 2",
+      "awayScore": 79,
+      "homeScore": 58,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "6:49"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235409",
+      "text": "Trae Young makes free throw 2 of 2",
+      "awayScore": 79,
+      "homeScore": 59,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "6:49"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235414",
+      "text": "Dylan Harper makes free throw 1 of 2",
+      "awayScore": 80,
+      "homeScore": 59,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "6:25"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235417",
+      "text": "Dylan Harper makes free throw 2 of 2",
+      "awayScore": 81,
+      "homeScore": 59,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "6:25"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235418",
+      "text": "Tre Johnson makes 10-foot two point shot (Tre Mann assists)",
+      "awayScore": 81,
+      "homeScore": 61,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "6:09"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235421",
+      "text": "Tre Johnson makes free throw 1 of 1",
+      "awayScore": 81,
+      "homeScore": 62,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "6:09"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235424",
+      "text": "Dylan Harper makes 1-foot tip in dunk",
+      "awayScore": 83,
+      "homeScore": 62,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "5:55"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235431",
+      "text": "Dylan Harper makes dunk (Luke Kornet assists)",
+      "awayScore": 85,
+      "homeScore": 62,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "5:08"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235435",
+      "text": "AJ Dybantsa makes free throw 1 of 2",
+      "awayScore": 85,
+      "homeScore": 63,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "4:51"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235438",
+      "text": "AJ Dybantsa makes free throw 2 of 2",
+      "awayScore": 85,
+      "homeScore": 64,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "4:51"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235439",
+      "text": "Dylan Harper makes 12-foot pullup jump shot",
+      "awayScore": 87,
+      "homeScore": 64,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "4:36"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235444",
+      "text": "Tobias Harris makes 3-foot pullup jump shot (Dylan Harper assists)",
+      "awayScore": 89,
+      "homeScore": 64,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "4:06"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235459",
+      "text": "David Jones Garcia makes driving layup (Tobias Harris assists)",
+      "awayScore": 91,
+      "homeScore": 64,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "3:30"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235475",
+      "text": "Harrison Barnes makes 14-foot pullup jump shot (David Jones Garcia assists)",
+      "awayScore": 93,
+      "homeScore": 64,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "2:50"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235481",
+      "text": "Harrison Barnes makes free throw 1 of 1",
+      "awayScore": 94,
+      "homeScore": 64,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "2:50"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235487",
+      "text": "Tobias Harris makes 22-foot three point jumper (Jordan McLaughlin assists)",
+      "awayScore": 97,
+      "homeScore": 64,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "2:17"
+      },
+      "scoringPlay": true,
+      "scoreValue": 3,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235494",
+      "text": "Bilal Coulibaly makes 25-foot three point jumper (Trae Young assists)",
+      "awayScore": 97,
+      "homeScore": 67,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "1:53"
+      },
+      "scoringPlay": true,
+      "scoreValue": 3,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235498",
+      "text": "Tre Johnson makes 16-foot pullup jump shot (Bub Carrington assists)",
+      "awayScore": 97,
+      "homeScore": 69,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "1:27"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235500",
+      "text": "Tobias Harris makes 9-foot two point shot",
+      "awayScore": 99,
+      "homeScore": 69,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "1:02"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235501",
+      "text": "Trae Young makes 15-foot two point shot (Bilal Coulibaly assists)",
+      "awayScore": 99,
+      "homeScore": 71,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "44.8"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235504",
+      "text": "Bub Carrington makes 15-foot pullup jump shot (Trae Young assists)",
+      "awayScore": 99,
+      "homeScore": 73,
+      "period": {
+        "number": 3,
+        "displayValue": "3rd Quarter"
+      },
+      "clock": {
+        "displayValue": "4.5"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235517",
+      "text": "Victor Wembanyama makes 4-foot driving floating jump shot",
+      "awayScore": 101,
+      "homeScore": 73,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "11:39"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235522",
+      "text": "Tre Johnson makes 29-foot running jump shot (Bub Carrington assists)",
+      "awayScore": 101,
+      "homeScore": 76,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "11:00"
+      },
+      "scoringPlay": true,
+      "scoreValue": 3,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235524",
+      "text": "Victor Wembanyama makes 1-foot dunk (Dylan Harper assists)",
+      "awayScore": 103,
+      "homeScore": 76,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "10:41"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235528",
+      "text": "Victor Wembanyama makes free throw 1 of 1",
+      "awayScore": 104,
+      "homeScore": 76,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "10:40"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235532",
+      "text": "Devin Vassell makes 25-foot running jump shot (Carter Bryant assists)",
+      "awayScore": 107,
+      "homeScore": 76,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "10:24"
+      },
+      "scoringPlay": true,
+      "scoreValue": 3,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235541",
+      "text": "Carter Bryant makes 4-foot layup (Dylan Harper assists)",
+      "awayScore": 109,
+      "homeScore": 76,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "9:54"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235558",
+      "text": "AJ Dybantsa makes free throw 1 of 2",
+      "awayScore": 109,
+      "homeScore": 77,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "9:12"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235563",
+      "text": "Victor Wembanyama makes driving layup",
+      "awayScore": 111,
+      "homeScore": 77,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "8:52"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235571",
+      "text": "John Ukomadu makes 24-foot three point jumper (AJ Dybantsa assists)",
+      "awayScore": 111,
+      "homeScore": 80,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "8:42"
+      },
+      "scoringPlay": true,
+      "scoreValue": 3,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235583",
+      "text": "John Ukomadu makes 25-foot three point jumper (AJ Dybantsa assists)",
+      "awayScore": 111,
+      "homeScore": 83,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "7:34"
+      },
+      "scoringPlay": true,
+      "scoreValue": 3,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235603",
+      "text": "Harrison Barnes makes free throw 1 of 2",
+      "awayScore": 112,
+      "homeScore": 83,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "6:45"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235604",
+      "text": "Harrison Barnes makes free throw 2 of 2",
+      "awayScore": 113,
+      "homeScore": 83,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "6:45"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235618",
+      "text": "Bilal Coulibaly makes driving layup",
+      "awayScore": 113,
+      "homeScore": 85,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "5:39"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235626",
+      "text": "AJ Dybantsa makes free throw 1 of 2",
+      "awayScore": 113,
+      "homeScore": 86,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "5:09"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235633",
+      "text": "AJ Dybantsa makes free throw 2 of 2",
+      "awayScore": 113,
+      "homeScore": 87,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "5:09"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235638",
+      "text": "Harrison Barnes makes free throw 1 of 2",
+      "awayScore": 114,
+      "homeScore": 87,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "4:46"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235639",
+      "text": "Harrison Barnes makes free throw 2 of 2",
+      "awayScore": 115,
+      "homeScore": 87,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "4:46"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235640",
+      "text": "Tre Johnson makes 25-foot three point step back jumpshot (Deandre Ayton assists)",
+      "awayScore": 115,
+      "homeScore": 90,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "4:34"
+      },
+      "scoringPlay": true,
+      "scoreValue": 3,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235644",
+      "text": "Deandre Ayton makes 2-foot alley oop dunk (Tre Mann assists)",
+      "awayScore": 115,
+      "homeScore": 92,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "3:58"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235654",
+      "text": "Tre Johnson makes 27-foot running pullup jump shot (Bilal Coulibaly assists)",
+      "awayScore": 115,
+      "homeScore": 95,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "2:57"
+      },
+      "scoringPlay": true,
+      "scoreValue": 3,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235660",
+      "text": "Tarris Reed Jr. makes 2-foot layup (Ja'Kobi Gillespie assists)",
+      "awayScore": 117,
+      "homeScore": 95,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "2:11"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235669",
+      "text": "Bilal Coulibaly makes free throw 1 of 2",
+      "awayScore": 117,
+      "homeScore": 96,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "1:57"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235670",
+      "text": "Bilal Coulibaly makes free throw 2 of 2",
+      "awayScore": 117,
+      "homeScore": 97,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "1:57"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235675",
+      "text": "David Jones Garcia makes free throw 2 of 2",
+      "awayScore": 118,
+      "homeScore": 97,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "1:48"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235676",
+      "text": "Tre Johnson makes 16-foot pullup jump shot (Tre Mann assists)",
+      "awayScore": 118,
+      "homeScore": 99,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "1:34"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235678",
+      "text": "David Jones Garcia makes driving layup",
+      "awayScore": 120,
+      "homeScore": 99,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "1:25"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "24"
+      }
+    },
+    {
+      "id": "401910235681",
+      "text": "Felix Okpara makes free throw 1 of 2",
+      "awayScore": 120,
+      "homeScore": 100,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "1:16"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "27"
+      }
+    },
+    {
+      "id": "401910235682",
+      "text": "Felix Okpara makes free throw 2 of 2",
+      "awayScore": 120,
+      "homeScore": 101,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "1:16"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "27"
+      }
+    }
+  ],
+  "winprobability": [
+    {
+      "playId": "4019102354",
+      "homeWinPercentage": 0.12
+    },
+    {
+      "playId": "4019102357",
+      "homeWinPercentage": 0.127
+    },
+    {
+      "playId": "4019102358",
+      "homeWinPercentage": 0.129
+    },
+    {
+      "playId": "4019102359",
+      "homeWinPercentage": 0.144
+    },
+    {
+      "playId": "40191023511",
+      "homeWinPercentage": 0.153
+    },
+    {
+      "playId": "40191023512",
+      "homeWinPercentage": 0.157
+    },
+    {
+      "playId": "40191023513",
+      "homeWinPercentage": 0.148
+    },
+    {
+      "playId": "40191023514",
+      "homeWinPercentage": 0.157
+    },
+    {
+      "playId": "40191023515",
+      "homeWinPercentage": 0.148
+    },
+    {
+      "playId": "40191023516",
+      "homeWinPercentage": 0.145
+    },
+    {
+      "playId": "40191023518",
+      "homeWinPercentage": 0.128
+    },
+    {
+      "playId": "40191023520",
+      "homeWinPercentage": 0.136
+    },
+    {
+      "playId": "40191023521",
+      "homeWinPercentage": 0.146
+    },
+    {
+      "playId": "40191023522",
+      "homeWinPercentage": 0.145
+    },
+    {
+      "playId": "40191023523",
+      "homeWinPercentage": 0.173
+    },
+    {
+      "playId": "40191023525",
+      "homeWinPercentage": 0.187
+    },
+    {
+      "playId": "40191023526",
+      "homeWinPercentage": 0.174
+    },
+    {
+      "playId": "40191023527",
+      "homeWinPercentage": 0.162
+    },
+    {
+      "playId": "40191023528",
+      "homeWinPercentage": 0.152
+    },
+    {
+      "playId": "40191023529",
+      "homeWinPercentage": 0.163
+    },
+    {
+      "playId": "40191023530",
+      "homeWinPercentage": 0.176
+    },
+    {
+      "playId": "40191023531",
+      "homeWinPercentage": 0.189
+    },
+    {
+      "playId": "40191023532",
+      "homeWinPercentage": 0.177
+    },
+    {
+      "playId": "40191023533",
+      "homeWinPercentage": 0.15
+    },
+    {
+      "playId": "40191023535",
+      "homeWinPercentage": 0.178
+    },
+    {
+      "playId": "40191023536",
+      "homeWinPercentage": 0.166
+    },
+    {
+      "playId": "40191023538",
+      "homeWinPercentage": 0.155
+    },
+    {
+      "playId": "40191023539",
+      "homeWinPercentage": 0.152
+    },
+    {
+      "playId": "40191023541",
+      "homeWinPercentage": 0.139
+    },
+    {
+      "playId": "40191023543",
+      "homeWinPercentage": 0.131
+    },
+    {
+      "playId": "40191023544",
+      "homeWinPercentage": 0.128
+    },
+    {
+      "playId": "40191023545",
+      "homeWinPercentage": 0.117
+    },
+    {
+      "playId": "40191023547",
+      "homeWinPercentage": 0.13
+    },
+    {
+      "playId": "40191023549",
+      "homeWinPercentage": 0.139
+    },
+    {
+      "playId": "40191023550",
+      "homeWinPercentage": 0.142
+    },
+    {
+      "playId": "40191023551",
+      "homeWinPercentage": 0.17
+    },
+    {
+      "playId": "40191023552",
+      "homeWinPercentage": 0.17
+    },
+    {
+      "playId": "40191023554",
+      "homeWinPercentage": 0.17
+    },
+    {
+      "playId": "40191023555",
+      "homeWinPercentage": 0.15
+    },
+    {
+      "playId": "40191023558",
+      "homeWinPercentage": 0.16
+    },
+    {
+      "playId": "40191023559",
+      "homeWinPercentage": 0.171
+    },
+    {
+      "playId": "40191023560",
+      "homeWinPercentage": 0.173
+    },
+    {
+      "playId": "40191023561",
+      "homeWinPercentage": 0.188
+    },
+    {
+      "playId": "40191023563",
+      "homeWinPercentage": 0.175
+    },
+    {
+      "playId": "40191023565",
+      "homeWinPercentage": 0.19
+    },
+    {
+      "playId": "40191023567",
+      "homeWinPercentage": 0.16
+    },
+    {
+      "playId": "40191023569",
+      "homeWinPercentage": 0.15
+    },
+    {
+      "playId": "40191023570",
+      "homeWinPercentage": 0.147
+    },
+    {
+      "playId": "40191023572",
+      "homeWinPercentage": 0.123
+    },
+    {
+      "playId": "40191023574",
+      "homeWinPercentage": 0.123
+    },
+    {
+      "playId": "40191023579",
+      "homeWinPercentage": 0.123
+    },
+    {
+      "playId": "40191023580",
+      "homeWinPercentage": 0.123
+    },
+    {
+      "playId": "40191023581",
+      "homeWinPercentage": 0.123
+    },
+    {
+      "playId": "40191023582",
+      "homeWinPercentage": 0.123
+    },
+    {
+      "playId": "40191023585",
+      "homeWinPercentage": 0.123
+    },
+    {
+      "playId": "40191023586",
+      "homeWinPercentage": 0.123
+    },
+    {
+      "playId": "40191023587",
+      "homeWinPercentage": 0.112
+    },
+    {
+      "playId": "40191023589",
+      "homeWinPercentage": 0.101
+    },
+    {
+      "playId": "40191023590",
+      "homeWinPercentage": 0.094
+    },
+    {
+      "playId": "40191023591",
+      "homeWinPercentage": 0.102
+    },
+    {
+      "playId": "40191023592",
+      "homeWinPercentage": 0.123
+    },
+    {
+      "playId": "40191023594",
+      "homeWinPercentage": 0.113
+    },
+    {
+      "playId": "40191023595",
+      "homeWinPercentage": 0.106
+    },
+    {
+      "playId": "40191023596",
+      "homeWinPercentage": 0.103
+    },
+    {
+      "playId": "40191023597",
+      "homeWinPercentage": 0.093
+    },
+    {
+      "playId": "40191023599",
+      "homeWinPercentage": 0.104
+    },
+    {
+      "playId": "401910235101",
+      "homeWinPercentage": 0.113
+    },
+    {
+      "playId": "401910235102",
+      "homeWinPercentage": 0.116
+    },
+    {
+      "playId": "401910235103",
+      "homeWinPercentage": 0.108
+    },
+    {
+      "playId": "401910235104",
+      "homeWinPercentage": 0.116
+    },
+    {
+      "playId": "401910235105",
+      "homeWinPercentage": 0.135
+    },
+    {
+      "playId": "401910235107",
+      "homeWinPercentage": 0.139
+    },
+    {
+      "playId": "401910235111",
+      "homeWinPercentage": 0.139
+    },
+    {
+      "playId": "401910235112",
+      "homeWinPercentage": 0.139
+    },
+    {
+      "playId": "401910235113",
+      "homeWinPercentage": 0.139
+    },
+    {
+      "playId": "401910235114",
+      "homeWinPercentage": 0.128
+    },
+    {
+      "playId": "401910235115",
+      "homeWinPercentage": 0.116
+    },
+    {
+      "playId": "401910235117",
+      "homeWinPercentage": 0.108
+    },
+    {
+      "playId": "401910235118",
+      "homeWinPercentage": 0.106
+    },
+    {
+      "playId": "401910235119",
+      "homeWinPercentage": 0.117
+    },
+    {
+      "playId": "401910235121",
+      "homeWinPercentage": 0.136
+    },
+    {
+      "playId": "401910235123",
+      "homeWinPercentage": 0.139
+    },
+    {
+      "playId": "401910235126",
+      "homeWinPercentage": 0.139
+    },
+    {
+      "playId": "401910235127",
+      "homeWinPercentage": 0.139
+    },
+    {
+      "playId": "401910235128",
+      "homeWinPercentage": 0.129
+    },
+    {
+      "playId": "401910235129",
+      "homeWinPercentage": 0.106
+    },
+    {
+      "playId": "401910235131",
+      "homeWinPercentage": 0.096
+    },
+    {
+      "playId": "401910235133",
+      "homeWinPercentage": 0.096
+    },
+    {
+      "playId": "401910235134",
+      "homeWinPercentage": 0.087
+    },
+    {
+      "playId": "401910235135",
+      "homeWinPercentage": 0.08
+    },
+    {
+      "playId": "401910235136",
+      "homeWinPercentage": 0.078
+    },
+    {
+      "playId": "401910235137",
+      "homeWinPercentage": 0.085
+    },
+    {
+      "playId": "401910235138",
+      "homeWinPercentage": 0.078
+    },
+    {
+      "playId": "401910235139",
+      "homeWinPercentage": 0.066
+    },
+    {
+      "playId": "401910235141",
+      "homeWinPercentage": 0.064
+    },
+    {
+      "playId": "401910235142",
+      "homeWinPercentage": 0.071
+    },
+    {
+      "playId": "401910235143",
+      "homeWinPercentage": 0.079
+    },
+    {
+      "playId": "401910235144",
+      "homeWinPercentage": 0.095
+    },
+    {
+      "playId": "401910235147",
+      "homeWinPercentage": 0.095
+    },
+    {
+      "playId": "401910235148",
+      "homeWinPercentage": 0.089
+    },
+    {
+      "playId": "401910235149",
+      "homeWinPercentage": 0.079
+    },
+    {
+      "playId": "401910235150",
+      "homeWinPercentage": 0.071
+    },
+    {
+      "playId": "401910235152",
+      "homeWinPercentage": 0.075
+    },
+    {
+      "playId": "401910235155",
+      "homeWinPercentage": 0.075
+    },
+    {
+      "playId": "401910235156",
+      "homeWinPercentage": 0.075
+    },
+    {
+      "playId": "401910235160",
+      "homeWinPercentage": 0.075
+    },
+    {
+      "playId": "401910235161",
+      "homeWinPercentage": 0.075
+    },
+    {
+      "playId": "401910235162",
+      "homeWinPercentage": 0.075
+    },
+    {
+      "playId": "401910235164",
+      "homeWinPercentage": 0.073
+    },
+    {
+      "playId": "401910235165",
+      "homeWinPercentage": 0.071
+    },
+    {
+      "playId": "401910235168",
+      "homeWinPercentage": 0.056
+    },
+    {
+      "playId": "401910235170",
+      "homeWinPercentage": 0.063
+    },
+    {
+      "playId": "401910235171",
+      "homeWinPercentage": 0.07
+    },
+    {
+      "playId": "401910235173",
+      "homeWinPercentage": 0.07
+    },
+    {
+      "playId": "401910235174",
+      "homeWinPercentage": 0.056
+    },
+    {
+      "playId": "401910235176",
+      "homeWinPercentage": 0.08
+    },
+    {
+      "playId": "401910235178",
+      "homeWinPercentage": 0.072
+    },
+    {
+      "playId": "401910235179",
+      "homeWinPercentage": 0.063
+    },
+    {
+      "playId": "401910235181",
+      "homeWinPercentage": 0.083
+    },
+    {
+      "playId": "401910235182",
+      "homeWinPercentage": 0.091
+    },
+    {
+      "playId": "401910235183",
+      "homeWinPercentage": 0.081
+    },
+    {
+      "playId": "401910235185",
+      "homeWinPercentage": 0.082
+    },
+    {
+      "playId": "401910235188",
+      "homeWinPercentage": 0.082
+    },
+    {
+      "playId": "401910235189",
+      "homeWinPercentage": 0.072
+    },
+    {
+      "playId": "401910235191",
+      "homeWinPercentage": 0.064
+    },
+    {
+      "playId": "401910235193",
+      "homeWinPercentage": 0.057
+    },
+    {
+      "playId": "401910235195",
+      "homeWinPercentage": 0.057
+    },
+    {
+      "playId": "401910235196",
+      "homeWinPercentage": 0.05
+    },
+    {
+      "playId": "401910235198",
+      "homeWinPercentage": 0.057
+    },
+    {
+      "playId": "401910235200",
+      "homeWinPercentage": 0.057
+    },
+    {
+      "playId": "401910235201",
+      "homeWinPercentage": 0.052
+    },
+    {
+      "playId": "401910235202",
+      "homeWinPercentage": 0.051
+    },
+    {
+      "playId": "401910235203",
+      "homeWinPercentage": 0.056
+    },
+    {
+      "playId": "401910235204",
+      "homeWinPercentage": 0.057
+    },
+    {
+      "playId": "401910235205",
+      "homeWinPercentage": 0.052
+    },
+    {
+      "playId": "401910235206",
+      "homeWinPercentage": 0.051
+    },
+    {
+      "playId": "401910235207",
+      "homeWinPercentage": 0.051
+    },
+    {
+      "playId": "401910235211",
+      "homeWinPercentage": 0.051
+    },
+    {
+      "playId": "401910235212",
+      "homeWinPercentage": 0.051
+    },
+    {
+      "playId": "401910235213",
+      "homeWinPercentage": 0.056
+    },
+    {
+      "playId": "401910235214",
+      "homeWinPercentage": 0.058
+    },
+    {
+      "playId": "401910235215",
+      "homeWinPercentage": 0.053
+    },
+    {
+      "playId": "401910235216",
+      "homeWinPercentage": 0.051
+    },
+    {
+      "playId": "401910235221",
+      "homeWinPercentage": 0.058
+    },
+    {
+      "playId": "401910235223",
+      "homeWinPercentage": 0.058
+    },
+    {
+      "playId": "401910235226",
+      "homeWinPercentage": 0.058
+    },
+    {
+      "playId": "401910235227",
+      "homeWinPercentage": 0.058
+    },
+    {
+      "playId": "401910235228",
+      "homeWinPercentage": 0.065
+    },
+    {
+      "playId": "401910235229",
+      "homeWinPercentage": 0.065
+    },
+    {
+      "playId": "401910235231",
+      "homeWinPercentage": 0.065
+    },
+    {
+      "playId": "401910235234",
+      "homeWinPercentage": 0.065
+    },
+    {
+      "playId": "401910235235",
+      "homeWinPercentage": 0.065
+    },
+    {
+      "playId": "401910235236",
+      "homeWinPercentage": 0.072
+    },
+    {
+      "playId": "401910235237",
+      "homeWinPercentage": 0.074
+    },
+    {
+      "playId": "401910235238",
+      "homeWinPercentage": 0.068
+    },
+    {
+      "playId": "401910235239",
+      "homeWinPercentage": 0.074
+    },
+    {
+      "playId": "401910235241",
+      "homeWinPercentage": 0.084
+    },
+    {
+      "playId": "401910235242",
+      "homeWinPercentage": 0.075
+    },
+    {
+      "playId": "401910235244",
+      "homeWinPercentage": 0.068
+    },
+    {
+      "playId": "401910235245",
+      "homeWinPercentage": 0.065
+    },
+    {
+      "playId": "401910235246",
+      "homeWinPercentage": 0.051
+    },
+    {
+      "playId": "401910235247",
+      "homeWinPercentage": 0.045
+    },
+    {
+      "playId": "401910235249",
+      "homeWinPercentage": 0.039
+    },
+    {
+      "playId": "401910235251",
+      "homeWinPercentage": 0.039
+    },
+    {
+      "playId": "401910235252",
+      "homeWinPercentage": 0.034
+    },
+    {
+      "playId": "401910235253",
+      "homeWinPercentage": 0.033
+    },
+    {
+      "playId": "401910235254",
+      "homeWinPercentage": 0.027
+    },
+    {
+      "playId": "401910235256",
+      "homeWinPercentage": 0.03
+    },
+    {
+      "playId": "401910235257",
+      "homeWinPercentage": 0.033
+    },
+    {
+      "playId": "401910235260",
+      "homeWinPercentage": 0.033
+    },
+    {
+      "playId": "401910235261",
+      "homeWinPercentage": 0.033
+    },
+    {
+      "playId": "401910235262",
+      "homeWinPercentage": 0.039
+    },
+    {
+      "playId": "401910235263",
+      "homeWinPercentage": 0.039
+    },
+    {
+      "playId": "401910235264",
+      "homeWinPercentage": 0.045
+    },
+    {
+      "playId": "401910235266",
+      "homeWinPercentage": 0.049
+    },
+    {
+      "playId": "401910235267",
+      "homeWinPercentage": 0.051
+    },
+    {
+      "playId": "401910235270",
+      "homeWinPercentage": 0.056
+    },
+    {
+      "playId": "401910235272",
+      "homeWinPercentage": 0.065
+    },
+    {
+      "playId": "401910235274",
+      "homeWinPercentage": 0.065
+    },
+    {
+      "playId": "401910235275",
+      "homeWinPercentage": 0.058
+    },
+    {
+      "playId": "401910235276",
+      "homeWinPercentage": 0.045
+    },
+    {
+      "playId": "401910235278",
+      "homeWinPercentage": 0.058
+    },
+    {
+      "playId": "401910235280",
+      "homeWinPercentage": 0.065
+    },
+    {
+      "playId": "401910235281",
+      "homeWinPercentage": 0.068
+    },
+    {
+      "playId": "401910235282",
+      "homeWinPercentage": 0.087
+    },
+    {
+      "playId": "401910235283",
+      "homeWinPercentage": 0.096
+    },
+    {
+      "playId": "401910235284",
+      "homeWinPercentage": 0.088
+    },
+    {
+      "playId": "401910235285",
+      "homeWinPercentage": 0.072
+    },
+    {
+      "playId": "401910235287",
+      "homeWinPercentage": 0.07
+    },
+    {
+      "playId": "401910235289",
+      "homeWinPercentage": 0.07
+    },
+    {
+      "playId": "401910235290",
+      "homeWinPercentage": 0.077
+    },
+    {
+      "playId": "401910235291",
+      "homeWinPercentage": 0.068
+    },
+    {
+      "playId": "401910235293",
+      "homeWinPercentage": 0.075
+    },
+    {
+      "playId": "401910235294",
+      "homeWinPercentage": 0.078
+    },
+    {
+      "playId": "401910235295",
+      "homeWinPercentage": 0.07
+    },
+    {
+      "playId": "401910235296",
+      "homeWinPercentage": 0.078
+    },
+    {
+      "playId": "401910235297",
+      "homeWinPercentage": 0.068
+    },
+    {
+      "playId": "401910235299",
+      "homeWinPercentage": 0.058
+    },
+    {
+      "playId": "401910235301",
+      "homeWinPercentage": 0.072
+    },
+    {
+      "playId": "401910235303",
+      "homeWinPercentage": 0.074
+    },
+    {
+      "playId": "401910235306",
+      "homeWinPercentage": 0.074
+    },
+    {
+      "playId": "401910235307",
+      "homeWinPercentage": 0.074
+    },
+    {
+      "playId": "401910235309",
+      "homeWinPercentage": 0.074
+    },
+    {
+      "playId": "401910235310",
+      "homeWinPercentage": 0.068
+    },
+    {
+      "playId": "401910235311",
+      "homeWinPercentage": 0.055
+    },
+    {
+      "playId": "401910235313",
+      "homeWinPercentage": 0.053
+    },
+    {
+      "playId": "401910235314",
+      "homeWinPercentage": 0.067
+    },
+    {
+      "playId": "401910235315",
+      "homeWinPercentage": 0.067
+    },
+    {
+      "playId": "401910235316",
+      "homeWinPercentage": 0.076
+    },
+    {
+      "playId": "401910235318",
+      "homeWinPercentage": 0.086
+    },
+    {
+      "playId": "401910235319",
+      "homeWinPercentage": 0.089
+    },
+    {
+      "playId": "401910235320",
+      "homeWinPercentage": 0.08
+    },
+    {
+      "playId": "401910235321",
+      "homeWinPercentage": 0.077
+    },
+    {
+      "playId": "401910235322",
+      "homeWinPercentage": 0.067
+    },
+    {
+      "playId": "401910235323",
+      "homeWinPercentage": 0.06
+    },
+    {
+      "playId": "401910235324",
+      "homeWinPercentage": 0.058
+    },
+    {
+      "playId": "401910235325",
+      "homeWinPercentage": 0.066
+    },
+    {
+      "playId": "401910235326",
+      "homeWinPercentage": 0.06
+    },
+    {
+      "playId": "401910235328",
+      "homeWinPercentage": 0.064
+    },
+    {
+      "playId": "401910235330",
+      "homeWinPercentage": 0.064
+    },
+    {
+      "playId": "401910235332",
+      "homeWinPercentage": 0.058
+    },
+    {
+      "playId": "401910235334",
+      "homeWinPercentage": 0.051
+    },
+    {
+      "playId": "401910235336",
+      "homeWinPercentage": 0.044
+    },
+    {
+      "playId": "401910235337",
+      "homeWinPercentage": 0.042
+    },
+    {
+      "playId": "401910235339",
+      "homeWinPercentage": 0.048
+    },
+    {
+      "playId": "401910235340",
+      "homeWinPercentage": 0.051
+    },
+    {
+      "playId": "401910235342",
+      "homeWinPercentage": 0.044
+    },
+    {
+      "playId": "401910235343",
+      "homeWinPercentage": 0.042
+    },
+    {
+      "playId": "401910235344",
+      "homeWinPercentage": 0.033
+    },
+    {
+      "playId": "401910235346",
+      "homeWinPercentage": 0.032
+    },
+    {
+      "playId": "401910235347",
+      "homeWinPercentage": 0.035
+    },
+    {
+      "playId": "401910235348",
+      "homeWinPercentage": 0.031
+    },
+    {
+      "playId": "401910235349",
+      "homeWinPercentage": 0.03
+    },
+    {
+      "playId": "401910235350",
+      "homeWinPercentage": 0.021
+    },
+    {
+      "playId": "401910235352",
+      "homeWinPercentage": 0.018
+    },
+    {
+      "playId": "401910235353",
+      "homeWinPercentage": 0.017
+    },
+    {
+      "playId": "401910235354",
+      "homeWinPercentage": 0.011
+    },
+    {
+      "playId": "401910235356",
+      "homeWinPercentage": 0.011
+    },
+    {
+      "playId": "401910235358",
+      "homeWinPercentage": 0.011
+    },
+    {
+      "playId": "401910235360",
+      "homeWinPercentage": 0.009
+    },
+    {
+      "playId": "401910235361",
+      "homeWinPercentage": 0.009
+    },
+    {
+      "playId": "401910235362",
+      "homeWinPercentage": 0.007
+    },
+    {
+      "playId": "401910235363",
+      "homeWinPercentage": 0.006
+    },
+    {
+      "playId": "401910235364",
+      "homeWinPercentage": 0.005
+    },
+    {
+      "playId": "401910235366",
+      "homeWinPercentage": 0.006
+    },
+    {
+      "playId": "401910235367",
+      "homeWinPercentage": 0.006
+    },
+    {
+      "playId": "401910235368",
+      "homeWinPercentage": 0.005
+    },
+    {
+      "playId": "401910235369",
+      "homeWinPercentage": 0.006
+    },
+    {
+      "playId": "401910235372",
+      "homeWinPercentage": 0.005
+    },
+    {
+      "playId": "401910235373",
+      "homeWinPercentage": 0.005
+    },
+    {
+      "playId": "401910235374",
+      "homeWinPercentage": 0.003
+    },
+    {
+      "playId": "401910235376",
+      "homeWinPercentage": 0.003
+    },
+    {
+      "playId": "401910235377",
+      "homeWinPercentage": 0.004
+    },
+    {
+      "playId": "401910235378",
+      "homeWinPercentage": 0.005
+    },
+    {
+      "playId": "401910235382",
+      "homeWinPercentage": 0.005
+    },
+    {
+      "playId": "401910235383",
+      "homeWinPercentage": 0.005
+    },
+    {
+      "playId": "401910235385",
+      "homeWinPercentage": 0.005
+    },
+    {
+      "playId": "401910235386",
+      "homeWinPercentage": 0.003
+    },
+    {
+      "playId": "401910235388",
+      "homeWinPercentage": 0.002
+    },
+    {
+      "playId": "401910235390",
+      "homeWinPercentage": 0.003
+    },
+    {
+      "playId": "401910235391",
+      "homeWinPercentage": 0.002
+    },
+    {
+      "playId": "401910235392",
+      "homeWinPercentage": 0.002
+    },
+    {
+      "playId": "401910235394",
+      "homeWinPercentage": 0.003
+    },
+    {
+      "playId": "401910235396",
+      "homeWinPercentage": 0.003
+    },
+    {
+      "playId": "401910235398",
+      "homeWinPercentage": 0.002
+    },
+    {
+      "playId": "401910235400",
+      "homeWinPercentage": 0.004
+    },
+    {
+      "playId": "401910235401",
+      "homeWinPercentage": 0.004
+    },
+    {
+      "playId": "401910235402",
+      "homeWinPercentage": 0.007
+    },
+    {
+      "playId": "401910235404",
+      "homeWinPercentage": 0.007
+    },
+    {
+      "playId": "401910235407",
+      "homeWinPercentage": 0.007
+    },
+    {
+      "playId": "401910235408",
+      "homeWinPercentage": 0.007
+    },
+    {
+      "playId": "401910235409",
+      "homeWinPercentage": 0.006
+    },
+    {
+      "playId": "401910235410",
+      "homeWinPercentage": 0.007
+    },
+    {
+      "playId": "401910235411",
+      "homeWinPercentage": 0.005
+    },
+    {
+      "playId": "401910235412",
+      "homeWinPercentage": 0.004
+    },
+    {
+      "playId": "401910235414",
+      "homeWinPercentage": 0.003
+    },
+    {
+      "playId": "401910235416",
+      "homeWinPercentage": 0.003
+    },
+    {
+      "playId": "401910235417",
+      "homeWinPercentage": 0.004
+    },
+    {
+      "playId": "401910235418",
+      "homeWinPercentage": 0.005
+    },
+    {
+      "playId": "401910235419",
+      "homeWinPercentage": 0.008
+    },
+    {
+      "playId": "401910235421",
+      "homeWinPercentage": 0.007
+    },
+    {
+      "playId": "401910235422",
+      "homeWinPercentage": 0.008
+    },
+    {
+      "playId": "401910235423",
+      "homeWinPercentage": 0.007
+    },
+    {
+      "playId": "401910235424",
+      "homeWinPercentage": 0.005
+    },
+    {
+      "playId": "401910235425",
+      "homeWinPercentage": 0.004
+    },
+    {
+      "playId": "401910235427",
+      "homeWinPercentage": 0.005
+    },
+    {
+      "playId": "401910235429",
+      "homeWinPercentage": 0.004
+    },
+    {
+      "playId": "401910235431",
+      "homeWinPercentage": 0.003
+    },
+    {
+      "playId": "401910235433",
+      "homeWinPercentage": 0.004
+    },
+    {
+      "playId": "401910235435",
+      "homeWinPercentage": 0.004
+    },
+    {
+      "playId": "401910235437",
+      "homeWinPercentage": 0.004
+    },
+    {
+      "playId": "401910235438",
+      "homeWinPercentage": 0.003
+    },
+    {
+      "playId": "401910235439",
+      "homeWinPercentage": 0.002
+    },
+    {
+      "playId": "401910235440",
+      "homeWinPercentage": 0.002
+    },
+    {
+      "playId": "401910235441",
+      "homeWinPercentage": 0.002
+    },
+    {
+      "playId": "401910235442",
+      "homeWinPercentage": 0.002
+    },
+    {
+      "playId": "401910235443",
+      "homeWinPercentage": 0.002
+    },
+    {
+      "playId": "401910235444",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235446",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235448",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235451",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235452",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235453",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235454",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235455",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235457",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235458",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235459",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235461",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235462",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235463",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235464",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235466",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235469",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235470",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235471",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235472",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235473",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235474",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235475",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235477",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235480",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235481",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235482",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235483",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235484",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235485",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235487",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235492",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235494",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235496",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235498",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235500",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235501",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235502",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235503",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235504",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235505",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235507",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235512",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235513",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235514",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235515",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235517",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235518",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235519",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235520",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235521",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235522",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235524",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235526",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235528",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235529",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235530",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235532",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235534",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235535",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235538",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235539",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235540",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235541",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235547",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235548",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235549",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235552",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235553",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235556",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235558",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235560",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235561",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235562",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235563",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235564",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235566",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235569",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235570",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235571",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235573",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235576",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235578",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235579",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235580",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235581",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235582",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235583",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235585",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235586",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235587",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235588",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235589",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235592",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235595",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235596",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235597",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235598",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235599",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235600",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235601",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235603",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235604",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235605",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235607",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235608",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235610",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235611",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235612",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235613",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235614",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235615",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235616",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235618",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235619",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235620",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235622",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235623",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235624",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235626",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235629",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235630",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235632",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235633",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235634",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235635",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235636",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235638",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235639",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235640",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235642",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235643",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235644",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235648",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235649",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235650",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235651",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235652",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235653",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235654",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235656",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235657",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235658",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235659",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235660",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235662",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235665",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235666",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235667",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235669",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235670",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235671",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235673",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235674",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235675",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235676",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235678",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235679",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235681",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235682",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235683",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235684",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235685",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235686",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235687",
+      "homeWinPercentage": 0.001
+    },
+    {
+      "playId": "401910235688",
+      "homeWinPercentage": 0.0
+    },
+    {
+      "playId": "401910235689",
+      "homeWinPercentage": 0.0
+    }
+  ],
+  "boxscore": {
+    "players": [
+      {
+        "team": {
+          "abbreviation": "SA",
+          "id": "24"
+        },
+        "statistics": [
+          {
+            "labels": [
+              "MIN",
+              "PTS",
+              "FG",
+              "3PT",
+              "FT",
+              "REB",
+              "AST",
+              "TO",
+              "STL",
+              "BLK",
+              "OREB",
+              "DREB",
+              "PF",
+              "+/-"
+            ],
+            "athletes": [
+              {
+                "athlete": {
+                  "displayName": "Carter Bryant"
+                },
+                "stats": [
+                  "23",
+                  "10",
+                  "4-5",
+                  "1-2",
+                  "1-1",
+                  "5",
+                  "4",
+                  "1",
+                  "1",
+                  "1",
+                  "0",
+                  "5",
+                  "2",
+                  "+19"
+                ]
+              },
+              {
+                "athlete": {
+                  "displayName": "Victor Wembanyama"
+                },
+                "stats": [
+                  "28",
+                  "24",
+                  "9-19",
+                  "1-6",
+                  "5-5",
+                  "10",
+                  "1",
+                  "3",
+                  "2",
+                  "2",
+                  "2",
+                  "8",
+                  "1",
+                  "+22"
+                ]
+              },
+              {
+                "athlete": {
+                  "displayName": "Devin Vassell"
+                },
+                "stats": [
+                  "28",
+                  "19",
+                  "7-10",
+                  "3-5",
+                  "2-4",
+                  "1",
+                  "1",
+                  "0",
+                  "1",
+                  "0",
+                  "1",
+                  "0",
+                  "1",
+                  "+20"
+                ]
+              },
+              {
+                "athlete": {
+                  "displayName": "Dylan Harper"
+                },
+                "stats": [
+                  "32",
+                  "21",
+                  "7-12",
+                  "2-4",
+                  "5-8",
+                  "9",
+                  "12",
+                  "2",
+                  "1",
+                  "0",
+                  "1",
+                  "8",
+                  "2",
+                  "+23"
+                ]
+              },
+              {
+                "athlete": {
+                  "displayName": "Ja'Kobi Gillespie"
+                },
+                "stats": [
+                  "31",
+                  "10",
+                  "4-5",
+                  "2-3",
+                  "0-0",
+                  "4",
+                  "2",
+                  "0",
+                  "1",
+                  "0",
+                  "1",
+                  "3",
+                  "1",
+                  "+16"
+                ]
+              },
+              {
+                "athlete": {
+                  "displayName": "Tobias Harris"
+                },
+                "stats": [
+                  "18",
+                  "18",
+                  "7-12",
+                  "2-5",
+                  "2-2",
+                  "2",
+                  "2",
+                  "1",
+                  "1",
+                  "0",
+                  "1",
+                  "1",
+                  "2",
+                  "+11"
+                ]
+              },
+              {
+                "athlete": {
+                  "displayName": "Harrison Barnes"
+                },
+                "stats": [
+                  "20",
+                  "7",
+                  "1-6",
+                  "0-4",
+                  "5-5",
+                  "1",
+                  "1",
+                  "2",
+                  "1",
+                  "0",
+                  "1",
+                  "0",
+                  "0",
+                  "-3"
+                ]
+              },
+              {
+                "athlete": {
+                  "displayName": "David Jones Garcia"
+                },
+                "stats": [
+                  "16",
+                  "5",
+                  "2-7",
+                  "0-1",
+                  "1-2",
+                  "4",
+                  "2",
+                  "0",
+                  "2",
+                  "0",
+                  "1",
+                  "3",
+                  "2",
+                  "-7"
+                ]
+              },
+              {
+                "athlete": {
+                  "displayName": "Maliq Brown"
+                },
+                "stats": [
+                  "5",
+                  "0",
+                  "0-0",
+                  "0-0",
+                  "0-0",
+                  "0",
+                  "0",
+                  "0",
+                  "0",
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "-7"
+                ]
+              },
+              {
+                "athlete": {
+                  "displayName": "Luke Kornet"
+                },
+                "stats": [
+                  "13",
+                  "0",
+                  "0-0",
+                  "0-0",
+                  "0-0",
+                  "2",
+                  "2",
+                  "0",
+                  "0",
+                  "2",
+                  "0",
+                  "2",
+                  "1",
+                  "+6"
+                ]
+              },
+              {
+                "athlete": {
+                  "displayName": "Tarris Reed Jr."
+                },
+                "stats": [
+                  "7",
+                  "2",
+                  "1-4",
+                  "0-0",
+                  "0-0",
+                  "4",
+                  "0",
+                  "0",
+                  "0",
+                  "0",
+                  "2",
+                  "2",
+                  "0",
+                  "-9"
+                ]
+              },
+              {
+                "athlete": {
+                  "displayName": "Jordan McLaughlin"
+                },
+                "stats": [
+                  "19",
+                  "4",
+                  "2-4",
+                  "0-1",
+                  "0-0",
+                  "4",
+                  "4",
+                  "2",
+                  "1",
+                  "0",
+                  "1",
+                  "3",
+                  "2",
+                  "+4"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "team": {
+          "abbreviation": "WSH",
+          "id": "27"
+        },
+        "statistics": [
+          {
+            "labels": [
+              "MIN",
+              "PTS",
+              "FG",
+              "3PT",
+              "FT",
+              "REB",
+              "AST",
+              "TO",
+              "STL",
+              "BLK",
+              "OREB",
+              "DREB",
+              "PF",
+              "+/-"
+            ],
+            "athletes": [
+              {
+                "athlete": {
+                  "displayName": "AJ Dybantsa"
+                },
+                "stats": [
+                  "36",
+                  "23",
+                  "6-12",
+                  "0-3",
+                  "11-12",
+                  "8",
+                  "4",
+                  "4",
+                  "1",
+                  "0",
+                  "3",
+                  "5",
+                  "1",
+                  "-12"
+                ]
+              },
+              {
+                "athlete": {
+                  "displayName": "Alex Sarr"
+                },
+                "stats": [
+                  "26",
+                  "2",
+                  "1-4",
+                  "0-1",
+                  "0-0",
+                  "4",
+                  "1",
+                  "2",
+                  "2",
+                  "1",
+                  "2",
+                  "2",
+                  "2",
+                  "-29"
+                ]
+              },
+              {
+                "athlete": {
+                  "displayName": "Trae Young"
+                },
+                "stats": [
+                  "33",
+                  "14",
+                  "5-15",
+                  "1-9",
+                  "3-3",
+                  "3",
+                  "8",
+                  "4",
+                  "2",
+                  "0",
+                  "0",
+                  "3",
+                  "4",
+                  "-23"
+                ]
+              },
+              {
+                "athlete": {
+                  "displayName": "Bub Carrington"
+                },
+                "stats": [
+                  "23",
+                  "8",
+                  "3-7",
+                  "2-5",
+                  "0-0",
+                  "3",
+                  "2",
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "2",
+                  "1",
+                  "-19"
+                ]
+              },
+              {
+                "athlete": {
+                  "displayName": "Bilal Coulibaly"
+                },
+                "stats": [
+                  "29",
+                  "16",
+                  "6-15",
+                  "2-9",
+                  "2-2",
+                  "5",
+                  "3",
+                  "1",
+                  "2",
+                  "2",
+                  "1",
+                  "4",
+                  "3",
+                  "-10"
+                ]
+              },
+              {
+                "athlete": {
+                  "displayName": "Felix Okpara"
+                },
+                "stats": [
+                  "2",
+                  "2",
+                  "0-0",
+                  "0-0",
+                  "2-2",
+                  "0",
+                  "0",
+                  "0",
+                  "0",
+                  "0",
+                  "0",
+                  "0",
+                  "0",
+                  "+3"
+                ]
+              },
+              {
+                "athlete": {
+                  "displayName": "John Ukomadu"
+                },
+                "stats": [
+                  "21",
+                  "11",
+                  "3-8",
+                  "3-8",
+                  "2-2",
+                  "5",
+                  "0",
+                  "1",
+                  "0",
+                  "0",
+                  "1",
+                  "4",
+                  "4",
+                  "+2"
+                ]
+              },
+              {
+                "athlete": {
+                  "displayName": "Deandre Ayton"
+                },
+                "stats": [
+                  "20",
+                  "4",
+                  "2-3",
+                  "0-0",
+                  "0-0",
+                  "8",
+                  "2",
+                  "0",
+                  "0",
+                  "0",
+                  "2",
+                  "6",
+                  "2",
+                  "+7"
+                ]
+              },
+              {
+                "athlete": {
+                  "displayName": "Tre Mann"
+                },
+                "stats": [
+                  "22",
+                  "0",
+                  "0-6",
+                  "0-3",
+                  "0-0",
+                  "1",
+                  "3",
+                  "0",
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "2",
+                  "0"
+                ]
+              },
+              {
+                "athlete": {
+                  "displayName": "Tre Johnson"
+                },
+                "stats": [
+                  "29",
+                  "21",
+                  "8-13",
+                  "4-5",
+                  "1-1",
+                  "2",
+                  "2",
+                  "1",
+                  "0",
+                  "0",
+                  "0",
+                  "2",
+                  "1",
+                  "-14"
+                ]
+              },
+              {
+                "athlete": {
+                  "displayName": "Khris Middleton"
+                },
+                "stats": []
+              },
+              {
+                "athlete": {
+                  "displayName": "Kyshawn George"
+                },
+                "stats": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

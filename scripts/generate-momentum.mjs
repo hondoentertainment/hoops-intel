@@ -20,6 +20,10 @@ import {
   serializeMomentumModule,
   unavailableMomentum,
 } from "./lib/momentum-integrity.mjs";
+import {
+  deriveMomentumFromPlayByPlay,
+  parseEspnEventIndex,
+} from "./lib/momentum-from-pbp.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -55,6 +59,7 @@ export function parseMomentumGames(espnData) {
       }));
 
       return {
+        eventId: String(e.id ?? ""),
         status: done ? "final" : "scheduled",
         homeTeam: canonicalNbaAbbrev(home?.team?.abbreviation ?? ""),
         homeTeamFull: home?.team?.displayName ?? "",
@@ -206,10 +211,12 @@ async function main() {
 
   console.log("📡 Fetching ESPN scoreboard data...");
   let espnGames = null;
+  let espnEvents = [];
   let espnError = null;
   try {
     const espnData = await fetchESPN(slateEspnDate);
     espnGames = parseMomentumGames(espnData);
+    espnEvents = parseEspnEventIndex(espnData);
   } catch (err) {
     espnError = err.message;
     console.error("❌ ESPN fetch error:", err.message);
@@ -241,6 +248,39 @@ async function main() {
     );
     console.log("⚠  No completed games on this slate. Wrote unavailable momentum state.");
     process.exit(0);
+  }
+
+  const ciFast = process.env.HOOPS_CI_FAST === "1" || process.env.HOOPS_CI_FAST === "true";
+  const deterministicOnly =
+    ciFast ||
+    process.env.HOOPS_MOMENTUM_PBP === "1" ||
+    !process.env.ANTHROPIC_API_KEY?.trim();
+
+  async function writePlayByPlayFallback(reason) {
+    console.log(`📐 Deriving momentum from ESPN play-by-play (${reason})...`);
+    const derived = await deriveMomentumFromPlayByPlay({
+      finals: official.finals,
+      espnEvents,
+      slateEspnDate,
+      generatedDate,
+      displayDate: slateDisplayDate,
+    });
+    const filtered = filterMomentumAgainstFinals(derived, official.finals, {
+      generatedDate,
+      slateEspnDate,
+    });
+    writeMomentumFile(outPath, filtered);
+    if (filtered.unavailable || filtered.games.length === 0) {
+      console.log("⚠  Play-by-play produced no verified games. Wrote unavailable momentum state.");
+      return false;
+    }
+    console.log(`✅ Momentum Engine data written from play-by-play: ${outPath} (${filtered.games.length} verified games)`);
+    return true;
+  }
+
+  if (deterministicOnly) {
+    await writePlayByPlayFallback(ciFast ? "CI fast path skips the model" : "deterministic play-by-play requested");
+    return;
   }
 
   const pulseContext = readPulseContext();
@@ -278,38 +318,44 @@ async function main() {
   }
 
   const previous = readFileSync(outPath, "utf8");
-  const result = await writeGeneratedFile(outPath, generateOnce, { retries: 2 });
-  if (!result.ok) {
-    throw new Error(`momentumData.ts failed validation: ${result.reason}`);
-  }
-
-  let parsed;
+  let filtered = null;
   try {
-    parsed = parseGeneratedMomentum(readFileSync(outPath, "utf8"));
+    const result = await writeGeneratedFile(outPath, generateOnce, { retries: 2 });
+    if (!result.ok) {
+      throw new Error(`momentumData.ts failed validation: ${result.reason}`);
+    }
+
+    let parsed;
+    try {
+      parsed = parseGeneratedMomentum(readFileSync(outPath, "utf8"));
+    } catch (err) {
+      writeFileSync(outPath, previous, "utf8");
+      throw new Error(`momentumData.ts could not be parsed for finals check: ${err.message}`);
+    }
+
+    filtered = filterMomentumAgainstFinals(parsed, official.finals, {
+      generatedDate,
+      slateEspnDate,
+    });
+
+    if (filtered.dropped?.length) {
+      console.warn(
+        `⚠ Dropped ${filtered.dropped.length} momentum game(s) that did not match official finals: ${filtered.dropped
+          .map((game) => game.gameId)
+          .join(", ")}`,
+      );
+    }
   } catch (err) {
     writeFileSync(outPath, previous, "utf8");
-    throw new Error(`momentumData.ts could not be parsed for finals check: ${err.message}`);
+    console.warn(`⚠ Model momentum failed: ${err.message}`);
   }
 
-  const filtered = filterMomentumAgainstFinals(parsed, official.finals, {
-    generatedDate,
-    slateEspnDate,
-  });
-
-  if (filtered.dropped?.length) {
-    console.warn(
-      `⚠ Dropped ${filtered.dropped.length} momentum game(s) that did not match official finals: ${filtered.dropped
-        .map((game) => game.gameId)
-        .join(", ")}`,
-    );
-  }
-
-  writeMomentumFile(outPath, filtered);
-  if (filtered.unavailable || filtered.games.length === 0) {
-    console.log("⚠  No generated games matched the official finals. Wrote unavailable momentum state.");
+  if (!filtered || filtered.unavailable || filtered.games.length === 0) {
+    await writePlayByPlayFallback("no verified model games for this slate");
     return;
   }
 
+  writeMomentumFile(outPath, filtered);
   console.log(`✅ Momentum Engine data written to: ${outPath} (${filtered.games.length} verified games)`);
 }
 
