@@ -1,5 +1,5 @@
 import { canonicalizePlayerName, canonicalizeTeamCode, playerSlug } from "./identity";
-import { injuryUpdates } from "./pulseData";
+import { injuryUpdates } from "./pulseData.js";
 
 export interface InjuryFeedRow {
   player?: string;
@@ -154,4 +154,49 @@ export function dedupeInjuryRows<T extends InjuryFeedRow>(rows: readonly T[]): T
   return winners.sort((a, b) => a.index - b.index).map((entry) => entry.row);
 }
 
-export const deskInjuryUpdates = dedupeInjuryRows(injuryUpdates);
+export function deskInjuryRows() {
+  return dedupeInjuryRows(injuryUpdates);
+}
+
+export const deskInjuryUpdates = deskInjuryRows();
+
+function playersMatch(a: InjuryFeedRow, b: InjuryFeedRow): boolean {
+  const aKeys = new Set(identityKeys(a));
+  return identityKeys(b).some((key) => aKeys.has(key));
+}
+
+function withAsOf<T extends InjuryFeedRow>(row: T, asOf?: string): T {
+  if (row.updatedAt || row.date || row.asOf || !asOf) return row;
+  return { ...row, asOf };
+}
+
+/**
+ * Keep the primary availability list, but when a second source has a matching
+ * player, copy the more specific and more recent existing note onto that row.
+ */
+export function overlayCanonicalNotes<T extends InjuryFeedRow>(
+  primary: readonly T[],
+  secondary: readonly InjuryFeedRow[],
+  opts?: { primaryAsOf?: string; secondaryAsOf?: string },
+): T[] {
+  const uniquePrimary = dedupeInjuryRows(primary).map((row) => withAsOf(row, opts?.primaryAsOf));
+  const uniqueSecondary = dedupeInjuryRows(secondary).map((row) => withAsOf(row, opts?.secondaryAsOf));
+  return uniquePrimary.map((row) => {
+    const match = uniqueSecondary.find((other) => playersMatch(row, other));
+    if (!match) return row;
+    const winner = pickCanonicalInjuryRow(row, match, 0, 1);
+    const injury = String(winner.injury || winner.injuryType || row.injury || row.injuryType || "");
+    const timeline = String(
+      winner.timeline || winner.note || winner.shortComment || row.timeline || row.note || row.shortComment || "",
+    );
+    return {
+      ...row,
+      status: winner.status || row.status,
+      injury: injury || row.injury,
+      injuryType: injury || row.injuryType,
+      timeline: timeline || row.timeline,
+      note: timeline || row.note,
+      shortComment: timeline || row.shortComment,
+    };
+  });
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { injuryCounts } from "../lib/enhancedDesk";
-import { dedupeInjuryRows, pickCanonicalInjuryRow } from "../lib/injuryFeed";
+import { dedupeInjuryRows, overlayCanonicalNotes, pickCanonicalInjuryRow } from "../lib/injuryFeed";
 
 const DUPLICATE_FIXTURE = [
   {
@@ -69,6 +69,31 @@ describe("injury feed dedupe", () => {
     ]);
     expect(merged).toHaveLength(1);
     expect(merged[0]?.injury).toBe("Right knee stress reaction");
+  });
+
+  it("overlays the more specific morning note onto a live ESPN row for the same player", () => {
+    const merged = overlayCanonicalNotes(
+      [
+        {
+          id: "4433255",
+          player: "Chet Holmgren",
+          team: "OKC",
+          status: "Out",
+          injury: "Knee",
+          timeline: "Holmgren (knee) is out for Thursday's game against the Heat.",
+          updatedAt: "2026-12-30T23:29:00Z",
+        },
+      ],
+      DUPLICATE_FIXTURE,
+      { secondaryAsOf: "January 1, 2027" },
+    );
+    expect(merged).toHaveLength(1);
+    expect(merged[0]).toMatchObject({
+      player: "Chet Holmgren",
+      status: "Out",
+      injury: "Right knee stress reaction",
+      timeline: "No timetable; Thunder managing his absence with Hartenstein and Mara.",
+    });
   });
 
   it("counts header statuses from the deduped list", () => {

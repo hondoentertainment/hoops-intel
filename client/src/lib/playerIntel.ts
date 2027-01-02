@@ -1,6 +1,6 @@
 import { archiveEditions } from "./archiveData.js";
-import { gameResults, gamePreviews, pulseEdition, pulseIndex, statLeaders } from "./pulseData.js";
-import { deskInjuryUpdates } from "./injuryFeed.js";
+import { gameResults, gamePreviews, injuryUpdates, pulseEdition, pulseIndex, statLeaders } from "./pulseData.js";
+import { dedupeInjuryRows } from "./injuryFeed.js";
 import { playoffMovers, playoffSeries } from "./playoffData.js";
 import { sentimentData } from "./sentimentData.js";
 import { getAllPlayers } from "./searchUtils.js";
@@ -87,7 +87,7 @@ export function findPlayerBySlug(slug: string) {
 /** Injury-wire row from today's edition only — never invents availability. */
 export function findPlayerInjury(name: string) {
   const canonical = canonicalizePlayerName(name);
-  return deskInjuryUpdates.find((i: any) => canonicalizePlayerName(i.player) === canonical) ?? null;
+  return dedupeInjuryRows(injuryUpdates).find((i) => canonicalizePlayerName(i.player) === canonical) ?? null;
 }
 
 function opponentFor(series: any, team: string) {
@@ -103,7 +103,7 @@ export function getPlayerIntelBySlug(slug: string): PlayerIntelResponse | null {
   const playerName = canonicalizePlayerName(player.name);
   const matchesPlayer = (name: string) => canonicalizePlayerName(name) === playerName;
   const pulse = pulseIndex.find((p: any) => matchesPlayer(p.player));
-  const injury = deskInjuryUpdates.find((i: any) => matchesPlayer(i.player));
+  const injury = dedupeInjuryRows(injuryUpdates).find((i: any) => matchesPlayer(i.player));
   const onDesk = Boolean(pulse || injury);
   const sentiment = onDesk
     ? sentimentData.playerSentiments?.find((s) => matchesPlayer(s.player))

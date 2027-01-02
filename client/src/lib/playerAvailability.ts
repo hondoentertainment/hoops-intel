@@ -8,8 +8,8 @@ import {
   type PlayerHealthPayload,
   type PlayerHealthPlayer,
 } from "./playerHealth";
-import { pulseEdition } from "./pulseData";
-import { dedupeInjuryRows } from "./injuryFeed";
+import { injuryUpdates, pulseEdition } from "./pulseData";
+import { dedupeInjuryRows, overlayCanonicalNotes } from "./injuryFeed";
 
 /** Copy when the morning injury wire exists and this desk player is absent from it. */
 export const CLEAR_AVAILABILITY_LABEL = "Healthy / no injury listed";
@@ -192,7 +192,29 @@ export function resolvePlayerAvailability(input: {
   if (input.liveLoading && !input.live) return null;
   if (input.live && !input.liveFailed) {
     const hit = findLiveHealthPlayer(input.live, input);
-    if (hit && isListedStatus(hit.status)) return listedFromLive(hit, input.live);
+    if (hit && isListedStatus(hit.status)) {
+      const listed = listedFromLive(hit, input.live);
+      const merged = overlayCanonicalNotes(
+        [{
+          id: hit.id,
+          player: hit.name,
+          team: hit.teamAbbr,
+          status: hit.status,
+          injury: listed.injury,
+          timeline: listed.note || listed.timeline,
+          note: listed.note,
+          updatedAt: input.live.updatedAt,
+        }],
+        injuryUpdates,
+        { secondaryAsOf: pulseEdition.date },
+      )[0];
+      return {
+        ...listed,
+        injury: merged?.injury || listed.injury,
+        timeline: merged?.timeline || listed.timeline,
+        note: merged?.note || listed.note,
+      };
+    }
     if (hit && !playerHealthInjuryFeedIncomplete(input.live)) return clearFromLive(hit, input.live);
   }
   return fromMorningWire(input.name, input.onLiveDesk, input.team);
@@ -232,7 +254,11 @@ export function resolveTeamInjuries(input: {
 }): { rows: ListedAvailabilityRow[]; source: AvailabilitySource; sourceLabel: string; healthHref: string } {
   const healthHref = playerHealthHref({ team: input.team });
   if (input.live && !input.liveFailed) {
-    const rows = listedPlayersFromHealth(input.live, input.team);
+    const rows = overlayCanonicalNotes(
+      listedPlayersFromHealth(input.live, input.team),
+      input.morning,
+      { primaryAsOf: input.live.updatedAt, secondaryAsOf: pulseEdition.date },
+    );
     if (!playerHealthInjuryFeedIncomplete(input.live) || rows.length > 0) {
       return {
         rows,
@@ -270,7 +296,11 @@ export function resolveGameInjuries(input: {
   const healthHref = playerHealthHref({ game: input.gameId });
   if (input.live && !input.liveFailed) {
     const teams = new Set([canonicalTeam(input.away), canonicalTeam(input.home)]);
-    const rows = listedPlayersFromHealth(input.live).filter((row) => teams.has(canonicalTeam(row.team)));
+    const rows = overlayCanonicalNotes(
+      listedPlayersFromHealth(input.live).filter((row) => teams.has(canonicalTeam(row.team))),
+      input.morning,
+      { primaryAsOf: input.live.updatedAt, secondaryAsOf: pulseEdition.date },
+    );
     if (!playerHealthInjuryFeedIncomplete(input.live) || rows.length > 0) {
       return {
         rows,
@@ -294,5 +324,74 @@ export function resolveGameInjuries(input: {
     source: "morning-wire",
     sourceLabel: MORNING_WIRE_LABEL,
     healthHref,
+  };
+}
+
+function overlayHealthPlayer(player: PlayerHealthPlayer, updatedAt: string): PlayerHealthPlayer {
+  if (!isListedStatus(player.status)) return player;
+  const merged = overlayCanonicalNotes(
+    [{
+      id: player.id,
+      player: player.name,
+      team: player.teamAbbr,
+      status: player.status,
+      injury: player.injuryType || undefined,
+      injuryType: player.injuryType,
+      timeline: player.shortComment || undefined,
+      shortComment: player.shortComment,
+      updatedAt,
+    }],
+    injuryUpdates,
+    { secondaryAsOf: pulseEdition.date },
+  )[0];
+  if (!merged) return player;
+  return {
+    ...player,
+    status: (merged.status as PlayerHealthPlayer["status"]) || player.status,
+    injuryType: merged.injuryType || merged.injury || player.injuryType,
+    shortComment: merged.shortComment || merged.timeline || player.shortComment,
+  };
+}
+
+function remapHealthSide(
+  side: PlayerHealthPayload["games"][number]["away"],
+  byId: Map<string, PlayerHealthPlayer>,
+): PlayerHealthPayload["games"][number]["away"] {
+  const listedPlayers = side.listedPlayers.map((player) => byId.get(player.id) ?? player);
+  const healthyPlayers = side.healthyPlayers.map((player) => byId.get(player.id) ?? player);
+  return {
+    ...side,
+    listedPlayers,
+    healthyPlayers,
+    injuredCount: listedPlayers.length,
+    healthyCount: healthyPlayers.length,
+    outCount: listedPlayers.filter((player) => player.status === "Out").length,
+    dtdCount: listedPlayers.filter((player) => player.status !== "Out").length,
+  };
+}
+
+/** Apply the morning-wire merge so player-health, injuries, team, and game desks share one note. */
+export function canonicalizePlayerHealthPayload(payload: PlayerHealthPayload): PlayerHealthPayload {
+  const players = payload.players.map((player) => overlayHealthPlayer(player, payload.updatedAt));
+  const byId = new Map(players.map((player) => [player.id, player]));
+  const listed = players.filter((player) => isListedStatus(player.status));
+  return {
+    ...payload,
+    players,
+    games: payload.games.map((game) => ({
+      ...game,
+      away: remapHealthSide(game.away, byId),
+      home: remapHealthSide(game.home, byId),
+    })),
+    summary: {
+      ...payload.summary,
+      listed: listed.length,
+      out: listed.filter((player) => player.status === "Out").length,
+      injuryTypeCounts: listed.reduce<Record<string, number>>((counts, player) => {
+        const key = String(player.injuryType ?? "").trim();
+        if (key) counts[key] = (counts[key] ?? 0) + 1;
+        return counts;
+      }, {}),
+    },
   };
 }
