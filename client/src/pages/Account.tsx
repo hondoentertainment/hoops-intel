@@ -573,7 +573,6 @@ export default function Account() {
   useEffect(() => {
     let active = true;
     const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), ACCOUNT_CHECK_TIMEOUT_MS);
 
     const settleComingSoon = () => {
       if (!active) return;
@@ -597,13 +596,15 @@ export default function Account() {
           settleComingSoon();
           return;
         }
+        const tokenAtLookup = getStoredAuthToken();
         let sessionUser: User | null = null;
         try {
-          sessionUser = await withTimeout(readSessionUser(), ACCOUNT_CHECK_TIMEOUT_MS, controller.signal);
+          sessionUser = await withTimeout(readSessionUser(), ACCOUNT_CHECK_TIMEOUT_MS);
         } catch {
           sessionUser = null;
         }
         if (!active) return;
+        if (getStoredAuthToken() !== tokenAtLookup) return;
         if (sessionUser && getStoredAuthToken()) {
           setUser(sessionUser);
           setView("signed-in");
@@ -614,13 +615,10 @@ export default function Account() {
       } catch {
         settleComingSoon();
       }
-    })().finally(() => {
-      window.clearTimeout(timer);
-    });
+    })();
 
     return () => {
       active = false;
-      window.clearTimeout(timer);
       controller.abort();
     };
   }, []);

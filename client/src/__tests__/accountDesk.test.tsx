@@ -129,6 +129,41 @@ describe("Account desk gate", () => {
     expect(screen.queryByRole("heading", { name: "Sign in to manage your desk" })).toBeNull();
   });
 
+  it("keeps a signed-in desk when readiness is slow and the session lookup still succeeds", async () => {
+    localStorage.setItem("hoops-intel-auth-token", "live-token");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes("/api/ops-readiness")) {
+          await new Promise((resolve) => setTimeout(resolve, 1800));
+          return jsonResponse({ supabase: { serverReady: true }, stripe: { checkoutReady: false } });
+        }
+        if (url.includes("/auth/v1/user")) {
+          await new Promise((resolve) => setTimeout(resolve, 1200));
+          return jsonResponse({
+            id: "user-1",
+            email: "desk@hoopsintel.net",
+            created_at: "2026-01-01",
+          });
+        }
+        return jsonResponse([]);
+      }),
+    );
+    const { Account, wrap } = await loadDesk(true);
+    render(wrap(<Account />));
+
+    await waitFor(
+      () => {
+        expect(screen.getByRole("heading", { name: "Settings & billing" })).toBeInTheDocument();
+      },
+      { timeout: 4000 },
+    );
+    expect(screen.getByText("desk@hoopsintel.net")).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Sign in to manage your desk" })).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Loading your desk" })).toBeNull();
+  });
+
   it("falls back after a hung readiness check times out", async () => {
     vi.useFakeTimers();
     stubOpsFetch((_url, init) => {
