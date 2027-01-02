@@ -1,4 +1,5 @@
-import { injuryUpdates, pulseIndex } from "./pulseData";
+import { pulseIndex } from "./pulseData";
+import { deskInjuryUpdates } from "./injuryFeed";
 import { canonicalizePlayerName, playerSlug } from "./identity";
 import { getPlayerRosterStatus, type RosterStatus } from "./playerRosterStatus";
 import { getAllPlayers } from "./searchUtils";
@@ -33,7 +34,7 @@ export function listBrowsePlayers(): BrowsePlayer[] {
   );
 
   const injuryByName = new Map(
-    (injuryUpdates as Array<{ player: string; status: string; injury: string }>).map((row) => [
+    (deskInjuryUpdates as Array<{ player: string; status: string; injury: string }>).map((row) => [
       canonicalizePlayerName(row.player),
       row,
     ]),

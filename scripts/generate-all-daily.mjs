@@ -55,9 +55,11 @@ function isBackfillMode() {
   return process.env.HOOPS_BACKFILL === "1" || process.env.HOOPS_BACKFILL === "true";
 }
 
-/** CI fast path: edition + feed only — skips slow secondary AI scripts that exceed job timeout. */
+/** CI fast path: edition + feed, plus deterministic momentum from ESPN play-by-play.
+ * Slow secondary AI scripts stay skipped so the morning job stays inside timeout. */
 const CI_ESSENTIAL_SCRIPTS = new Set([
   "generate-edition.mjs",
+  "generate-momentum.mjs",
   "generate-rss.mjs",
   "generate-sitemap.mjs",
 ]);
@@ -80,7 +82,7 @@ async function main() {
   if (backfill) {
     console.log("   Mode: backfill (edition + archive + RSS/sitemap only)\n");
   } else if (ciFast) {
-    console.log("   Mode: CI fast (edition + RSS/sitemap only)\n");
+    console.log("   Mode: CI fast (edition + play-by-play momentum + RSS/sitemap)\n");
   } else {
     console.log("   Preflight: playoff series from ESPN scoreboards…\n");
   }

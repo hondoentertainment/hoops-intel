@@ -16,6 +16,7 @@ import RouteErrorBoundary from "./components/RouteErrorBoundary";
 import SpaNavigator from "./components/SpaNavigator";
 import { incrementVisitCount } from "./lib/visitCount";
 import { syncEngagementBadges } from "./lib/badgeChecks";
+import { useMobileTabbarFoldClear } from "./hooks/useMobileTabbarFoldClear";
 
 import {
   About,
@@ -173,6 +174,7 @@ export default function App() {
   }, []);
 
   const chromeless = location.startsWith("/embed/");
+  useMobileTabbarFoldClear(location, chromeless);
 
   return (
     <ThemeProvider switchable={true}>

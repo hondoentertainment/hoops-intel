@@ -25,6 +25,9 @@ test("trivia streak desk answers today's question once", async ({ page }) => {
   const option = page.getByRole("button", { name: /^A\b/ });
   const box = await option.boundingBox();
   expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+  const lock = await page.getByText("One answer. It locks for this question.").boundingBox();
+  const sync = await page.getByTestId("trivia-sync-status").boundingBox();
+  expect(sync!.y).toBeGreaterThan(lock!.y);
   await option.click();
   await expect(page.getByRole("status")).toBeVisible();
   await expect(option).toBeDisabled();

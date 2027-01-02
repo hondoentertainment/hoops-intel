@@ -2,36 +2,36 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
-    <loc>https://hoopsintel.net/edition/2026-12-27</loc>
+    <loc>https://hoopsintel.net/edition/2027-01-02</loc>
     <news:news>
       <news:publication>
         <news:name>Hoops Intel</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-27</news:publication_date>
-      <news:title>Flagg Drops 41-15 to Torch Suns · Memphis Routs Clippers by 22 · Wizards Upset Portland</news:title>
+      <news:publication_date>2027-01-02</news:publication_date>
+      <news:title>Spurs Demolish Wizards as Harper Posts 21-9-12, Celtics Roll Utah Behind George&apos;s 33, Murray-Boyles Erupts for 28 PTS &amp; 9 STL in Toronto Blowout</news:title>
     </news:news>
   </url>
   <url>
-    <loc>https://hoopsintel.net/edition/2026-12-26</loc>
+    <loc>https://hoopsintel.net/edition/2027-01-01</loc>
     <news:news>
       <news:publication>
         <news:name>Hoops Intel</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-26</news:publication_date>
-      <news:title>Wembanyama&apos;s 41-Point Christmas Masterpiece Silences MSG</news:title>
+      <news:publication_date>2027-01-01</news:publication_date>
+      <news:title>Shai and the Thunder Hold Off Giannis and the Heat on New Year&apos;s Eve</news:title>
     </news:news>
   </url>
   <url>
-    <loc>https://hoopsintel.net/edition/2026-12-25</loc>
+    <loc>https://hoopsintel.net/edition/2026-12-31</loc>
     <news:news>
       <news:publication>
         <news:name>Hoops Intel</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-25</news:publication_date>
-      <news:title>NBA Christmas Day: Five Marquee Matchups Light Up the Holiday</news:title>
+      <news:publication_date>2026-12-31</news:publication_date>
+      <news:title>Booker and Bridges Torch Philly as Suns Hold Off 76ers</news:title>
     </news:news>
   </url>
 </urlset>

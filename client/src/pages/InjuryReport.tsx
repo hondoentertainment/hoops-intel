@@ -6,7 +6,8 @@ import { matchesPlayerQuery, readQueryParam } from "../lib/playerToolLinks";
 import { editionContextDeskLabel, isOffseasonDesk, liveWireMonthGateClosed } from "../lib/deskMode";
 import { deskStaleNote, lastUpdatedStamp } from "../lib/dataTrust";
 import { injuryCounts } from "../lib/enhancedDesk";
-import { injuryUpdates, fantasyAlerts, pulseEdition, pulseIndex } from "../lib/pulseData";
+import { deskInjuryUpdates, overlayCanonicalNotes } from "../lib/injuryFeed";
+import { fantasyAlerts, pulseEdition, pulseIndex } from "../lib/pulseData";
 import { slugify } from "../lib/searchUtils";
 import TeamLogo from "../components/TeamLogo";
 import { listedPlayersFromHealth, MORNING_WIRE_LABEL, playerHealthHref, playerHealthInjuryFeedIncomplete } from "../lib/playerAvailability";
@@ -86,7 +87,7 @@ const fantasyActionForPlayer = (playerName: string): { action: string; color: st
 };
 
 // Who steps up — look for matching player in pulseIndex or fantasyAlerts
-const replacementInfo = (injury: (typeof injuryUpdates)[0]): { name: string; role: string } | null => {
+const replacementInfo = (injury: (typeof deskInjuryUpdates)[0]): { name: string; role: string } | null => {
   // Check fantasyAlerts for replacement players on the same team
   const teamAlert = fantasyAlerts.find(
     (a) =>
@@ -121,7 +122,7 @@ const replacementInfo = (injury: (typeof injuryUpdates)[0]): { name: string; rol
 // INJURY CARD
 // ═══════════════════════════════════════════════════════════
 
-function InjuryCard({ injury }: { injury: (typeof injuryUpdates)[0] }) {
+function InjuryCard({ injury }: { injury: (typeof deskInjuryUpdates)[0] }) {
   const ss = statusStyles(injury.status);
   const rating = impactRating(injury.impact);
   const barColor = impactBarColor(rating);
@@ -294,29 +295,37 @@ function FilterButton({
 function formatLiveStamp(iso: string): string {
   const parsed = new Date(iso);
   if (Number.isNaN(parsed.getTime())) return iso;
-  return parsed.toLocaleString("en-US", {
+  // Fixed zone: the prerendered stamp has to match what the browser hydrates.
+  const stamp = parsed.toLocaleString("en-US", {
+    timeZone: "America/New_York",
     month: "short",
     day: "numeric",
     hour: "numeric",
     minute: "2-digit",
   });
+  return `${stamp.replace(/\s/g, " ")} ET`;
 }
 
 export default function InjuryReport() {
   const health = usePlayerHealth();
   const incompleteFeed = playerHealthInjuryFeedIncomplete(health.data);
-  const liveListed = health.data && !health.error ? listedPlayersFromHealth(health.data) : [];
+  const liveListed = health.data && !health.error
+    ? overlayCanonicalNotes(listedPlayersFromHealth(health.data), deskInjuryUpdates, {
+        primaryAsOf: health.data.updatedAt,
+        secondaryAsOf: pulseEdition.date,
+      })
+    : [];
   const liveReady = Boolean(health.data) && !health.error && (!incompleteFeed || liveListed.length > 0);
   const [club, setClub] = useState("all");
   const [statusFilter, setStatusFilter] = useState<"all" | "out" | "dtd">("all");
   const tallies = injuryCounts();
   const liveRows = liveReady ? liveListed : [];
   const clubs = useMemo(() => {
-    const source = liveReady ? liveRows.map((row) => row.team) : injuryUpdates.map((row) => row.team);
+    const source = liveReady ? liveRows.map((row) => row.team) : deskInjuryUpdates.map((row) => row.team);
     return ["all", ...Array.from(new Set(source)).sort()];
   }, [liveReady, liveRows]);
   const playerQuery = readQueryParam("player") || readQueryParam("q");
-  const morningRows = injuryUpdates.filter((injury) => {
+  const morningRows = deskInjuryUpdates.filter((injury) => {
     if (club !== "all" && injury.team !== club) return false;
     if (playerQuery && !matchesPlayerQuery(playerQuery, injury.player)) return false;
     return true;
@@ -448,28 +457,7 @@ export default function InjuryReport() {
           </a>
         </div>
 
-        {liveReady && injuryUpdates.length > 0 ? (
-          <section className="enhanced-card p-4" data-testid="injuries-editorial-highlights">
-            <div className="section-label mb-2">Morning wire highlights</div>
-            <p className="text-sm mb-3" style={{ color: "var(--hi-muted,#686359)" }}>
-              Editorial notes from this morning's edition. Live ESPN statuses below are the current availability.
-            </p>
-            <ul className="list-none m-0 p-0 flex flex-col gap-2">
-              {injuryUpdates.map((injury) => (
-                <li key={`${injury.player}-${injury.team}`}>
-                  <a href={`/player/${slugify(injury.player)}`} className="min-h-11 inline-flex flex-col justify-center">
-                    <span className="text-sm font-semibold hi-title">{injury.player} · {injury.team}</span>
-                    <span className="text-sm" style={{ color: "var(--hi-muted,#686359)" }}>
-                      {injury.status} · {injury.injury}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
-
-        {!liveReady && injuryUpdates.length === 0 ? (
+        {!liveReady && deskInjuryUpdates.length === 0 ? (
           <CampDeskEmpty
             title={wireHeld ? "Injury wire is last-known only" : "No injury tags on this edition"}
             body={

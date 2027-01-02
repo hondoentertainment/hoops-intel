@@ -11,6 +11,7 @@ import { substantivePulsePlayerSlugs } from "./generate-sitemap.mjs";
 import { PULSE_ONLY_PLAYER_SLUGS } from "./lib/player-substantive.mjs";
 import { THIN_PLAYER_SHELLS } from "./lib/thin-player-shells.mjs";
 import { extractLiveEdition } from "./generate-rss.mjs";
+import { labelShowsYearAfterEdition } from "../shared/weekLabel.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -283,6 +284,15 @@ try {
   if (wolvesHtml.includes("Checking the ESPN schedule for the season arc.")) {
     fail("/team/min prerender still says Checking the ESPN schedule for the season arc.");
   }
+  const injuries = await fetch(`http://127.0.0.1:${port}/injuries`);
+  const injuriesHtml = await injuries.text();
+  if (injuries.status !== 200) fail(`/injuries returned ${injuries.status}`);
+  if (injuriesHtml.includes("Checking live ESPN availability")) {
+    fail("/injuries prerender still says Checking live ESPN availability");
+  }
+  if (!injuriesHtml.includes("Live ESPN · ") && !injuriesHtml.includes('data-testid="injuries-morning-wire-note"')) {
+    fail("/injuries prerender must include the live ESPN list or the morning-wire fallback");
+  }
   const standings = await fetch(`http://127.0.0.1:${port}/standings`);
   const standingsHtml = await standings.text();
   if (standings.status !== 200) fail(`/standings returned ${standings.status}`);
@@ -310,6 +320,23 @@ try {
     }
     if (!/Next update: [A-Z][a-z]{2} \d{1,2}/.test(weeklyHtml)) {
       fail(`${path} prerender is missing the next weekly update date`);
+    }
+    if (path === "/trade-value" || path === "/community-pulse") {
+      const editionDate = pulseFileForRecords.match(/date:"([^"]+)"/)?.[1] ?? "";
+      const headerBits = [
+        weeklyHtml.match(/Updated [^<]+/)?.[0] ?? "",
+        weeklyHtml.match(/Week of [^<·]+/)?.[0] ?? "",
+        decodeHtml(weeklyHtml),
+      ];
+      if (!editionDate) fail(`${path} prerender check could not read the edition date`);
+      for (const bit of headerBits) {
+        if (bit && labelShowsYearAfterEdition(bit, editionDate)) {
+          fail(`${path} prerender shows a year later than the edition date ${editionDate}`);
+        }
+      }
+      if (/December 28, 2027/.test(weeklyHtml) || /December 28–3, 2027/.test(weeklyHtml)) {
+        fail(`${path} prerender still shows the year-rollover snapshot header`);
+      }
     }
     if (path === "/community-pulse") {
       const liveSasRecord = liveStandingsRecord(weeklyHtml, "SAS");

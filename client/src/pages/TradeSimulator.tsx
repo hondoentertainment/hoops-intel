@@ -3,6 +3,7 @@
 
 import { useState, useMemo } from "react";
 import { tradeSimData, type TradeProposal, type TradeablePlayer } from "../lib/tradeSimData";
+import { weeklyUpdatedDate } from "../lib/weeklySnapshot";
 import ToolPageLayout from "../components/ToolPageLayout";
 import { SeasonChip, StatusPill } from "../components/enhanced/EnhancedUi";
 import TeamLogo from "../components/TeamLogo";
@@ -833,7 +834,8 @@ function HottestNames({ hottest }: { hottest: { player: string; team: string; re
 // ═══════════════════════════════════════════════════════════
 
 export default function TradeSimulator() {
-  const { generatedDate, players, featuredTrades, hottest } = tradeSimData;
+  const { generatedDate: storedGeneratedDate, players, featuredTrades, hottest } = tradeSimData;
+  const generatedDate = weeklyUpdatedDate(storedGeneratedDate);
 
   return (
     <ToolPageLayout

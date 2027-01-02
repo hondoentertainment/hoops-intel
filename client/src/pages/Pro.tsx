@@ -9,13 +9,23 @@ import ToolPageLayout from "../components/ToolPageLayout";
 import AuthModal from "../components/AuthModal";
 import { GuestNotice, SignedInNextNotice } from "../components/GuestNotice";
 import { lastUpdatedStamp } from "../lib/dataTrust";
-import { hasLocalAuthToken } from "../lib/guestAuth";
+import { AUTH_CHANGE_EVENT, hasLocalAuthToken } from "../lib/guestAuth";
 import { comingSoonCopy, publicFeatureError } from "../lib/comingSoon";
+import { isSupabaseConfigured } from "../lib/supabaseClient";
 import MobilePro from "../components/mobile/MobilePro";
 
 type OpsStripe = { checkoutReady?: boolean; webhookReady?: boolean };
+type OpsReadiness = { stripe?: OpsStripe };
 
 const OPS_READINESS_TIMEOUT_MS = 2000;
+const FREE_PULSE_HREF = "/pulse";
+const FREE_PULSE_LABEL = "Explore the free Pulse Index";
+const CHECKOUT_CLOSED_NOTE = "Checkout isn’t open yet — nothing is charged from this page.";
+
+function closedCheckoutCta(accountsReady: boolean, signedIn: boolean): { href: string; label: string } {
+  if (!accountsReady) return { href: FREE_PULSE_HREF, label: FREE_PULSE_LABEL };
+  return { href: "/account", label: signedIn ? "Go to account" : "Create an account" };
+}
 
 function getStoredAuthToken(): string | null {
   if (typeof localStorage === "undefined") return null;
@@ -67,6 +77,8 @@ function PlanCard({
   cadence,
   highlighted,
   checkoutReady,
+  fallbackHref,
+  fallbackLabel,
   onSelect,
   loading,
   disabled,
@@ -76,11 +88,13 @@ function PlanCard({
   cadence: string;
   highlighted?: boolean;
   checkoutReady: boolean;
+  fallbackHref: string;
+  fallbackLabel: string;
   onSelect: () => void;
   loading: boolean;
   disabled: boolean;
 }) {
-  const blocked = loading || disabled || !checkoutReady;
+  const blocked = loading || disabled;
   const livePrimary = Boolean(highlighted && checkoutReady && !blocked);
   return (
     <div
@@ -106,27 +120,34 @@ function PlanCard({
       <p className="text-xs" style={{ color: "var(--hi-muted,#686359)", marginBottom: 8 }}>
         Cancel anytime. Refunds honored in the first 7 days.
       </p>
-      <button
-        type="button"
-        onClick={onSelect}
-        disabled={blocked}
-        className={livePrimary ? "hi-pill-primary" : "hi-pill"}
-        style={{
-          cursor: blocked ? "not-allowed" : "pointer",
-          minHeight: 44,
-          width: "100%",
-          padding: "12px 16px",
-          ...(blocked
-            ? {
-                background: "var(--hi-surface-2,#EFECE4)",
-                color: "var(--hi-text,#14120B)",
-                borderColor: "var(--hi-control-border,#827C70)",
-              }
-            : {}),
-        }}
-      >
-        {loading ? "OPENING CHECKOUT..." : checkoutReady ? `GO PRO ${cadence.toUpperCase()}` : "CHECKOUT NOT OPEN YET"}
-      </button>
+      {checkoutReady ? (
+        <button
+          type="button"
+          onClick={onSelect}
+          disabled={blocked}
+          className={`${livePrimary ? "hi-pill-primary" : "hi-pill"} hi-pro-plan-cta`}
+          style={{
+            cursor: blocked ? "not-allowed" : "pointer",
+            minHeight: 44,
+            width: "100%",
+            padding: "12px 16px",
+          }}
+        >
+          {loading ? "OPENING CHECKOUT..." : `GO PRO ${cadence.toUpperCase()}`}
+        </button>
+      ) : (
+        <a
+          href={fallbackHref}
+          className="hi-pill-primary hi-pro-plan-cta"
+          style={{
+            minHeight: 44,
+            width: "100%",
+            padding: "12px 16px",
+          }}
+        >
+          {fallbackLabel}
+        </a>
+      )}
     </div>
   );
 }
@@ -139,6 +160,23 @@ export default function Pro() {
   const [portalError, setPortalError] = useState("");
   const [showAuth, setShowAuth] = useState(false);
   const [stripeOps, setStripeOps] = useState<OpsStripe | null>(null);
+  const [signedIn, setSignedIn] = useState(false);
+
+  const syncSignedIn = () => {
+    setSignedIn(hasLocalAuthToken());
+  };
+
+  useEffect(() => {
+    syncSignedIn();
+    window.addEventListener("focus", syncSignedIn);
+    window.addEventListener("storage", syncSignedIn);
+    window.addEventListener(AUTH_CHANGE_EVENT, syncSignedIn);
+    return () => {
+      window.removeEventListener("focus", syncSignedIn);
+      window.removeEventListener("storage", syncSignedIn);
+      window.removeEventListener(AUTH_CHANGE_EVENT, syncSignedIn);
+    };
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -148,7 +186,7 @@ export default function Pro() {
     fetch("/api/ops-readiness", { signal: controller.signal })
       .then(async (response) => {
         if (!response.ok) throw new Error("ops-readiness unavailable");
-        return response.json() as Promise<{ stripe?: OpsStripe }>;
+        return response.json() as Promise<OpsReadiness>;
       })
       .then((body) => {
         if (!active) return;
@@ -170,6 +208,8 @@ export default function Pro() {
   }, []);
 
   const checkoutReady = stripeOps?.checkoutReady === true;
+  const accountsReady = isSupabaseConfigured;
+  const closedCta = closedCheckoutCta(accountsReady, signedIn);
 
   const handleCheckout = async (plan: "monthly" | "annual") => {
     if (!checkoutReady) {
@@ -238,7 +278,8 @@ export default function Pro() {
                 ? `${sub.cancelAtPeriodEnd ? "Access ends " : "Renews "}${sub.renewsAt.toLocaleDateString(undefined, { dateStyle: "medium" })}${sub.cancelAtPeriodEnd ? " (cancel at period end)" : ""}`
                 : ""
             }
-            signedIn={hasLocalAuthToken()}
+            signedIn={signedIn}
+            accountsReady={accountsReady}
             error={error}
             portalError={portalError}
             checkoutLoading={checkoutLoading}
@@ -249,10 +290,16 @@ export default function Pro() {
           />
         </div>
         <div className="hi-wide-only" data-testid="desktop-pro">
-        {!sub.isPro && checkoutReady && !hasLocalAuthToken() ? (
-          <GuestNotice page="pro" />
+        {!sub.isPro && checkoutReady && !signedIn ? (
+          <GuestNotice
+            page="pro"
+            onAuth={() => {
+              syncSignedIn();
+              sub.refreshSubscription();
+            }}
+          />
         ) : null}
-        {!sub.isPro && checkoutReady && hasLocalAuthToken() ? (
+        {!sub.isPro && checkoutReady && signedIn ? (
           <SignedInNextNotice page="pro" />
         ) : null}
 
@@ -310,6 +357,8 @@ export default function Pro() {
                 price="$5"
                 cadence="month"
                 checkoutReady={checkoutReady}
+                fallbackHref={closedCta.href}
+                fallbackLabel={closedCta.label}
                 onSelect={() => handleCheckout("monthly")}
                 loading={checkoutLoading === "monthly"}
                 disabled={checkoutLoading !== null}
@@ -320,11 +369,18 @@ export default function Pro() {
                 cadence="year"
                 highlighted
                 checkoutReady={checkoutReady}
+                fallbackHref={closedCta.href}
+                fallbackLabel={closedCta.label}
                 onSelect={() => handleCheckout("annual")}
                 loading={checkoutLoading === "annual"}
                 disabled={checkoutLoading !== null}
               />
             </div>
+            {!checkoutReady ? (
+              <p className="hi-pro-checkout-note" data-testid="pro-plan-checkout-note">
+                {CHECKOUT_CLOSED_NOTE}
+              </p>
+            ) : null}
             {checkoutReady ? (
               error ? (
                 <div className="hi-notice-warn mb-10" role="alert">
@@ -346,11 +402,11 @@ export default function Pro() {
                   Plans stay $5/month or $40/year. Checkout is not open yet, so nothing is charged from this page.
                 </p>
                 <a
-                  href="/account"
+                  href={closedCta.href}
                   className="hi-pill-primary inline-flex items-center justify-center"
                   style={{ minHeight: 48, padding: "0 20px" }}
                 >
-                  {hasLocalAuthToken() ? "Go to account" : "Create an account"}
+                  {closedCta.label}
                 </a>
               </section>
             )}
@@ -389,7 +445,9 @@ export default function Pro() {
         </div>
 
         <div className="rounded-lg p-5 text-sm" style={{ background: "var(--hi-surface-2,#f3f3f0)", border: "1px solid rgba(255,255,255,0.06)", color: "var(--hi-muted,#5c5c58)" }}>
-          Billing is handled by Stripe. Manage or cancel anytime from{" "}
+          {checkoutReady
+            ? "Pro billing runs through Stripe. Manage or cancel anytime from "
+            : "Billing by Stripe when checkout opens. Manage or cancel anytime from "}
           <a href="/account" className="text-[var(--hi-text)] underline hover:text-[var(--hi-text)]">
             your account
           </a>
@@ -402,6 +460,7 @@ export default function Pro() {
           onClose={() => setShowAuth(false)}
           onAuth={() => {
             setShowAuth(false);
+            syncSignedIn();
             sub.refreshSubscription();
             setError("");
           }}

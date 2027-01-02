@@ -26,7 +26,9 @@ test("home page renders the desk without uncaught errors", async ({ page }) => {
 test("desktop More dropdown stays inside a short viewport", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await page.locator("nav[aria-label='Primary'] summary").click();
+  const more = page.locator("nav[aria-label='Primary'] summary");
+  await expect(more).toBeVisible();
+  await more.click();
   const menu = page.locator("nav[aria-label='Primary'] details > div");
   await expect(menu).toBeVisible();
   const box = await menu.boundingBox();

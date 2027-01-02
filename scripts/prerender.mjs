@@ -222,6 +222,7 @@ async function main() {
       const live =
         liveCatalog &&
         (route === "/players" ||
+          route === "/injuries" ||
           route === "/standings" ||
           route === "/community-pulse" ||
           route === "/trade-value" ||

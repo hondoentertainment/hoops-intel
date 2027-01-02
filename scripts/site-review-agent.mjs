@@ -131,7 +131,7 @@ function sitemapFacts(results) {
   }
   if (coverage.privateAbsent.length) {
     lines.push(
-      `Intentionally omitted private hubs (keep out): ${coverage.privateAbsent.join(", ")}.`,
+      `Intentionally omitted private hubs and noindex publisher dashboards (already noindex; keep out and do not suggest adding them): ${coverage.privateAbsent.join(", ")}.`,
     );
   }
   if (coverage.playerAbsent.length) {
@@ -179,7 +179,7 @@ ${failedNote}
 Sitemap facts (do not contradict these):
 ${sitemapFacts(results)}
 
-The following excerpts are visible text from routes whose fingerprint **changed** since the last run (may be content updates, A/B output, or benign deployment drift). Use them only as hints:
+The following excerpts are visible text from routes whose fingerprint **changed** since the last run (may be content updates, A/B output, or benign deployment drift). Use them only as hints. These excerpts come from prerendered HTML fetched without running JavaScript, so a loading placeholder for live data is expected and is not evidence of a stuck page:
 ${excerpts || "(No changed routes with successful fetches — site may be unchanged since last run.)"}
 
 Write **Markdown** with these sections exactly (use ## headings):

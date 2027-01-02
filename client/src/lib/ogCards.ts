@@ -17,7 +17,6 @@ import { playoffSeries } from "./playoffData";
 import {
   eastStandings,
   gameResults,
-  injuryUpdates,
   pulseEdition,
   pulseIndex,
   rookieWatch,
@@ -25,6 +24,7 @@ import {
   statLeaders,
   westStandings,
 } from "./pulseData";
+import { deskInjuryUpdates } from "./injuryFeed";
 import { publishedGamePreviews as gamePreviews } from "./publishedGamePreviews";
 import { drawText, fitSize, wrapText, type OgFace } from "./ogFont";
 import {
@@ -208,7 +208,7 @@ export function flagshipCardModel(type: FlagshipOgType): OgCardModel {
     };
   }
   if (type === "injuries") {
-    const rows = injuryUpdates.slice(0, 5);
+    const rows = deskInjuryUpdates.slice(0, 5);
     return {
       kicker: "INJURY WIRE",
       title: rows[0] ? `${rows[0].player} · ${rows[0].status}` : "NBA Injury Report",
@@ -654,7 +654,7 @@ export function teamCardModel(rawTeam: string): OgCardModel {
   }
   const row = standings.find((item) => item.team === abbr);
   const pulse = pulseIndex.filter((item) => item.team === abbr).slice(0, 2);
-  const injuries = injuryUpdates.filter((item) => item.team === abbr).slice(0, 2);
+  const injuries = deskInjuryUpdates.filter((item) => item.team === abbr).slice(0, 2);
   const last = gameResults.find((game) => game.homeTeam === abbr || game.awayTeam === abbr);
   const next = gamePreviews.find((game) => game.homeTeam === abbr || game.awayTeam === abbr);
   const lines: OgLine[] = [];
@@ -749,7 +749,7 @@ export function playerHealthCardModel(payload: PlayerHealthPayload): OgCardModel
 }
 
 function repoTeamCounts(abbr: string): { outCount: number; dtdCount: number } {
-  const rows = injuryUpdates.filter((row) => canonicalizeTeamCode(row.team) === abbr);
+  const rows = deskInjuryUpdates.filter((row) => canonicalizeTeamCode(row.team) === abbr);
   return {
     outCount: rows.filter((row) => row.status === "Out").length,
     dtdCount: rows.filter((row) => row.status !== "Out").length,
@@ -791,9 +791,9 @@ export function playersCardModel(payload: PlayerHealthPayload): OgCardModel {
 }
 
 export function repoPlayersCardModel(): OgCardModel {
-  const listed = injuryUpdates.length;
-  const out = injuryUpdates.filter((row) => row.status === "Out").length;
-  const dayToDay = injuryUpdates.filter((row) => row.status !== "Out").length;
+  const listed = deskInjuryUpdates.length;
+  const out = deskInjuryUpdates.filter((row) => row.status === "Out").length;
+  const dayToDay = deskInjuryUpdates.filter((row) => row.status !== "Out").length;
   const leaders = directoryLeaderLines();
   return {
     kicker: "PLAYER DIRECTORY",
@@ -811,9 +811,9 @@ export function repoPlayerHealthCardModel(date = nbaTodayYyyymmdd()): OgCardMode
   const published = publishedPlayerHealthDate();
   const games = gamePreviews;
   const featured = games[0];
-  const listed = injuryUpdates.length;
-  const out = injuryUpdates.filter((row) => row.status === "Out").length;
-  const dayToDay = injuryUpdates.filter((row) => row.status !== "Out").length;
+  const listed = deskInjuryUpdates.length;
+  const out = deskInjuryUpdates.filter((row) => row.status === "Out").length;
+  const dayToDay = deskInjuryUpdates.filter((row) => row.status !== "Out").length;
   const lines = games.slice(0, 10).map((game) => {
     const away = repoTeamCounts(game.awayTeam);
     const home = repoTeamCounts(game.homeTeam);

@@ -1,7 +1,7 @@
 // InjuryWidget — Compact injury list with status badges
 // Self-contained component for embedding
 
-import { injuryUpdates } from "../../lib/pulseData";
+import { deskInjuryUpdates } from "../../lib/injuryFeed";
 
 interface InjuryWidgetProps {
   theme?: "dark" | "light";
@@ -40,7 +40,7 @@ export default function InjuryWidget({ theme = "dark", size = "medium" }: Injury
 
   // Sort by impact (high first), take top N
   const impactOrder = { high: 3, medium: 2, low: 1 };
-  const sorted = [...injuryUpdates]
+  const sorted = [...deskInjuryUpdates]
     .sort((a, b) => (impactOrder[b.impact as keyof typeof impactOrder] || 0) - (impactOrder[a.impact as keyof typeof impactOrder] || 0))
     .slice(0, cfg.rows);
 

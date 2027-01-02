@@ -25,6 +25,7 @@ import {
 import { calendarFromGameId, getGameCenterById } from "../lib/gameCenter";
 import { playerHealthShare } from "../lib/shareKit";
 import { usePlayerHealth } from "../lib/usePlayerHealth";
+import { canonicalizePlayerHealthPayload } from "../lib/playerAvailability";
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--hi-focus,#1D4E89)]";
@@ -664,7 +665,9 @@ function PlayersView({
 export default function PlayerHealth() {
   const [{ date, view, gameId }, setSelection] = useState(readSelection);
   const [teamFilter, setTeamFilter] = useState(readInitialTeam);
-  const { data, loading, error, refresh } = usePlayerHealth(date);
+  const health = usePlayerHealth(date);
+  const data = health.data ? canonicalizePlayerHealthPayload(health.data) : null;
+  const { loading, error, refresh } = health;
 
   const changeDate = (next: string) => writePlayerHealthUrl(next, view);
   const changeView = (next: ViewId) => writePlayerHealthUrl(date, next, gameId);

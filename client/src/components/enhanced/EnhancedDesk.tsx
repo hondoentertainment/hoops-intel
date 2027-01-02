@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { gamePreviews, gameResults, pulseEdition, pulseIndex, injuryUpdates, narrative, statLeaders } from "../../lib/pulseData";
+import { gamePreviews, gameResults, pulseEdition, pulseIndex, narrative, statLeaders } from "../../lib/pulseData";
+import { deskInjuryUpdates } from "../../lib/injuryFeed";
 import { slugify } from "../../lib/searchUtils";
 import { AskInFlowCta } from "../AskHoopsIntel";
 import { isFinalsActive, finalistTeams } from "../../lib/playoffData";
@@ -417,7 +418,7 @@ export default function EnhancedDesk({ showMyPulse }: { showMyPulse: boolean }) 
     : pulseIndex;
   const desktopPulse = pulseRows.slice(0, 4);
   const mobilePulse = pulseRows.slice(0, 3);
-  const railInjuries = injuryUpdates.slice(0, 4);
+  const railInjuries = deskInjuryUpdates.slice(0, 4);
   const campMode = isCampDesk() && !hasTonightSlate();
   const intel = campIntelCards(3);
   const mobileIntel = intel.slice(0, 2);

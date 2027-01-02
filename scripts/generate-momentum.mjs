@@ -11,9 +11,19 @@ import { readFileSync, writeFileSync } from "fs";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
 import { toESPNDate, toDisplayDate, toISODate } from "./lib/daily-dates.mjs";
-import { stampGeneratedDate } from "./lib/stamp-generated-date.mjs";
 import { writeGeneratedFile } from "./lib/write-generated-file.mjs";
-import { isNbaFranchiseAbbrev } from "./lib/content-quality-constants.mjs";
+import { isNbaFranchiseAbbrev, canonicalNbaAbbrev } from "./lib/content-quality-constants.mjs";
+import { extractExportLiteral } from "./lib/pulse-export-parse.mjs";
+import {
+  filterMomentumAgainstFinals,
+  resolveOfficialFinals,
+  serializeMomentumModule,
+  unavailableMomentum,
+} from "./lib/momentum-integrity.mjs";
+import {
+  deriveMomentumFromPlayByPlay,
+  parseEspnEventIndex,
+} from "./lib/momentum-from-pbp.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -44,17 +54,18 @@ export function parseMomentumGames(espnData) {
       const leaders = (comp.leaders || []).map((l) => ({
         category: l.name,
         player: l.leaders?.[0]?.athlete?.displayName ?? "",
-        team: l.leaders?.[0]?.team?.abbreviation ?? "",
+        team: canonicalNbaAbbrev(l.leaders?.[0]?.team?.abbreviation ?? ""),
         value: l.leaders?.[0]?.displayValue ?? "",
       }));
 
       return {
+        eventId: String(e.id ?? ""),
         status: done ? "final" : "scheduled",
-        homeTeam: home?.team?.abbreviation ?? "",
+        homeTeam: canonicalNbaAbbrev(home?.team?.abbreviation ?? ""),
         homeTeamFull: home?.team?.displayName ?? "",
         homeRecord: home?.records?.[0]?.summary ?? "",
         homeScore: done ? parseInt(home?.score ?? "0") : null,
-        awayTeam: away?.team?.abbreviation ?? "",
+        awayTeam: canonicalNbaAbbrev(away?.team?.abbreviation ?? ""),
         awayTeamFull: away?.team?.displayName ?? "",
         awayRecord: away?.records?.[0]?.summary ?? "",
         awayScore: done ? parseInt(away?.score ?? "0") : null,
@@ -64,17 +75,29 @@ export function parseMomentumGames(espnData) {
       };
     })
     .filter(
-      (g) => g && isNbaFranchiseAbbrev(g.homeTeam) && isNbaFranchiseAbbrev(g.awayTeam),
+      (g) =>
+        g &&
+        isNbaFranchiseAbbrev(g.homeTeam) &&
+        isNbaFranchiseAbbrev(g.awayTeam) &&
+        g.homeTeam !== g.awayTeam,
     );
 }
 
-// ── Read pulseData.ts as context ────────────────────────────
+function readPulseGameResults() {
+  const pulseDataPath = join(ROOT, "client", "src", "lib", "pulseData.ts");
+  try {
+    const raw = readFileSync(pulseDataPath, "utf8");
+    return extractExportLiteral(raw, "gameResults");
+  } catch (err) {
+    console.warn("⚠  Could not read pulseData.ts gameResults:", err.message);
+    return null;
+  }
+}
 
 function readPulseContext() {
   const pulseDataPath = join(ROOT, "client", "src", "lib", "pulseData.ts");
   try {
     const raw = readFileSync(pulseDataPath, "utf8");
-    // Extract game results for context
     const match = raw.match(/export const gameResults\s*=\s*(\[[\s\S]*?\]);/);
     if (match) {
       return `Current game results:\n${match[1]}`;
@@ -86,9 +109,13 @@ function readPulseContext() {
   }
 }
 
+function writeMomentumFile(outPath, data) {
+  writeFileSync(outPath, serializeMomentumModule(data), "utf8");
+}
+
 // ── Claude prompt ───────────────────────────────────────────
 
-function buildPrompt(displayDate, pulseContext, gamesJson) {
+function buildPrompt(slateDisplayDate, slateEspnDate, pulseContext, gamesJson) {
   return `You are the Hoops Intel AI analyst. Generate the daily Momentum Engine data — analyzing momentum swings, clutch plays, and game narratives for last night's NBA games.
 
 Context — current game results from pulseData.ts:
@@ -97,12 +124,13 @@ ${pulseContext}
 ESPN game data:
 ${gamesJson}
 
-Date for this analysis: ${displayDate}
+Date for this analysis (the night the games were played): ${slateDisplayDate}
+Slate ESPN date stamp for every gameId: ${slateEspnDate}
 
 Return ONLY a valid TypeScript module with this exact structure — no markdown fences, no commentary, just the TypeScript:
 
 // Momentum Engine — Real-time narrative momentum shifts
-// Last updated: ${displayDate}
+// Last updated: ${slateDisplayDate}
 // Live at: https://hoopsintel.net/momentum
 
 export interface MomentumSwing {
@@ -138,11 +166,11 @@ export interface MomentumData {
 
 export const momentumData: MomentumData = {
   generatedDate: "${toISODate(0)}",
-  date: "${displayDate}",
+  date: "${slateDisplayDate}",
   gameOfTheNight: "...", // gameId of the most dramatic game
   topClutchPerformer: { ... },
   games: [
-    // One MomentumSwing per game
+    // One MomentumSwing per official final on this slate
     // Each game should have 2-5 momentum swings
     // Close games should have more clutch plays
     // Blowouts should have fewer swings but note the key run that broke it open
@@ -150,7 +178,10 @@ export const momentumData: MomentumData = {
 };
 
 Rules:
-- gameId format: "AWAY-HOME-YYYYMMDD" (e.g., "LAL-HOU-20260322")
+- gameId format: "AWAY-HOME-YYYYMMDD" using ${slateEspnDate} (e.g., "LAL-HOU-${slateEspnDate}")
+- teams.home, teams.away, and finalScore MUST match the ESPN/desk finals exactly, including the winner
+- Use NBA-standard abbreviations: NYK not NY, SAS not SA, GSW not GS, NOP not NO, WAS not WSH, BRK not BKN, UTA not UTAH
+- Do not invent games, scores, or matchups that are not in the ESPN game data
 - Each game needs 2-5 realistic momentum swings based on score progression
 - Clutch plays: only for close games (within 10 points in final 5 minutes)
 - winProbabilityShift: positive = favors the winning team, negative = favors the losing team
@@ -161,45 +192,116 @@ Rules:
 - The file MUST end with a closing \`};\` for export const momentumData`;
 }
 
+function parseGeneratedMomentum(fileText) {
+  return extractExportLiteral(fileText, "momentumData");
+}
+
 // ── Main ────────────────────────────────────────────────────
 
 async function main() {
-  const displayDate = toDisplayDate(0);
-  const yesterdayESPN = toESPNDate(-1);
+  const slateDisplayDate = toDisplayDate(-1);
+  const slateEspnDate = toESPNDate(-1);
+  const generatedDate = toISODate(0);
+  const outPath = join(ROOT, "client", "src", "lib", "momentumData.ts");
 
   console.log("🏀 Hoops Intel — Momentum Engine Generator");
-  console.log(`   Date:      ${displayDate}`);
-  console.log(`   Games:     ${yesterdayESPN}`);
+  console.log(`   Slate:     ${slateDisplayDate} (${slateEspnDate})`);
+  console.log(`   Generated: ${generatedDate}`);
   console.log("");
 
-  // Fetch ESPN data
   console.log("📡 Fetching ESPN scoreboard data...");
-  let games;
+  let espnGames = null;
+  let espnEvents = [];
+  let espnError = null;
   try {
-    const espnData = await fetchESPN(yesterdayESPN);
-    games = parseMomentumGames(espnData);
+    const espnData = await fetchESPN(slateEspnDate);
+    espnGames = parseMomentumGames(espnData);
+    espnEvents = parseEspnEventIndex(espnData);
   } catch (err) {
+    espnError = err.message;
     console.error("❌ ESPN fetch error:", err.message);
+  }
+
+  const gameResults = readPulseGameResults();
+  const official = resolveOfficialFinals({
+    espnGames,
+    gameResults,
+    slateEspnDate,
+    espnError,
+  });
+
+  if (!official.ok) {
+    console.error(`❌ Fail closed: ${official.reason}. Leaving previous momentumData.ts unchanged.`);
     process.exit(1);
   }
 
-  const finalGames = games.filter((g) => g.status === "final");
-  console.log(`   Found ${finalGames.length} completed games`);
+  console.log(`   Verified ${official.finals.length} finals via ${official.source}`);
 
-  if (finalGames.length === 0) {
-    const outPath = join(ROOT, "client", "src", "lib", "momentumData.ts");
-    const next = stampGeneratedDate(readFileSync(outPath, "utf8"), toISODate(0));
-    writeFileSync(outPath, next, "utf8");
-    console.log("⚠  No completed games found. Stamped generatedDate; left game narratives unchanged.");
+  if (official.finals.length === 0) {
+    writeMomentumFile(
+      outPath,
+      unavailableMomentum({
+        generatedDate,
+        slateEspnDate,
+        reason: "Momentum unavailable for this slate.",
+      }),
+    );
+    console.log("⚠  No completed games on this slate. Wrote unavailable momentum state.");
     process.exit(0);
   }
 
-  // Read pulse context
+  const ciFast = process.env.HOOPS_CI_FAST === "1" || process.env.HOOPS_CI_FAST === "true";
+  const deterministicOnly =
+    ciFast ||
+    process.env.HOOPS_MOMENTUM_PBP === "1" ||
+    !process.env.ANTHROPIC_API_KEY?.trim();
+
+  async function writePlayByPlayFallback(reason) {
+    console.log(`📐 Deriving momentum from ESPN play-by-play (${reason})...`);
+    const previous = readFileSync(outPath, "utf8");
+    const derived = await deriveMomentumFromPlayByPlay({
+      finals: official.finals,
+      espnEvents,
+      slateEspnDate,
+      generatedDate,
+      displayDate: slateDisplayDate,
+    });
+    const filtered = filterMomentumAgainstFinals(derived, official.finals, {
+      generatedDate,
+      slateEspnDate,
+    });
+    if (
+      derived.incomplete ||
+      filtered.unavailable ||
+      filtered.games.length !== official.finals.length
+    ) {
+      writeFileSync(outPath, previous, "utf8");
+      console.error(
+        `❌ Play-by-play did not cover every official final${
+          derived.missing?.length ? ` (${derived.missing.join(", ")})` : ""
+        }. Leaving previous momentumData.ts unchanged.`,
+      );
+      process.exit(1);
+    }
+    writeMomentumFile(outPath, filtered);
+    console.log(`✅ Momentum Engine data written from play-by-play: ${outPath} (${filtered.games.length} verified games)`);
+    return true;
+  }
+
+  if (deterministicOnly) {
+    await writePlayByPlayFallback(ciFast ? "CI fast path skips the model" : "deterministic play-by-play requested");
+    return;
+  }
+
   const pulseContext = readPulseContext();
   console.log("📊 Loaded pulseData.ts context");
 
-  const prompt = buildPrompt(displayDate, pulseContext, JSON.stringify(finalGames, null, 2));
-  const outPath = join(ROOT, "client", "src", "lib", "momentumData.ts");
+  const prompt = buildPrompt(
+    slateDisplayDate,
+    slateEspnDate,
+    pulseContext,
+    JSON.stringify(official.finals, null, 2),
+  );
 
   async function generateOnce(attempt) {
     console.log(`🤖 Calling Claude (max_tokens=${MOMENTUM_MAX_TOKENS}, attempt ${attempt}/2)...`);
@@ -225,13 +327,46 @@ async function main() {
       .trim();
   }
 
-  const result = await writeGeneratedFile(outPath, generateOnce, { retries: 2 });
-  if (!result.ok) {
-    throw new Error(`momentumData.ts failed validation: ${result.reason}`);
+  const previous = readFileSync(outPath, "utf8");
+  let filtered = null;
+  try {
+    const result = await writeGeneratedFile(outPath, generateOnce, { retries: 2 });
+    if (!result.ok) {
+      throw new Error(`momentumData.ts failed validation: ${result.reason}`);
+    }
+
+    let parsed;
+    try {
+      parsed = parseGeneratedMomentum(readFileSync(outPath, "utf8"));
+    } catch (err) {
+      writeFileSync(outPath, previous, "utf8");
+      throw new Error(`momentumData.ts could not be parsed for finals check: ${err.message}`);
+    }
+
+    filtered = filterMomentumAgainstFinals(parsed, official.finals, {
+      generatedDate,
+      slateEspnDate,
+    });
+
+    if (filtered.dropped?.length) {
+      console.warn(
+        `⚠ Dropped ${filtered.dropped.length} momentum game(s) that did not match official finals: ${filtered.dropped
+          .map((game) => game.gameId)
+          .join(", ")}`,
+      );
+    }
+  } catch (err) {
+    writeFileSync(outPath, previous, "utf8");
+    console.warn(`⚠ Model momentum failed: ${err.message}`);
   }
 
-  writeFileSync(outPath, stampGeneratedDate(readFileSync(outPath, "utf8"), toISODate(0)), "utf8");
-  console.log(`✅ Momentum Engine data written to: ${outPath}`);
+  if (!filtered || filtered.unavailable || filtered.games.length === 0) {
+    await writePlayByPlayFallback("no verified model games for this slate");
+    return;
+  }
+
+  writeMomentumFile(outPath, filtered);
+  console.log(`✅ Momentum Engine data written to: ${outPath} (${filtered.games.length} verified games)`);
 }
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];

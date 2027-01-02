@@ -18,9 +18,17 @@ test.describe("Pro checkout first paint", () => {
     await expect(desktop.getByTestId("pro-plan-cards").getByText("$40/year")).toBeVisible();
     await expect(page.getByText(/Checking checkout/)).toHaveCount(0);
     await expect(desktop.getByTestId("pro-checkout-unavailable").or(desktop.getByRole("button", { name: "GO PRO MONTH" }))).toBeVisible();
-    const closed = desktop.getByRole("button", { name: "CHECKOUT NOT OPEN YET" });
-    if (await closed.count()) {
-      const contrast = await closed.evaluateAll((buttons) => {
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      "content",
+      /Hoops Intel Pro is coming soon/,
+    );
+    await expect(page.locator('meta[property="og:description"]')).not.toHaveAttribute("content", /Stripe keys|pending/i);
+    await expect(page.locator('meta[name="twitter:description"]')).not.toHaveAttribute("content", /Stripe keys|pending/i);
+    await expect(page.getByText("Billing is handled by Stripe")).toHaveCount(0);
+    const pulseCtas = desktop.getByRole("link", { name: "Explore the free Pulse Index" });
+    if (await pulseCtas.count()) {
+      await expect(pulseCtas.first()).toHaveAttribute("href", "/pulse");
+      const contrast = await pulseCtas.evaluateAll((links) => {
         const parse = (value: string) => {
           const match = value.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
           return match ? [Number(match[1]), Number(match[2]), Number(match[3])] : [0, 0, 0];
@@ -30,14 +38,14 @@ test.describe("Pro checkout first paint", () => {
           return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
         };
         const lum = ([r, g, b]: number[]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
-        return buttons.map((button) => {
-          const style = getComputedStyle(button);
+        return links.map((link) => {
+          const style = getComputedStyle(link);
           const fg = lum(parse(style.color));
           const bg = lum(parse(style.backgroundColor));
           const lighter = Math.max(fg, bg);
           const darker = Math.min(fg, bg);
           return {
-            text: button.textContent,
+            text: link.textContent,
             color: style.color,
             background: style.backgroundColor,
             ratio: (lighter + 0.05) / (darker + 0.05),
@@ -68,8 +76,11 @@ test.describe("Pro checkout first paint", () => {
     await expect(paywall.getByText("$5/month")).toBeVisible();
     await expect(paywall.getByText("$40/year")).toBeVisible();
     await expect(page.getByText(/Checking checkout/)).toHaveCount(0);
-    const cta = paywall.getByRole("button", { name: /Create an account|Go to account|Go Pro|Manage billing/ });
+    const cta = paywall.getByRole("link", { name: /Explore the free Pulse Index|Create an account|Go to account/ }).or(
+      paywall.getByRole("button", { name: /Create an account|Go to account|Go Pro|Manage billing/ }),
+    );
     await expect(cta).toBeVisible();
+    await expect(page.getByText("Billing is handled by Stripe")).toHaveCount(0);
     const box = await cta.boundingBox();
     expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
     await noHorizontalOverflow(page);

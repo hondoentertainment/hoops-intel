@@ -87,7 +87,9 @@ test("Pro at 390px uses the phone paywall", async ({ page }) => {
   await expect(paywall.getByText("$40/year")).toBeVisible();
   await expect(paywall.getByText("$5/month")).toBeVisible();
   await expect(paywall.getByText(/Checking checkout/)).toHaveCount(0);
-  const account = paywall.getByRole("button", { name: /Create an account|Go to account|Go Pro|Manage billing/ });
+  const account = paywall.getByRole("link", { name: /Explore the free Pulse Index|Create an account|Go to account/ }).or(
+    paywall.getByRole("button", { name: /Create an account|Go to account|Go Pro|Manage billing/ }),
+  );
   await expect(account).toBeVisible();
   const box = await account.boundingBox();
   expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);

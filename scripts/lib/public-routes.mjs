@@ -43,7 +43,6 @@ export const SITE_REVIEW_PATHS = [
   "/compare-players",
   "/tools/compare",
   "/tools/playoff-picture",
-  "/tools/playoff-picture",
   "/refs",
   "/watch-guide",
   "/podcast-companion",
@@ -118,7 +117,10 @@ export const SITEMAP_STATIC_ROUTES = [
 /** Monitored routes that must not be submitted to crawlers. */
 export const SITEMAP_PRIVATE_PATHS = ["/account", "/creator-queue", "/unsubscribe"];
 
-/** Routes whose meta robots is noindex. They must not appear in sitemap.xml. */
+/**
+ * Routes whose meta robots is noindex. They must not appear in sitemap.xml.
+ * /widgets/analytics and /embed-stats are publisher dashboards with no indexable content.
+ */
 export const SITEMAP_NOINDEX_PATHS = [
   "/account",
   "/creator-queue",

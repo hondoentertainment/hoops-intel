@@ -1,4 +1,5 @@
 import { canonicalizeTeamCode, playerSlug, TEAM_NAMES, teamName } from "./identity";
+import { dedupeInjuryRows } from "./injuryFeed";
 import { normalizeTeam } from "./teamColors";
 
 export const ESPN_NBA_BASE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba";
@@ -335,6 +336,7 @@ interface InjuryHit {
   injuryType: string | null;
   shortComment: string | null;
   returnDate: string | null;
+  date: string | null;
 }
 
 function teamAbbrFromInjuryGroup(group: Record<string, unknown>, teams: EspnTeamRef[]): string {
@@ -374,10 +376,29 @@ export function parseEspnInjuries(doc: unknown, teams: EspnTeamRef[]): InjuryHit
         injuryType: asString(details.type) || null,
         shortComment: asString(entry.shortComment) || asString(entry.longComment) || null,
         returnDate: asString(details.returnDate) || null,
+        date: asString(entry.date) || null,
       });
     }
   }
-  return hits;
+  return dedupeInjuryRows(
+    hits.map((hit) => ({
+      ...hit,
+      player: hit.name,
+      team: hit.teamAbbr,
+      injury: hit.injuryType || undefined,
+      timeline: hit.shortComment || undefined,
+      updatedAt: hit.date,
+    })),
+  ).map((hit) => ({
+    id: hit.id,
+    name: hit.name,
+    teamAbbr: hit.teamAbbr,
+    status: hit.status,
+    injuryType: hit.injuryType,
+    shortComment: hit.shortComment,
+    returnDate: hit.returnDate,
+    date: hit.date,
+  }));
 }
 
 function nameKey(name: string): string {
@@ -553,6 +574,30 @@ export function mergePlayerHealth(input: MergePlayerHealthInput): PlayerHealthPa
       returnDate: hit.returnDate,
     });
   }
+
+  const uniquePlayers = dedupeInjuryRows(
+    players.map((player) => ({
+      ...player,
+      player: player.name,
+      team: player.teamAbbr,
+      injury: player.injuryType || undefined,
+      timeline: player.shortComment || undefined,
+    })),
+  ).map((player) => ({
+    id: player.id,
+    name: player.name,
+    slug: player.slug,
+    teamAbbr: player.teamAbbr,
+    teamName: player.teamName,
+    conference: player.conference,
+    position: player.position,
+    status: player.status,
+    injuryType: player.injuryType,
+    shortComment: player.shortComment,
+    returnDate: player.returnDate,
+  }));
+  players.length = 0;
+  players.push(...uniquePlayers);
 
   players.sort((a, b) => {
     const listed = Number(isListedStatus(b.status)) - Number(isListedStatus(a.status));

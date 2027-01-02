@@ -19,10 +19,10 @@ import { DEFAULT_OG_IMAGE, SITE_ORIGIN } from "../lib/seoConfig";
 import { useMetaTags } from "../lib/useMetaTags";
 import {
   gameResults,
-  injuryUpdates,
   narrative,
   pulseIndex,
 } from "../lib/pulseData";
+import { deskInjuryUpdates } from "../lib/injuryFeed";
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--hi-focus,#1D4E89)]";
@@ -260,7 +260,7 @@ export default function Edition() {
                 Injury wire
               </h2>
               <ul className="space-y-2">
-                {injuryUpdates.map((row) => (
+                {deskInjuryUpdates.map((row) => (
                   <li key={row.player} className="text-sm min-h-11" style={{ color: "var(--hi-text, #14120B)" }}>
                     {row.player} ({row.team}) — {row.status}: {row.injury}
                   </li>

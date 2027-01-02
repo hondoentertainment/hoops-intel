@@ -73,7 +73,7 @@ const LAYOUT_VIEWPORTS = [
 
 const WIDTH_LIMITS = [
   { route: "/standings", heading: /^Standings$/, maxWidth: 1200 },
-  { route: "/account", heading: /^Sign in to manage your desk$/, maxWidth: 896 },
+  { route: "/account", heading: /^Accounts are coming soon$/, maxWidth: 896 },
   { route: "/watch-guide", heading: /watch guide/i, maxWidth: 768 },
 ] as const;
 

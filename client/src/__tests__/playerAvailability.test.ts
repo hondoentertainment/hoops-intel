@@ -124,6 +124,7 @@ describe("live availability matching", () => {
     });
     expect(edwardsLive?.healthHref).toBe("/player-health?team=MIN");
     expect(edwardsLive?.note).toContain("knee procedure");
+    expect(edwardsLive?.timeline).toBe("Expected return 2026-12-21");
 
     const doncicLive = resolvePlayerAvailability({
       name: "Luka Dončić",
@@ -222,6 +223,71 @@ describe("team and game injury resolution", () => {
     });
     expect(fallback.sourceLabel).toBe(MORNING_WIRE_LABEL);
     expect(fallback.rows.every((row) => row.team === "MIN")).toBe(true);
+  });
+
+  it("dedupes a repeated morning-wire player on team and game fallbacks", () => {
+    const morning = [
+      { player: "Chet Holmgren", team: "OKC", status: "Out", injury: "Right knee", timeline: "No return timetable; missed multiple games." },
+      { player: "Chet Holmgren", team: "OKC", status: "Out", injury: "Right knee stress reaction", timeline: "No timetable; Thunder managing his absence with Hartenstein and Mara." },
+    ];
+    const team = resolveTeamInjuries({
+      team: "OKC",
+      morning,
+      live: null,
+      liveFailed: true,
+    });
+    expect(team.rows).toHaveLength(1);
+    expect(team.rows[0]).toMatchObject({
+      player: "Chet Holmgren",
+      injury: "Right knee stress reaction",
+    });
+
+    const game = resolveGameInjuries({
+      away: "MIA",
+      home: "OKC",
+      morning,
+      live: null,
+      liveFailed: true,
+    });
+    expect(game.rows.map((row) => row.player)).toEqual(["Chet Holmgren"]);
+  });
+
+  it("overlays the more specific morning note onto a live game injury row", () => {
+    const live = {
+      ...PAYLOAD,
+      updatedAt: "2027-01-02T00:50:00.000Z",
+      players: [
+        player({
+          id: "4433255",
+          name: "Chet Holmgren",
+          teamAbbr: "OKC",
+          status: "Out",
+          injuryType: "Knee",
+          shortComment: "Holmgren (knee) is out for Thursday's game against the Heat.",
+          returnDate: "2027-01-07",
+        }),
+      ],
+    };
+    const game = resolveGameInjuries({
+      away: "MIA",
+      home: "OKC",
+      morning: [
+        {
+          player: "Chet Holmgren",
+          team: "OKC",
+          status: "Out",
+          injury: "Right knee stress reaction",
+          timeline: "No timetable; Thunder managing his absence with Hartenstein and Mara.",
+        },
+      ],
+      live,
+    });
+    expect(game.rows).toHaveLength(1);
+    expect(game.rows[0]).toMatchObject({
+      player: "Chet Holmgren",
+      injury: "Right knee stress reaction",
+      note: "No timetable; Thunder managing his absence with Hartenstein and Mara.",
+    });
   });
 
   it("uses live listed players for both clubs in a game", () => {

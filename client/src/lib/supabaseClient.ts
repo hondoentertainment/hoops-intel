@@ -4,6 +4,8 @@
 // Lightweight Supabase-compatible client (no SDK dependency)
 // This avoids adding a large dependency — uses fetch directly against the Supabase REST API
 
+import { notifyAuthChange } from "./guestAuth";
+
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL ?? "";
 const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY ?? "";
 
@@ -36,11 +38,13 @@ function getStoredToken(): string | null {
 function storeSession(session: AuthSession): void {
   localStorage.setItem(TOKEN_KEY, session.access_token);
   localStorage.setItem(REFRESH_KEY, session.refresh_token);
+  notifyAuthChange();
 }
 
 function clearSession(): void {
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(REFRESH_KEY);
+  notifyAuthChange();
 }
 
 async function authFetch(endpoint: string, body: any): Promise<any> {
@@ -97,7 +101,11 @@ export async function getUser(): Promise<User | null> {
     const res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
       headers: { Authorization: `Bearer ${token}`, apikey: SUPABASE_ANON_KEY },
     });
-    if (!res.ok) { clearSession(); return null; }
+    if (!res.ok) {
+      // A newer sign-in may have replaced this token while the lookup was in flight.
+      if (getStoredToken() === token) clearSession();
+      return null;
+    }
     return res.json();
   } catch { return null; }
 }
