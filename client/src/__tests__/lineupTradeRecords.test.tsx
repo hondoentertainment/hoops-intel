@@ -8,10 +8,17 @@ import CommunityPulse from "../pages/CommunityPulse";
 import LineupIntel from "../pages/LineupIntel";
 import TradeValue from "../pages/TradeValue";
 import { westStandings } from "../lib/pulseData";
+import { weeklyCadence } from "../lib/weeklyCadence";
+import { lineupData } from "../lib/lineupData";
+import { tradeValueData } from "../lib/tradeValueData";
+import { communityPulseData } from "../lib/communityPulseData";
 import { espnStandingsPayload, jsonResponse } from "./espnStandingsFixture";
 
 const editionSas = westStandings.find((row) => row.team === "SAS");
 const editionSasRecord = editionSas ? `${editionSas.wins}-${editionSas.losses}` : "";
+const lineupCadence = weeklyCadence(lineupData.generatedDate);
+const tradeCadence = weeklyCadence(tradeValueData.generatedDate);
+const communityCadence = weeklyCadence(communityPulseData.generatedDate);
 
 function renderPage(path: string, node: ReactNode) {
   const { hook } = memoryLocation({ path, static: true });
@@ -70,6 +77,7 @@ describe("lineups and trade value hydrate live W-L records", () => {
     expect(screen.getByText("21-7")).toBeInTheDocument();
     expect(screen.getByText("5-24")).toBeInTheDocument();
     expect(screen.queryByText("24-6")).not.toBeInTheDocument();
+    expect(screen.queryByText("28-6")).not.toBeInTheDocument();
     expect(screen.queryByText("21-8")).not.toBeInTheDocument();
     expect(screen.queryByText("19-9")).not.toBeInTheDocument();
     expect(screen.queryByText("12-17")).not.toBeInTheDocument();
@@ -80,8 +88,8 @@ describe("lineups and trade value hydrate live W-L records", () => {
     renderPage("/lineups", <LineupIntel />);
     expect(await screen.findByText(editionSasRecord)).toBeInTheDocument();
     expect(screen.queryByText("24-6")).not.toBeInTheDocument();
-    expect(screen.getByTestId("weekly-cadence")).toHaveTextContent("Weekly snapshot · Generated Dec 21");
-    expect(screen.getByTestId("weekly-next-update")).toHaveTextContent("Next update: Dec 28");
+    expect(screen.getByTestId("weekly-cadence")).toHaveTextContent(lineupCadence!.snapshotLabel);
+    expect(screen.getByTestId("weekly-next-update")).toHaveTextContent(lineupCadence!.nextUpdateLabel);
   });
 
   it("shows live records on trade-value cards and keeps the weekly copy when standings fail", async () => {
@@ -96,14 +104,14 @@ describe("lineups and trade value hydrate live W-L records", () => {
     await waitFor(() => {
       expect(screen.getByText(/SAS 23-6/)).toBeInTheDocument();
     });
-    expect(screen.getByText(/league-best 23-6 Spurs/)).toBeInTheDocument();
+    expect(screen.getByText(/NBA's best team at 23-6/)).toBeInTheDocument();
 
     cleanup();
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
     renderPage("/trade-value", <TradeValue />);
-    expect(await screen.findByText(new RegExp(`league-best ${editionSasRecord} Spurs`))).toBeInTheDocument();
-    expect(screen.queryByText(/league-best 24-6 Spurs/)).not.toBeInTheDocument();
-    expect(screen.getByTestId("weekly-next-update")).toHaveTextContent("Next update: Dec 28");
+    expect(await screen.findByText(new RegExp(`NBA's best team at ${editionSasRecord}`))).toBeInTheDocument();
+    expect(screen.queryByText(/NBA's best team at 28-6/)).not.toBeInTheDocument();
+    expect(screen.getByTestId("weekly-next-update")).toHaveTextContent(tradeCadence!.nextUpdateLabel);
   });
 
   it("hydrates the community pulse narrative from daily standings and badges the weekly snapshot", async () => {
@@ -111,8 +119,8 @@ describe("lineups and trade value hydrate live W-L records", () => {
     renderPage("/community-pulse", <CommunityPulse />);
     expect(await screen.findByTestId("weekly-narrative")).toHaveTextContent(editionSasRecord);
     expect(screen.getByTestId("weekly-narrative")).not.toHaveTextContent("24-6");
-    expect(screen.getByTestId("weekly-snapshot-label")).toHaveTextContent("Weekly snapshot · Generated Dec 21");
-    expect(screen.getByTestId("weekly-next-update")).toHaveTextContent("Next update: Dec 28");
+    expect(screen.getByTestId("weekly-snapshot-label")).toHaveTextContent(communityCadence!.snapshotLabel);
+    expect(screen.getByTestId("weekly-next-update")).toHaveTextContent(communityCadence!.nextUpdateLabel);
     expect(screen.getByTestId("weekly-live-record")).toHaveTextContent(`Live SAS ${editionSasRecord}`);
   });
 });
