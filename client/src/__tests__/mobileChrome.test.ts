@@ -52,6 +52,11 @@ describe("mobile chrome", () => {
     const app = readFileSync(join(srcDir, "App.tsx"), "utf8");
     expect(css).toContain("--hi-tabbar-clearance");
     expect(css).toContain("--hi-tabbar-fold-extra");
+    const fold = readFileSync(join(srcDir, "lib/mobileTabbarFold.ts"), "utf8");
+    expect(fold).toContain("!isPinned(el)");
+    const hook = readFileSync(join(srcDir, "hooks/useMobileTabbarFoldClear.ts"), "utf8");
+    expect(hook).toContain("remeasureIfAtTop");
+    expect(hook).toMatch(/scrollTop \?\? 0\) > 1/);
     expect(css).toContain("--hi-tabbar-height");
     expect(css).toContain("--hi-header-offset");
     expect(css).toMatch(/html\s*\{[\s\S]{0,80}overflow-y:\s*auto/);
