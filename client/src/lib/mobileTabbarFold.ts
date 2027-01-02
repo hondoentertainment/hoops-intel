@@ -5,13 +5,23 @@ export type FoldRect = {
   height: number;
 };
 
-/** Extra scrollport inset that parks the first sliced control fully below the fold. */
+const SHORT_CONTROL_MAX = 72;
+
+function flagsOverlap(floor: number, rect: FoldRect): boolean {
+  if (rect.width < 8 || rect.height < 8) return false;
+  const visibleTop = Math.max(rect.top, 0);
+  const visibleBottom = Math.min(rect.bottom, floor);
+  const visibleHeight = visibleBottom - visibleTop;
+  if (visibleHeight < Math.min(24, rect.height * 0.5)) return false;
+  return rect.top < floor - 1 && rect.bottom > floor + 8;
+}
+
+/** Extra scrollport inset that parks the first sliced short control below the fold. */
 export function tabbarFoldExtra(floor: number, rects: FoldRect[]): number {
   for (const rect of rects) {
-    if (rect.width < 8 || rect.height < 8) continue;
-    if (rect.top < floor - 1 && rect.bottom > floor + 1) {
-      return Math.max(0, Math.ceil(floor - rect.top));
-    }
+    if (rect.height > SHORT_CONTROL_MAX) continue;
+    if (!flagsOverlap(floor, rect)) continue;
+    return Math.max(0, Math.ceil(floor - rect.top));
   }
   return 0;
 }
@@ -21,6 +31,17 @@ function shown(el: Element): boolean {
   if (style.display === "none" || style.visibility === "hidden") return false;
   const rect = el.getBoundingClientRect();
   return rect.width >= 8 && rect.height >= 8;
+}
+
+function firstPaintRect(el: Element, scroller: HTMLElement): FoldRect {
+  const rect = el.getBoundingClientRect();
+  const root = scroller.getBoundingClientRect();
+  return {
+    top: rect.top - root.top + scroller.scrollTop,
+    bottom: rect.bottom - root.top + scroller.scrollTop,
+    width: rect.width,
+    height: rect.height,
+  };
 }
 
 export function applyMobileTabbarFoldClear(): void {
@@ -39,10 +60,10 @@ export function applyMobileTabbarFoldClear(): void {
   const scroller = document.querySelector(".hi-app-scroll");
   if (!(nav instanceof HTMLElement) || !(scroller instanceof HTMLElement)) return;
 
-  const floor = Math.min(nav.getBoundingClientRect().top, scroller.getBoundingClientRect().bottom);
+  const floor = scroller.clientHeight;
   const rects = [...document.querySelectorAll("main a, main button, h1")]
     .filter((el) => shown(el) && !nav.contains(el))
-    .map((el) => el.getBoundingClientRect());
+    .map((el) => firstPaintRect(el, scroller));
   const extra = tabbarFoldExtra(floor, rects);
   if (extra > 0) {
     document.documentElement.style.setProperty("--hi-tabbar-fold-extra", `${extra}px`);
