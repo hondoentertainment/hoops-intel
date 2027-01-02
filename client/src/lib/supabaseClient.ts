@@ -101,7 +101,11 @@ export async function getUser(): Promise<User | null> {
     const res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
       headers: { Authorization: `Bearer ${token}`, apikey: SUPABASE_ANON_KEY },
     });
-    if (!res.ok) { clearSession(); return null; }
+    if (!res.ok) {
+      // A newer sign-in may have replaced this token while the lookup was in flight.
+      if (getStoredToken() === token) clearSession();
+      return null;
+    }
     return res.json();
   } catch { return null; }
 }

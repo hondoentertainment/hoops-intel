@@ -208,6 +208,27 @@ describe("supabaseClient", () => {
       expect(user).toBeNull();
       expect(localStorage.getItem("hoops-intel-auth-token")).toBeNull();
     });
+
+    it("does not clear a newer token when a stale lookup fails", async () => {
+      localStorage.setItem("hoops-intel-auth-token", "stale-token");
+      let finish: ((value: { ok: boolean; status: number }) => void) | undefined;
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockImplementation(
+          () =>
+            new Promise((resolve) => {
+              finish = resolve;
+            }),
+        ),
+      );
+
+      const { getUser } = await import("../lib/supabaseClient");
+      const pending = getUser();
+      localStorage.setItem("hoops-intel-auth-token", "fresh-token");
+      finish?.({ ok: false, status: 401 });
+      await expect(pending).resolves.toBeNull();
+      expect(localStorage.getItem("hoops-intel-auth-token")).toBe("fresh-token");
+    });
   });
 
   describe("getFavorites", () => {
