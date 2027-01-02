@@ -33,12 +33,24 @@ function shown(el: Element): boolean {
   return rect.width >= 8 && rect.height >= 8;
 }
 
+function isPinned(el: Element): boolean {
+  let node: Element | null = el;
+  while (node && node !== document.body) {
+    const position = getComputedStyle(node).position;
+    if (position === "sticky" || position === "fixed") return true;
+    node = node.parentElement;
+  }
+  return false;
+}
+
 function firstPaintRect(el: Element, scroller: HTMLElement): FoldRect {
   const rect = el.getBoundingClientRect();
   const root = scroller.getBoundingClientRect();
+  // Sticky and fixed controls stay in the viewport, so scrollTop is not their first-paint offset.
+  const shift = isPinned(el) ? 0 : scroller.scrollTop;
   return {
-    top: rect.top - root.top + scroller.scrollTop,
-    bottom: rect.bottom - root.top + scroller.scrollTop,
+    top: rect.top - root.top + shift,
+    bottom: rect.bottom - root.top + shift,
     width: rect.width,
     height: rect.height,
   };
