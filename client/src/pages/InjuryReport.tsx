@@ -295,12 +295,15 @@ function FilterButton({
 function formatLiveStamp(iso: string): string {
   const parsed = new Date(iso);
   if (Number.isNaN(parsed.getTime())) return iso;
-  return parsed.toLocaleString("en-US", {
+  // Fixed zone: the prerendered stamp has to match what the browser hydrates.
+  const stamp = parsed.toLocaleString("en-US", {
+    timeZone: "America/New_York",
     month: "short",
     day: "numeric",
     hour: "numeric",
     minute: "2-digit",
   });
+  return `${stamp.replace(/\s/g, " ")} ET`;
 }
 
 export default function InjuryReport() {

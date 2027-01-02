@@ -204,7 +204,7 @@ export function snapshotForRoute(route: string, catalog: SsrLiveCatalog): SsrLiv
   snapshot.healthFailed = catalog.healthFailed;
   snapshot.health = catalog.health;
 
-  if (route === "/players") return snapshot;
+  if (route === "/players" || route === "/injuries") return snapshot;
 
   if (route === "/standings" || route === "/community-pulse" || route === "/trade-value" || route === "/lineups") {
     attachBoard(snapshot, catalog);

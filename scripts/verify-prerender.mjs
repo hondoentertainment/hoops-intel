@@ -284,6 +284,15 @@ try {
   if (wolvesHtml.includes("Checking the ESPN schedule for the season arc.")) {
     fail("/team/min prerender still says Checking the ESPN schedule for the season arc.");
   }
+  const injuries = await fetch(`http://127.0.0.1:${port}/injuries`);
+  const injuriesHtml = await injuries.text();
+  if (injuries.status !== 200) fail(`/injuries returned ${injuries.status}`);
+  if (injuriesHtml.includes("Checking live ESPN availability")) {
+    fail("/injuries prerender still says Checking live ESPN availability");
+  }
+  if (!injuriesHtml.includes("Live ESPN · ") && !injuriesHtml.includes('data-testid="injuries-morning-wire-note"')) {
+    fail("/injuries prerender must include the live ESPN list or the morning-wire fallback");
+  }
   const standings = await fetch(`http://127.0.0.1:${port}/standings`);
   const standingsHtml = await standings.text();
   if (standings.status !== 200) fail(`/standings returned ${standings.status}`);

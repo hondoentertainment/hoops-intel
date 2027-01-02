@@ -4,6 +4,7 @@ import { peekSsrHealth } from "./ssrLiveData";
 
 const REFRESH_MS = 5 * 60 * 1000;
 const FRESH_MS = 60_000;
+export const PLAYER_HEALTH_TIMEOUT_MS = 30_000;
 
 const memory = new Map<string, { at: number; body: PlayerHealthPayload }>();
 const inflight = new Map<string, Promise<PlayerHealthPayload>>();
@@ -22,6 +23,19 @@ export function peekPlayerHealthCache(date?: string): PlayerHealthPayload | null
 }
 
 async function fetchPlayerHealth(date?: string): Promise<PlayerHealthPayload> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  // A hung request would otherwise hold the shared in-flight slot and every loading state.
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error("Live player health is unavailable")), PLAYER_HEALTH_TIMEOUT_MS);
+  });
+  try {
+    return await Promise.race([requestPlayerHealth(date), timeout]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function requestPlayerHealth(date?: string): Promise<PlayerHealthPayload> {
   const query = date ? `?date=${encodeURIComponent(date)}` : "";
   const response = await fetch(`/api/player-health${query}`);
   const body = (await response.json()) as PlayerHealthPayload & { error?: string; message?: string };
