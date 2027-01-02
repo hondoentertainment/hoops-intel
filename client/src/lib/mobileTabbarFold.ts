@@ -46,11 +46,9 @@ function isPinned(el: Element): boolean {
 function firstPaintRect(el: Element, scroller: HTMLElement): FoldRect {
   const rect = el.getBoundingClientRect();
   const root = scroller.getBoundingClientRect();
-  // Sticky and fixed controls stay in the viewport, so scrollTop is not their first-paint offset.
-  const shift = isPinned(el) ? 0 : scroller.scrollTop;
   return {
-    top: rect.top - root.top + shift,
-    bottom: rect.bottom - root.top + shift,
+    top: rect.top - root.top + scroller.scrollTop,
+    bottom: rect.bottom - root.top + scroller.scrollTop,
     width: rect.width,
     height: rect.height,
   };
@@ -85,13 +83,11 @@ export function applyMobileTabbarFoldClear(): void {
   const scroller = document.querySelector(".hi-app-scroll");
   if (!(nav instanceof HTMLElement) || !(scroller instanceof HTMLElement)) return;
 
-  // A scrolled reader keeps an already applied inset so the scrollport does not jump.
-  // Route entry clears the inset first, so a leftover scroll offset must still measure.
-  if (scroller.scrollTop > 1 && currentFoldExtra() > 0) return;
-
+  // Overlay and sticky chrome are not first-paint page rows. Measuring them after
+  // scroll can invent an inset and shrink the scrollport under the reader.
   const floor = scroller.clientHeight + currentFoldExtra();
   const rects = [...document.querySelectorAll("main a, main button, h1")]
-    .filter((el) => shown(el) && !nav.contains(el))
+    .filter((el) => shown(el) && !nav.contains(el) && !isPinned(el))
     .map((el) => firstPaintRect(el, scroller));
   writeFoldExtra(tabbarFoldExtra(floor, rects));
 }
