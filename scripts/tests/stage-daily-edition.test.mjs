@@ -21,6 +21,7 @@ test("daily staging rebuilds and validates both sitemap artifacts after final ro
     write(path, "stale");
   }
   // Stub only the children: the actual staging script and git index are exercised.
+  write("scripts/stamp-momentum-to-desk.mjs", `console.log("stamp stub");`);
   write("scripts/generate-sitemap.mjs", `
     import { readFileSync, writeFileSync } from "node:fs";
     const input = readFileSync("client/src/lib/playerHeadshotData.ts", "utf8");

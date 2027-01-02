@@ -224,8 +224,16 @@ async function main() {
   });
 
   if (!official.ok) {
-    console.error(`❌ Fail closed: ${official.reason}. Leaving previous momentumData.ts unchanged.`);
-    process.exit(1);
+    writeMomentumFile(
+      outPath,
+      unavailableMomentum({
+        generatedDate,
+        slateEspnDate,
+        reason: official.reason || "Momentum unavailable for this slate.",
+      }),
+    );
+    console.error(`❌ Fail closed: ${official.reason}. Wrote unavailable momentum state.`);
+    process.exit(0);
   }
 
   console.log(`   Verified ${official.finals.length} finals via ${official.source}`);
