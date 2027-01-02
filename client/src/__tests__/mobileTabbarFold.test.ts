@@ -19,4 +19,16 @@ describe("tabbarFoldExtra", () => {
       ]),
     ).toBe(0);
   });
+
+  it("does not hide a tall card that only peeks into the fold", () => {
+    expect(
+      tabbarFoldExtra(724, [{ top: 712, bottom: 972, width: 343, height: 260 }]),
+    ).toBe(0);
+  });
+
+  it("does not park a mostly visible tall control completely below the fold", () => {
+    expect(
+      tabbarFoldExtra(724, [{ top: 644, bottom: 752, width: 343, height: 108 }]),
+    ).toBe(0);
+  });
 });
