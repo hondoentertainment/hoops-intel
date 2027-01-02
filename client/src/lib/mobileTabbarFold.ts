@@ -73,8 +73,9 @@ export function applyMobileTabbarFoldClear(): void {
   const scroller = document.querySelector(".hi-app-scroll");
   if (!(nav instanceof HTMLElement) || !(scroller instanceof HTMLElement)) return;
 
-  // A scrolled reader keeps the first-paint inset so the scrollport does not jump.
-  if (scroller.scrollTop > 1) return;
+  // A scrolled reader keeps an already applied inset so the scrollport does not jump.
+  // Route entry clears the inset first, so a leftover scroll offset must still measure.
+  if (scroller.scrollTop > 1 && currentFoldExtra() > 0) return;
 
   const floor = scroller.clientHeight + currentFoldExtra();
   const rects = [...document.querySelectorAll("main a, main button, h1")]
