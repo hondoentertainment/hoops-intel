@@ -123,7 +123,43 @@ function collectRuns(plays, homeId, awayId) {
     if (picked.length === 5) break;
   }
   picked.sort((a, b) => a.start - b.start);
-  return picked;
+  if (picked.length > 0) return picked;
+
+  // A real final can finish without an 8-point, net-6 burst. Keep the largest
+  // actual scoring stretch so the game still publishes from play-by-play.
+  let best = null;
+  for (let start = 0; start < plays.length; start++) {
+    let homePts = 0;
+    let awayPts = 0;
+    for (let end = start; end < Math.min(plays.length, start + 10); end++) {
+      const play = plays[end];
+      if (String(play.team.id) === homeId) homePts += Number(play.scoreValue);
+      else if (String(play.team.id) === awayId) awayPts += Number(play.scoreValue);
+      const homeLeads = homePts - awayPts;
+      const awayLeads = awayPts - homePts;
+      const leaderId = homeLeads >= awayLeads ? homeId : awayId;
+      const leaderPts = leaderId === homeId ? homePts : awayPts;
+      const trailerPts = leaderId === homeId ? awayPts : homePts;
+      const net = leaderPts - trailerPts;
+      if (leaderPts <= 0 || net <= 0) continue;
+      if (!best || net > best.net || (net === best.net && leaderPts > best.leaderPts)) {
+        const before = start === 0 ? { home: 0, away: 0 } : { home: plays[start - 1].homeScore, away: plays[start - 1].awayScore };
+        const after = { home: play.homeScore, away: play.awayScore };
+        best = {
+          start,
+          end,
+          teamId: leaderId,
+          leaderPts,
+          trailerPts,
+          net,
+          leadChanged: leadSide(before.home, before.away) !== leadSide(after.home, after.away),
+          plays: plays.slice(start, end + 1),
+          lastPlay: play,
+        };
+      }
+    }
+  }
+  return best ? [best] : [];
 }
 
 function boxLeaders(summary, homeTeam, awayTeam) {

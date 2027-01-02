@@ -281,7 +281,7 @@ async function main() {
           derived.missing?.length ? ` (${derived.missing.join(", ")})` : ""
         }. Leaving previous momentumData.ts unchanged.`,
       );
-      process.exit(1);
+      return false;
     }
     writeMomentumFile(outPath, filtered);
     console.log(`✅ Momentum Engine data written from play-by-play: ${outPath} (${filtered.games.length} verified games)`);

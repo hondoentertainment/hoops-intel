@@ -414,6 +414,44 @@ test("CI fast daily path regenerates momentum from play-by-play", () => {
   assert.match(generator, /deriveMomentumFromPlayByPlay/);
   assert.match(generator, /HOOPS_CI_FAST/);
   assert.match(generator, /Leaving previous momentumData.ts unchanged/);
+  assert.doesNotMatch(generator, /process\.exit\(1\);\n    \}/);
+});
+
+test("a final without an 8-point run still publishes from real scoring plays", () => {
+  const full = JSON.parse(
+    readFileSync(join(ROOT, "scripts/tests/fixtures/espn-summary-401910235.json"), "utf8"),
+  );
+  const scoring = full.plays.filter((play) => play.scoringPlay && play.scoreValue > 0).slice(0, 9);
+  const last = scoring.at(-1);
+  const summary = {
+    ...full,
+    header: {
+      competitions: [
+        {
+          competitors: full.header.competitions[0].competitors.map((row) => ({
+            ...row,
+            score: row.homeAway === "home" ? String(last.homeScore) : String(last.awayScore),
+          })),
+        },
+      ],
+    },
+    plays: scoring,
+  };
+  const game = momentumGameFromSummary(
+    summary,
+    {
+      homeTeam: "WAS",
+      awayTeam: "SAS",
+      homeScore: last.homeScore,
+      awayScore: last.awayScore,
+    },
+    "20270101",
+  );
+  assert.ok(game);
+  assert.equal(game.gameId, "SAS-WAS-20270101");
+  assert.ok(game.swings.length >= 1);
+  assert.equal(game.finalScore.home, last.homeScore);
+  assert.equal(game.finalScore.away, last.awayScore);
 });
 
 test("play-by-play derivation fails closed when any official final is missing", async () => {
