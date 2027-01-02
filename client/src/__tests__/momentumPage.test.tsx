@@ -28,11 +28,15 @@ describe("Momentum page", () => {
     if (unavailable) {
       expect(unavailable).toHaveTextContent("Momentum unavailable for this slate.");
       expect(screen.getByText("0 games analyzed")).toBeInTheDocument();
+      expect(screen.getByTestId("momentum-last-processed")).toHaveTextContent(/Last processed:/);
       expect(screen.queryByText("GAME OF THE NIGHT")).not.toBeInTheDocument();
       expect(screen.queryByText("TOP CLUTCH PERFORMER")).not.toBeInTheDocument();
     } else {
       expect(screen.getByText(/games analyzed/)).toBeInTheDocument();
-      expect(screen.queryByText("104")).not.toBeInTheDocument();
+      expect(screen.getAllByText("SAS").length).toBeGreaterThan(0);
+      expect(screen.getByText("6 games analyzed")).toBeInTheDocument();
+      expect(screen.queryByText("MIA")).not.toBeInTheDocument();
+      expect(screen.queryByText("OKC")).not.toBeInTheDocument();
     }
   });
 });

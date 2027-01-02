@@ -20,7 +20,14 @@ export type VerifiedMomentumView = {
   topClutchPerformer: MomentumData["topClutchPerformer"];
   unavailable: boolean;
   unavailableReason: string;
+  lastProcessed: string;
 };
+
+function lastProcessedLabel(data: MomentumData): string {
+  if (data.date) return data.date;
+  const iso = String(data.generatedDate ?? "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return iso ? isoToDisplayDate(data.generatedDate) ?? data.generatedDate : data.generatedDate || "";
+}
 
 function espnDateFromGameId(gameId: string | undefined): string | null {
   const match = String(gameId ?? "").match(/-(\d{8})$/);
@@ -110,7 +117,11 @@ function closestGameId(games: MomentumSwing[]): string {
   })[0]!.gameId;
 }
 
-export function unavailableMomentumView(displayDate: string, reason = MOMENTUM_UNAVAILABLE_COPY): VerifiedMomentumView {
+export function unavailableMomentumView(
+  displayDate: string,
+  reason = MOMENTUM_UNAVAILABLE_COPY,
+  lastProcessed = "",
+): VerifiedMomentumView {
   return {
     date: displayDate,
     games: [],
@@ -118,24 +129,26 @@ export function unavailableMomentumView(displayDate: string, reason = MOMENTUM_U
     topClutchPerformer: null,
     unavailable: true,
     unavailableReason: reason,
+    lastProcessed,
   };
 }
 
 /** Keep only momentum games that match the desk/Scores finals for this slate. */
 export function verifiedMomentumView(data: MomentumData, gameResults: DeskFinal[]): VerifiedMomentumView {
+  const lastProcessed = lastProcessedLabel(data);
   const slate = slateFromDeskFinals(gameResults);
   if (!slate) {
-    return unavailableMomentumView(data.date || "", MOMENTUM_UNAVAILABLE_COPY);
+    return unavailableMomentumView(data.date || "", MOMENTUM_UNAVAILABLE_COPY, lastProcessed);
   }
 
   const finals = deskFinals(gameResults, slate.espnDate);
   if (finals.length === 0) {
-    return unavailableMomentumView(slate.displayDate);
+    return unavailableMomentumView(slate.displayDate, MOMENTUM_UNAVAILABLE_COPY, lastProcessed);
   }
 
   const games = (data.games ?? []).filter((game) => finals.some((final) => momentumGameMatchesDeskFinal(game, final)));
   if (games.length === 0) {
-    return unavailableMomentumView(slate.displayDate);
+    return unavailableMomentumView(slate.displayDate, MOMENTUM_UNAVAILABLE_COPY, lastProcessed);
   }
 
   const gameOfTheNight = games.some((game) => game.gameId === data.gameOfTheNight)
@@ -149,5 +162,6 @@ export function verifiedMomentumView(data: MomentumData, gameResults: DeskFinal[
     topClutchPerformer: remainingTopClutch(games, data.topClutchPerformer),
     unavailable: false,
     unavailableReason: "",
+    lastProcessed,
   };
 }
