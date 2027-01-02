@@ -1,13 +1,13 @@
 // Generated from pulseData.ts by scripts/generate-sitemap.mjs.
 // The shell imports this stamp so the morning edition is not in the entry bundle.
 export const pulseEdition = {
-  "date": "December 28, 2026",
-  "edition": "Vol. 2026 · No. 334",
-  "subtitle": "Murray Erupts for 38 to Torch Indiana · Reaves Drops 40 to Down Memphis · Spurs Crush Hawks by 36",
+  "date": "January 1, 2027",
+  "edition": "Vol. 2026 · No. 338",
+  "subtitle": "Wembanyama Dominates as Spurs Roll Charlotte · Mitchell Drops 42 in Cleveland Win · Doncic & Reaves Combine for 69 in Lakers Road Win",
   "editionContext": "regular"
 } as const;
 
 export const narrative = {
-  "headline": "Jamal Murray Explodes for 38 as Denver Dismantles Indiana",
-  "subhead": "Murray's career-best December performance powered the Nuggets past the Pacers 125-102, with Jokic adding a classic 24-12 triple-double to make Ball Arena a nightmare for Indiana."
+  "headline": "Shai and the Thunder Hold Off Giannis and the Heat on New Year's Eve",
+  "subhead": "Shai Gilgeous-Alexander poured in 40 points and Jared McCain splashed six threes as Oklahoma City edged Miami 114-109 in the night's most competitive finish."
 } as const;

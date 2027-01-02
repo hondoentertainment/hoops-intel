@@ -655,39 +655,57 @@ export const seasonPerformancePending: OpenDeskReads = [
     "featured": false
   },
   {
-    "gameId": "CLE-BOS-20261228",
-    "date": "2026-12-28",
-    "homeTeam": "BOS",
-    "awayTeam": "CLE",
-    "read": "BOS wins 116-108 — Boston's home defensive structure and roster depth are too much for a Cleveland team facing the East's toughest opponent on a back-to-back.",
-    "spread": "BOS -6.5",
+    "gameId": "BOS-UTA-20270101",
+    "date": "2027-01-01",
+    "homeTeam": "UTA",
+    "awayTeam": "BOS",
+    "read": "BOS wins 119-106 — Boston's offensive depth and defensive structure are too much for a young Utah team that has struggled all season.",
+    "spread": "BOS -10.5",
+    "featured": false
+  },
+  {
+    "gameId": "DAL-HOU-20270101",
+    "date": "2027-01-01",
+    "homeTeam": "HOU",
+    "awayTeam": "DAL",
+    "read": "HOU wins 118-113 — Houston's home defensive structure and depth give the Rockets an edge over a Dallas team that has been inconsistent on the road.",
+    "spread": "HOU -2.5",
     "featured": true
   },
   {
-    "gameId": "GSW-PHX-20261228",
-    "date": "2026-12-28",
-    "homeTeam": "PHX",
-    "awayTeam": "GSW",
-    "read": "GSW wins 114-109 — Curry's shooting and Golden State's momentum from their win over Minnesota carry them past a Phoenix team that lacks a consistent defensive anchor.",
-    "spread": "GSW -1.0",
-    "featured": false
-  },
-  {
-    "gameId": "MIN-DEN-20261228",
-    "date": "2026-12-28",
-    "homeTeam": "DEN",
-    "awayTeam": "MIN",
-    "read": "DEN wins 121-115 — Jokic's gravitational impact and Ball Arena's altitude advantage make Denver a comfortable pick at home over a Minnesota team depleted by back-to-back road travel.",
-    "spread": "MIN -1.5",
-    "featured": false
-  },
-  {
-    "gameId": "NOP-TOR-20261228",
-    "date": "2026-12-28",
+    "gameId": "LAC-TOR-20270101",
+    "date": "2027-01-01",
     "homeTeam": "TOR",
-    "awayTeam": "NOP",
-    "read": "TOR wins 112-106 — Toronto's home-court edge and slight roster depth advantage over a depleted Pelicans team is enough to close out a low-stakes lottery matchup.",
-    "spread": "TOR -4.0",
+    "awayTeam": "LAC",
+    "read": "TOR wins 118-105 — Toronto's home advantage and superior roster construction give the Raptors a comfortable win over a rebuilding Clippers team.",
+    "spread": "TOR -9.5",
+    "featured": false
+  },
+  {
+    "gameId": "ORL-DET-20270101",
+    "date": "2027-01-01",
+    "homeTeam": "DET",
+    "awayTeam": "ORL",
+    "read": "DET wins 112-107 — Detroit's home defensive structure and depth give the Pistons a narrow win over a Magic team operating without its star.",
+    "spread": "DET -3.0",
+    "featured": false
+  },
+  {
+    "gameId": "PHI-MIL-20270101",
+    "date": "2027-01-01",
+    "homeTeam": "MIL",
+    "awayTeam": "PHI",
+    "read": "PHI wins 126-108 — Philadelphia's offensive firepower and roster depth overwhelm a Milwaukee team that has struggled all season.",
+    "spread": "PHI -13.5",
+    "featured": false
+  },
+  {
+    "gameId": "SAS-WAS-20270101",
+    "date": "2027-01-01",
+    "homeTeam": "WAS",
+    "awayTeam": "SAS",
+    "read": "SAS wins 125-106 — San Antonio's depth and Wembanyama's two-way dominance overwhelm a Washington team lacking the roster to compete with the league's best.",
+    "spread": "SAS -14.5",
     "featured": false
   }
 ];

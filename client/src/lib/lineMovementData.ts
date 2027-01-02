@@ -8,35 +8,49 @@ export interface LineMovementRow {
   updatedAt: string;
 }
 
-export const lineMovementEditionDate = "December 28, 2026";
+export const lineMovementEditionDate = "January 1, 2027";
 
 export const lineMovementRows: LineMovementRow[] = [
   {
-    awayTeam: "CLE",
-    homeTeam: "BOS",
-    openingSpread: "BOS -6.5",
-    closingSpread: "BOS -6.5",
-    updatedAt: "2026-12-28T13:10:02.577Z",
+    awayTeam: "DAL",
+    homeTeam: "HOU",
+    openingSpread: "HOU -2.5",
+    closingSpread: "HOU -2.5",
+    updatedAt: "2027-01-01T22:16:59.381Z",
   },
   {
-    awayTeam: "NOP",
+    awayTeam: "SAS",
+    homeTeam: "WAS",
+    openingSpread: "SAS -14.5",
+    closingSpread: "SAS -14.5",
+    updatedAt: "2027-01-01T22:16:59.381Z",
+  },
+  {
+    awayTeam: "ORL",
+    homeTeam: "DET",
+    openingSpread: "DET -3.0",
+    closingSpread: "DET -3.0",
+    updatedAt: "2027-01-01T22:16:59.381Z",
+  },
+  {
+    awayTeam: "LAC",
     homeTeam: "TOR",
-    openingSpread: "TOR -4.0",
-    closingSpread: "TOR -4.0",
-    updatedAt: "2026-12-28T13:10:02.577Z",
+    openingSpread: "TOR -9.5",
+    closingSpread: "TOR -9.5",
+    updatedAt: "2027-01-01T22:16:59.381Z",
   },
   {
-    awayTeam: "GSW",
-    homeTeam: "PHX",
-    openingSpread: "GSW -1.0",
-    closingSpread: "GSW -1.0",
-    updatedAt: "2026-12-28T13:10:02.577Z",
+    awayTeam: "PHI",
+    homeTeam: "MIL",
+    openingSpread: "PHI -13.5",
+    closingSpread: "PHI -13.5",
+    updatedAt: "2027-01-01T22:16:59.381Z",
   },
   {
-    awayTeam: "MIN",
-    homeTeam: "DEN",
-    openingSpread: "MIN -1.5",
-    closingSpread: "MIN -1.5",
-    updatedAt: "2026-12-28T13:10:02.577Z",
+    awayTeam: "BOS",
+    homeTeam: "UTA",
+    openingSpread: "BOS -10.5",
+    closingSpread: "BOS -10.5",
+    updatedAt: "2027-01-01T22:16:59.381Z",
   }
 ];
