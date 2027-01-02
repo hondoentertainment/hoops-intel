@@ -6,8 +6,8 @@ import {
   pulseIndex,
   gamePreviews,
   fantasyAlerts,
-  injuryUpdates,
 } from "../lib/pulseData";
+import { deskInjuryUpdates } from "../lib/injuryFeed";
 import { getPreferences, type UserPreferences } from "../lib/userPreferences";
 import { personalizeEdition } from "../lib/personalizeEdition";
 import { getTeamColor } from "../lib/teamColors";
@@ -54,7 +54,7 @@ export default function MyPulse() {
   const personalized = useMemo(
     () =>
       personalizeEdition(
-        { tickerItems, gameResults, pulseIndex, gamePreviews, fantasyAlerts, injuryUpdates },
+        { tickerItems, gameResults, pulseIndex, gamePreviews, fantasyAlerts, injuryUpdates: deskInjuryUpdates },
         prefs
       ),
     [prefs]

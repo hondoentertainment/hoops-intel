@@ -7,11 +7,11 @@ import {
   pulseIndex,
   statLeaders,
   mediaReactions,
-  injuryUpdates,
   gamePreviews,
   rookieWatch,
   fantasyAlerts,
 } from "../lib/pulseData";
+import { deskInjuryUpdates } from "../lib/injuryFeed";
 import { playoffTickerWireItems } from "../lib/playoffTickerDerived";
 import { getTeamColor } from "../lib/teamColors";
 import TeamLogo from "../components/TeamLogo";
@@ -967,7 +967,7 @@ function InjurySection() {
         <div className="section-label mb-2">INJURY WIRE</div>
         <h2 className="display-heading text-white text-2xl mb-6">Injury Updates</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {injuryUpdates.map((injury: any, i: number) => {
+          {deskInjuryUpdates.map((injury: any, i: number) => {
             const ss = statusStyles[injury.status] || statusStyles.out;
             return (
               <div key={i} className="glass-card rounded-lg p-4">

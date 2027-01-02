@@ -4,10 +4,10 @@ import {
   westStandings,
   gameResults,
   gamePreviews,
-  injuryUpdates,
   pulseEdition,
   pulseIndex,
 } from "./pulseData";
+import { deskInjuryUpdates } from "./injuryFeed";
 import { lineupData } from "./lineupData";
 import { seriesForTeam, playoffSeriesOpponent } from "./playoffData";
 import { nextPendingGame } from "./playoffAnalytics";
@@ -71,7 +71,7 @@ function teamUpdatedMap(): Map<string, string> {
   }
   if (editionIso) {
     const deskCodes = new Set<string>();
-    for (const row of injuryUpdates) {
+    for (const row of deskInjuryUpdates) {
       const code = canonicalizeTeamCode(row.team);
       if (code) deskCodes.add(code);
     }
@@ -103,7 +103,7 @@ export interface TeamIntelResponse {
   standing?: (typeof eastStandings)[0];
   recentGames: GameTeamMatchup[];
   previews: GameTeamMatchup[];
-  injuries: typeof injuryUpdates;
+  injuries: typeof deskInjuryUpdates;
   pulsePlayers: typeof pulseIndex;
   editions: typeof archiveEditions;
   playoffSummary?: string;
@@ -133,7 +133,7 @@ export function getTeamIntelByAbbr(rawAbbr: string): TeamIntelResponse | null {
     standing,
     recentGames: (gameResults as GameTeamMatchup[]).filter((g) => g.homeTeam === abbr || g.awayTeam === abbr),
     previews: (gamePreviews as GameTeamMatchup[]).filter((g) => g.homeTeam === abbr || g.awayTeam === abbr),
-    injuries: injuryUpdates.filter((inj) => inj.team === abbr),
+    injuries: deskInjuryUpdates.filter((inj) => inj.team === abbr),
     pulsePlayers: pulseIndex.filter((p) => p.team === abbr),
     editions: archiveEditions.filter((ed: any) => (ed.teams || []).includes(abbr)),
     playoffSummary,

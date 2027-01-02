@@ -75,9 +75,8 @@ export const mediaReactions = [
 ];
 
 export const injuryUpdates = [
-  {player:"Chet Holmgren",team: "OKC",status:"Out",injury:"Right knee",timeline:"No return timetable; missed multiple games.",impact:"high"},
-  {player:"Paolo Banchero",team: "ORL",status:"Out",injury:"Right ankle sprain",timeline:"No timetable announced; missed multiple consecutive games.",impact:"high"},
-  {player:"Chet Holmgren",team: "OKC",status:"Out",injury:"Right knee stress reaction",timeline:"No timetable; Thunder managing his absence with Hartenstein and Mara.",impact:"high"}
+  {player:"Chet Holmgren",team: "OKC",status:"Out",injury:"Right knee stress reaction",timeline:"No timetable; Thunder managing his absence with Hartenstein and Mara.",impact:"high"},
+  {player:"Paolo Banchero",team: "ORL",status:"Out",injury:"Right ankle sprain",timeline:"No timetable announced; missed multiple consecutive games.",impact:"high"}
 ];
 
 export const gamePreviews = [

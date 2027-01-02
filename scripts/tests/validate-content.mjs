@@ -424,6 +424,12 @@ function main() {
           `Missing injury description for ${injury.player}`,
         );
       }
+      const seen = new Set();
+      for (const injury of injuries) {
+        const key = `${String(injury.player || "").trim().toLowerCase()}|${String(injury.team || "").trim().toUpperCase()}`;
+        assert(!seen.has(key), `Duplicate injury row for ${injury.player} (${injury.team})`);
+        seen.add(key);
+      }
     });
   }
 

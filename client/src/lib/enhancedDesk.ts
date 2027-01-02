@@ -1,6 +1,7 @@
 import { parseEditionDisplayDate as parseChromeDate } from "./editionChrome";
 import { injuryChipTone, injuryStatusKey, injuryStatusLabel } from "./injuryTone";
-import { gamePreviews, injuryUpdates, narrative, pulseEdition, pulseIndex, tickerItems, westStandings } from "./pulseData";
+import { gamePreviews, narrative, pulseEdition, pulseIndex, tickerItems, westStandings } from "./pulseData";
+import { dedupeInjuryRows, deskInjuryUpdates } from "./injuryFeed";
 import { contextualAskChips } from "./askShortcuts";
 import { activeEditionContext, editionContextDeskLabel, liveWireMonthGateClosed, type EditionContext } from "./deskMode";
 import { straightUpSide } from "./deskRecordBadge";
@@ -108,12 +109,13 @@ export function headerDateLabel(display = pulseEdition.date): string {
   return parsed.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 
-export function injuryCounts(rows = injuryUpdates) {
-  const out = rows.filter((r) => injuryStatusKey(r.status) === "out").length;
-  const dtd = rows.filter((r) => injuryStatusKey(r.status) === "day-to-day").length;
-  const probable = rows.filter((r) => injuryStatusKey(r.status) === "probable").length;
-  const questionable = rows.filter((r) => injuryStatusKey(r.status) === "questionable").length;
-  return { out, dtd, probable, questionable, all: rows.length };
+export function injuryCounts(rows = deskInjuryUpdates) {
+  const unique = dedupeInjuryRows(rows);
+  const out = unique.filter((r) => injuryStatusKey(r.status) === "out").length;
+  const dtd = unique.filter((r) => injuryStatusKey(r.status) === "day-to-day").length;
+  const probable = unique.filter((r) => injuryStatusKey(r.status) === "probable").length;
+  const questionable = unique.filter((r) => injuryStatusKey(r.status) === "questionable").length;
+  return { out, dtd, probable, questionable, all: unique.length };
 }
 
 export function shortInjuryLine(injury: string): string {
