@@ -5812,6 +5812,78 @@ export const seasonPerformanceLedger: SeasonPerformanceLedger = {
       "spread": "SAS -11.0",
       "featured": false,
       "season": "regular"
+    },
+    {
+      "gameId": "BOS-UTA-20270101",
+      "date": "2027-01-01",
+      "homeTeam": "UTA",
+      "awayTeam": "BOS",
+      "homeScore": 107,
+      "awayScore": 121,
+      "read": "BOS wins 119-106 — Boston's offensive depth and defensive structure are too much for a young Utah team that has struggled all season.",
+      "spread": "BOS -10.5",
+      "featured": false,
+      "season": "regular"
+    },
+    {
+      "gameId": "DAL-HOU-20270101",
+      "date": "2027-01-01",
+      "homeTeam": "HOU",
+      "awayTeam": "DAL",
+      "homeScore": 104,
+      "awayScore": 114,
+      "read": "HOU wins 118-113 — Houston's home defensive structure and depth give the Rockets an edge over a Dallas team that has been inconsistent on the road.",
+      "spread": "HOU -2.5",
+      "featured": true,
+      "season": "regular"
+    },
+    {
+      "gameId": "LAC-TOR-20270101",
+      "date": "2027-01-01",
+      "homeTeam": "TOR",
+      "awayTeam": "LAC",
+      "homeScore": 130,
+      "awayScore": 95,
+      "read": "TOR wins 118-105 — Toronto's home advantage and superior roster construction give the Raptors a comfortable win over a rebuilding Clippers team.",
+      "spread": "TOR -9.5",
+      "featured": false,
+      "season": "regular"
+    },
+    {
+      "gameId": "ORL-DET-20270101",
+      "date": "2027-01-01",
+      "homeTeam": "DET",
+      "awayTeam": "ORL",
+      "homeScore": 119,
+      "awayScore": 104,
+      "read": "DET wins 112-107 — Detroit's home defensive structure and depth give the Pistons a narrow win over a Magic team operating without its star.",
+      "spread": "DET -3.0",
+      "featured": false,
+      "season": "regular"
+    },
+    {
+      "gameId": "PHI-MIL-20270101",
+      "date": "2027-01-01",
+      "homeTeam": "MIL",
+      "awayTeam": "PHI",
+      "homeScore": 101,
+      "awayScore": 113,
+      "read": "PHI wins 126-108 — Philadelphia's offensive firepower and roster depth overwhelm a Milwaukee team that has struggled all season.",
+      "spread": "PHI -13.5",
+      "featured": false,
+      "season": "regular"
+    },
+    {
+      "gameId": "SAS-WAS-20270101",
+      "date": "2027-01-01",
+      "homeTeam": "WAS",
+      "awayTeam": "SAS",
+      "homeScore": 101,
+      "awayScore": 120,
+      "read": "SAS wins 125-106 — San Antonio's depth and Wembanyama's two-way dominance overwhelm a Washington team lacking the roster to compete with the league's best.",
+      "spread": "SAS -14.5",
+      "featured": false,
+      "season": "regular"
     }
   ],
   "excludedFinalIds": [

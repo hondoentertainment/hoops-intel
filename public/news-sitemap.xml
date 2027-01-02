@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://hoopsintel.net/edition/2027-01-02</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Hoops Intel</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02</news:publication_date>
+      <news:title>Spurs Demolish Wizards as Harper Posts 21-9-12, Celtics Roll Utah Behind George&apos;s 33, Murray-Boyles Erupts for 28 PTS &amp; 9 STL in Toronto Blowout</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://hoopsintel.net/edition/2027-01-01</loc>
     <news:news>
       <news:publication>
@@ -21,17 +32,6 @@
       </news:publication>
       <news:publication_date>2026-12-31</news:publication_date>
       <news:title>Booker and Bridges Torch Philly as Suns Hold Off 76ers</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://hoopsintel.net/edition/2026-12-30</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Hoops Intel</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30</news:publication_date>
-      <news:title>Cooper Flagg Posts 39-11-10 as Dallas Routs Miami · SGA Drops 40 in OKC Win · Luka Drops 40 in Lakers Blowout</news:title>
     </news:news>
   </url>
 </urlset>
