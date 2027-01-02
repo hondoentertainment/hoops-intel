@@ -294,19 +294,25 @@ export async function deriveMomentumFromPlayByPlay({
   fetchImpl = fetch,
 } = {}) {
   const games = [];
+  const missing = [];
   for (const final of finals ?? []) {
     const eventId = eventIdForFinal(final, espnEvents);
-    if (!eventId) continue;
+    if (!eventId) {
+      missing.push(final.gameId);
+      continue;
+    }
     try {
       const summary = await fetchEspnSummary(eventId, fetchImpl);
       const game = momentumGameFromSummary(summary, final, slateEspnDate);
       if (game) games.push(game);
+      else missing.push(final.gameId);
     } catch (err) {
+      missing.push(final.gameId);
       console.warn(`⚠  Play-by-play unavailable for ${final.gameId}: ${err.message}`);
     }
   }
 
-  if (games.length === 0) {
+  if (missing.length > 0 || games.length !== (finals ?? []).length) {
     return {
       generatedDate,
       date: displayDate,
@@ -315,6 +321,8 @@ export async function deriveMomentumFromPlayByPlay({
       topClutchPerformer: null,
       unavailable: true,
       unavailableReason: "Momentum unavailable for this slate.",
+      incomplete: true,
+      missing,
     };
   }
 

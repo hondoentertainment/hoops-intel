@@ -258,6 +258,7 @@ async function main() {
 
   async function writePlayByPlayFallback(reason) {
     console.log(`📐 Deriving momentum from ESPN play-by-play (${reason})...`);
+    const previous = readFileSync(outPath, "utf8");
     const derived = await deriveMomentumFromPlayByPlay({
       finals: official.finals,
       espnEvents,
@@ -269,11 +270,20 @@ async function main() {
       generatedDate,
       slateEspnDate,
     });
-    writeMomentumFile(outPath, filtered);
-    if (filtered.unavailable || filtered.games.length === 0) {
-      console.log("⚠  Play-by-play produced no verified games. Wrote unavailable momentum state.");
-      return false;
+    if (
+      derived.incomplete ||
+      filtered.unavailable ||
+      filtered.games.length !== official.finals.length
+    ) {
+      writeFileSync(outPath, previous, "utf8");
+      console.error(
+        `❌ Play-by-play did not cover every official final${
+          derived.missing?.length ? ` (${derived.missing.join(", ")})` : ""
+        }. Leaving previous momentumData.ts unchanged.`,
+      );
+      process.exit(1);
     }
+    writeMomentumFile(outPath, filtered);
     console.log(`✅ Momentum Engine data written from play-by-play: ${outPath} (${filtered.games.length} verified games)`);
     return true;
   }

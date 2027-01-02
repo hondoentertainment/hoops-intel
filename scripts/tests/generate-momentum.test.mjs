@@ -12,7 +12,11 @@ import {
   resolveOfficialFinals,
   serializeMomentumModule,
 } from "../lib/momentum-integrity.mjs";
-import { momentumGameFromSummary, parseEspnEventIndex } from "../lib/momentum-from-pbp.mjs";
+import {
+  deriveMomentumFromPlayByPlay,
+  momentumGameFromSummary,
+  parseEspnEventIndex,
+} from "../lib/momentum-from-pbp.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SLATE = "20261228";
@@ -409,6 +413,30 @@ test("CI fast daily path regenerates momentum from play-by-play", () => {
   const generator = readFileSync(join(ROOT, "scripts/generate-momentum.mjs"), "utf8");
   assert.match(generator, /deriveMomentumFromPlayByPlay/);
   assert.match(generator, /HOOPS_CI_FAST/);
+  assert.match(generator, /Leaving previous momentumData.ts unchanged/);
+});
+
+test("play-by-play derivation fails closed when any official final is missing", async () => {
+  const summary = JSON.parse(
+    readFileSync(join(ROOT, "scripts/tests/fixtures/espn-summary-401910235.json"), "utf8"),
+  );
+  const derived = await deriveMomentumFromPlayByPlay({
+    finals: [
+      { gameId: "SAS-WAS-20270101", homeTeam: "WAS", awayTeam: "SAS", homeScore: 101, awayScore: 120 },
+      { gameId: "DAL-HOU-20270101", homeTeam: "HOU", awayTeam: "DAL", homeScore: 104, awayScore: 114 },
+    ],
+    espnEvents: [{ eventId: "401910235", homeTeam: "WAS", awayTeam: "SAS" }],
+    slateEspnDate: "20270101",
+    generatedDate: "2027-01-02",
+    displayDate: "January 1, 2027",
+    fetchImpl: async () => ({
+      ok: true,
+      json: async () => summary,
+    }),
+  });
+  assert.equal(derived.incomplete, true);
+  assert.equal(derived.games.length, 0);
+  assert.deepEqual(derived.missing, ["DAL-HOU-20270101"]);
 });
 
 test("committed momentum games match desk finals or the file is unavailable", () => {
