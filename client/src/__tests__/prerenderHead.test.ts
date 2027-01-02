@@ -4,6 +4,16 @@ import { playerHasSubstantiveDeskCard } from "../lib/playerRosterStatus";
 import { dynamicPrerenderPaths, headForRoute } from "../lib/prerenderHead";
 
 describe("prerender head", () => {
+  it("gives /pro a reader-facing coming-soon description", () => {
+    const head = headForRoute("/pro");
+    expect(head.description).toBe(
+      "Hoops Intel Pro is coming soon: full Pulse ranks, My Pulse alerts, an ad-free desk and early morning delivery for $5/month or $40/year.",
+    );
+    expect(head.description).not.toMatch(/Stripe keys/i);
+    expect(head.description).not.toMatch(/pending/i);
+    expect(head.canonicalUrl).toBe("https://hoopsintel.net/pro");
+  });
+
   it("gives standings a title and canonical that are not the homepage", () => {
     const home = headForRoute("/");
     const standings = headForRoute("/standings");

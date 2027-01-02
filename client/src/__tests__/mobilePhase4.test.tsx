@@ -300,9 +300,10 @@ describe("mobile pro screen", () => {
     expect(screen.queryByText(/Checking checkout/)).toBeNull();
     expect(screen.getByText(/nothing is charged/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("radio", { name: /Monthly/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Create an account" }));
-    expect(charges).toEqual(["auth"]);
-    expect(screen.getByRole("button", { name: "Create an account" })).toHaveStyle({ minHeight: "48px" });
+    const pulse = screen.getByRole("link", { name: "Explore the free Pulse Index" });
+    expect(pulse).toHaveAttribute("href", "/pulse");
+    expect(pulse).toHaveStyle({ minHeight: "48px" });
+    expect(charges).toEqual([]);
   });
 });
 

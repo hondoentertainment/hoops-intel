@@ -51,6 +51,7 @@ describe("mobile chrome", () => {
     const css = readFileSync(join(srcDir, "styles/index.css"), "utf8");
     const app = readFileSync(join(srcDir, "App.tsx"), "utf8");
     expect(css).toContain("--hi-tabbar-clearance");
+    expect(css).toContain("--hi-tabbar-fold-extra");
     expect(css).toContain("--hi-tabbar-height");
     expect(css).toContain("--hi-header-offset");
     expect(css).toMatch(/html\s*\{[\s\S]{0,80}overflow-y:\s*auto/);
@@ -101,7 +102,7 @@ describe("mobile chrome", () => {
     expect(print).toContain("print-edition-shell");
     const shellCss = readFileSync(join(srcDir, "styles/index.css"), "utf8");
     expect(shellCss).toMatch(
-      /@media \(max-width: 767px\) \{[\s\S]*?\.hi-app-shell:not\(\.hi-app-shell--chromeless\)[\s\S]*?padding-bottom:\s*var\(--hi-tabbar-clearance\)/,
+      /@media \(max-width: 767px\) \{[\s\S]*?\.hi-app-shell:not\(\.hi-app-shell--chromeless\)[\s\S]*?padding-bottom:\s*calc\(var\(--hi-tabbar-clearance\) \+ var\(--hi-tabbar-fold-extra\)\)/,
     );
 
     const home = readFileSync(join(pagesDir, "Home.tsx"), "utf8");
