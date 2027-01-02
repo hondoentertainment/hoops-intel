@@ -20,7 +20,7 @@ export interface TVIData {
 }
 
 export const tradeValueData: TVIData = {
-  generatedDate: "December 28, 2027",
+  generatedDate: "December 28, 2026",
   weekLabel: "Week of December 28–3, 2027",
   players: [
     {
