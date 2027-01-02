@@ -116,6 +116,31 @@ describe("Account desk gate", () => {
     expect(screen.queryByTestId("account-coming-soon")).toBeNull();
   });
 
+  it("shows the sign-in prompt when a stored session is rejected", async () => {
+    localStorage.setItem("hoops-intel-auth-token", "expired-token");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes("/api/ops-readiness")) {
+          return jsonResponse({ supabase: { serverReady: true }, stripe: { checkoutReady: false } });
+        }
+        if (url.includes("/auth/v1/user")) {
+          return jsonResponse({ message: "invalid" }, 401);
+        }
+        return jsonResponse([]);
+      }),
+    );
+    const { Account, wrap } = await loadDesk(true);
+    render(wrap(<Account />));
+
+    await waitFor(() => {
+      expect(screen.getByRole("heading", { name: "Sign in to manage your desk" })).toBeInTheDocument();
+    });
+    expect(screen.queryByTestId("account-coming-soon")).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Loading your desk" })).toBeNull();
+  });
+
   it("falls back to coming soon when the readiness check fails", async () => {
     stubOpsFetch(() => Promise.reject(new Error("offline")));
     const { Account, wrap } = await loadDesk(true);

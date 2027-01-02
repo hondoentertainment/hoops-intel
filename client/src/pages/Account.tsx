@@ -604,8 +604,11 @@ export default function Account() {
           sessionUser = null;
         }
         if (!active) return;
-        if (getStoredAuthToken() !== tokenAtLookup) return;
-        if (sessionUser && getStoredAuthToken()) {
+        const tokenAfterLookup = getStoredAuthToken();
+        // A cleared token means this lookup rejected the session. Only a different
+        // stored token is a newer sign-in that should win.
+        if (tokenAfterLookup && tokenAfterLookup !== tokenAtLookup) return;
+        if (sessionUser && tokenAfterLookup) {
           setUser(sessionUser);
           setView("signed-in");
           return;
