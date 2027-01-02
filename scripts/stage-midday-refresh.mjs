@@ -42,6 +42,7 @@ async function main() {
   }
 
   execSync("node scripts/validate-generated-structure.mjs", { cwd: ROOT, stdio: "inherit" });
+  execSync("node scripts/stamp-momentum-to-desk.mjs", { cwd: ROOT, stdio: "inherit" });
   execSync("node scripts/generate-sitemap.mjs", { cwd: ROOT, stdio: "inherit" });
 
   execSync(`git add ${MIDDAY_PATHS.map((p) => `"${p}"`).join(" ")}`, {

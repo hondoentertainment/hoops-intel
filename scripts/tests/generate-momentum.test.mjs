@@ -5,6 +5,7 @@ import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 import { parseMomentumGames } from "../generate-momentum.mjs";
 import { extractExportLiteral } from "../lib/pulse-export-parse.mjs";
+import { stampMomentumToDesk } from "../stamp-momentum-to-desk.mjs";
 import {
   filterMomentumAgainstFinals,
   finalsFromRows,
@@ -95,6 +96,8 @@ test("generate-momentum retries truncated writes at 16K tokens", () => {
   assert.match(src, /filterMomentumAgainstFinals/);
   assert.match(src, /resolveOfficialFinals/);
   assert.match(src, /Fail closed/);
+  assert.match(src, /Wrote unavailable momentum state/);
+  assert.doesNotMatch(src, /Leaving previous momentumData\.ts unchanged/);
   assert.doesNotMatch(src, /left game narratives unchanged/);
 });
 
@@ -286,6 +289,77 @@ test("committed momentum games match desk finals or the file is unavailable", ()
       `${game.gameId} must match a desk final`,
     );
   }
+});
+
+test("stampMomentumToDesk drops a prior-night slate and writes unavailable", () => {
+  const pulseSrc = `
+export const pulseEdition = {date:"January 2, 2027",edition:"Vol. 2026 · No. 339"};
+export const gameResults = [
+  {homeTeam: "WAS",homeScore:101,awayTeam: "SAS",awayScore:120,status:"final",gameId: "SAS-WAS-20270101"},
+];
+`;
+  const momentumSrc = serializeMomentumModule({
+    generatedDate: "2027-01-01",
+    date: "December 31, 2026",
+    gameOfTheNight: "MIA-OKC-20261231",
+    topClutchPerformer: {
+      player: "SGA",
+      team: "OKC",
+      clutchRating: 96,
+      description: "Closed the prior night.",
+    },
+    games: [
+      {
+        gameId: "MIA-OKC-20261231",
+        teams: { home: "OKC", away: "MIA" },
+        finalScore: { home: 114, away: 109 },
+        swings: [],
+        clutchPlays: [],
+        narrative: "Prior night.",
+      },
+    ],
+  });
+  const stamped = stampMomentumToDesk(pulseSrc, momentumSrc, "2027-01-02");
+  assert.equal(stamped.changed, true);
+  assert.equal(stamped.data.unavailable, true);
+  assert.equal(stamped.data.games.length, 0);
+  assert.equal(stamped.data.generatedDate, "2027-01-02");
+  assert.match(stamped.src, /unavailable:\s*true/);
+  assert.doesNotMatch(stamped.src, /MIA-OKC-20261231/);
+});
+
+test("stampMomentumToDesk is a no-op when games already match the desk", () => {
+  const pulseSrc = `
+export const pulseEdition = {date:"December 29, 2026"};
+export const gameResults = [
+  {homeTeam: "DEN",homeScore:101,awayTeam: "MIN",awayScore:113,status:"final",gameId: "MIN-DEN-20261228"},
+];
+`;
+  const momentumSrc = serializeMomentumModule({
+    generatedDate: "2026-12-29",
+    date: "December 28, 2026",
+    gameOfTheNight: "MIN-DEN-20261228",
+    topClutchPerformer: null,
+    games: [swing()],
+  });
+  const stamped = stampMomentumToDesk(pulseSrc, momentumSrc, "2026-12-29");
+  assert.equal(stamped.changed, false);
+  assert.equal(stamped.data.games[0].gameId, "MIN-DEN-20261228");
+});
+
+test("daily and midday staging stamp momentum before regenerating the sitemap", () => {
+  const daily = readFileSync(join(ROOT, "scripts/stage-daily-edition.mjs"), "utf8");
+  const midday = readFileSync(join(ROOT, "scripts/stage-midday-refresh.mjs"), "utf8");
+  assert.match(daily, /stamp-momentum-to-desk\.mjs/);
+  assert.match(midday, /stamp-momentum-to-desk\.mjs/);
+  assert.match(daily, /generate-sitemap\.mjs/);
+  assert.match(midday, /generate-sitemap\.mjs/);
+  const dailyStamp = daily.indexOf("stamp-momentum-to-desk.mjs");
+  const dailySitemap = daily.indexOf("generate-sitemap.mjs");
+  const middayStamp = midday.indexOf("stamp-momentum-to-desk.mjs");
+  const middaySitemap = midday.indexOf("generate-sitemap.mjs");
+  assert.ok(dailyStamp >= 0 && dailyStamp < dailySitemap);
+  assert.ok(middayStamp >= 0 && middayStamp < middaySitemap);
 });
 
 test("midday workflow does not commit when refresh validation fails", () => {

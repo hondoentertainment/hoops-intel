@@ -9,6 +9,9 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const ROOT = join(__dirname, "..");
 
+// CI-fast daily skips generate-momentum.mjs; drop stale games before sitemap lastmod.
+execSync("node scripts/stamp-momentum-to-desk.mjs", { cwd: ROOT, stdio: "inherit" });
+
 // The primary workflow refreshes headshot/athlete IDs after generation.
 // Rebuild derived sitemaps from the final on-disk inputs in both daily and retry jobs.
 execSync("node scripts/generate-sitemap.mjs", { cwd: ROOT, stdio: "inherit" });
