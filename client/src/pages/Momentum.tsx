@@ -392,7 +392,7 @@ function GameCard({ game, isGameOfTheNight }: { game: MomentumSwing; isGameOfThe
                   letterSpacing: "0.08em",
                 }}
               >
-                AI NARRATIVE
+                GAME NARRATIVE
               </div>
               <p
                 className="text-sm leading-relaxed"
@@ -479,7 +479,7 @@ function ClutchPerformerCard({
 
 export default function Momentum() {
   const view = verifiedMomentumView(momentumData, gameResults);
-  const { date, games, gameOfTheNight, topClutchPerformer, unavailable, unavailableReason } = view;
+  const { date, games, gameOfTheNight, topClutchPerformer, unavailable, unavailableReason, lastProcessed } = view;
   const gotnGame = games.find((g) => g.gameId === gameOfTheNight);
   const otherGames = games.filter((g) => g.gameId !== gameOfTheNight);
 
@@ -488,7 +488,7 @@ export default function Momentum() {
       subtitle="MOMENTUM ENGINE"
       sectionLabel="Daily momentum analysis"
       title="Momentum engine"
-      description="AI-analyzed momentum shifts, clutch plays, and game narratives"
+      description="Momentum shifts, clutch plays, and game narratives from official play-by-play"
     >
         <div className="hi-momentum-meta">
           <SeasonChip>{date}</SeasonChip>
@@ -499,13 +499,18 @@ export default function Momentum() {
 
         <DeskPanel kicker="How it works" className="mb-8">
           <p className="text-sm leading-relaxed" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
-            The Momentum Engine tracks scoring runs, momentum shifts, and clutch plays across every game. AI analyzes play-by-play data to identify the critical swings that decided each game&apos;s outcome. Win Probability (WP) shifts show how each play changed the game&apos;s trajectory.
+            The Momentum Engine tracks scoring runs, momentum shifts, and clutch plays across every game. Play-by-play data identifies the critical swings that decided each game&apos;s outcome. Win Probability (WP) shifts show how each play changed the game&apos;s trajectory.
           </p>
         </DeskPanel>
 
         {unavailable ? (
           <div className="hi-empty-state hi-momentum-unavailable" data-testid="momentum-unavailable">
             <p className="hi-empty-copy">{unavailableReason || "Momentum unavailable for this slate."}</p>
+            {lastProcessed ? (
+              <p className="hi-empty-copy" data-testid="momentum-last-processed">
+                Last processed: {lastProcessed}
+              </p>
+            ) : null}
             <p className="hi-empty-copy">
               Games on this page are published only when they match the official finals on the desk and Scores.
             </p>

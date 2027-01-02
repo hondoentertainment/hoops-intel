@@ -122,6 +122,50 @@ describe("verifiedMomentumView", () => {
     expect(view.games).toHaveLength(0);
   });
 
+  it("keeps every January 1 desk final that matches teams, score, winner, and slate date", () => {
+    const jan1Desk = [
+      { homeTeam: "WAS", homeScore: 101, awayTeam: "SAS", awayScore: 120, status: "final", gameId: "SAS-WAS-20270101" },
+      { homeTeam: "TOR", homeScore: 130, awayTeam: "LAC", awayScore: 95, status: "final", gameId: "LAC-TOR-20270101" },
+      { homeTeam: "UTA", homeScore: 107, awayTeam: "BOS", awayScore: 121, status: "final", gameId: "BOS-UTA-20270101" },
+      { homeTeam: "HOU", homeScore: 104, awayTeam: "DAL", awayScore: 114, status: "final", gameId: "DAL-HOU-20270101" },
+      { homeTeam: "DET", homeScore: 119, awayTeam: "ORL", awayScore: 104, status: "final", gameId: "ORL-DET-20270101" },
+      { homeTeam: "MIL", homeScore: 101, awayTeam: "PHI", awayScore: 113, status: "final", gameId: "PHI-MIL-20270101" },
+    ];
+    const games = jan1Desk.map((row) =>
+      game({
+        gameId: row.gameId,
+        teams: { home: row.homeTeam, away: row.awayTeam },
+        finalScore: { home: row.homeScore, away: row.awayScore },
+      }),
+    );
+    const view = verifiedMomentumView(
+      payload(games, { generatedDate: "2027-01-02", date: "January 1, 2027", gameOfTheNight: "DAL-HOU-20270101" }),
+      jan1Desk,
+    );
+    expect(view.unavailable).toBe(false);
+    expect(view.games).toHaveLength(6);
+    expect(view.date).toBe("January 1, 2027");
+    expect(view.games.map((row) => row.gameId).sort()).toEqual(jan1Desk.map((row) => row.gameId).sort());
+  });
+
+  it("rejects a December 31 game against the January 1 desk slate and keeps last processed", () => {
+    const stale = game({
+      gameId: "MIA-OKC-20261231",
+      teams: { home: "OKC", away: "MIA" },
+      finalScore: { home: 114, away: 109 },
+    });
+    const view = verifiedMomentumView(
+      payload([stale], { generatedDate: "2027-01-01", date: "December 31, 2026" }),
+      [
+        { homeTeam: "WAS", homeScore: 101, awayTeam: "SAS", awayScore: 120, status: "final", gameId: "SAS-WAS-20270101" },
+      ],
+    );
+    expect(view.unavailable).toBe(true);
+    expect(view.games).toHaveLength(0);
+    expect(view.date).toBe("January 1, 2027");
+    expect(view.lastProcessed).toBe("December 31, 2026");
+  });
+
   it("does not publish the committed file's unverified games against the current desk slate", () => {
     const view = verifiedMomentumView(momentumData, gameResults);
     for (const row of view.games) {

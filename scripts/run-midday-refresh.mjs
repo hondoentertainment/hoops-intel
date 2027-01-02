@@ -30,7 +30,13 @@ const MIDDAY_SCRIPTS = [
     },
     output: "client/src/lib/sentimentData.ts",
   },
-  { name: "Momentum", script: "generate-momentum.mjs", output: "client/src/lib/momentumData.ts" },
+  {
+    name: "Momentum",
+    script: "generate-momentum.mjs",
+    output: "client/src/lib/momentumData.ts",
+    // A missing summary must not block sentiment, watch guide, or line movement.
+    optional: true,
+  },
   { name: "Watch Guide", script: "generate-watch-guide.mjs", output: "client/src/lib/watchGuideData.ts" },
 ];
 
@@ -53,7 +59,7 @@ async function main() {
         const check = await validateOutput(join(ROOT, job.output));
         if (!check.ok) {
           revertOutput(job.output);
-          failed++;
+          if (!job.optional) failed++;
           console.error(`❌ ${job.name} — invalid output (${check.reason})\n`);
           continue;
         }
@@ -61,7 +67,7 @@ async function main() {
       console.log(`✅ ${job.name} — OK\n`);
     } catch (err) {
       if (job.output) revertOutput(job.output);
-      failed++;
+      if (!job.optional) failed++;
       console.error(`❌ ${job.name} — ${err.message}\n`);
     }
   }

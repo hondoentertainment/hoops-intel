@@ -12,6 +12,11 @@ import {
   resolveOfficialFinals,
   serializeMomentumModule,
 } from "../lib/momentum-integrity.mjs";
+import {
+  deriveMomentumFromPlayByPlay,
+  momentumGameFromSummary,
+  parseEspnEventIndex,
+} from "../lib/momentum-from-pbp.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SLATE = "20261228";
@@ -259,6 +264,220 @@ test("serialized momentum keeps unquoted keys so sitemap lastmod can read genera
   });
   assert.match(src, /\bgeneratedDate:\s*"2027-01-01"/);
   assert.doesNotMatch(src, /"generatedDate":/);
+});
+
+const JAN1_DESK = [
+  { homeTeam: "WAS", homeScore: 101, awayTeam: "SAS", awayScore: 120, status: "final", gameId: "SAS-WAS-20270101" },
+  { homeTeam: "TOR", homeScore: 130, awayTeam: "LAC", awayScore: 95, status: "final", gameId: "LAC-TOR-20270101" },
+  { homeTeam: "UTA", homeScore: 107, awayTeam: "BOS", awayScore: 121, status: "final", gameId: "BOS-UTA-20270101" },
+  { homeTeam: "HOU", homeScore: 104, awayTeam: "DAL", awayScore: 114, status: "final", gameId: "DAL-HOU-20270101" },
+  { homeTeam: "DET", homeScore: 119, awayTeam: "ORL", awayScore: 104, status: "final", gameId: "ORL-DET-20270101" },
+  { homeTeam: "MIL", homeScore: 101, awayTeam: "PHI", awayScore: 113, status: "final", gameId: "PHI-MIL-20270101" },
+];
+
+test("January 1 desk finals match ESPN aliases and the 2027 slate stamp", () => {
+  const espnAliases = [
+    { homeTeam: "WSH", homeScore: 101, awayTeam: "SA", awayScore: 120, status: "final" },
+    { homeTeam: "TOR", homeScore: 130, awayTeam: "LAC", awayScore: 95, status: "final" },
+    { homeTeam: "UTAH", homeScore: 107, awayTeam: "BOS", awayScore: 121, status: "final" },
+    { homeTeam: "HOU", homeScore: 104, awayTeam: "DAL", awayScore: 114, status: "final" },
+    { homeTeam: "DET", homeScore: 119, awayTeam: "ORL", awayScore: 104, status: "final" },
+    { homeTeam: "MIL", homeScore: 101, awayTeam: "PHI", awayScore: 113, status: "final" },
+  ];
+  const resolved = resolveOfficialFinals({
+    espnGames: espnAliases,
+    gameResults: JAN1_DESK,
+    slateEspnDate: "20270101",
+  });
+  assert.equal(resolved.ok, true);
+  assert.equal(resolved.finals.length, 6);
+  assert.deepEqual(
+    resolved.finals.map((row) => row.gameId).sort(),
+    JAN1_DESK.map((row) => row.gameId).sort(),
+  );
+});
+
+test("January 1 play-by-play derivation stamps the desk slate, not the UTC tip date", () => {
+  const summary = JSON.parse(
+    readFileSync(join(ROOT, "scripts/tests/fixtures/espn-summary-401910235.json"), "utf8"),
+  );
+  const game = momentumGameFromSummary(
+    summary,
+    { homeTeam: "WAS", awayTeam: "SAS", homeScore: 101, awayScore: 120 },
+    "20270101",
+  );
+  assert.ok(game);
+  assert.equal(game.gameId, "SAS-WAS-20270101");
+  assert.equal(game.teams.away, "SAS");
+  assert.equal(game.teams.home, "WAS");
+  assert.equal(game.finalScore.away, 120);
+  assert.equal(game.finalScore.home, 101);
+  assert.ok(game.swings.length >= 2);
+  assert.match(game.narrative, /SAS beat WAS 120-101/);
+  const events = parseEspnEventIndex({
+    events: [
+      {
+        id: "401910236",
+        date: "2027-01-02T00:30Z",
+        competitions: [
+          {
+            competitors: [
+              { homeAway: "home", team: { abbreviation: "DET" } },
+              { homeAway: "away", team: { abbreviation: "ORL" } },
+            ],
+          },
+        ],
+      },
+    ],
+  });
+  assert.equal(events[0].utcDate, "2027-01-02T00:30Z");
+  assert.equal(events[0].homeTeam, "DET");
+});
+
+test("clutch WP shift uses the immediately preceding play, not the previous basket", () => {
+  const summary = JSON.parse(
+    readFileSync(join(ROOT, "scripts/tests/fixtures/espn-summary-401910238.json"), "utf8"),
+  );
+  const game = momentumGameFromSummary(
+    summary,
+    { homeTeam: "MIL", awayTeam: "PHI", homeScore: 101, awayScore: 113 },
+    "20270101",
+  );
+  assert.ok(game);
+  const maxey = game.clutchPlays.find(
+    (play) => play.player === "Tyrese Maxey" && play.timeRemaining === "3:31",
+  );
+  const plays = summary.plays;
+  const ftIndex = plays.findIndex(
+    (play) => play.scoringPlay && /Tyrese Maxey makes free throw 1 of 2/.test(play.text) && play.clock?.displayValue === "3:31",
+  );
+  assert.ok(ftIndex > 0);
+  const wp = new Map(summary.winprobability.map((row) => [String(row.playId), Number(row.homeWinPercentage)]));
+  const current = wp.get(String(plays[ftIndex].id));
+  const previousEvent = wp.get(String(plays[ftIndex - 1].id));
+  const previousBasket = [...plays.slice(0, ftIndex)].reverse().find((play) => play.scoringPlay && play.scoreValue > 0);
+  const previousBasketWp = wp.get(String(previousBasket.id));
+  const expected = -Math.round((current - previousEvent) * 100);
+  const inflated = -Math.round((current - previousBasketWp) * 100);
+  assert.notEqual(expected, inflated);
+  if (maxey) {
+    assert.equal(maxey.winProbabilityShift, expected);
+    assert.notEqual(maxey.winProbabilityShift, inflated);
+  } else {
+    assert.ok(
+      game.clutchPlays.every((play) => play.winProbabilityShift !== inflated),
+      "featured clutch plays must not use the previous-basket WP baseline",
+    );
+  }
+});
+
+test("a December 31 game is rejected against the January 1 desk slate", () => {
+  const stale = {
+    gameId: "MIA-OKC-20261231",
+    teams: { home: "OKC", away: "MIA" },
+    finalScore: { home: 114, away: 109 },
+    swings: [],
+    clutchPlays: [],
+    narrative: "December 31 final.",
+  };
+  const jan1Game = {
+    gameId: "SAS-WAS-20270101",
+    teams: { home: "WAS", away: "SAS" },
+    finalScore: { home: 101, away: 120 },
+    swings: [],
+    clutchPlays: [],
+    narrative: "SAS beat WAS 120-101.",
+  };
+  const finals = finalsFromRows(JAN1_DESK, "20270101");
+  assert.equal(momentumGameMatchesFinal(stale, finals[0]), false);
+  const filtered = filterMomentumAgainstFinals(
+    {
+      generatedDate: "2027-01-01",
+      date: "December 31, 2026",
+      gameOfTheNight: stale.gameId,
+      topClutchPerformer: null,
+      games: [stale, jan1Game],
+    },
+    finals,
+    { generatedDate: "2027-01-02", slateEspnDate: "20270101" },
+  );
+  assert.equal(filtered.games.length, 1);
+  assert.equal(filtered.games[0].gameId, "SAS-WAS-20270101");
+  assert.equal(filtered.dropped[0].gameId, "MIA-OKC-20261231");
+});
+
+test("CI fast daily path regenerates momentum from play-by-play", () => {
+  const src = readFileSync(join(ROOT, "scripts/generate-all-daily.mjs"), "utf8");
+  assert.match(src, /generate-momentum\.mjs/);
+  assert.match(src, /CI_ESSENTIAL_SCRIPTS[\s\S]*generate-momentum\.mjs/);
+  const generator = readFileSync(join(ROOT, "scripts/generate-momentum.mjs"), "utf8");
+  assert.match(generator, /deriveMomentumFromPlayByPlay/);
+  assert.match(generator, /HOOPS_CI_FAST/);
+  assert.match(generator, /Leaving previous momentumData.ts unchanged/);
+  assert.match(generator, /process\.exit\(1\)/);
+  const midday = readFileSync(join(ROOT, "scripts/run-midday-refresh.mjs"), "utf8");
+  assert.match(midday, /optional:\s*true/);
+  assert.match(midday, /if \(!job\.optional\) failed\+\+/);
+});
+
+test("a final without an 8-point run still publishes from real scoring plays", () => {
+  const full = JSON.parse(
+    readFileSync(join(ROOT, "scripts/tests/fixtures/espn-summary-401910235.json"), "utf8"),
+  );
+  const scoring = full.plays.filter((play) => play.scoringPlay && play.scoreValue > 0).slice(0, 9);
+  const last = scoring.at(-1);
+  const summary = {
+    ...full,
+    header: {
+      competitions: [
+        {
+          competitors: full.header.competitions[0].competitors.map((row) => ({
+            ...row,
+            score: row.homeAway === "home" ? String(last.homeScore) : String(last.awayScore),
+          })),
+        },
+      ],
+    },
+    plays: scoring,
+  };
+  const game = momentumGameFromSummary(
+    summary,
+    {
+      homeTeam: "WAS",
+      awayTeam: "SAS",
+      homeScore: last.homeScore,
+      awayScore: last.awayScore,
+    },
+    "20270101",
+  );
+  assert.ok(game);
+  assert.equal(game.gameId, "SAS-WAS-20270101");
+  assert.ok(game.swings.length >= 1);
+  assert.equal(game.finalScore.home, last.homeScore);
+  assert.equal(game.finalScore.away, last.awayScore);
+});
+
+test("play-by-play derivation fails closed when any official final is missing", async () => {
+  const summary = JSON.parse(
+    readFileSync(join(ROOT, "scripts/tests/fixtures/espn-summary-401910235.json"), "utf8"),
+  );
+  const derived = await deriveMomentumFromPlayByPlay({
+    finals: [
+      { gameId: "SAS-WAS-20270101", homeTeam: "WAS", awayTeam: "SAS", homeScore: 101, awayScore: 120 },
+      { gameId: "DAL-HOU-20270101", homeTeam: "HOU", awayTeam: "DAL", homeScore: 104, awayScore: 114 },
+    ],
+    espnEvents: [{ eventId: "401910235", homeTeam: "WAS", awayTeam: "SAS" }],
+    slateEspnDate: "20270101",
+    generatedDate: "2027-01-02",
+    displayDate: "January 1, 2027",
+    fetchImpl: async () => ({
+      ok: true,
+      json: async () => summary,
+    }),
+  });
+  assert.equal(derived.incomplete, true);
+  assert.equal(derived.games.length, 0);
+  assert.deepEqual(derived.missing, ["DAL-HOU-20270101"]);
 });
 
 test("committed momentum games match desk finals or the file is unavailable", () => {
