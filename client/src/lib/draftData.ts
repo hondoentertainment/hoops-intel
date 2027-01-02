@@ -23,7 +23,7 @@ export interface DraftData {
 
 export const draftData: DraftData = {
   generatedDate: "December 28, 2026",
-  weekLabel: "Week of December 28–3, 2027",
+  weekLabel: "Week of December 28, 2026 – January 3, 2027",
   classYear: 2026,
   bigBoard: [
     {

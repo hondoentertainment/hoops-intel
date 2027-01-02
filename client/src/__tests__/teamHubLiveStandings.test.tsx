@@ -44,12 +44,12 @@ describe("team hub live standings", () => {
   });
 
   it("overrides the edition snapshot with live ESPN records and Home/Away splits", async () => {
-    const edition = getTeamIntelByAbbr("OKC")?.standing;
+    const edition = getTeamIntelByAbbr("SAS")?.standing;
     expect(edition).toBeTruthy();
     const live = parseEspnStandings(espnStandingsPayload(), Date.parse("2026-12-21T20:13:00Z"));
-    const liveOkc = live.west.find((row) => row.team === "OKC");
-    expect(liveOkc).toBeTruthy();
-    expect(`${liveOkc!.wins}-${liveOkc!.losses}`).not.toBe(`${edition!.wins}-${edition!.losses}`);
+    const liveSas = live.west.find((row) => row.team === "SAS");
+    expect(liveSas).toBeTruthy();
+    expect(`${liveSas!.wins}-${liveSas!.losses}`).not.toBe(`${edition!.wins}-${edition!.losses}`);
 
     vi.stubGlobal(
       "fetch",
@@ -62,22 +62,22 @@ describe("team hub live standings", () => {
       }),
     );
 
-    renderTeam("/team/okc");
+    renderTeam("/team/sas");
 
     await waitFor(() => {
-      expect(screen.getByTestId("team-header-record")).toHaveTextContent(`${liveOkc!.wins}-${liveOkc!.losses}`);
+      expect(screen.getByTestId("team-header-record")).toHaveTextContent(`${liveSas!.wins}-${liveSas!.losses}`);
     });
     expect(screen.getByTestId("team-header-record")).not.toHaveTextContent(`${edition!.wins}-${edition!.losses}`);
     expect(screen.getByTestId("team-record-source")).toHaveTextContent("Live ESPN · updated");
-    expect(screen.getByTestId("mobile-team-home")).toHaveTextContent(liveOkc!.home);
-    expect(screen.getByTestId("mobile-team-away")).toHaveTextContent(liveOkc!.away);
+    expect(screen.getByTestId("mobile-team-home")).toHaveTextContent(liveSas!.home);
+    expect(screen.getByTestId("mobile-team-away")).toHaveTextContent(liveSas!.away);
     expect(screen.getByTestId("mobile-team-record-source")).toHaveTextContent("Live ESPN · updated");
     expect(within(screen.getByTestId("team-desk-take-wide")).getByText(/on live ESPN standings/)).toBeInTheDocument();
     expect(screen.queryByText(/on today's edition/)).toBeNull();
   });
 
   it("falls back to the edition snapshot when live ESPN standings are unavailable", async () => {
-    const edition = getTeamIntelByAbbr("OKC")?.standing;
+    const edition = getTeamIntelByAbbr("SAS")?.standing;
     expect(edition).toBeTruthy();
 
     vi.stubGlobal(
@@ -85,7 +85,7 @@ describe("team hub live standings", () => {
       vi.fn(async () => json({ error: "standings_unavailable" }, 503)),
     );
 
-    renderTeam("/team/okc");
+    renderTeam("/team/sas");
 
     expect(await screen.findByTestId("team-header-record")).toHaveTextContent(`${edition!.wins}-${edition!.losses}`);
     await waitFor(() => {

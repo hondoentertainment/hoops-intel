@@ -8,49 +8,49 @@ export interface LineMovementRow {
   updatedAt: string;
 }
 
-export const lineMovementEditionDate = "December 30, 2026";
+export const lineMovementEditionDate = "January 1, 2027";
 
 export const lineMovementRows: LineMovementRow[] = [
   {
-    awayTeam: "BOS",
-    homeTeam: "CHI",
-    openingSpread: "BOS -6.5",
-    closingSpread: "BOS -6.5",
-    updatedAt: "2026-12-30T13:09:14.986Z",
+    awayTeam: "DAL",
+    homeTeam: "HOU",
+    openingSpread: "HOU -2.5",
+    closingSpread: "HOU -2.5",
+    updatedAt: "2027-01-01T22:16:59.381Z",
   },
   {
-    awayTeam: "HOU",
-    homeTeam: "GSW",
-    openingSpread: "HOU -2.0",
-    closingSpread: "HOU -2.0",
-    updatedAt: "2026-12-30T13:09:14.986Z",
+    awayTeam: "SAS",
+    homeTeam: "WAS",
+    openingSpread: "SAS -14.5",
+    closingSpread: "SAS -14.5",
+    updatedAt: "2027-01-01T22:16:59.381Z",
+  },
+  {
+    awayTeam: "ORL",
+    homeTeam: "DET",
+    openingSpread: "DET -3.0",
+    closingSpread: "DET -3.0",
+    updatedAt: "2027-01-01T22:16:59.381Z",
+  },
+  {
+    awayTeam: "LAC",
+    homeTeam: "TOR",
+    openingSpread: "TOR -9.5",
+    closingSpread: "TOR -9.5",
+    updatedAt: "2027-01-01T22:16:59.381Z",
   },
   {
     awayTeam: "PHI",
-    homeTeam: "PHX",
-    openingSpread: "PHI -1.5",
-    closingSpread: "PHI -1.5",
-    updatedAt: "2026-12-30T13:09:14.986Z",
+    homeTeam: "MIL",
+    openingSpread: "PHI -13.5",
+    closingSpread: "PHI -13.5",
+    updatedAt: "2027-01-01T22:16:59.381Z",
   },
   {
-    awayTeam: "NOP",
-    homeTeam: "DET",
-    openingSpread: "DET -10.5",
-    closingSpread: "DET -10.5",
-    updatedAt: "2026-12-30T13:09:14.986Z",
-  },
-  {
-    awayTeam: "WAS",
-    homeTeam: "TOR",
-    openingSpread: "TOR -3.0",
-    closingSpread: "TOR -3.0",
-    updatedAt: "2026-12-30T13:09:14.986Z",
-  },
-  {
-    awayTeam: "NYK",
+    awayTeam: "BOS",
     homeTeam: "UTA",
-    openingSpread: "NYK -7.5",
-    closingSpread: "NYK -7.5",
-    updatedAt: "2026-12-30T13:09:14.986Z",
+    openingSpread: "BOS -10.5",
+    closingSpread: "BOS -10.5",
+    updatedAt: "2027-01-01T22:16:59.381Z",
   }
 ];

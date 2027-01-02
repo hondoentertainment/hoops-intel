@@ -4,6 +4,7 @@ import { projectionsData, type TeamProjection, type PlayoffMatchup } from "../li
 import ToolPageLayout from "../components/ToolPageLayout";
 import { DeskPanel, SeasonChip } from "../components/enhanced/EnhancedUi";
 import { toolUpdatedLabel } from "../lib/dataTrust";
+import { weeklyPageChrome } from "../lib/weeklySnapshot";
 import { readQueryParam } from "../lib/playerToolLinks";
 
 // ═══════════════════════════════════════════════════════════
@@ -346,14 +347,15 @@ function KeyStretches({ teams }: { teams: TeamProjection[] }) {
 
 export default function Projections() {
   const {
-    generatedDate,
-    weekLabel,
+    generatedDate: storedGeneratedDate,
+    weekLabel: storedWeekLabel,
     weeklyNarrative,
     biggestRiser,
     biggestFaller,
     teams,
     projectedBracket,
   } = projectionsData;
+  const { updatedDate: generatedDate, weekLabel } = weeklyPageChrome(storedGeneratedDate, storedWeekLabel);
 
   const eastTeams = teams.filter((t) => t.conference === "east");
   const westTeams = teams.filter((t) => t.conference === "west");

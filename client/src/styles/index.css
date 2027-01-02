@@ -1627,6 +1627,13 @@ html.light [class*="text-sky-"] {
   padding-inline: 0.75rem;
 }
 
+@media (max-width: 767px) {
+  /* January slate length puts a 48px final on the 375px tab-bar fold. */
+  [data-testid="mobile-home"] section[aria-labelledby="mobile-last-night-title"] {
+    margin-top: 1.25rem;
+  }
+}
+
 .hi-tonight-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1690,6 +1697,14 @@ html.light [class*="text-sky-"] {
 @media (max-width: 639px) {
   .players-directory-table {
     table-layout: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  /* First paint at 375px lands a 44px name link on the tab-bar fold.
+     Extra block-start space keeps that control fully above or below the cut. */
+  .players-directory-table {
+    margin-top: 2rem;
   }
 }
 
@@ -2280,6 +2295,30 @@ main.hi-standings-fold > .mb-8 {
   align-items: center;
   gap: var(--hi-space-3, 12px);
   margin: 0 0 var(--hi-space-6, 32px);
+}
+
+.hi-momentum-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--hi-space-3, 12px);
+  margin: 0 0 var(--hi-space-6, 32px);
+}
+
+.hi-momentum-unavailable {
+  margin: var(--hi-space-5, 24px) 0 var(--hi-space-6, 32px);
+  padding: var(--hi-space-6, 32px) var(--hi-space-4, 16px);
+  background: var(--hi-surface, #ffffff);
+  border: 1px solid var(--hi-control-border, #827C70);
+  border-radius: var(--hi-card-radius, 16px);
+}
+
+.hi-momentum-expand {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--hi-space-2, 8px) var(--hi-space-3, 12px);
+  border-radius: 8px;
 }
 
 .hi-weekly-cadence {

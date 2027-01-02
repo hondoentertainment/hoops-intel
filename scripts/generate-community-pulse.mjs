@@ -8,39 +8,22 @@ import { readFileSync, writeFileSync } from "fs";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
 import { standingsPromptBlock, syncCommunityPulseRecords } from "./lib/weekly-standings.mjs";
+import { pacificDisplayDate, pacificIsoDate, pacificWeekLabel, stampWeeklySnapshotFile } from "./lib/stamp-weekly-snapshot.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const ROOT = join(__dirname, "..");
 
-// ── Date helpers ───────────────────────────────────────────
-function toISODate(daysOffset = 0) {
-  const d = new Date();
-  const la = new Date(d.toLocaleString("en-US", { timeZone: "America/Los_Angeles" }));
-  la.setDate(la.getDate() + daysOffset);
-  return la.toISOString().slice(0, 10);
+function toISODate() {
+  return pacificIsoDate();
 }
 
-function toDisplayDate(daysOffset = 0) {
-  const d = new Date();
-  const la = new Date(d.toLocaleString("en-US", { timeZone: "America/Los_Angeles" }));
-  la.setDate(la.getDate() + daysOffset);
-  return la.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+function toDisplayDate() {
+  return pacificDisplayDate();
 }
 
 function defaultWeekLabel() {
-  const now = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles" }));
-  const dayOfWeek = now.getDay();
-  const daysToMon = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
-  const mon = new Date(now);
-  mon.setDate(now.getDate() + daysToMon);
-  const sun = new Date(mon);
-  sun.setDate(mon.getDate() + 6);
-
-  const fmt = (d) =>
-    d.toLocaleDateString("en-US", { month: "long", day: "numeric" });
-  const year = sun.getFullYear();
-  return `Week of ${fmt(mon)}–${fmt(sun).replace(/\D.*/, sun.getDate().toString())}, ${year}`;
+  return pacificWeekLabel();
 }
 
 // ── Read pulse context ─────────────────────────────────────
@@ -193,11 +176,13 @@ Output ONLY the complete TypeScript file. No markdown fences, no explanation.`;
     process.exit(1);
   }
 
-  writeFileSync(
-    join(ROOT, "client/src/lib/communityPulseData.ts"),
-    syncCommunityPulseRecords(content),
-    "utf8",
-  );
+  const communityPath = join(ROOT, "client/src/lib/communityPulseData.ts");
+  writeFileSync(communityPath, syncCommunityPulseRecords(content), "utf8");
+  stampWeeklySnapshotFile(communityPath, {
+    generatedDate: todayISO,
+    displayDate: todayDisplay,
+    weekLabel,
+  });
   console.log("✓ communityPulseData.ts written");
   console.log(`\n✅ Community Pulse complete for ${weekLabel}`);
 }

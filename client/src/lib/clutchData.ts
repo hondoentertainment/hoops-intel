@@ -26,7 +26,7 @@ export interface ClutchData {
 
 export const clutchData: ClutchData = {
   generatedDate: "December 28, 2026",
-  weekLabel: "Week of December 28–3, 2027",
+  weekLabel: "Week of December 28, 2026 – January 3, 2027",
   players: [
     {
       rank: 1,
