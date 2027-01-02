@@ -330,6 +330,43 @@ test("January 1 play-by-play derivation stamps the desk slate, not the UTC tip d
   assert.equal(events[0].homeTeam, "DET");
 });
 
+test("clutch WP shift uses the immediately preceding play, not the previous basket", () => {
+  const summary = JSON.parse(
+    readFileSync(join(ROOT, "scripts/tests/fixtures/espn-summary-401910238.json"), "utf8"),
+  );
+  const game = momentumGameFromSummary(
+    summary,
+    { homeTeam: "MIL", awayTeam: "PHI", homeScore: 101, awayScore: 113 },
+    "20270101",
+  );
+  assert.ok(game);
+  const maxey = game.clutchPlays.find(
+    (play) => play.player === "Tyrese Maxey" && play.timeRemaining === "3:31",
+  );
+  const plays = summary.plays;
+  const ftIndex = plays.findIndex(
+    (play) => play.scoringPlay && /Tyrese Maxey makes free throw 1 of 2/.test(play.text) && play.clock?.displayValue === "3:31",
+  );
+  assert.ok(ftIndex > 0);
+  const wp = new Map(summary.winprobability.map((row) => [String(row.playId), Number(row.homeWinPercentage)]));
+  const current = wp.get(String(plays[ftIndex].id));
+  const previousEvent = wp.get(String(plays[ftIndex - 1].id));
+  const previousBasket = [...plays.slice(0, ftIndex)].reverse().find((play) => play.scoringPlay && play.scoreValue > 0);
+  const previousBasketWp = wp.get(String(previousBasket.id));
+  const expected = -Math.round((current - previousEvent) * 100);
+  const inflated = -Math.round((current - previousBasketWp) * 100);
+  assert.notEqual(expected, inflated);
+  if (maxey) {
+    assert.equal(maxey.winProbabilityShift, expected);
+    assert.notEqual(maxey.winProbabilityShift, inflated);
+  } else {
+    assert.ok(
+      game.clutchPlays.every((play) => play.winProbabilityShift !== inflated),
+      "featured clutch plays must not use the previous-basket WP baseline",
+    );
+  }
+});
+
 test("a December 31 game is rejected against the January 1 desk slate", () => {
   const stale = {
     gameId: "MIA-OKC-20261231",

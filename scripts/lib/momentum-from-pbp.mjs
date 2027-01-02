@@ -182,6 +182,8 @@ export function momentumGameFromSummary(summary, final, slateEspnDate) {
 
   const wp = wpByPlayId(summary);
   const winnerIsHome = final.homeScore > final.awayScore;
+  const allPlays = summary?.plays ?? [];
+  const playIndex = new Map(allPlays.map((play, index) => [String(play.id), index]));
   const lastFiveStart = plays.findIndex((play) => {
     const period = Number(play.period?.number);
     const clock = clockSeconds(play.clock);
@@ -191,10 +193,10 @@ export function momentumGameFromSummary(summary, final, slateEspnDate) {
   const closeEnough = clutchWindow.some((play) => Math.abs(Number(play.homeScore) - Number(play.awayScore)) <= 10);
   const clutchPlays = [];
   if (closeEnough) {
-    for (let i = 0; i < clutchWindow.length; i++) {
-      const play = clutchWindow[i];
+    for (const play of clutchWindow) {
       const current = wp.get(String(play.id));
-      const previousPlay = lastFiveStart + i === 0 ? null : plays[lastFiveStart + i - 1];
+      const index = playIndex.get(String(play.id));
+      const previousPlay = Number.isInteger(index) && index > 0 ? allPlays[index - 1] : null;
       const previous = previousPlay ? wp.get(String(previousPlay.id)) : null;
       if (!Number.isFinite(current) || !Number.isFinite(previous)) continue;
       const homeShift = Math.round((current - previous) * 100);
