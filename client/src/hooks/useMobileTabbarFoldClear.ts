@@ -2,6 +2,13 @@ import { useLayoutEffect } from "react";
 import { applyMobileTabbarFoldClear } from "../lib/mobileTabbarFold";
 
 const SETTLE_MS = 800;
+const READY_POLL_MS = 100;
+
+function routeContentReady() {
+  const loader = document.querySelector('[role="status"]');
+  if (loader && /Loading /.test(loader.textContent || "")) return false;
+  return Boolean(document.querySelector("main"));
+}
 
 export function useMobileTabbarFoldClear(location: string, chromeless: boolean) {
   useLayoutEffect(() => {
@@ -10,6 +17,7 @@ export function useMobileTabbarFoldClear(location: string, chromeless: boolean) 
     let frame = 0;
     let settleTimer = 0;
     let frozen = false;
+    let contentReadyAt = 0;
 
     const measure = () => {
       if (frozen) return;
@@ -22,15 +30,30 @@ export function useMobileTabbarFoldClear(location: string, chromeless: boolean) 
       frame = requestAnimationFrame(measure);
     };
 
+    const tick = () => {
+      if (frozen) return;
+      if (!routeContentReady()) {
+        contentReadyAt = 0;
+        measure();
+        settleTimer = window.setTimeout(tick, READY_POLL_MS);
+        return;
+      }
+      if (!contentReadyAt) contentReadyAt = Date.now();
+      measure();
+      if (Date.now() - contentReadyAt < SETTLE_MS) {
+        settleTimer = window.setTimeout(tick, READY_POLL_MS);
+        return;
+      }
+      frozen = true;
+    };
+
     const startSettle = () => {
       frozen = false;
+      contentReadyAt = 0;
       measure();
       run();
       window.clearTimeout(settleTimer);
-      settleTimer = window.setTimeout(() => {
-        measure();
-        frozen = true;
-      }, SETTLE_MS);
+      settleTimer = window.setTimeout(tick, READY_POLL_MS);
     };
 
     startSettle();
