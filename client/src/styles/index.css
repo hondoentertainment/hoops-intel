@@ -2284,6 +2284,30 @@ main.hi-standings-fold > .mb-8 {
   margin: 0 0 var(--hi-space-6, 32px);
 }
 
+.hi-momentum-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--hi-space-3, 12px);
+  margin: 0 0 var(--hi-space-6, 32px);
+}
+
+.hi-momentum-unavailable {
+  margin: var(--hi-space-5, 24px) 0 var(--hi-space-6, 32px);
+  padding: var(--hi-space-6, 32px) var(--hi-space-4, 16px);
+  background: var(--hi-surface, #ffffff);
+  border: 1px solid var(--hi-control-border, #827C70);
+  border-radius: var(--hi-card-radius, 16px);
+}
+
+.hi-momentum-expand {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--hi-space-2, 8px) var(--hi-space-3, 12px);
+  border-radius: 8px;
+}
+
 .hi-weekly-cadence {
   margin: 0;
   color: var(--hi-muted, #686359);

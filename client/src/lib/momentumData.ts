@@ -1,5 +1,5 @@
 // Momentum Engine — Real-time narrative momentum shifts
-// Last updated: January 1, 2027
+// Last updated: December 31, 2026
 // Live at: https://hoopsintel.net/momentum
 
 export interface MomentumSwing {
@@ -30,12 +30,14 @@ export interface MomentumData {
   date: string;
   games: MomentumSwing[];
   gameOfTheNight: string;
-  topClutchPerformer: { player: string; team: string; clutchRating: number; description: string };
+  topClutchPerformer: { player: string; team: string; clutchRating: number; description: string } | null;
+  unavailable?: boolean;
+  unavailableReason?: string;
 }
 
 export const momentumData: MomentumData = {
   generatedDate: "2027-01-01",
-  date: "January 1, 2027",
+  date: "December 31, 2026",
   gameOfTheNight: "MIA-OKC-20261231",
   topClutchPerformer: {
     player: "Shai Gilgeous-Alexander",
@@ -46,8 +48,14 @@ export const momentumData: MomentumData = {
   games: [
     {
       gameId: "MIA-OKC-20261231",
-      teams: { home: "OKC", away: "MIA" },
-      finalScore: { home: 114, away: 109 },
+      teams: {
+        home: "OKC",
+        away: "MIA",
+      },
+      finalScore: {
+        home: 114,
+        away: 109,
+      },
       swings: [
         {
           quarter: "Q2",
@@ -104,8 +112,14 @@ export const momentumData: MomentumData = {
     },
     {
       gameId: "LAC-CLE-20261231",
-      teams: { home: "CLE", away: "LAC" },
-      finalScore: { home: 135, away: 123 },
+      teams: {
+        home: "CLE",
+        away: "LAC",
+      },
+      finalScore: {
+        home: 135,
+        away: 123,
+      },
       swings: [
         {
           quarter: "Q2",
@@ -140,8 +154,14 @@ export const momentumData: MomentumData = {
     },
     {
       gameId: "SAS-CHA-20261231",
-      teams: { home: "CHA", away: "SAS" },
-      finalScore: { home: 93, away: 115 },
+      teams: {
+        home: "CHA",
+        away: "SAS",
+      },
+      finalScore: {
+        home: 93,
+        away: 115,
+      },
       swings: [
         {
           quarter: "Q1",
@@ -167,8 +187,14 @@ export const momentumData: MomentumData = {
     },
     {
       gameId: "LAL-NOP-20261231",
-      teams: { home: "NOP", away: "LAL" },
-      finalScore: { home: 111, away: 116 },
+      teams: {
+        home: "NOP",
+        away: "LAL",
+      },
+      finalScore: {
+        home: 111,
+        away: 116,
+      },
       swings: [
         {
           quarter: "Q3",
@@ -218,8 +244,14 @@ export const momentumData: MomentumData = {
     },
     {
       gameId: "MIL-ATL-20261231",
-      teams: { home: "ATL", away: "MIL" },
-      finalScore: { home: 128, away: 111 },
+      teams: {
+        home: "ATL",
+        away: "MIL",
+      },
+      finalScore: {
+        home: 128,
+        away: 111,
+      },
       swings: [
         {
           quarter: "Q2",
@@ -245,8 +277,14 @@ export const momentumData: MomentumData = {
     },
     {
       gameId: "ORL-IND-20261231",
-      teams: { home: "IND", away: "ORL" },
-      finalScore: { home: 110, away: 135 },
+      teams: {
+        home: "IND",
+        away: "ORL",
+      },
+      finalScore: {
+        home: 110,
+        away: 135,
+      },
       swings: [
         {
           quarter: "Q1",
@@ -272,8 +310,14 @@ export const momentumData: MomentumData = {
     },
     {
       gameId: "DEN-MIN-20261231",
-      teams: { home: "MIN", away: "DEN" },
-      finalScore: { home: 114, away: 123 },
+      teams: {
+        home: "MIN",
+        away: "DEN",
+      },
+      finalScore: {
+        home: 114,
+        away: 123,
+      },
       swings: [
         {
           quarter: "Q2",
@@ -308,8 +352,14 @@ export const momentumData: MomentumData = {
     },
     {
       gameId: "BRK-SAC-20261231",
-      teams: { home: "SAC", away: "BRK" },
-      finalScore: { home: 105, away: 129 },
+      teams: {
+        home: "SAC",
+        away: "BRK",
+      },
+      finalScore: {
+        home: 105,
+        away: 129,
+      },
       swings: [
         {
           quarter: "Q1",
@@ -335,8 +385,14 @@ export const momentumData: MomentumData = {
     },
     {
       gameId: "NYK-PHX-20261231",
-      teams: { home: "PHX", away: "NYK" },
-      finalScore: { home: 121, away: 102 },
+      teams: {
+        home: "PHX",
+        away: "NYK",
+      },
+      finalScore: {
+        home: 121,
+        away: 102,
+      },
       swings: [
         {
           quarter: "Q2",
@@ -361,4 +417,5 @@ export const momentumData: MomentumData = {
       narrative: "Booker's 37-point, nine-assist performance was the kind of complete two-way statement that reminds the league why Phoenix's ceiling is genuinely elite when he is operating at this level. KAT's 20-rebound effort and Brunson's 24 points meant the Knicks were far from passive, but New York's three-point shooting collapsed at exactly the wrong moment in a building that punishes perimeter misfires. At 17-17 the Knicks are treading water; Phoenix at 18-16 looks like a team beginning to find its form.",
     },
   ],
+  unavailable: false,
 };
