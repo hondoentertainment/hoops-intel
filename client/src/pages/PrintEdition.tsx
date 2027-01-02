@@ -5,9 +5,9 @@ import {
   pulseIndex,
   tickerItems,
   gamePreviews,
-  injuryUpdates,
   fantasyAlerts,
 } from "../lib/pulseData";
+import { deskInjuryUpdates } from "../lib/injuryFeed";
 import { isPlayoffsActive, isFinalsActive, finalistTeams, playoffSeries } from "../lib/playoffData";
 import { lineMovementRows } from "../lib/lineMovementData";
 import { buildSixtySecondBullets } from "../lib/deskBriefing";
@@ -210,11 +210,11 @@ export default function PrintEdition() {
 
         {/* Page 3 — Injuries + fantasy */}
         <section className="print-page">
-          {injuryUpdates.length > 0 && (
+          {deskInjuryUpdates.length > 0 && (
             <section className="mb-10 print-avoid-break">
               <h2 className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-600 mb-3">Injury wire</h2>
               <ul className="space-y-2 text-xs text-slate-700">
-                {injuryUpdates.slice(0, 14).map((u, i) => (
+                {deskInjuryUpdates.slice(0, 14).map((u, i) => (
                   <li key={i}>
                     <strong>
                       {u.player} ({u.team})
@@ -240,7 +240,7 @@ export default function PrintEdition() {
             </section>
           )}
 
-          {injuryUpdates.length === 0 && fantasyAlerts.length === 0 && (
+          {deskInjuryUpdates.length === 0 && fantasyAlerts.length === 0 && (
             <p className="text-xs text-slate-600">No injury or fantasy rows in this edition.</p>
           )}
           <p className="print-page-footer">hoopsintel.net · {pulseEdition.date} · Page 3 — Injuries &amp; fantasy</p>

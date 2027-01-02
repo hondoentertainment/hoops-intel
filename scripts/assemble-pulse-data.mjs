@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync, existsSync, copyFileSync, readdirSync, mkdirSync } from "fs";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
+import { dedupeInjuryRows } from "./lib/injury-feed.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -96,7 +97,8 @@ function main() {
         continue;
       }
       if (Array.isArray(val)) {
-        lines.push(`export const ${exp} = ${serializeArray(val)};`);
+        const rows = exp === "injuryUpdates" ? dedupeInjuryRows(val) : val;
+        lines.push(`export const ${exp} = ${serializeArray(rows)};`);
       } else {
         lines.push(`export const ${exp} = ${serialize(val)};`);
       }

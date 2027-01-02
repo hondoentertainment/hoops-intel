@@ -224,6 +224,33 @@ describe("team and game injury resolution", () => {
     expect(fallback.rows.every((row) => row.team === "MIN")).toBe(true);
   });
 
+  it("dedupes a repeated morning-wire player on team and game fallbacks", () => {
+    const morning = [
+      { player: "Chet Holmgren", team: "OKC", status: "Out", injury: "Right knee", timeline: "No return timetable; missed multiple games." },
+      { player: "Chet Holmgren", team: "OKC", status: "Out", injury: "Right knee stress reaction", timeline: "No timetable; Thunder managing his absence with Hartenstein and Mara." },
+    ];
+    const team = resolveTeamInjuries({
+      team: "OKC",
+      morning,
+      live: null,
+      liveFailed: true,
+    });
+    expect(team.rows).toHaveLength(1);
+    expect(team.rows[0]).toMatchObject({
+      player: "Chet Holmgren",
+      injury: "Right knee stress reaction",
+    });
+
+    const game = resolveGameInjuries({
+      away: "MIA",
+      home: "OKC",
+      morning,
+      live: null,
+      liveFailed: true,
+    });
+    expect(game.rows.map((row) => row.player)).toEqual(["Chet Holmgren"]);
+  });
+
   it("uses live listed players for both clubs in a game", () => {
     const live = resolveGameInjuries({
       away: "MIN",

@@ -1,6 +1,7 @@
 import { archiveEditions } from "./archiveData.js";
 import { playoffSeries, type PlayoffSeries, type PlayoffSeriesGame } from "./playoffData.js";
-import { gamePreviews, gameResults, injuryUpdates, mediaReactions, narrative, pulseEdition, statLeaders, tickerItems } from "./pulseData.js";
+import { gamePreviews, gameResults, mediaReactions, narrative, pulseEdition, statLeaders, tickerItems } from "./pulseData.js";
+import { deskInjuryUpdates } from "./injuryFeed.js";
 import { refData } from "./refData.js";
 import { watchGuideData } from "./watchGuideData.js";
 import { isoToDisplayDate } from "./dataTrust.js";
@@ -360,7 +361,7 @@ function relatedStoriesFor(teams: string[], players: string[]) {
 }
 
 function gameInjuries(teams: string[]) {
-  return injuryUpdates
+  return deskInjuryUpdates
     .filter((inj: any) => teams.includes(inj.team))
     .map((inj: any) => ({
       player: inj.player,

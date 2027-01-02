@@ -18,6 +18,7 @@ import { cupFinalTeamStandings, isNbaCupChampionship, regularSeasonCompetition, 
 import { collectCommittedEditionGameErrors, gameRowsStructureErrors } from "./lib/edition-results-integrity.mjs";
 import { correctEditionProse } from "./lib/edition-prose-guard.mjs";
 import { collectHeadlineBudgetErrors } from "./lib/headline-budget.mjs";
+import { stampUniqueInjuryUpdates } from "./lib/injury-feed.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -294,6 +295,7 @@ ${playoffInstructions}${seasonWindowInstructions}
 17. CRITICAL — pulseEdition.date MUST be exactly "${editionDate}". Do not use tomorrow's date, yesterday's date, or the next morning's paper date. The archive id and trivia id use ${editionISO}.
 18. CRITICAL — every gamePreviews object MUST include gameId "AWAY-HOME-${todayESPN}" (away team, home team, tonight's ESPN date). gameResults gameIds use yesterday (${yesterdayESPN}), not tonight.
 19. CRITICAL — Michael Malone was fired as Denver's head coach in April 2025. Never attribute Denver's bench, minutes, rotations, or a Nuggets game to Malone. Karl Malone and Moses Malone may appear only with those first names, in a historical context.
+20. CRITICAL — injuryUpdates must list each player once. Match on normalized name plus team. If yesterday's file already has that player, replace the old row with the most specific and most recent note. Never append a second row for the same player.
 
 Output ONLY the complete TypeScript file. Start with the comment header. No markdown fences, no explanation.`;
 
@@ -416,8 +418,10 @@ Output ONLY the complete TypeScript file. Start with the comment header. No mark
         `⚠ pulseEdition.editionContext ${JSON.stringify(ctx)} != calendar "${editionContext}" — stamping`,
       );
     }
-    contentToWrite = dropNonNbaMatchupObjects(
-      stampCanonicalTeamAbbrevs(stampEditionContext(contentToWrite, editionContext)),
+    contentToWrite = stampUniqueInjuryUpdates(
+      dropNonNbaMatchupObjects(
+        stampCanonicalTeamAbbrevs(stampEditionContext(contentToWrite, editionContext)),
+      ),
     );
     scope.pulseEdition = extractExportLiteral(contentToWrite, "pulseEdition", {});
     const ctx2 = scope.pulseEdition?.editionContext;

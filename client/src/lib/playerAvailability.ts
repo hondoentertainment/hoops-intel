@@ -9,6 +9,7 @@ import {
   type PlayerHealthPlayer,
 } from "./playerHealth";
 import { pulseEdition } from "./pulseData";
+import { dedupeInjuryRows } from "./injuryFeed";
 
 /** Copy when the morning injury wire exists and this desk player is absent from it. */
 export const CLEAR_AVAILABILITY_LABEL = "Healthy / no injury listed";
@@ -206,17 +207,20 @@ export function listedPlayersFromHealth(
   team?: string,
 ): ListedAvailabilityRow[] {
   const code = team ? canonicalTeam(team) : "";
-  return payload.players
-    .filter((player) => isListedStatus(player.status) && (!code || player.teamAbbr === code))
-    .map((player) => ({
-      player: player.name,
-      team: player.teamAbbr,
-      status: player.status,
-      injury: injuryText(player),
-      timeline: player.shortComment || undefined,
-      note: player.shortComment || undefined,
-      returnDate: player.returnDate || undefined,
-    }));
+  return dedupeInjuryRows(
+    payload.players
+      .filter((player) => isListedStatus(player.status) && (!code || player.teamAbbr === code))
+      .map((player) => ({
+        id: player.id,
+        player: player.name,
+        team: player.teamAbbr,
+        status: player.status,
+        injury: injuryText(player),
+        timeline: player.shortComment || undefined,
+        note: player.shortComment || undefined,
+        returnDate: player.returnDate || undefined,
+      })),
+  );
 }
 
 export function resolveTeamInjuries(input: {
@@ -240,7 +244,7 @@ export function resolveTeamInjuries(input: {
   }
   const team = canonicalizeTeamCode(input.team);
   return {
-    rows: input.morning
+    rows: dedupeInjuryRows(input.morning)
       .filter((row) => !row.team || canonicalizeTeamCode(row.team) === team)
       .map((row) => ({
         player: row.player,
@@ -278,7 +282,7 @@ export function resolveGameInjuries(input: {
   }
   const teams = new Set([canonicalizeTeamCode(input.away), canonicalizeTeamCode(input.home)]);
   return {
-    rows: input.morning
+    rows: dedupeInjuryRows(input.morning)
       .filter((row) => teams.has(canonicalizeTeamCode(row.team)))
       .map((row) => ({
         player: row.player,
