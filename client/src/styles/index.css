@@ -18,6 +18,7 @@ html {
   /* Bar is 4rem. Clearance is the bar plus 1.5rem so the last line sits above it. */
   --hi-tabbar-height: 4rem;
   --hi-tabbar-clearance: calc(var(--hi-tabbar-height) + 1.5rem + env(safe-area-inset-bottom, 0px));
+  --hi-tabbar-fold-extra: 0px;
   --hi-header-offset: calc(3.5rem + env(safe-area-inset-top, 0px));
   --hi-font-display: "Source Serif 4", "Source Serif 4 Fallback", "Iowan Old Style", Palatino, "Palatino Linotype", serif;
   --hi-font-body: "Inter", "Geist", system-ui, sans-serif;
@@ -75,7 +76,7 @@ html {
   --hi-desk-gap: 1.5rem;
   --hi-ink-secondary: #3F3C36;
   scroll-padding-top: var(--hi-header-offset);
-  scroll-padding-bottom: var(--hi-tabbar-clearance);
+  scroll-padding-bottom: calc(var(--hi-tabbar-clearance) + var(--hi-tabbar-fold-extra));
 }
 
 html.light {
@@ -434,8 +435,9 @@ body {
     display: flex;
     flex-direction: column;
     /* Clearance, not the 4rem bar: the scrollport ends above the tab bar
-       so first-paint lines are not sliced flush against it. */
-    padding-bottom: var(--hi-tabbar-clearance);
+       so first-paint lines are not sliced flush against it. Fold extra
+       grows that inset when a score row would otherwise sit half-cut. */
+    padding-bottom: calc(var(--hi-tabbar-clearance) + var(--hi-tabbar-fold-extra));
   }
 
   .hi-app-scroll {
@@ -446,7 +448,7 @@ body {
     -webkit-overflow-scrolling: touch;
     /* html scroll-padding does not apply here. The scroller is the viewport,
        so the last line of a tall footer must keep the tab-bar clearance. */
-    scroll-padding-bottom: var(--hi-tabbar-clearance);
+    scroll-padding-bottom: calc(var(--hi-tabbar-clearance) + var(--hi-tabbar-fold-extra));
   }
 
   .has-mobile-tabbar {
@@ -1625,6 +1627,7 @@ html.light [class*="text-sky-"] {
 [data-testid="mobile-last-night"] a,
 [data-testid="mobile-tonight-strip"] a {
   padding-inline: 0.75rem;
+  scroll-margin-bottom: calc(var(--hi-tabbar-clearance) + var(--hi-tabbar-fold-extra));
 }
 
 @media (max-width: 767px) {
