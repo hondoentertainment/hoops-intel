@@ -211,8 +211,9 @@ export function resolvePlayerAvailability(input: {
       return {
         ...listed,
         injury: merged?.injury || listed.injury,
-        timeline: merged?.timeline || listed.timeline,
-        note: merged?.note || listed.note,
+        // Keep the return timetable on the hub card. The merged comment stays on note.
+        timeline: listed.timeline,
+        note: merged?.note || merged?.timeline || listed.note,
       };
     }
     if (hit && !playerHealthInjuryFeedIncomplete(input.live)) return clearFromLive(hit, input.live);

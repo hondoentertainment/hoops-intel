@@ -494,7 +494,7 @@ export function EmptyState({
         <div className="enhanced-card hi-empty-card">
           {pill ? <StatusPill tone={pillTone}>{pill}</StatusPill> : null}
           {footnote ? (
-            <p className="text-sm" style={{ color: "var(--hi-muted,#5c5c58)" }}>
+            <p className="hi-empty-card-note" title={footnote}>
               {footnote}
             </p>
           ) : null}

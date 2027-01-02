@@ -747,6 +747,24 @@ h1.display-heading {
   box-sizing: border-box;
 }
 
+.hi-empty-card-note {
+  color: var(--hi-muted, #686359);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-align: center;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  .hi-empty-card-note {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+}
+
 .hi-hub-next {
   display: flex;
   flex-wrap: wrap;

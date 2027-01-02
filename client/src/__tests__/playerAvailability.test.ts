@@ -124,6 +124,7 @@ describe("live availability matching", () => {
     });
     expect(edwardsLive?.healthHref).toBe("/player-health?team=MIN");
     expect(edwardsLive?.note).toContain("knee procedure");
+    expect(edwardsLive?.timeline).toBe("Expected return 2026-12-21");
 
     const doncicLive = resolvePlayerAvailability({
       name: "Luka Dončić",
