@@ -414,7 +414,10 @@ test("CI fast daily path regenerates momentum from play-by-play", () => {
   assert.match(generator, /deriveMomentumFromPlayByPlay/);
   assert.match(generator, /HOOPS_CI_FAST/);
   assert.match(generator, /Leaving previous momentumData.ts unchanged/);
-  assert.doesNotMatch(generator, /process\.exit\(1\);\n    \}/);
+  assert.match(generator, /process\.exit\(1\)/);
+  const midday = readFileSync(join(ROOT, "scripts/run-midday-refresh.mjs"), "utf8");
+  assert.match(midday, /optional:\s*true/);
+  assert.match(midday, /if \(!job\.optional\) failed\+\+/);
 });
 
 test("a final without an 8-point run still publishes from real scoring plays", () => {
