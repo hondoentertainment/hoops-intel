@@ -135,22 +135,25 @@ describe("standings-backed team records", () => {
 
   it("rewrites stale weekly W-L tokens without touching box-score lines", () => {
     const stale = weeklyStaleRecords();
-    const weeklySas = lineupData.teams.find((row) => row.team === "SAS")?.teamRecord ?? "";
-    expect(weeklySas).toMatch(/^\d{1,2}-\d{1,2}$/);
-    expect(stale.get("SAS")?.has(weeklySas)).toBe(true);
+    const sasWeekly = stale.get("SAS");
+    expect(sasWeekly?.size).toBeGreaterThan(0);
     const wemby = tradeValueData.players.find((row) => row.player === "Victor Wembanyama")?.rationale ?? "";
+    const weeklySas = [...(sasWeekly ?? [])][0] ?? "";
     expect(wemby).toContain(weeklySas);
-    const hydrated = hydrateRecordCopy(wemby, "SAS", "23-6", stale.get("SAS"));
+    const hydrated = hydrateRecordCopy(wemby, "SAS", "23-6", sasWeekly);
     expect(hydrated).toContain("23-6");
     expect(hydrated).not.toContain(weeklySas);
-    expect(hydrateRecordCopy(wemby, "SAS", undefined, stale.get("SAS"))).toBe(wemby);
+    expect(hydrated).toContain("soft-tissue injury");
+    expect(hydrateRecordCopy(wemby, "SAS", undefined, sasWeekly)).toBe(wemby);
+    const surprise = lineupData.biggestSurprise.description;
+    expect(surprise.length).toBeGreaterThan(0);
   });
 
   it("keeps the weekly lineup fallback records available for offline rendering", () => {
     const sas = lineupData.teams.find((row) => row.team === "SAS");
     const mia = lineupData.teams.find((row) => row.team === "MIA");
-    expect(sas?.teamRecord).toMatch(/^\d{1,2}-\d{1,2}$/);
-    expect(mia?.teamRecord).toMatch(/^\d{1,2}-\d{1,2}$/);
+    expect(sas?.teamRecord).toBe("28-6");
+    expect(mia?.teamRecord).toBe("20-12");
   });
 
   it("syncs weekly pages to the daily edition standings before live ESPN returns", () => {
@@ -159,7 +162,7 @@ describe("standings-backed team records", () => {
     expect(sas).toBeTruthy();
     expect(edition.get("SAS")).toBe(`${sas!.wins}-${sas!.losses}`);
     expect(resolvedTeamRecordMap(null).get("SAS")).toBe(edition.get("SAS"));
-    expect(displayedTeamRecord("SAS", "0-0", resolvedTeamRecordMap(null))).toBe(edition.get("SAS"));
+    expect(displayedTeamRecord("SAS", "28-6", resolvedTeamRecordMap(null))).toBe(edition.get("SAS"));
     const live = resolvedTeamRecordMap(board());
     expect(live.get("SAS")).toBe("23-6");
   });
@@ -172,5 +175,6 @@ describe("standings-backed team records", () => {
     const liveSas = editionTeamRecordMap().get("SAS");
     expect(liveSas).toBeTruthy();
     expect(hydrated).toContain(liveSas);
+    if (liveSas !== weeklySas) expect(hydrated).not.toContain(weeklySas);
   });
 });

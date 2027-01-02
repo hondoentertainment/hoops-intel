@@ -239,6 +239,23 @@ export function filterMomentumAgainstFinals(data, finals, { generatedDate, slate
   };
 }
 
+function tsLiteral(value, indent = 0) {
+  const pad = "  ".repeat(indent);
+  const inner = "  ".repeat(indent + 1);
+  if (value === null) return "null";
+  if (typeof value === "string") return JSON.stringify(value);
+  if (typeof value === "number" || typeof value === "boolean") return String(value);
+  if (Array.isArray(value)) {
+    if (value.length === 0) return "[]";
+    return `[\n${value.map((item) => `${inner}${tsLiteral(item, indent + 1)}`).join(",\n")},\n${pad}]`;
+  }
+  const entries = Object.entries(value).filter(([, item]) => item !== undefined);
+  if (entries.length === 0) return "{}";
+  return `{\n${entries
+    .map(([key, item]) => `${inner}${key}: ${tsLiteral(item, indent + 1)}`)
+    .join(",\n")},\n${pad}}`;
+}
+
 export function serializeMomentumModule(data) {
   const payload = {
     generatedDate: data.generatedDate,
@@ -290,6 +307,6 @@ export interface MomentumData {
   unavailableReason?: string;
 }
 
-export const momentumData: MomentumData = ${JSON.stringify(payload, null, 2)};
+export const momentumData: MomentumData = ${tsLiteral(payload)};
 `;
 }

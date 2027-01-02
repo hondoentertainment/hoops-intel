@@ -655,84 +655,57 @@ export const seasonPerformancePending: OpenDeskReads = [
     "featured": false
   },
   {
-    "gameId": "BRK-POR-20261229",
-    "date": "2026-12-29",
-    "homeTeam": "POR",
-    "awayTeam": "BRK",
-    "read": "POR wins 112-105 — Portland's home efficiency and play-in motivation give them the edge over a Brooklyn team that has struggled to win on the road this season.",
-    "spread": "POR -4.5",
+    "gameId": "BOS-UTA-20270101",
+    "date": "2027-01-01",
+    "homeTeam": "UTA",
+    "awayTeam": "BOS",
+    "read": "BOS wins 119-106 — Boston's offensive depth and defensive structure are too much for a young Utah team that has struggled all season.",
+    "spread": "BOS -10.5",
     "featured": false
   },
   {
-    "gameId": "CHI-ATL-20261229",
-    "date": "2026-12-29",
-    "homeTeam": "ATL",
-    "awayTeam": "CHI",
-    "read": "ATL wins 118-108 — Atlanta's home firepower and Chicago's road defensive deficiencies make this a comfortable bounce-back win for the Hawks.",
-    "spread": "ATL -5.5",
-    "featured": false
-  },
-  {
-    "gameId": "HOU-LAL-20261229",
-    "date": "2026-12-29",
-    "homeTeam": "LAL",
-    "awayTeam": "HOU",
-    "read": "LAL wins 118-112 — Los Angeles's home advantage and overall roster depth give them the edge in a tightly contested Western Conference showdown.",
-    "spread": "LAL -3.0",
-    "featured": false
-  },
-  {
-    "gameId": "LAC-IND-20261229",
-    "date": "2026-12-29",
-    "homeTeam": "IND",
-    "awayTeam": "LAC",
-    "read": "IND wins 122-108 — Indiana's home advantage and Los Angeles's league-worst record make the Pacers a comfortable pick in a winnable home game.",
-    "spread": "IND -9.0",
-    "featured": false
-  },
-  {
-    "gameId": "MIA-DAL-20261229",
-    "date": "2026-12-29",
-    "homeTeam": "DAL",
-    "awayTeam": "MIA",
-    "read": "DAL wins 115-109 — Dallas's home-court advantage and offensive depth edge Miami in a close nationally televised contest.",
-    "spread": "DAL -2.0",
-    "featured": false
-  },
-  {
-    "gameId": "MIL-OKC-20261229",
-    "date": "2026-12-29",
-    "homeTeam": "OKC",
-    "awayTeam": "MIL",
-    "read": "OKC wins 126-108 — Oklahoma City's depth and defensive intensity overwhelm a Milwaukee team that is simply outmatched at every roster position.",
-    "spread": "OKC -13.0",
-    "featured": false
-  },
-  {
-    "gameId": "ORL-CHA-20261229",
-    "date": "2026-12-29",
-    "homeTeam": "CHA",
-    "awayTeam": "ORL",
-    "read": "ORL wins 109-104 — Orlando's frontcourt depth and defensive structure are superior to Charlotte's even without Banchero, giving them the edge in a close road win.",
-    "spread": "ORL -3.5",
-    "featured": false
-  },
-  {
-    "gameId": "PHI-SAC-20261229",
-    "date": "2026-12-29",
-    "homeTeam": "SAC",
-    "awayTeam": "PHI",
-    "read": "PHI wins 123-108 — Philadelphia's roster depth and Sacramento's poor home record make the 76ers a clear pick in a relatively uncompetitive Western road game.",
-    "spread": "PHI -8.5",
-    "featured": false
-  },
-  {
-    "gameId": "SAS-MEM-20261229",
-    "date": "2026-12-29",
-    "homeTeam": "MEM",
-    "awayTeam": "SAS",
-    "read": "SAS wins 121-114 — San Antonio's depth and defensive structure are simply superior to what Memphis can generate at home, even in a raucous FedExForum environment.",
-    "spread": "SAS -3.5",
+    "gameId": "DAL-HOU-20270101",
+    "date": "2027-01-01",
+    "homeTeam": "HOU",
+    "awayTeam": "DAL",
+    "read": "HOU wins 118-113 — Houston's home defensive structure and depth give the Rockets an edge over a Dallas team that has been inconsistent on the road.",
+    "spread": "HOU -2.5",
     "featured": true
+  },
+  {
+    "gameId": "LAC-TOR-20270101",
+    "date": "2027-01-01",
+    "homeTeam": "TOR",
+    "awayTeam": "LAC",
+    "read": "TOR wins 118-105 — Toronto's home advantage and superior roster construction give the Raptors a comfortable win over a rebuilding Clippers team.",
+    "spread": "TOR -9.5",
+    "featured": false
+  },
+  {
+    "gameId": "ORL-DET-20270101",
+    "date": "2027-01-01",
+    "homeTeam": "DET",
+    "awayTeam": "ORL",
+    "read": "DET wins 112-107 — Detroit's home defensive structure and depth give the Pistons a narrow win over a Magic team operating without its star.",
+    "spread": "DET -3.0",
+    "featured": false
+  },
+  {
+    "gameId": "PHI-MIL-20270101",
+    "date": "2027-01-01",
+    "homeTeam": "MIL",
+    "awayTeam": "PHI",
+    "read": "PHI wins 126-108 — Philadelphia's offensive firepower and roster depth overwhelm a Milwaukee team that has struggled all season.",
+    "spread": "PHI -13.5",
+    "featured": false
+  },
+  {
+    "gameId": "SAS-WAS-20270101",
+    "date": "2027-01-01",
+    "homeTeam": "WAS",
+    "awayTeam": "SAS",
+    "read": "SAS wins 125-106 — San Antonio's depth and Wembanyama's two-way dominance overwhelm a Washington team lacking the roster to compete with the league's best.",
+    "spread": "SAS -14.5",
+    "featured": false
   }
 ];

@@ -37,7 +37,7 @@ export interface TradeSimData {
 }
 
 export const tradeSimData: TradeSimData = {
-  generatedDate: "December 28, 2027",
+  generatedDate: "December 28, 2026",
   players: [
     {
       name: "Austin Reaves",

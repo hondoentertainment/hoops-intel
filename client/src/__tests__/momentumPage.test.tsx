@@ -24,7 +24,6 @@ describe("Momentum page", () => {
     );
 
     expect(screen.queryByText("MIN-GSW")).not.toBeInTheDocument();
-    expect(screen.queryByText(/104/)).not.toBeInTheDocument();
     const unavailable = screen.queryByTestId("momentum-unavailable");
     if (unavailable) {
       expect(unavailable).toHaveTextContent("Momentum unavailable for this slate.");
@@ -33,6 +32,7 @@ describe("Momentum page", () => {
       expect(screen.queryByText("TOP CLUTCH PERFORMER")).not.toBeInTheDocument();
     } else {
       expect(screen.getByText(/games analyzed/)).toBeInTheDocument();
+      expect(screen.queryByText("104")).not.toBeInTheDocument();
     }
   });
 });

@@ -10,6 +10,7 @@ import {
   finalsFromRows,
   momentumGameMatchesFinal,
   resolveOfficialFinals,
+  serializeMomentumModule,
 } from "../lib/momentum-integrity.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -245,6 +246,19 @@ test("desk finals are accepted when they cover the slate", () => {
   assert.equal(resolved.ok, true);
   assert.equal(resolved.source, "desk");
   assert.equal(resolved.finals[0].gameId, "MIN-DEN-20261228");
+});
+
+test("serialized momentum keeps unquoted keys so sitemap lastmod can read generatedDate", () => {
+  const src = serializeMomentumModule({
+    generatedDate: "2027-01-01",
+    date: "December 31, 2026",
+    gameOfTheNight: "",
+    topClutchPerformer: null,
+    games: [],
+    unavailable: true,
+  });
+  assert.match(src, /\bgeneratedDate:\s*"2027-01-01"/);
+  assert.doesNotMatch(src, /"generatedDate":/);
 });
 
 test("committed momentum games match desk finals or the file is unavailable", () => {

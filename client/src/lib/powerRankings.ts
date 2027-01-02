@@ -1,6 +1,7 @@
 import { TEAM_NAMES } from "./identity";
 import { normalizeTeam } from "./teamColors";
 import { PACIFIC_TZ } from "./pacificTime";
+import { formatMondayWeekLabel } from "../../../shared/weekLabel";
 
 /** Half record, 30% point differential, 20% last-10. All three come from ESPN. */
 export const POWER_WEIGHTS = { record: 0.5, margin: 0.3, form: 0.2 } as const;
@@ -330,13 +331,11 @@ export function weekLabel(weekKey: string): string {
   const jan4Day = jan4.getUTCDay() || 7;
   const monday = new Date(jan4);
   monday.setUTCDate(jan4.getUTCDate() - (jan4Day - 1) + (week - 1) * 7);
-  const label = new Intl.DateTimeFormat("en-US", {
-    timeZone: "UTC",
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  }).format(monday);
-  return `Week of ${label}`;
+  return formatMondayWeekLabel({
+    year: monday.getUTCFullYear(),
+    month: monday.getUTCMonth() + 1,
+    day: monday.getUTCDate(),
+  });
 }
 
 export function snapshotWeek(rows: PowerRankRow[], seasonLabel: string, now: Date): PowerWeek {
