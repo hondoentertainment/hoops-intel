@@ -368,6 +368,7 @@ function gameInjuries(teams: string[]) {
       team: inj.team,
       status: inj.status,
       injury: inj.injury,
+      timeline: inj.timeline,
       impact: inj.impact,
     }));
 }
