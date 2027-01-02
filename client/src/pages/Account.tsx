@@ -31,10 +31,84 @@ import OpsReadinessPanel from "../components/OpsReadinessPanel";
 import { comingSoonCopy, publicFeatureError } from "../lib/comingSoon";
 import PushAlertGuide from "../components/PushAlertGuide";
 import PushAlertHistory from "../components/PushAlertHistory";
+import "../styles/account-desk.css";
+
+const ACCOUNT_CHECK_TIMEOUT_MS = 2500;
+
+type AccountView = "coming-soon" | "sign-in" | "signed-in";
 
 function getStoredAuthToken(): string | null {
   if (typeof localStorage === "undefined") return null;
-  return localStorage.getItem("hoops-intel-auth-token");
+  try {
+    return localStorage.getItem("hoops-intel-auth-token");
+  } catch {
+    return null;
+  }
+}
+
+function withTimeout<T>(promise: Promise<T>, ms: number, signal?: AbortSignal): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timer = window.setTimeout(() => reject(new Error("timeout")), ms);
+    const onAbort = () => reject(new Error("aborted"));
+    signal?.addEventListener("abort", onAbort, { once: true });
+    promise.then(
+      (value) => {
+        window.clearTimeout(timer);
+        signal?.removeEventListener("abort", onAbort);
+        resolve(value);
+      },
+      (error) => {
+        window.clearTimeout(timer);
+        signal?.removeEventListener("abort", onAbort);
+        reject(error);
+      },
+    );
+  });
+}
+
+async function readSupabaseServerReady(signal: AbortSignal): Promise<boolean> {
+  const response = await fetch("/api/ops-readiness", { signal });
+  if (!response.ok) throw new Error("ops-readiness unavailable");
+  const body = (await response.json()) as { supabase?: { serverReady?: boolean } };
+  return body.supabase?.serverReady === true;
+}
+
+async function readSessionUser(): Promise<User | null> {
+  try {
+    return await getUser();
+  } catch {
+    return null;
+  }
+}
+
+function AccountComingSoon() {
+  return (
+    <ToolPageLayout
+      subtitle="ACCOUNT"
+      sectionLabel="Account"
+      title="Accounts are coming soon"
+      description="Sign-in isn't open yet, and nothing is lost."
+      maxWidth="lg"
+      showRelated={false}
+    >
+      <div className="hi-account-fallback" data-testid="account-coming-soon">
+        <p className="hi-account-fallback-copy">
+          Local favorites, the Pulse Index, and Pick &apos;Em still work without an account.
+        </p>
+        <div className="hi-account-fallback-links">
+          <a href="/my-pulse" className="hi-pill">
+            My Pulse favorites
+          </a>
+          <a href="/pulse" className="hi-pill">
+            Pulse Index
+          </a>
+          <a href="/pick-em" className="hi-pill">
+            Pick &apos;Em
+          </a>
+        </div>
+      </div>
+    </ToolPageLayout>
+  );
 }
 
 function isStripeConfigError(message: string): boolean {
@@ -490,13 +564,66 @@ function AccountPushAlerts({ userId }: { userId: string }) {
 export default function Account() {
   const [, setLocation] = useLocation();
   const sub = useSubscription();
-  const [user, setUser] = useState<User | null | undefined>(undefined);
+  const [view, setView] = useState<AccountView>("coming-soon");
+  const [user, setUser] = useState<User | null>(null);
   const [portalLoading, setPortalLoading] = useState(false);
   const [portalError, setPortalError] = useState("");
   const [stripeCheckoutReady, setStripeCheckoutReady] = useState<boolean | null>(null);
 
   useEffect(() => {
-    void getUser().then(setUser);
+    let active = true;
+    const controller = new AbortController();
+
+    const settleComingSoon = () => {
+      if (!active) return;
+      setUser(null);
+      setView("coming-soon");
+    };
+
+    void (async () => {
+      if (!isSupabaseConfigured) {
+        settleComingSoon();
+        return;
+      }
+      try {
+        const serverReady = await withTimeout(
+          readSupabaseServerReady(controller.signal),
+          ACCOUNT_CHECK_TIMEOUT_MS,
+          controller.signal,
+        );
+        if (!active) return;
+        if (!serverReady) {
+          settleComingSoon();
+          return;
+        }
+        const tokenAtLookup = getStoredAuthToken();
+        let sessionUser: User | null = null;
+        try {
+          sessionUser = await withTimeout(readSessionUser(), ACCOUNT_CHECK_TIMEOUT_MS);
+        } catch {
+          sessionUser = null;
+        }
+        if (!active) return;
+        const tokenAfterLookup = getStoredAuthToken();
+        // A cleared token means this lookup rejected the session. Only a different
+        // stored token is a newer sign-in that should win.
+        if (tokenAfterLookup && tokenAfterLookup !== tokenAtLookup) return;
+        if (sessionUser && tokenAfterLookup) {
+          setUser(sessionUser);
+          setView("signed-in");
+          return;
+        }
+        setUser(null);
+        setView("sign-in");
+      } catch {
+        settleComingSoon();
+      }
+    })();
+
+    return () => {
+      active = false;
+      controller.abort();
+    };
   }, []);
 
   useEffect(() => {
@@ -509,12 +636,17 @@ export default function Account() {
   }, []);
 
   const refreshUser = () => {
-    void getUser().then(setUser);
+    void readSessionUser().then((sessionUser) => {
+      setUser(sessionUser);
+      if (sessionUser && getStoredAuthToken()) setView("signed-in");
+      else setView(isSupabaseConfigured ? "sign-in" : "coming-soon");
+    });
   };
 
   const handleSignOut = async () => {
     await signOut();
     setUser(null);
+    setView(isSupabaseConfigured ? "sign-in" : "coming-soon");
     sub.refreshSubscription();
     setLocation("/");
   };
@@ -531,26 +663,11 @@ export default function Account() {
     }
   };
 
-  if (user === undefined) {
-    return (
-      <ToolPageLayout
-        subtitle="ACCOUNT"
-        sectionLabel="Account"
-        title="Loading your desk"
-        maxWidth="lg"
-        showRelated={false}
-      >
-        <div className="py-12 flex justify-center">
-          <div
-            className="w-8 h-8 rounded border-2 border-t-transparent animate-spin"
-            style={{ borderColor: "var(--hi-accent-text,#146a8c)", borderTopColor: "transparent" }}
-          />
-        </div>
-      </ToolPageLayout>
-    );
+  if (view === "coming-soon" || !isSupabaseConfigured) {
+    return <AccountComingSoon />;
   }
 
-  if (!user || !getStoredAuthToken()) {
+  if (view === "sign-in" || !user || !getStoredAuthToken()) {
     return (
       <ToolPageLayout
         subtitle="ACCOUNT"
@@ -568,11 +685,6 @@ export default function Account() {
             sub.refreshSubscription();
           }}
         />
-        {!isSupabaseConfigured ? (
-          <div className="rounded-xl p-5 text-sm" style={{ background: "var(--hi-surface-2,#f3f3f0)", border: "1px solid rgba(255,255,255,0.08)", color: "var(--hi-muted,#5c5c58)" }}>
-            Sign-in is not available in this build yet. The free edition does not need an account.
-          </div>
-        ) : null}
       </ToolPageLayout>
     );
   }

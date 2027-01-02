@@ -348,7 +348,8 @@ const STATIC_ROUTE_SEO: Record<string, PageSeo> = {
   },
   "/pro": {
     title: "Hoops Intel Pro | Hoops Intel",
-    description: "Pro tier — full Pulse ranks, My Pulse alerts, ad-free desk, and early morning delivery. Checkout stays pending until Stripe keys land.",
+    description:
+      "Hoops Intel Pro is coming soon: full Pulse ranks, My Pulse alerts, an ad-free desk and early morning delivery for $5/month or $40/year.",
     canonicalPath: "/pro",
   },
   "/betting-intel": {

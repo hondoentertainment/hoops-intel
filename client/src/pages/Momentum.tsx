@@ -5,7 +5,9 @@ import { useState } from "react";
 import ToolPageLayout from "../components/ToolPageLayout";
 import { DeskPanel, SeasonChip } from "../components/enhanced/EnhancedUi";
 import { momentumData } from "../lib/momentumData";
-import type { MomentumSwing } from "../lib/momentumData";
+import type { MomentumData, MomentumSwing } from "../lib/momentumData";
+import { verifiedMomentumView } from "../lib/momentumIntegrity";
+import { gameResults } from "../lib/pulseData";
 
 // ═══════════════════════════════════════════════════════════
 // IMPACT BADGE
@@ -297,7 +299,7 @@ function GameCard({ game, isGameOfTheNight }: { game: MomentumSwing; isGameOfThe
         {/* Expand/collapse button */}
         <button
           onClick={() => setExpanded(!expanded)}
-          className="w-full text-center py-2 rounded-lg transition-colors"
+          className="hi-momentum-expand tap-target"
           style={{
             background: expanded ? "rgba(142,200,240,0.08)" : "rgba(255,255,255,0.03)",
             color: expanded ? "var(--hi-accent-text,#146a8c)" : "var(--hi-muted,#5c5c58)",
@@ -410,8 +412,11 @@ function GameCard({ game, isGameOfTheNight }: { game: MomentumSwing; isGameOfThe
 // TOP CLUTCH PERFORMER CARD
 // ═══════════════════════════════════════════════════════════
 
-function ClutchPerformerCard() {
-  const { topClutchPerformer } = momentumData;
+function ClutchPerformerCard({
+  topClutchPerformer,
+}: {
+  topClutchPerformer: NonNullable<MomentumData["topClutchPerformer"]>;
+}) {
   return (
     <div
       className="rounded-xl p-5"
@@ -473,7 +478,8 @@ function ClutchPerformerCard() {
 // ═══════════════════════════════════════════════════════════
 
 export default function Momentum() {
-  const { date, games, gameOfTheNight } = momentumData;
+  const view = verifiedMomentumView(momentumData, gameResults);
+  const { date, games, gameOfTheNight, topClutchPerformer, unavailable, unavailableReason } = view;
   const gotnGame = games.find((g) => g.gameId === gameOfTheNight);
   const otherGames = games.filter((g) => g.gameId !== gameOfTheNight);
 
@@ -484,10 +490,10 @@ export default function Momentum() {
       title="Momentum engine"
       description="AI-analyzed momentum shifts, clutch plays, and game narratives"
     >
-        <div className="flex items-center gap-3 flex-wrap mb-8">
+        <div className="hi-momentum-meta">
           <SeasonChip>{date}</SeasonChip>
           <span className="text-xs" style={{ color: "var(--hi-text-secondary,#5c5c58)" }}>
-            {games.length} games analyzed
+            {unavailable ? "0 games analyzed" : `${games.length} games analyzed`}
           </span>
         </div>
 
@@ -497,6 +503,15 @@ export default function Momentum() {
           </p>
         </DeskPanel>
 
+        {unavailable ? (
+          <div className="hi-empty-state hi-momentum-unavailable" data-testid="momentum-unavailable">
+            <p className="hi-empty-copy">{unavailableReason || "Momentum unavailable for this slate."}</p>
+            <p className="hi-empty-copy">
+              Games on this page are published only when they match the official finals on the desk and Scores.
+            </p>
+          </div>
+        ) : (
+        <>
         {/* Legend */}
         <div className="flex items-center gap-4 mb-6 flex-wrap">
           <span
@@ -548,9 +563,11 @@ export default function Momentum() {
         )}
 
         {/* Top Clutch Performer */}
-        <div className="mb-6">
-          <ClutchPerformerCard />
-        </div>
+        {topClutchPerformer && (
+          <div className="mb-6">
+            <ClutchPerformerCard topClutchPerformer={topClutchPerformer} />
+          </div>
+        )}
 
         {/* Other games grid */}
         <div
@@ -568,6 +585,8 @@ export default function Momentum() {
             <GameCard key={game.gameId} game={game} isGameOfTheNight={false} />
           ))}
         </div>
+        </>
+        )}
 
         {/* Divider */}
         <div

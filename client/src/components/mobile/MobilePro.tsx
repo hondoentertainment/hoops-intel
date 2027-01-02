@@ -20,6 +20,7 @@ export default function MobilePro({
   annualPrice,
   monthlyPrice,
   checkoutReady,
+  accountsReady = false,
   isPro,
   planLabel,
   renewsLabel,
@@ -36,6 +37,7 @@ export default function MobilePro({
   annualPrice: string;
   monthlyPrice: string;
   checkoutReady: boolean;
+  accountsReady?: boolean;
   isPro: boolean;
   planLabel: string;
   renewsLabel: string;
@@ -75,19 +77,22 @@ export default function MobilePro({
     { id: "monthly", title: "Monthly", label: `${monthlyPrice}/month` },
   ];
 
+  const pulseFallback = !isPro && !checkoutReady && !accountsReady;
   const primaryLabel = isPro
     ? portalLoading
       ? "Opening Stripe…"
       : "Manage billing"
-    : !checkoutReady
-      ? signedIn
-        ? "Go to account"
-        : "Create an account"
-      : checkoutLoading
-        ? "Opening checkout…"
-        : plan === "annual"
-          ? "Go Pro yearly"
-          : "Go Pro monthly";
+    : pulseFallback
+      ? "Explore the free Pulse Index"
+      : !checkoutReady
+        ? signedIn
+          ? "Go to account"
+          : "Create an account"
+        : checkoutLoading
+          ? "Opening checkout…"
+          : plan === "annual"
+            ? "Go Pro yearly"
+            : "Go Pro monthly";
 
   function onPrimary() {
     if (checkoutLoading || portalLoading) return;
@@ -267,26 +272,50 @@ export default function MobilePro({
           </div>
         )}
 
-        <button
-          type="button"
-          onClick={onPrimary}
-          disabled={checkoutLoading !== null || portalLoading}
-          className={focusRing}
-          style={{
-            width: "100%",
-            minHeight: 48,
-            marginTop: 14,
-            border: 0,
-            borderRadius: 999,
-            background: ink,
-            color: "#fff",
-            fontSize: 16,
-            fontWeight: 650,
-            cursor: checkoutLoading || portalLoading ? "not-allowed" : "pointer",
-          }}
-        >
-          {primaryLabel}
-        </button>
+        {pulseFallback ? (
+          <a
+            href="/pulse"
+            className={focusRing}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: "100%",
+              minHeight: 48,
+              marginTop: 14,
+              border: 0,
+              borderRadius: 999,
+              background: ink,
+              color: "#fff",
+              fontSize: 16,
+              fontWeight: 650,
+              textDecoration: "none",
+            }}
+          >
+            {primaryLabel}
+          </a>
+        ) : (
+          <button
+            type="button"
+            onClick={onPrimary}
+            disabled={checkoutLoading !== null || portalLoading}
+            className={focusRing}
+            style={{
+              width: "100%",
+              minHeight: 48,
+              marginTop: 14,
+              border: 0,
+              borderRadius: 999,
+              background: ink,
+              color: "#fff",
+              fontSize: 16,
+              fontWeight: 650,
+              cursor: checkoutLoading || portalLoading ? "not-allowed" : "pointer",
+            }}
+          >
+            {primaryLabel}
+          </button>
+        )}
         {!isPro && !checkoutReady ? (
           <p style={{ margin: "10px 0 0", fontSize: 13, lineHeight: "18px", color: muted, textAlign: "center" }}>
             Checkout isn’t open yet — nothing is charged from this page.
@@ -339,7 +368,7 @@ export default function MobilePro({
 
         <p data-mobile-desk-end style={{ margin: "18px 0 0", fontSize: 13, lineHeight: "18px", color: muted }}>
           {checkoutReady
-            ? "Billing is handled by Stripe. Manage or cancel anytime from "
+            ? "Pro billing runs through Stripe. Manage or cancel anytime from "
             : "Billing by Stripe when checkout opens. Manage or cancel anytime from "}
           <a href="/account" className={focusRing} style={{ color: ink }}>
             your account

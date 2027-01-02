@@ -508,7 +508,14 @@ export default function SiteHeader({
   }, []);
 
   // Client-side navs don't reload the document, so overlays must close themselves.
+  // Skip the first run: a pre-hydration click can open More, and closing on mount
+  // would snap it shut before the short-viewport smoke check can see the menu.
+  const skipDetailsCloseOnMount = useRef(true);
   useEffect(() => {
+    if (skipDetailsCloseOnMount.current) {
+      skipDetailsCloseOnMount.current = false;
+      return;
+    }
     document.querySelectorAll<HTMLDetailsElement>("header details[open]").forEach((d) => {
       d.open = false;
     });

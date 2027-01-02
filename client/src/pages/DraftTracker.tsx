@@ -5,6 +5,7 @@ import TeamLogo from "../components/TeamLogo";
 import { lastUpdatedStamp } from "../lib/dataTrust";
 import { isDraftDesk } from "../lib/deskMode";
 import { draftData } from "../lib/draftData";
+import { weeklyPageChrome } from "../lib/weeklySnapshot";
 
 function TrendArrow({ trend }: { trend: "rising" | "falling" | "stable" }) {
   if (trend === "rising") return <span style={{ color: "#10B981" }}>{"\u25B2"}</span>;
@@ -35,14 +36,15 @@ function GradeBar({ value, max = 100 }: { value: number; max?: number }) {
 export default function DraftTracker() {
   const [expandedRow, setExpandedRow] = useState<number | null>(null);
   const [showTankWatch, setShowTankWatch] = useState(false);
+  const { updatedDate, weekLabel } = weeklyPageChrome(draftData.generatedDate, draftData.weekLabel);
 
   return (
     <ToolPageLayout
       subtitle="DRAFT TRACKER"
       sectionLabel="Draft lab"
       title="Draft stock tracker"
-      description={`${draftData.classYear} NBA Draft · ${draftData.weekLabel}`}
-      heroMeta={lastUpdatedStamp(draftData.generatedDate)}
+      description={`${draftData.classYear} NBA Draft · ${weekLabel}`}
+      heroMeta={lastUpdatedStamp(updatedDate)}
       maxWidth="2xl"
       showBreadcrumbs={false}
     >
@@ -54,7 +56,7 @@ export default function DraftTracker() {
           >
             <div className="section-label mb-1" style={{ color: "#7c2d12" }}>FROZEN WEEKLY BOARD</div>
             <p className="text-sm" style={{ color: "var(--hi-muted,#5c5c58)" }}>
-              This is last week&apos;s scout board, not a live draft-night tracker. Generated {draftData.generatedDate}.
+              This is last week&apos;s scout board, not a live draft-night tracker. Generated {updatedDate}.
             </p>
           </div>
         )}
